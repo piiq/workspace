@@ -26,6 +26,7 @@ import type { ParamDef, ParamDefT, Ticker } from "~/components/types";
 import { SingleDatePicker } from "~/components/ui/SingleDatePicker";
 import { useWidgetContext } from "~/components/Widget.context";
 import GroupDropdown from "~/components/Widgets/Helpers/GroupDropdown";
+import { RemoteEndpointSelect } from "~/components/Widgets/Helpers/RemoteEndpointSelect";
 import TickerInput from "~/components/Widgets/Helpers/TickerInput";
 import { useParamGroupBindings } from "~/components/Widgets/Helpers/useParamGroupBindings";
 import { useStateReducer } from "~/hooks/useStateReducer";
@@ -293,29 +294,31 @@ export function useWidgetParamsPositions(enabled = true) {
   );
 
   const queriesMemo = useMemo(() => {
-    const queries = Object.values(endpointParams).map((param) => {
-      const { url, reqInit } = getEndpointParamRequestArgs(
-        widget,
-        param,
-        state.localParams,
-      );
+    const queries = Object.values(endpointParams)
+      .filter((param) => !param.searchParam)
+      .map((param) => {
+        const { url, reqInit } = getEndpointParamRequestArgs(
+          widget,
+          param,
+          state.localParams,
+        );
 
-      return {
-        queryKey: [url, "endpoint_options", param.groupById],
-        queryFn: async ({ signal }) => {
-          const res = await fetch(url, { ...reqInit, signal });
-          if (res.ok) {
-            const data = await res.json();
-            if (param.query) return data?.rowData;
-            return data;
-          }
-          throw new Error(res.statusText);
-        },
-        enabled,
-        refetchOnWindowFocus: false,
-        staleTime: 1000 * 60 * 60,
-      } as UseQueryOptions<(TSelectValues | string)[]>;
-    });
+        return {
+          queryKey: [url, "endpoint_options", param.groupById],
+          queryFn: async ({ signal }) => {
+            const res = await fetch(url, { ...reqInit, signal });
+            if (res.ok) {
+              const data = await res.json();
+              if (param.query) return data?.rowData;
+              return data;
+            }
+            throw new Error(res.statusText);
+          },
+          enabled,
+          refetchOnWindowFocus: false,
+          staleTime: 1000 * 60 * 60,
+        } as UseQueryOptions<(TSelectValues | string)[]>;
+      });
 
     return { queries };
   }, [
@@ -339,7 +342,9 @@ export function useWidgetParamsPositions(enabled = true) {
   }, [widget.refreshQuery]);
 
   const endpointOptions = useMemo(() => {
-    const paramKeys = Object.keys(endpointParams);
+    const paramKeys = Object.keys(endpointParams).filter(
+      (key) => !endpointParams[key].searchParam,
+    );
     return endpointQueries.reduce(
       (acc, query, idx) => {
         if (query.isLoading) return acc;
@@ -673,6 +678,25 @@ export const RenderParamsForRow = memo(
                 message: toolTipMessage,
                 position: "top",
               }}
+            />
+          </GroupDropdown>,
+          param,
+        );
+      }
+
+      if (param.type === "endpoint" && param.searchParam) {
+        return withLabel(
+          <GroupDropdown
+            paramDef={param}
+            type="endpointParam"
+            key={`${paramName}-${param.row}`}
+          >
+            <RemoteEndpointSelect
+              param={param}
+              value={localValue}
+              currentParams={state.localParams}
+              toolTipMessage={toolTipMessage}
+              onChange={(value) => updateParams(paramName, value)}
             />
           </GroupDropdown>,
           param,

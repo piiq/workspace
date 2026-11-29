@@ -33,6 +33,53 @@ describe("updateDependentEndpointParamGroups", () => {
     vi.clearAllMocks();
   });
 
+  it("keeps remote search values when a dependency changes without fetching suggestion lists", async () => {
+    const groups = [
+      {
+        id: "exchange",
+        type: "endpointParam",
+        groupById: "exchanges",
+        value: "NASDAQ",
+      },
+      { id: "symbol", type: "endpointParam", groupById: "symbols", value: "AAPL" },
+    ];
+    const tab = {
+      index: "dashboard",
+      data: {
+        groups,
+        widgets: [
+          {
+            id: "quote",
+            storage: { params: { exchange: "NYSE", symbol: "AAPL" } },
+            endpoint: {},
+            paramGroups: { exchanges: "exchange", symbols: "symbol" },
+            params: [
+              {
+                paramName: "exchange",
+                type: "endpoint",
+                groupById: "exchanges",
+                optionsEndpoint: "http://backend.test/exchanges",
+              },
+              {
+                paramName: "symbol",
+                type: "endpoint",
+                groupById: "symbols",
+                optionsEndpoint: "http://backend.test/symbols",
+                searchParam: "query",
+                optionsParams: { exchange: "$exchange" },
+              },
+            ],
+          },
+        ],
+      },
+    };
+    const updateGroup = vi.fn();
+    await updateDependentEndpointParamGroups(tab as any, groups[0] as any, updateGroup);
+    expect(fetch).not.toHaveBeenCalled();
+    expect(updateGroup).not.toHaveBeenCalled();
+    expect(groups[1].value).toBe("AAPL");
+  });
+
   it("sets selected real options on a dependent multi-select group after the event group changes", async () => {
     const updateGroup = vi.fn();
     const groups = [
