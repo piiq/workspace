@@ -60,6 +60,18 @@ describe("plugin widget definitions", () => {
     expect(parsed.chart.type).toBe(rendererId);
   });
 
+  it("declares remote search fields in Widget Builder's strict parameter schema", () => {
+    const schema =
+      builderSchema.additionalProperties.properties.params.items.anyOf.find(
+        (branch) => branch.properties.type.const === "endpoint",
+      );
+    expect(schema.additionalProperties).toBe(false);
+    expect(schema.properties).toMatchObject({
+      searchParam: { type: "string", minLength: 1 },
+      allowCustom: { type: "boolean" },
+    });
+  });
+
   it("uses the structural renderer schema in Widget Builder", () => {
     const { $schema, ...rendererSchema } = z.toJSONSchema(widgetTypesSchema, {
       target: "draft-7",

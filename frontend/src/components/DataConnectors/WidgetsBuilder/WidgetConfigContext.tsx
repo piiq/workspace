@@ -334,6 +334,11 @@ const createWidgetConfigStore = () => {
               ...((param as any).optionsEndpoint && {
                 optionsEndpoint: (param as any).optionsEndpoint,
               }),
+              ...(param.type === "endpoint" && {
+                optionsParams: param.optionsParams,
+                searchParam: param.searchParam,
+                allowCustom: param.allowCustom,
+              }),
               ...(param.language && { language: param.language }),
             })),
           }),

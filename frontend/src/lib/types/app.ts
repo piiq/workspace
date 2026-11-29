@@ -516,6 +516,8 @@ const ParamValueSchema = z.discriminatedUnion("type", [
     value: z.any().nullish(),
     optionsEndpoint: z.string().optional(),
     optionsParams: z.record(z.string(), z.any()).optional(),
+    searchParam: z.string().min(1).optional(),
+    allowCustom: z.boolean().optional(),
     groupById: z.string().optional(),
     query: z.string().optional(),
   }).meta({ id: "EndpointParamDef" }),

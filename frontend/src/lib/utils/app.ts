@@ -912,6 +912,7 @@ function _buildEndpointParamDependencyMap(
       if (sourceGroup?.type !== "endpointParam") continue;
 
       for (const dependentParam of endpointParams) {
+        if (dependentParam.searchParam) continue;
         const dependentGroupById = dependentParam.groupById;
         if (!dependentGroupById || dependentGroupById === sourceGroupById) continue;
         if (!_endpointParamDependsOn(dependentParam, sourceParam.paramName)) continue;

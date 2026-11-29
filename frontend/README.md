@@ -135,3 +135,20 @@ The development configuration connects to `http://localhost:8000`. Configure the
 ## Testing
 
 Use [frontend unit and integration testing](TESTING.md) for commands, mocks, and test conventions, and [browser tests](tests/e2e/README.md) for Playwright setup and deployment checks.
+
+## Searchable backend parameters
+
+Endpoint parameters can declare `searchParam` to fetch suggestions as the user types:
+
+```json
+{
+  "paramName": "symbol",
+  "type": "endpoint",
+  "optionsEndpoint": "/options/symbols",
+  "searchParam": "query",
+  "allowCustom": true,
+  "multiSelect": false
+}
+```
+
+Workspace sends the search text in the named query parameter after two characters and a 250 ms debounce. The endpoint returns an array of `{ "label": "Apple Inc. (NASDAQ)", "value": "AAPL" }` objects. Results are limited to 20 displayed options and cached for five minutes. `allowCustom` enables direct entry; `multiSelect` enables comma-separated input and selections. Shared groups accept multiple values when every linked field supports them.

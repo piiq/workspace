@@ -832,6 +832,8 @@ interface EndpointParamDef extends BaseParamDef<"endpoint"> {
   type: "endpoint";
   optionsEndpoint?: string;
   optionsParams?: Record<string, string>;
+  searchParam?: string;
+  allowCustom?: boolean;
   groupById?: string; // enables grouping other widgets by this endpoint param
   query?: string; // SQL query to fetch options for the endpoint parameter.
 }

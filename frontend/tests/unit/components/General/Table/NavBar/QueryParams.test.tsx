@@ -19,6 +19,18 @@ vi.mock("@tanstack/react-query", () => ({
   useQueries: mocks.useQueries,
 }));
 
+vi.mock("~/components/Widgets/Helpers/RemoteEndpointSelect", async () => {
+  const React = await import("react");
+  return {
+    RemoteEndpointSelect: ({ param, onChange }: any) =>
+      React.createElement(
+        "button",
+        { onClick: () => onChange("MSFT") },
+        `Remote ${param.paramName}`,
+      ),
+  };
+});
+
 vi.mock("~/components/NewAdvancedSelect", async () => {
   const React = await import("react");
 
@@ -199,6 +211,79 @@ describe("RenderParamsForRow", () => {
         expect.objectContaining({ value: "Sports" }),
       );
     });
+    expect(mocks.updateWidget).not.toHaveBeenCalled();
+  });
+
+  it("keeps transcript option queries aligned after skipping a remote symbol", () => {
+    mocks.widget = makeEndpointWidget("All");
+    mocks.widget.storage.params = { symbol: "AAPL", year: 2025, quarter: 2 };
+    mocks.widget.params = [
+      {
+        paramName: "symbol",
+        label: "Symbol",
+        type: "endpoint",
+        searchParam: "query",
+        optionsEndpoint: "/options/symbols",
+        show: true,
+      },
+      {
+        paramName: "year",
+        type: "endpoint",
+        optionsEndpoint: "/options/years",
+        show: true,
+      },
+      {
+        paramName: "quarter",
+        type: "endpoint",
+        optionsEndpoint: "/options/quarters",
+        show: true,
+      },
+    ];
+    mocks.useQueries.mockImplementation(({ queries }) =>
+      queries.map((query: any) => ({
+        data: [
+          {
+            label: query.queryKey[0].includes("years") ? "Fiscal 2025" : "Quarter 2",
+            value: query.queryKey[0].includes("years") ? 2025 : 2,
+          },
+        ],
+        isLoading: false,
+        isFetching: false,
+        isError: false,
+        refetch: vi.fn(),
+      })),
+    );
+    render(<ParamsHarness />);
+    const queries = mocks.useQueries.mock.calls.at(-1)[0].queries;
+    expect(queries).toHaveLength(2);
+    expect(queries.map((query: any) => query.queryKey[0])).toEqual([
+      "/options/years",
+      "/options/quarters",
+    ]);
+    expect(screen.getByText("Remote symbol")).toBeInTheDocument();
+    expect(screen.getByText("Fiscal 2025")).toBeInTheDocument();
+    expect(screen.getByText("Quarter 2")).toBeInTheDocument();
+  });
+
+  it("publishes remote symbol selections to the dashboard group", async () => {
+    mocks.widget = makeEndpointWidget("All");
+    mocks.widget.params[0] = { ...mocks.widget.params[0], searchParam: "query" };
+    mocks.appGroups = [
+      {
+        id: "symbols",
+        type: "endpointParam",
+        groupById: "selection-options",
+        value: "AAPL",
+      },
+    ];
+    mocks.useQueries.mockReturnValue([]);
+    render(<ParamsHarness />);
+    await userEvent.click(screen.getByText("Remote selection"));
+    expect(mocks.updateGroup).toHaveBeenCalledWith(
+      "dashboard-1",
+      "symbols",
+      expect.objectContaining({ value: "MSFT" }),
+    );
     expect(mocks.updateWidget).not.toHaveBeenCalled();
   });
 
