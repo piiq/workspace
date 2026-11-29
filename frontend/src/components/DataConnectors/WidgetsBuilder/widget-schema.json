@@ -807,6 +807,13 @@
                   },
                   "additionalProperties": {}
                 },
+                "searchParam": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "allowCustom": {
+                  "type": "boolean"
+                },
                 "groupById": {
                   "type": "string"
                 }
