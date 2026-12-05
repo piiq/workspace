@@ -37,9 +37,12 @@ import {
   createParamDefs,
   ensureArray,
   getCellOnClickParams,
+  getDependentWidgetEndpointParams,
   getEndpointParamRequestArgs,
+  getEndpointParams,
   getWidgetDefinition,
   isSSRMType,
+  resolveWidgetEndpointParams,
   triggerCustomEvent,
   useEventListener,
 } from "~/lib/utils";
@@ -71,13 +74,16 @@ type ParamsT = Record<string, any | any[]>;
 
 type ParamsStateT = { localParams: ParamsT; mainTicker: Ticker | undefined };
 
+// Required empty selections remount the controls, so requests belong to their provider.
+const standaloneParamRequests = new WeakMap<() => unknown, { names: string[] }>();
+
 function replaceFailed(selected: string | string[] | undefined, localValue?: any) {
   if (selected === "Failed to fetch options") return localValue;
   return selected;
 }
 
 export function useWidgetParamsPositions(enabled = true) {
-  const { widget, updateWidget } = useWidgetContext();
+  const { widget, updateWidget, getWidget } = useWidgetContext();
   const { setWidgetCopilotDraftParams, beginWidgetCopilotExecution } =
     useShallowCopilotDataStore((s) => ({
       setWidgetCopilotDraftParams: s.setWidgetCopilotDraftParams,
@@ -204,7 +210,18 @@ export function useWidgetParamsPositions(enabled = true) {
       const localParams = props?.params ?? state.localParams;
       const mainTicker = props?.mainTicker ?? state.mainTicker;
       const params = currentParamsRef.current;
-      const nextExecutedParams = { ...params, ...localParams };
+      const changedParams = Object.keys(localParams).filter(
+        (name) => !isEqual(params[name], localParams[name]),
+      );
+      const activeRequest = standaloneParamRequests.get(getWidget);
+      if (activeRequest?.names.some((name) => changedParams.includes(name))) {
+        standaloneParamRequests.delete(getWidget);
+      }
+      const dependents = getDependentWidgetEndpointParams(widget, changedParams);
+      const clearedParams = Object.fromEntries(
+        dependents.map((param) => [param.paramName, param.multiSelect ? [] : ""]),
+      );
+      const nextExecutedParams = { ...params, ...localParams, ...clearedParams };
 
       if (
         Object.keys(localParams).every((key) => params[key] === localParams[key]) &&
@@ -218,6 +235,15 @@ export function useWidgetParamsPositions(enabled = true) {
       currentParamsRef.current = nextExecutedParams;
       syncCopilotParamsState(nextExecutedParams);
       beginWidgetCopilotExecution(widget.id, nextExecutedParams);
+      if (dependents.length) {
+        dispatch({
+          localParams: (previous) => ({
+            ...previous,
+            ...localParams,
+            ...clearedParams,
+          }),
+        });
+      }
 
       updateWidget((prev) => {
         const newWidget = { ...prev };
@@ -230,6 +256,7 @@ export function useWidgetParamsPositions(enabled = true) {
           params: {
             ...(newWidget?.storage?.params ?? {}),
             ...localParams,
+            ...clearedParams,
           },
         };
 
@@ -240,14 +267,55 @@ export function useWidgetParamsPositions(enabled = true) {
 
         return newWidget;
       });
+
+      if (dependents.length) {
+        const request = {
+          names: [...changedParams, ...dependents.map((param) => param.paramName)],
+        };
+        standaloneParamRequests.set(getWidget, request);
+        const isCurrent = () => standaloneParamRequests.get(getWidget) === request;
+        const defaults = Object.fromEntries(
+          getEndpointParams(widget).map((param) => [param.paramName, param.value]),
+        );
+        void resolveWidgetEndpointParams(
+          widget,
+          dependents,
+          { ...defaults, ...params, ...localParams },
+          isCurrent,
+        ).then((resolved) => {
+          if (!resolved || !isCurrent()) return;
+          updateWidget((previous) => {
+            if (
+              !isCurrent() ||
+              request.names.some(
+                (name) =>
+                  !isEqual(previous.storage?.params?.[name], nextExecutedParams[name]),
+              )
+            )
+              return previous;
+            const nextParams = { ...previous.storage?.params, ...resolved };
+            queueMicrotask(() => {
+              dispatch({ localParams: (draft) => ({ ...draft, ...resolved }) });
+              syncCopilotParamsState(nextParams);
+              beginWidgetCopilotExecution(widget.id, nextParams);
+            });
+            return {
+              ...previous,
+              storage: { ...previous.storage, params: nextParams },
+            };
+          });
+        });
+      }
     },
     [
       updateWidget,
       state,
-      widget.data?.mainTicker,
       currentParamsRef,
       syncCopilotParamsState,
       beginWidgetCopilotExecution,
+      getWidget,
+      widget,
+      dispatch,
     ],
   );
 
@@ -259,6 +327,9 @@ export function useWidgetParamsPositions(enabled = true) {
 
   const updateParams = useCallback(
     (key: string, value: any, mainTicker?: Ticker) => {
+      if (standaloneParamRequests.get(getWidget)?.names.includes(key)) {
+        standaloneParamRequests.delete(getWidget);
+      }
       const updatedGroupedParam = updateGroupedParam(key, value);
 
       if (!widget.runButton && !updatedGroupedParam) {
@@ -290,6 +361,7 @@ export function useWidgetParamsPositions(enabled = true) {
       currentParamsRef,
       syncCopilotParamsState,
       updateGroupedParam,
+      getWidget,
     ],
   );
 

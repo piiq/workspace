@@ -791,6 +791,7 @@ interface BaseParamDef<PT extends ParamType = "text"> {
   paramName: string; // query param name as it appears in the url
   value?: ParamValue; // default value
   label?: string; // label to show in the UI
+  optional?: boolean;
   show?: boolean; // show in the UI
   description?: string; // description to show on hover
   options?: { label: string; value: ParamValueT<PT> }[]; // options for dropdowns

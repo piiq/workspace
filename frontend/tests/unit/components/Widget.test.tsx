@@ -1,10 +1,14 @@
 import { definePlugin, type PluginHost } from "@piiq/workspace-plugin-sdk";
 import { act, render, screen } from "@testing-library/react";
 import { Suspense } from "react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { WidgetComponent } from "~/components/Widget";
 import { widgetRegistry } from "~/lib/plugins/registry";
+import { useAppStore } from "~/lib/state/app";
+import { useSharedAppStore } from "~/lib/state/sharedApp";
 import { WidgetTestWrapper } from "./Widgets/WidgetTestWrapper";
+
+const renderMetric = vi.hoisted(() => vi.fn());
 
 vi.mock("~/components/DraggableCard", () => ({
   default: ({ children }: any) => <section>{children}</section>,
@@ -13,7 +17,10 @@ vi.mock("~/components/General/Table/hooks/useTableContext", () => ({
   Table: ({ children }: any) => <div data-testid="ag-grid-wrapper">{children}</div>,
 }));
 vi.mock("~/components/Widgets/Metric", () => ({
-  default: () => <span>Metric content</span>,
+  default: () => {
+    renderMetric();
+    return <span>Metric content</span>;
+  },
 }));
 
 function renderWidget(
@@ -42,6 +49,178 @@ function renderWidget(
 }
 
 const host = {} as PluginHost;
+
+beforeEach(() => {
+  renderMetric.mockClear();
+  useAppStore.setState({ items: {}, pendingEndpointGroups: {} });
+  useSharedAppStore.setState({ sharedItems: {} });
+});
+
+describe("widget parameter selection", () => {
+  const instrumentParams = [
+    {
+      paramName: "security_board",
+      type: "endpoint",
+      groupById: "boards",
+      label: "Exchange",
+      value: "MISX",
+      optional: false,
+    },
+    {
+      paramName: "symbol",
+      type: "endpoint",
+      groupById: "symbols",
+      label: "Symbol",
+      value: "YDEX",
+      optional: false,
+    },
+  ];
+  const groupBindings = { boards: "board-group", symbols: "symbol-group" };
+
+  function setGroups(board: string, symbol: string, isShared = false) {
+    const item = {
+      index: "test-dashboard-id",
+      data: {
+        widgets: [{ id: "metric", paramGroups: groupBindings }],
+        groups: [
+          { id: "board-group", type: "endpointParam", groupById: "boards", value: board },
+          { id: "symbol-group", type: "endpointParam", groupById: "symbols", value: symbol },
+        ],
+      },
+    };
+    if (isShared) {
+      useSharedAppStore.setState({ sharedItems: { [item.index]: item } } as any);
+    } else {
+      useAppStore.setState({ items: { [item.index]: item } } as any);
+    }
+  }
+
+  it("does not mount the data widget for an empty required ticker", () => {
+    renderWidget("metric", "quote", {
+      params: instrumentParams,
+      storage: { params: { security_board: "XNCM", symbol: "" } },
+    });
+    expect(screen.getByText("Choose Symbol")).toBeInTheDocument();
+    expect(renderMetric).not.toHaveBeenCalled();
+  });
+
+  it("uses defaults when values are absent and preserves optional empty selections", async () => {
+    renderWidget("metric", "quote", {
+      params: [instrumentParams[0], { ...instrumentParams[1], optional: true }],
+      storage: { params: { symbol: "" } },
+    });
+    expect(await screen.findByText("Metric content")).toBeInTheDocument();
+  });
+
+  it("requires a selection when neither the stored value nor a default is present", () => {
+    renderWidget("metric", "quote", {
+      params: [instrumentParams[0], { ...instrumentParams[1], value: undefined }],
+      storage: { params: {} },
+    });
+    expect(screen.getByText("Choose Symbol")).toBeInTheDocument();
+    expect(renderMetric).not.toHaveBeenCalled();
+  });
+
+  it.each([0, false])("preserves a selected endpoint value of %j", async (value) => {
+    renderWidget("metric", "quote", {
+      params: instrumentParams,
+      storage: { params: { symbol: value } },
+    });
+    expect(await screen.findByText("Metric content")).toBeInTheDocument();
+  });
+
+  it.each([null, "   ", []])("does not mount a widget with a required ticker value of %j", (symbol) => {
+    renderWidget("metric", "quote", {
+      params: instrumentParams,
+      storage: { params: { security_board: "XNCM", symbol } },
+    });
+    expect(screen.getByText("Choose Symbol")).toBeInTheDocument();
+    expect(renderMetric).not.toHaveBeenCalled();
+  });
+
+  it("suspends during an exchange change and resumes after selecting a valid ticker", async () => {
+    setGroups("MISX", "YDEX");
+    const element = (security_board: string, symbol: string) => (
+      <WidgetTestWrapper widgetOverrides={{
+        id: "metric", widgetId: "quote", type: "metric", connectionType: "advanced-backend",
+        params: instrumentParams, paramGroups: groupBindings,
+        storage: { params: { security_board, symbol } },
+      }}>
+        <WidgetComponent />
+      </WidgetTestWrapper>
+    );
+    const view = render(element("MISX", "YDEX"));
+    expect(await screen.findByText("Metric content")).toBeInTheDocument();
+
+    act(() => {
+      useAppStore.setState({
+        pendingEndpointGroups: { "test-dashboard-id": { "board-group": ["symbol-group"] } },
+      });
+      setGroups("XNCM", "YDEX");
+    });
+    expect(screen.getByText("Updating parameter choices…")).toBeInTheDocument();
+    expect(screen.queryByText("Metric content")).not.toBeInTheDocument();
+    renderMetric.mockClear();
+
+    act(() => {
+      setGroups("XNCM", "");
+      useAppStore.setState({ pendingEndpointGroups: {} });
+    });
+    expect(screen.getByText("Updating parameter choices…")).toBeInTheDocument();
+    expect(renderMetric).not.toHaveBeenCalled();
+    view.rerender(element("XNCM", ""));
+    expect(screen.getByText("Choose Symbol")).toBeInTheDocument();
+
+    act(() => setGroups("XNCM", "AACG"));
+    expect(renderMetric).not.toHaveBeenCalled();
+    view.rerender(element("XNCM", "AACG"));
+    expect(await screen.findByText("Metric content")).toBeInTheDocument();
+  });
+
+  it("uses authoritative groups from shared dashboards", () => {
+    setGroups("XNCM", "AACG", true);
+    render(
+      <WidgetTestWrapper isShared widgetOverrides={{
+        id: "metric", widgetId: "quote", type: "metric", params: instrumentParams,
+        paramGroups: groupBindings,
+        storage: { params: { security_board: "MISX", symbol: "YDEX" } },
+      }}>
+        <WidgetComponent />
+      </WidgetTestWrapper>,
+    );
+    expect(screen.getByText("Updating parameter choices…")).toBeInTheDocument();
+    expect(renderMetric).not.toHaveBeenCalled();
+  });
+
+  it.each([false, true])("keeps cellOnClick source widgets mounted when their ignored group is pending=%s", async (pending) => {
+    setGroups("MISX", "YDEX");
+    if (pending) {
+      useAppStore.setState({
+        pendingEndpointGroups: { "test-dashboard-id": { "board-group": ["symbol-group"] } },
+      });
+    }
+    renderWidget("metric", "symbol-source", {
+      params: instrumentParams,
+      paramGroups: groupBindings,
+      storage: { params: { security_board: "MISX", symbol: undefined } },
+      data: {
+        table: {
+          columnsDefs: [{
+            field: "symbol",
+            renderFn: "cellOnClick",
+            renderFnParams: {
+              actionType: "groupBy",
+              groupBy: { paramName: "symbol", forceUpdate: false },
+            },
+          }],
+        },
+      },
+    });
+    expect(await screen.findByText("Metric content")).toBeInTheDocument();
+    expect(screen.queryByText("Updating parameter choices…")).not.toBeInTheDocument();
+    expect(screen.queryByText("Choose Symbol")).not.toBeInTheDocument();
+  });
+});
 
 describe("widget renderer availability", () => {
   it("reports the Enterprise requirement for a direct database SQL table", () => {

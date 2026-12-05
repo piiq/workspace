@@ -1,4 +1,5 @@
 import type { ColumnState, GridState } from "ag-grid-community";
+import isEqual from "lodash.isequal";
 import posthog from "posthog-js";
 import { Suspense, useMemo, useSyncExternalStore } from "react";
 import { ErrorBoundary } from "react-error-boundary";
@@ -9,8 +10,14 @@ import { FILE_EXTENSIONS } from "~/lib/constants";
 import { useTabContext } from "~/lib/contexts/TabContext";
 import { hasAgEnterprise } from "~/lib/plugins/agGrid";
 import { widgetRegistry } from "~/lib/plugins/registry";
-import { useAppStore } from "~/lib/state/app";
-import { getCleanWidgetId } from "~/lib/utils";
+import { useAppStore, useShallowAppStore } from "~/lib/state/app";
+import { useShallowSharedAppStore } from "~/lib/state/sharedApp";
+import {
+  getCellOnClickParams,
+  getCleanWidgetId,
+  getEndpointParamDef,
+  getEndpointParams,
+} from "~/lib/utils";
 import EmptyDashboardCTA from "./General/EmptyDashboardCTA";
 import SearchResultsNotFound from "./General/SearchResultsNotFound";
 import type { SavedState } from "./General/Table/hooks/types";
@@ -33,6 +40,19 @@ const WidgetFallback = () => {
     />
   );
 };
+
+function WidgetParameterSelection({ message }: { message: string }) {
+  const { renderRow0Params, renderBelowNavbarRows } = useWidgetParamsPositions();
+
+  return (
+    <DraggableCard
+      elementRightNextToTitle={renderRow0Params}
+      elementBelowNavbar={renderBelowNavbarRows}
+    >
+      <SearchResultsNotFound firstMessage={message} secondMessage="" />
+    </DraggableCard>
+  );
+}
 
 export function WidgetWrapper(props: { uuid: string; activeDashboardId: string }) {
   const { uuid, activeDashboardId } = props;
@@ -134,9 +154,59 @@ export function WidgetComponent() {
     widgetRegistry.getSnapshot,
     widgetRegistry.getSnapshot,
   );
-  const { widget, widgetFromJSON } = useWidgetContext();
+  const { widget, widgetFromJSON, activeDashboardId, isShared } = useWidgetContext();
+  const localGroups = useShallowAppStore((state) =>
+    isShared ? [] : state.getWidgetGroups(activeDashboardId, widget?.id),
+  );
+  const sharedGroups = useShallowSharedAppStore((state) =>
+    isShared ? state.getWidgetGroups(activeDashboardId, widget?.id) : [],
+  );
+  const pendingGroups = useShallowAppStore(
+    (state) => state.pendingEndpointGroups[activeDashboardId] ?? {},
+  );
   if (!widget?.widgetId) {
     return null;
+  }
+
+  const endpointParams = getEndpointParams({
+    ...widget,
+    params: widget.params ?? widgetFromJSON?.params,
+  });
+  const parameterValue = (param: (typeof endpointParams)[number]) =>
+    Object.hasOwn(widget.storage?.params ?? {}, param.paramName)
+      ? widget.storage.params[param.paramName]
+      : param.value;
+  const groups = isShared ? sharedGroups : localGroups;
+  const ignoredParameters = new Set(getCellOnClickParams(widget, false));
+  const pendingGroupIds = new Set(Object.values(pendingGroups).flat());
+  const resolvingParameters = groups.some((group) => {
+    if (group.type !== "endpointParam") return false;
+    const param = getEndpointParamDef(endpointParams, group.groupById);
+    if (ignoredParameters.has(param?.paramName)) return false;
+    if (pendingGroupIds.has(group.id)) return true;
+    return !!param && !isEqual(parameterValue(param), group.value);
+  });
+  if (resolvingParameters) {
+    return <WidgetParameterSelection message="Updating parameter choices…" />;
+  }
+
+  const missingParameter = endpointParams.find((param) => {
+    if (param.optional !== false || ignoredParameters.has(param.paramName))
+      return false;
+    const value = parameterValue(param);
+    return (
+      value === undefined ||
+      value === null ||
+      (typeof value === "string" && value.trim() === "") ||
+      (Array.isArray(value) && value.length === 0)
+    );
+  });
+  if (missingParameter) {
+    return (
+      <WidgetParameterSelection
+        message={`Choose ${missingParameter.label || missingParameter.paramName}`}
+      />
+    );
   }
 
   const endpointUrl = widget?.endpoint?.url;

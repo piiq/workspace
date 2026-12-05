@@ -362,6 +362,15 @@ describe("Zod Schemas from app.ts", () => {
   });
 
   describe("ParamDefSchema (and base/form variants)", () => {
+    it.each([true, false])("preserves endpoint optional=%s metadata", (optional) => {
+      const param = ParamDefSchema.parse({
+        paramName: "symbol",
+        type: "endpoint",
+        optional,
+      });
+      expect(param.optional).toBe(optional);
+    });
+
     it("ParamDefSchemaBase: should have a consistent shape", () => {
       // Create a valid base param definition that will pass schema validation
       const validBaseParam = {

@@ -133,7 +133,7 @@ export function useWidgetSync(props: Omit<WidgetProps, "children">) {
   // Use a ref to keep track of the saveToStore callback
   const saveToStoreCb = useCallbackRef(() => {
     if (needsUpdateRef.current && !props.contextOverride) {
-      storeUpdateWidget(props.activeDashboardId, providerWidget);
+      storeUpdateWidget(props.activeDashboardId, providerWidget, []);
       needsUpdateRef.current = false;
     }
   });
@@ -257,7 +257,13 @@ export function useWidgetSync(props: Omit<WidgetProps, "children">) {
       if (!newWidget) return;
 
       setProviderWidget((currentWidget) => {
+        const previousParams = { ...currentWidget.storage?.params };
         if (typeof newWidget === "function") newWidget = newWidget(currentWidget);
+
+        const nextParams = (newWidget as WidgetT).storage?.params ?? {};
+        const changedParamNames = [
+          ...new Set([...Object.keys(previousParams), ...Object.keys(nextParams)]),
+        ].filter((name) => !isEqual(previousParams[name], nextParams[name]));
 
         if (!props.contextOverride) {
           if (!needsUpdateRef.current)
@@ -273,7 +279,11 @@ export function useWidgetSync(props: Omit<WidgetProps, "children">) {
 
           if (updateStore) {
             queueMicrotask(() =>
-              storeUpdateWidget(props.activeDashboardId, newWidget as WidgetT),
+              storeUpdateWidget(
+                props.activeDashboardId,
+                newWidget as WidgetT,
+                changedParamNames,
+              ),
             );
           }
         }
