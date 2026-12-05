@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { GroupTypeT } from "~/components/types";
 import { postDashboards } from "~/api/dashboard.api";
 import { type Item, type Items, useAppStore } from "~/lib/state/app";
 
@@ -175,6 +176,26 @@ const createTestItems = (): Items => {
   };
 };
 
+function createExchangeItems(): Items {
+  const items = createTestItems();
+  const data = items["tab-1"].data!;
+  data.groups = [
+    { id: "exchange", type: "endpointParam", groupById: "exchanges", name: "Exchange", color: "red", value: "MISX" },
+    { id: "symbol", type: "endpointParam", groupById: "symbols", name: "Symbol", color: "blue", value: "YDEX" },
+  ];
+  data.widgets[0] = {
+    ...data.widgets[0],
+    endpoint: { url: "https://backend.test/quote", method: "GET" },
+    storage: { params: { security_board: "MISX", symbol: "YDEX" } },
+    paramGroups: { exchanges: "exchange", symbols: "symbol" },
+    params: [
+      { paramName: "security_board", type: "endpoint", groupById: "exchanges", optionsEndpoint: "https://backend.test/exchanges" },
+      { paramName: "symbol", type: "endpoint", groupById: "symbols", optionsEndpoint: "https://backend.test/symbols", optionsParams: { security_board: "$security_board" } },
+    ],
+  };
+  return items;
+}
+
 describe("useAppStore", () => {
   beforeEach(() => {
     sharedAppMocks.sharedDashboard = undefined;
@@ -190,11 +211,13 @@ describe("useAppStore", () => {
       deletedItems: [],
       currentTabParams: {},
       currentEndpointParams: {},
+      pendingEndpointGroups: {},
     });
   });
 
   afterEach(() => {
     vi.clearAllMocks();
+    vi.unstubAllGlobals();
   });
 
   describe("getTabById", () => {
@@ -1218,6 +1241,108 @@ describe("useAppStore", () => {
   });
 
   describe("updateGroup", () => {
+    it("marks linked symbols pending before publishing the new exchange and clears invalid symbols", async () => {
+      const items = createExchangeItems();
+      useAppStore.setState({ items });
+      let finish!: (response: Response) => void;
+      vi.stubGlobal("fetch", vi.fn(() => new Promise<Response>((resolve) => { finish = resolve; })));
+      const observed: boolean[] = [];
+      const unsubscribe = useAppStore.subscribe((state) => {
+        if (state.items["tab-1"].data!.groups[0].value === "XNCM") {
+          observed.push(state.pendingEndpointGroups["tab-1"]?.exchange?.includes("symbol") === true);
+        }
+      });
+
+      const exchange = items["tab-1"].data!.groups[0] as GroupTypeT<"endpointParam">;
+      useAppStore.getState().updateGroup("tab-1", "exchange", { ...exchange, value: "XNCM" });
+      expect(observed[0]).toBe(true);
+      expect(useAppStore.getState().pendingEndpointGroups["tab-1"].exchange).toEqual(["symbol"]);
+      unsubscribe();
+
+      finish({ ok: true, json: async () => [{ label: "New listing", value: "AACG" }] } as Response);
+      await vi.waitFor(() => expect(useAppStore.getState().pendingEndpointGroups["tab-1"]).toBeUndefined());
+      expect(useAppStore.getState().items["tab-1"].data!.groups[1].value).toBe("");
+
+      const symbol = useAppStore.getState().items["tab-1"].data!.groups[1] as GroupTypeT<"endpointParam">;
+      useAppStore.getState().updateGroup("tab-1", "symbol", { ...symbol, value: "AACG" });
+      expect(useAppStore.getState().items["tab-1"].data!.groups.map((group) => group.value)).toEqual(["XNCM", "AACG"]);
+      expect(useAppStore.getState().pendingEndpointGroups["tab-1"]).toBeUndefined();
+    });
+
+    it("keeps a ticker that is available on the new exchange", async () => {
+      const items = createExchangeItems();
+      useAppStore.setState({ items });
+      vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => [{ value: "YDEX" }] }));
+      const exchange = items["tab-1"].data!.groups[0] as GroupTypeT<"endpointParam">;
+      useAppStore.getState().updateGroup("tab-1", "exchange", { ...exchange, value: "XNCM" });
+      await vi.waitFor(() => expect(useAppStore.getState().pendingEndpointGroups["tab-1"]).toBeUndefined());
+      expect(useAppStore.getState().items["tab-1"].data!.groups[1].value).toBe("YDEX");
+    });
+
+    it("ignores an older exchange response after a newer selection resolves", async () => {
+      const items = createExchangeItems();
+      useAppStore.setState({ items });
+      const finish: ((response: Response) => void)[] = [];
+      vi.stubGlobal("fetch", vi.fn(() => new Promise<Response>((resolve) => { finish.push(resolve); })));
+      const exchange = items["tab-1"].data!.groups[0] as GroupTypeT<"endpointParam">;
+      useAppStore.getState().updateGroup("tab-1", "exchange", { ...exchange, value: "XNCM" });
+      useAppStore.getState().updateGroup("tab-1", "exchange", { ...exchange, value: "XNGS" });
+      finish[1]({ ok: true, json: async () => [{ value: "NVDA", selected: true }] } as Response);
+      await vi.waitFor(() => expect(useAppStore.getState().pendingEndpointGroups["tab-1"]).toBeUndefined());
+      finish[0]({ ok: true, json: async () => [{ value: "AACG", selected: true }] } as Response);
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(useAppStore.getState().items["tab-1"].data!.groups.map((group) => group.value)).toEqual(["XNGS", "NVDA"]);
+    });
+
+    it("keeps a deliberate ticker selection when an earlier options request finishes", async () => {
+      const items = createExchangeItems();
+      useAppStore.setState({ items });
+      let finish!: (response: Response) => void;
+      vi.stubGlobal("fetch", vi.fn(() => new Promise<Response>((resolve) => { finish = resolve; })));
+      const exchange = items["tab-1"].data!.groups[0] as GroupTypeT<"endpointParam">;
+      const symbol = items["tab-1"].data!.groups[1] as GroupTypeT<"endpointParam">;
+      useAppStore.getState().updateGroup("tab-1", "exchange", { ...exchange, value: "XNCM" });
+      useAppStore.getState().updateGroup("tab-1", "symbol", { ...symbol, value: "AACG" });
+      expect(useAppStore.getState().pendingEndpointGroups["tab-1"]).toBeUndefined();
+      finish({ ok: true, json: async () => [] } as Response);
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(useAppStore.getState().items["tab-1"].data!.groups[1].value).toBe("AACG");
+    });
+
+    it("clears the dependent ticker when its options request fails", async () => {
+      const items = createExchangeItems();
+      useAppStore.setState({ items });
+      vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("Offline")));
+      const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+      const exchange = items["tab-1"].data!.groups[0] as GroupTypeT<"endpointParam">;
+      useAppStore.getState().updateGroup("tab-1", "exchange", { ...exchange, value: "XNCM" });
+      await vi.waitFor(() => expect(useAppStore.getState().pendingEndpointGroups["tab-1"]).toBeUndefined());
+      expect(useAppStore.getState().items["tab-1"].data!.groups[1].value).toBe("");
+      consoleError.mockRestore();
+    });
+
+    it("does not let a layout save overwrite the current exchange and ticker", () => {
+      const items = createExchangeItems();
+      useAppStore.setState({ items });
+      const widget = items["tab-1"].data!.widgets[0];
+      items["tab-1"].data!.groups[0].value = "XNCM";
+      items["tab-1"].data!.groups[1].value = "";
+      useAppStore.getState().updateWidget("tab-1", {
+        ...widget,
+        storage: { ...widget.storage, pluginState: { layout: { charts: [] } } },
+      }, []);
+      expect(useAppStore.getState().items["tab-1"].data!.groups.map((group) => group.value)).toEqual(["XNCM", ""]);
+    });
+
+    it("publishes a deliberate ticker change even if it matches an older saved widget", () => {
+      const items = createExchangeItems();
+      useAppStore.setState({ items });
+      const widget = items["tab-1"].data!.widgets[0];
+      items["tab-1"].data!.groups[1].value = "SBER";
+      useAppStore.getState().updateWidget("tab-1", widget, ["symbol"]);
+      expect(useAppStore.getState().items["tab-1"].data!.groups[1].value).toBe("YDEX");
+    });
+
     it("should update an existing group", () => {
       const items = createTestItems();
       items["tab-1"].data!.groups = [

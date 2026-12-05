@@ -29,6 +29,7 @@ import {
   diffItemsWithRemote,
   duplicateTabItem,
   getCellOnClickParams,
+  getDependentEndpointParamGroupIds,
   getEndpointParamGroupByIds,
   getEndpointParamName,
   getEndpointParams,
@@ -121,6 +122,7 @@ export type TabParams = { [key: string]: TabParamT };
 export type TabEndpointParams = { [key: string]: number };
 
 export type AppState = {
+  pendingEndpointGroups: Record<string, Record<string, string[]>>;
   unSavedChanges: boolean;
   checkForChanges: () => boolean;
   getWidgetsFromGroup: (groupId: string, tabId?: string) => Widget[];
@@ -198,7 +200,7 @@ export type AppState = {
     attributes: { [TKey in T]: Widget[TKey] },
   ) => { [tabId: string]: Widget[] };
   removeWidget: (tabId: string, widgetId: string) => void;
-  updateWidget: (tabId: string, widget: Widget) => void;
+  updateWidget: (tabId: string, widget: Widget, changedParamNames?: string[]) => void;
   updateTabWidgetsLayout: (
     tabId: string,
     widgetsLayout: Layout[],
@@ -272,6 +274,7 @@ export const useAppStore = createWithEqualityFn<AppState>()(
   subscribeWithSelector(
     //temporal(
     (set, get: () => AppState) => ({
+      pendingEndpointGroups: {},
       sideBarItems: {},
       rootItem: null,
       hasItems: false,
@@ -1061,10 +1064,32 @@ export const useAppStore = createWithEqualityFn<AppState>()(
           },
         };
 
+        const dependentGroupIds = updateDependentGroups
+          ? getDependentEndpointParamGroupIds(newTab, group)
+          : [];
+        const pending = { ...get().pendingEndpointGroups[tabId] };
+        if (updateDependentGroups) {
+          for (const [sourceId, dependentIds] of Object.entries(pending)) {
+            if (
+              sourceId === groupId ||
+              dependentIds.includes(groupId) ||
+              dependentGroupIds.includes(sourceId)
+            ) {
+              delete pending[sourceId];
+            }
+          }
+          if (dependentGroupIds.length) pending[groupId] = dependentGroupIds;
+        }
+        const pendingEndpointGroups = { ...get().pendingEndpointGroups };
+        if (Object.keys(pending).length) pendingEndpointGroups[tabId] = pending;
+        else delete pendingEndpointGroups[tabId];
+
         if (sharedTab) {
+          set({ pendingEndpointGroups });
           updateSharedDashboard(tabId, newTab);
         } else {
           set((state: AppState) => ({
+            pendingEndpointGroups,
             items: {
               ...state.items,
               [tabId]: newTab,
@@ -1072,8 +1097,25 @@ export const useAppStore = createWithEqualityFn<AppState>()(
           }));
         }
 
-        if (updateDependentGroups && group.type === "endpointParam") {
-          void updateDependentEndpointParamGroups(newTab, group, get().updateGroup);
+        if (dependentGroupIds.length) {
+          const isCurrent = () =>
+            get().pendingEndpointGroups[tabId]?.[groupId] === dependentGroupIds;
+          void updateDependentEndpointParamGroups(
+            newTab,
+            group,
+            get().updateGroup,
+            isCurrent,
+          ).finally(() => {
+            if (!isCurrent()) return;
+            set((state) => {
+              const pending = { ...state.pendingEndpointGroups[tabId] };
+              delete pending[groupId];
+              const pendingEndpointGroups = { ...state.pendingEndpointGroups };
+              if (Object.keys(pending).length) pendingEndpointGroups[tabId] = pending;
+              else delete pendingEndpointGroups[tabId];
+              return { pendingEndpointGroups };
+            });
+          });
         }
       },
       setWidgetGroupId: (
@@ -1836,7 +1878,7 @@ export const useAppStore = createWithEqualityFn<AppState>()(
 
         get().debounceSaveDashboards();
       },
-      updateWidget: (tabId: string, widget: Widget) => {
+      updateWidget: (tabId: string, widget: Widget, changedParamNames?: string[]) => {
         const { items } = get();
         const { getDashboardById, updateSharedDashboard } =
           useSharedAppStore.getState();
@@ -1849,10 +1891,14 @@ export const useAppStore = createWithEqualityFn<AppState>()(
         // Prevents parameter groups controlled by `cellOnClick` interactions from
         // being overwritten during widget saves. Those groups are updated through
         // updateGroup; widget storage can lag behind and must not become source of truth.
+        // State-only saves also preserve group values; explicit parameter edits list their changes.
         const shouldSkip = (group: GroupTypeT<"endpointParam" | "param">) => {
           const groupById = group.groupById;
           const paramName = endpointParams?.[groupById] ?? groupById;
-          return cellOnClickParams.includes(paramName);
+          return (
+            cellOnClickParams.includes(paramName) ||
+            (changedParamNames !== undefined && !changedParamNames.includes(paramName))
+          );
         };
 
         const widgetGroup = tab.data?.groups?.find(

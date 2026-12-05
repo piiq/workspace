@@ -72,6 +72,9 @@
                 "label": {
                   "type": "string"
                 },
+                "optional": {
+                  "type": "boolean"
+                },
                 "value": {
                   "anyOf": [
                     {
@@ -194,6 +197,9 @@
                 "label": {
                   "type": "string"
                 },
+                "optional": {
+                  "type": "boolean"
+                },
                 "value": {
                   "anyOf": [
                     {
@@ -295,6 +301,9 @@
                 "label": {
                   "type": "string"
                 },
+                "optional": {
+                  "type": "boolean"
+                },
                 "value": {
                   "anyOf": [
                     {
@@ -395,6 +404,9 @@
                 },
                 "label": {
                   "type": "string"
+                },
+                "optional": {
+                  "type": "boolean"
                 },
                 "value": {
                   "anyOf": [
@@ -510,6 +522,9 @@
                 "label": {
                   "type": "string"
                 },
+                "optional": {
+                  "type": "boolean"
+                },
                 "value": {
                   "anyOf": [
                     {
@@ -611,6 +626,9 @@
                 "label": {
                   "type": "string"
                 },
+                "optional": {
+                  "type": "boolean"
+                },
                 "value": {
                   "anyOf": [
                     {
@@ -711,6 +729,9 @@
                 },
                 "label": {
                   "type": "string"
+                },
+                "optional": {
+                  "type": "boolean"
                 },
                 "value": {
                   "anyOf": [
@@ -830,6 +851,9 @@
                 "label": {
                   "type": "string"
                 },
+                "optional": {
+                  "type": "boolean"
+                },
                 "value": {
                   "anyOf": [
                     {},
@@ -933,6 +957,9 @@
                       },
                       "label": {
                         "type": "string"
+                      },
+                      "optional": {
+                        "type": "boolean"
                       },
                       "value": {
                         "anyOf": [

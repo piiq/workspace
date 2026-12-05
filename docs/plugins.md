@@ -22,6 +22,10 @@ Optional `setup(host)` finishes before the plugin's renderers become available. 
 
 Backend `widgets.json` entries select a renderer with `type: "@scope/package/renderer"`. Widget Builder and backend metadata accept qualified IDs without requiring the plugin to be installed. An explicit `type` takes precedence over `defaultViz`; creating, saving, and reopening a widget preserves its renderer ID, parameters, and saved state.
 
+Workspace mounts the renderer after linked endpoint parameter choices resolve. An endpoint parameter with `optional: false` must have a selected value; an empty selection displays the parameter controls without mounting the renderer.
+
+Standalone widgets clear dependent selections before executing changed parameters, restoring valid selections or explicit option defaults after the choices load.
+
 Missing, incompatible, or failed plugins display an actionable message on the affected widget. Other widgets remain usable. Installing the renderer makes a mounted widget render its saved definition without substituting a table or rewriting its ID.
 
 For existing widget definitions, Workspace resolves these renderer IDs:

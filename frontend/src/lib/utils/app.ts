@@ -826,6 +826,67 @@ const _endpointParamDependsOn = (param: ParamDefT<"endpoint">, paramName: string
   );
 };
 
+export function getDependentWidgetEndpointParams(
+  widget: Widget,
+  changedParams: string[],
+) {
+  const endpointParams = getEndpointParams(widget);
+  const affected = new Set(changedParams);
+  const dependents: ParamDefT<"endpoint">[] = [];
+  const ignored = new Set(getCellOnClickParams(widget, false));
+  for (const source of affected) {
+    for (const param of endpointParams) {
+      if (
+        param.searchParam ||
+        affected.has(param.paramName) ||
+        ignored.has(param.paramName) ||
+        widget.paramGroups?.[param.groupById] ||
+        (widget.groupId && widget.groupById === param.groupById) ||
+        !_endpointParamDependsOn(param, source)
+      )
+        continue;
+      affected.add(param.paramName);
+      dependents.push(param);
+    }
+  }
+  return dependents;
+}
+
+export async function resolveWidgetEndpointParams(
+  widget: Widget,
+  dependents: ParamDefT<"endpoint">[],
+  candidateParams: Record<string, any>,
+  isCurrent: () => boolean,
+) {
+  const values = { ...candidateParams };
+  const cache: EndpointParamOptionsRequestCache = new Map();
+  const resolved: Record<string, string | string[]> = {};
+  for (const param of dependents) {
+    let options: unknown[] = [];
+    try {
+      options = await _fetchEndpointParamOptions(
+        widget,
+        param,
+        { ...values, [param.paramName]: "" },
+        cache,
+      );
+    } catch (error) {
+      console.error("Failed to resolve endpoint parameter", error);
+    }
+    if (!isCurrent()) return null;
+    const candidate = values[param.paramName];
+    const optionValues = _getEndpointParamOptionValues(options);
+    if (_getEndpointGroupValues(candidate).some((value) => optionValues.has(value))) {
+      resolved[param.paramName] = candidate;
+    } else {
+      const selected = _getSelectedEndpointParamOptionValues(options);
+      resolved[param.paramName] = param.multiSelect ? selected : (selected[0] ?? "");
+    }
+    values[param.paramName] = resolved[param.paramName];
+  }
+  return resolved;
+}
+
 function _getWidgetParamsWithGroupMap(widget: Widget, groupsMap: Map<string, Group>) {
   const endpointParams = getEndpointParams(widget);
   const currentParams = { ...(widget.storage?.params ?? {}) };
@@ -941,10 +1002,34 @@ function _buildEndpointParamDependencyMap(
   return dependencyMap;
 }
 
+export function getDependentEndpointParamGroupIds(tab: Item, sourceGroup: Group) {
+  if (sourceGroup.type !== "endpointParam" || !tab.data) return [];
+  const groupMap = new Map((tab.data.groups ?? []).map((group) => [group.id, group]));
+  const dependencies = _buildEndpointParamDependencyMap(
+    tab.data.widgets ?? [],
+    groupMap,
+  );
+  const groupIds = new Set<string>();
+  const visit = (groupId: string) => {
+    for (const dependency of dependencies.get(groupId) ?? []) {
+      if (
+        dependency.dependentGroupId === sourceGroup.id ||
+        groupIds.has(dependency.dependentGroupId)
+      )
+        continue;
+      groupIds.add(dependency.dependentGroupId);
+      visit(dependency.dependentGroupId);
+    }
+  };
+  visit(sourceGroup.id);
+  return [...groupIds];
+}
+
 export async function updateDependentEndpointParamGroups(
   tab: Item,
   sourceGroup: Group,
   updateGroup: AppState["updateGroup"],
+  isCurrent: () => boolean = () => true,
 ) {
   if (sourceGroup?.type !== "endpointParam") return;
   if (!tab?.data) return;
@@ -969,7 +1054,7 @@ export async function updateDependentEndpointParamGroups(
   };
 
   const updateDependentsForGroup = async (currentSourceGroup: EndpointParamGroup) => {
-    if (processedSourceGroupIds.has(currentSourceGroup.id)) return;
+    if (!isCurrent() || processedSourceGroupIds.has(currentSourceGroup.id)) return;
     processedSourceGroupIds.add(currentSourceGroup.id);
 
     for (const dependency of dependencyMap.get(currentSourceGroup.id) ?? []) {
@@ -985,6 +1070,7 @@ export async function updateDependentEndpointParamGroups(
           },
           requestCache,
         );
+        if (!isCurrent()) return;
 
         const dependentGroup = groupMap.get(dependency.dependentGroupId);
         if (dependentGroup?.type !== "endpointParam") continue;
@@ -1011,7 +1097,17 @@ export async function updateDependentEndpointParamGroups(
         updateEndpointGroup(updatedGroup);
         await updateDependentsForGroup(updatedGroup);
       } catch (error) {
+        if (!isCurrent()) return;
         console.error("Failed to cascade endpoint parameter group", error);
+        const dependentGroup = groupMap.get(dependency.dependentGroupId);
+        if (dependentGroup?.type === "endpointParam") {
+          const clearedGroup = {
+            ...dependentGroup,
+            value: dependency.dependentParam.multiSelect ? [] : "",
+          };
+          updateEndpointGroup(clearedGroup);
+          await updateDependentsForGroup(clearedGroup);
+        }
       }
     }
   };

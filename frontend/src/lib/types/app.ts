@@ -418,6 +418,7 @@ const ParamDefSchemaBase = z
   .object({
     paramName: z.string().min(1, "This field is required"),
     label: z.string().optional(),
+    optional: z.boolean().optional(),
     value: z.any().nullish(),
     description: z.any().optional(),
     multiple: z.boolean().default(false).optional(),
