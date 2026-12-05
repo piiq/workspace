@@ -1275,6 +1275,10 @@ describe("useAppStore", () => {
       vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => [{ value: "YDEX" }] }));
       const exchange = items["tab-1"].data!.groups[0] as GroupTypeT<"endpointParam">;
       useAppStore.getState().updateGroup("tab-1", "exchange", { ...exchange, value: "XNCM" });
+      expect(fetch).toHaveBeenCalledWith(
+        "https://backend.test/symbols?security_board=XNCM",
+        { headers: {} },
+      );
       await vi.waitFor(() => expect(useAppStore.getState().pendingEndpointGroups["tab-1"]).toBeUndefined());
       expect(useAppStore.getState().items["tab-1"].data!.groups[1].value).toBe("YDEX");
     });

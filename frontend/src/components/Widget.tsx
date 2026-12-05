@@ -15,7 +15,7 @@ import { useShallowSharedAppStore } from "~/lib/state/sharedApp";
 import {
   getCellOnClickParams,
   getCleanWidgetId,
-  getEndpointParamName,
+  getEndpointParamDef,
   getEndpointParams,
 } from "~/lib/utils";
 import EmptyDashboardCTA from "./General/EmptyDashboardCTA";
@@ -162,7 +162,7 @@ export function WidgetComponent() {
     isShared ? state.getWidgetGroups(activeDashboardId, widget?.id) : [],
   );
   const pendingGroups = useShallowAppStore(
-    (state) => state.pendingEndpointGroups?.[activeDashboardId] ?? {},
+    (state) => state.pendingEndpointGroups[activeDashboardId] ?? {},
   );
   if (!widget?.widgetId) {
     return null;
@@ -181,10 +181,9 @@ export function WidgetComponent() {
   const pendingGroupIds = new Set(Object.values(pendingGroups).flat());
   const resolvingParameters = groups.some((group) => {
     if (group.type !== "endpointParam") return false;
-    const paramName = getEndpointParamName(endpointParams, group.groupById);
-    if (ignoredParameters.has(paramName)) return false;
+    const param = getEndpointParamDef(endpointParams, group.groupById);
+    if (ignoredParameters.has(param?.paramName)) return false;
     if (pendingGroupIds.has(group.id)) return true;
-    const param = endpointParams.find((item) => item.paramName === paramName);
     return !!param && !isEqual(parameterValue(param), group.value);
   });
   if (resolvingParameters) {

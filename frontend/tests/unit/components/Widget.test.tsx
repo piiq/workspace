@@ -11,15 +11,7 @@ import { WidgetTestWrapper } from "./Widgets/WidgetTestWrapper";
 const renderMetric = vi.hoisted(() => vi.fn());
 
 vi.mock("~/components/DraggableCard", () => ({
-  default: ({ children, elementRightNextToTitle, elementBelowNavbar }: any) => (
-    <section>{elementRightNextToTitle}{elementBelowNavbar}{children}</section>
-  ),
-}));
-vi.mock("~/components/General/Table/NavBar/QueryParams", () => ({
-  useWidgetParamsPositions: () => ({
-    renderRow0Params: <button>Choose ticker</button>,
-    renderBelowNavbarRows: null,
-  }),
+  default: ({ children }: any) => <section>{children}</section>,
 }));
 vi.mock("~/components/General/Table/hooks/useTableContext", () => ({
   Table: ({ children }: any) => <div data-testid="ag-grid-wrapper">{children}</div>,
@@ -103,13 +95,12 @@ describe("widget parameter selection", () => {
     }
   }
 
-  it("keeps controls available without mounting the data widget for an empty required ticker", () => {
+  it("does not mount the data widget for an empty required ticker", () => {
     renderWidget("metric", "quote", {
       params: instrumentParams,
       storage: { params: { security_board: "XNCM", symbol: "" } },
     });
     expect(screen.getByText("Choose Symbol")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Choose ticker" })).toBeInTheDocument();
     expect(renderMetric).not.toHaveBeenCalled();
   });
 

@@ -310,7 +310,6 @@ export function useWidgetParamsPositions(enabled = true) {
     [
       updateWidget,
       state,
-      widget.data?.mainTicker,
       currentParamsRef,
       syncCopilotParamsState,
       beginWidgetCopilotExecution,
