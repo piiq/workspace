@@ -485,9 +485,7 @@ async def put_user(
     await db.execute(update_onboarding_query)
 
     # Destroy all other pro sessions for the user
-    await auth_helpers.delete_user_pro_sessions(
-        db, user_uuid, ["pro", "oauth-pro", "excel"]
-    )
+    await auth_helpers.delete_user_pro_sessions(db, user_uuid)
     return {"success": True}
 
 

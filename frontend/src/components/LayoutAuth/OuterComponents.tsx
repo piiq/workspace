@@ -17,7 +17,6 @@ import RenamePopup from "../General/RenamePopup";
 import { SaveAppDialog } from "../General/SaveAppDialog";
 import { ShareUserAppDialog } from "../General/SharedAppsDialog";
 import { ShareDashboardDialog } from "../General/SharedDashboardDialog";
-import ExcelExportDialog from "../LayoutAuth/DropdownSubs/ExcelExportDialog";
 import OpenDataPlatformModal from "./OpenDataPlatformModal";
 import AddPromptDialog from "./PromptLibrary/AddPromptDialog";
 import SearchDialog from "./Search/SearchDialog";
@@ -33,7 +32,6 @@ export default function OuterComponents() {
     search,
     shareDashboardPopupId,
     shareUserAppsPopupId,
-    excelExportPopup,
     exportFolderPopup,
     openDataPlatformModalOpen,
     setOpenDataPlatformModalOpen,
@@ -45,7 +43,6 @@ export default function OuterComponents() {
     search: state.search,
     shareDashboardPopupId: state.shareDashboardPopupId,
     shareUserAppsPopupId: state.shareUserAppsPopupId,
-    excelExportPopup: state.excelExportPopup,
     exportFolderPopup: state.exportFolderPopup,
     openDataPlatformModalOpen: state.openDataPlatformModalOpen,
     setOpenDataPlatformModalOpen: state.setOpenDataPlatformModalOpen,
@@ -78,7 +75,6 @@ export default function OuterComponents() {
       <CreateFolderPopup />
       {shareDashboardPopupId && <ShareDashboardDialog />}
       {shareUserAppsPopupId && <ShareUserAppDialog />}
-      {excelExportPopup && <ExcelExportDialog />}
       {exportFolderPopup && <ExportFolderDialog />}
       <McpConnectionManager />
       <WorkspaceBridgeConnectionManager />

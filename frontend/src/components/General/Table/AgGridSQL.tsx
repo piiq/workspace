@@ -27,7 +27,6 @@ import { useChartGeneration } from "./NavBar/useChartGeneration";
 
 const dropdownSettings = {
   showSettings: true,
-  showFunctions: true,
   showShare: true,
   showDuplicate: false,
   showExport: true,

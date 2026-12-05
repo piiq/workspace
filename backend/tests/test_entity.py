@@ -18,7 +18,90 @@ if BACKEND_DIR not in sys.path:
     sys.path.insert(0, BACKEND_DIR)
 
 import pytest
+from datetime import UTC, datetime, timedelta
+from unittest.mock import MagicMock
 from uuid import uuid4
+
+from fastapi import FastAPI
+from httpx import ASGITransport, AsyncClient
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+
+from api import auth_helpers, models
+from api.database import aget_write_db
+from api.models.model_helpers import Base
+from api.rate_limit import limiter
+from routers import entity
+from utilities.config import settings
+
+
+@pytest.mark.asyncio
+async def test_reassign_user_revokes_existing_excel_sessions(tmp_path, monkeypatch):
+    engine = create_async_engine(f"sqlite+aiosqlite:///{tmp_path / 'reassignment.db'}")
+    async with engine.begin() as connection:
+        await connection.run_sync(Base.metadata.create_all)
+    sessions = async_sessionmaker(engine, expire_on_commit=False)
+    user_uuid, old_map_uuid, new_map_uuid = uuid4(), uuid4(), uuid4()
+    excel_session_uuid, web_session_uuid = uuid4(), uuid4()
+
+    async with sessions() as db:
+        entity_type = models.EntityType(uuid=uuid4(), entity_type="CORPORATION", code="COR")
+        db.add(entity_type)
+        await db.flush()
+        old_entity = models.Entity(uuid=uuid4(), name="Old organization", entity_type_uuid=entity_type.uuid)
+        new_entity = models.Entity(uuid=uuid4(), name="New organization", entity_type_uuid=entity_type.uuid)
+        db.add_all([old_entity, new_entity])
+        await db.flush()
+        db.add_all([
+            models.PermissionsEntityMap(uuid=old_map_uuid, entity_uuid=old_entity.uuid, name="User"),
+            models.PermissionsEntityMap(uuid=new_map_uuid, entity_uuid=new_entity.uuid, name="User"),
+        ])
+        await db.flush()
+        db.add(models.User(
+            uuid=user_uuid, email="reassigned@example.com", clean_email="reassigned@example.com",
+            password="password", confirmed=True, permissions_uuid=old_map_uuid,
+        ))
+        await db.flush()
+        expiration = datetime.now(UTC) + timedelta(hours=1)
+        db.add_all([
+            models.Session(
+                uuid=excel_session_uuid, user_uuid=user_uuid, source="excel", pro=True, expiration_date=expiration,
+            ),
+            models.Session(
+                uuid=web_session_uuid, user_uuid=user_uuid, source="pro", pro=True, expiration_date=expiration,
+            ),
+        ])
+        await db.commit()
+
+    cache = MagicMock()
+    monkeypatch.setattr(type(settings), "get_redis_session", lambda _self, _name: cache)
+    monkeypatch.setattr(limiter, "enabled", False)
+    app = FastAPI()
+    app.include_router(entity.router)
+    app.dependency_overrides[auth_helpers.get_current_superuser] = lambda: None
+
+    async def get_db():
+        async with sessions() as db:
+            yield db
+
+    app.dependency_overrides[aget_write_db] = get_db
+    try:
+        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+            response = await client.put(f"/entity/user/{user_uuid}", json={"permissions_uuid": str(new_map_uuid)})
+
+        assert response.status_code == 200
+        async with sessions() as db:
+            assert (
+                await db.scalar(select(models.User.permissions_uuid).where(models.User.uuid == user_uuid))
+            ) == new_map_uuid
+            remaining = (
+                await db.execute(select(models.Session).where(models.Session.user_uuid == user_uuid))
+            ).scalars().all()
+            assert remaining == []
+        cache.delete.assert_any_call(f"pro:sessions:{excel_session_uuid}")
+        cache.delete.assert_any_call(f"pro:sessions:{web_session_uuid}")
+    finally:
+        await engine.dispose()
 
 
 class TestEntityTypeList:

@@ -1,6 +1,5 @@
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import cloneDeep from "lodash/cloneDeep";
-import { usePostHog } from "posthog-js/react";
 import { useCallback, useMemo } from "react";
 import { toast } from "sonner";
 import useIsMobile from "~/hooks/useIsMobile";
@@ -24,8 +23,6 @@ import { getExportFns } from "./MoveToDropDown/utils";
 import Tooltip from "./Tooltip";
 import type { WidgetT } from "./types";
 import { useWidgetContext } from "./Widget.context";
-
-const excelAddInEnabled = import.meta.env.VITE_EXCEL_ADD_IN_ENABLED === "true";
 
 function getExtensionFromWidget(widget: WidgetT): Extension | undefined {
   if (widget?.connectionType !== "file") return undefined;
@@ -64,7 +61,6 @@ export default function EllipsisDropdownMenu(props: EllipsisDropdownMenuProps) {
     ];
   }, [props.extraSettings, chartBarFilledAction, chartQuickActions]);
 
-  const posthog = usePostHog();
   const { widgetRef, widgetFromJSON, activeDashboardId, isShared, isPreview } =
     useWidgetContext();
   const setExportWidgetData = useShallowThemeStore(
@@ -218,31 +214,6 @@ export default function EllipsisDropdownMenu(props: EllipsisDropdownMenuProps) {
     }
 
     // Export actions
-    if (
-      !inSnowflakeNativeApp &&
-      excelAddInEnabled &&
-      settings?.showFunctions &&
-      widget?.storage?.chartView &&
-      widget?.connectionType === "advanced-backend"
-    ) {
-      exportItems.push(
-        <DropdownMenuPrimitive.Item
-          key={`${widget?.id}-functions`}
-          className="obb-dropdown-item"
-          onSelect={() => {
-            if (posthog) {
-              posthog.capture("opened_functions_menu", {
-                widget_name: widget.widgetId,
-              });
-            }
-            dispatch({ functionsModal: true });
-          }}
-        >
-          <Icon id="excel-file" key={`${widget?.id}-functions-icon`} />
-          Excel formula
-        </DropdownMenuPrimitive.Item>,
-      );
-    }
     if (settings?.showExport) {
       const isExportable = (widgetFromJSON?.exportable ?? widget?.exportable) !== false;
       exportItems.push(

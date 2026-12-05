@@ -44,7 +44,7 @@ WriteSession = Session(
 async def login_information(
     user_uuid: UUID,
     ip_address: None | str,
-    source: None | Literal["terminal", "hub", "sdk", "pro", "oauth-hub", "excel"],
+    source: None | Literal["terminal", "hub", "sdk", "pro", "oauth-hub"],
 ) -> None:
     """Enters detailed geolocation information for a given ip address and login"""
     async with AsyncWriteSessionLocal.session() as db:

@@ -20,7 +20,7 @@ import { useDebounceValue } from "usehooks-ts";
 import { useCopilotAvailable } from "~/components/AI/hooks/useCopilotAvailable";
 import useIsMobile from "~/hooks/useIsMobile";
 import { useStateReducer } from "~/hooks/useStateReducer";
-import { IMAGE_FILE_EXTENSIONS, inSnowflakeNativeApp } from "~/lib/constants";
+import { IMAGE_FILE_EXTENSIONS } from "~/lib/constants";
 import { getConfig } from "~/lib/runtimeConfig";
 import { useAppStore, useShallowAppStore } from "~/lib/state/app";
 import { useShallowCopilotStore } from "~/lib/state/copilot";
@@ -50,7 +50,6 @@ import {
 import { refreshWidgetData } from "~/lib/widgetData";
 import { linkifyText } from "~/utils/linkifyText";
 import EllipsisDropdownMenu from "../EllipsisDropdown";
-import FunctionsDialog from "../FunctionsDialogDraggableCard";
 import { TOTAL_CELL_LIMIT } from "../General/Table/AgGrid";
 import Icon from "../Icon";
 import type { IconId } from "../Icon.types";
@@ -65,7 +64,6 @@ import GroupDropdown from "../Widgets/Helpers/GroupDropdown";
 export type DraggableState = {
   isFullscreen: boolean;
   settingsModal: boolean;
-  functionsModal: boolean;
   metadataModal: boolean;
   parametersModal: boolean;
   isMinimized: boolean;
@@ -74,7 +72,6 @@ export type DraggableState = {
 const initialState: DraggableState = {
   isFullscreen: false,
   settingsModal: false,
-  functionsModal: false,
   metadataModal: false,
   parametersModal: false,
   isMinimized: false,
@@ -126,7 +123,6 @@ export interface NavBarProps {
   settings?: {
     showMetadata?: boolean;
     showSettings?: boolean;
-    showFunctions?: boolean;
     showParameters?: boolean;
     showShare?: boolean;
     showDuplicate?: boolean;
@@ -403,7 +399,6 @@ const widgetDescriptionRegex = /database.*|snowflake.*|file-.*|rich_note/;
 const DefaultSettings = {
   showMetadata: true,
   showSettings: true,
-  showFunctions: true,
   showParameters: true,
   showShare: true,
   showDuplicate: true,
@@ -802,13 +797,9 @@ const NavBar = forwardRef<HTMLDivElement, NavBarProps>(
     );
 
     const ellipsisSettings = useMemo(() => {
-      const hasFunctions =
-        !widgetRef?.current?.external &&
-        (widgetFromJSON?.excelDataFunction?.length > 0 ||
-          widgetFromJSON?.platformDataFunction?.length > 0);
       const isOmniOrSSRMType =
         isSSRMType(widgetFromJSON?.type) || isOmniType(widgetFromJSON?.type);
-      const output = {
+      return {
         ...settings,
         showMetadata:
           //settings?.showMetadata !== undefined &&
@@ -819,17 +810,8 @@ const NavBar = forwardRef<HTMLDivElement, NavBarProps>(
           // in the future we make sure we always have connectionType key
           ValidConnectionTypes.includes(widgetRef?.current?.connectionType),
         showSettings: settingsChildren === null ? false : settings.showSettings,
-        showFunctions:
-          settings?.showFunctions !== undefined && hasFunctions
-            ? settings?.showFunctions
-            : hasFunctions || widgetRef?.current?.external,
         showMinimize: shouldShowMinimizeButton,
       };
-
-      if (inSnowflakeNativeApp) {
-        output.showFunctions = false;
-      }
-      return output;
     }, [
       Object.values(settings || {}),
       settingsChildren === null,
@@ -1211,14 +1193,6 @@ const NavBar = forwardRef<HTMLDivElement, NavBarProps>(
                   extraActions={extraActions}
                   onSubmit={onSaveSettings}
                   className={settingsDialogClassName}
-                />
-              )}
-              {state.functionsModal && (
-                <FunctionsDialog
-                  open={state.functionsModal}
-                  setOpen={(value: boolean) => dispatch({ functionsModal: value })}
-                  // @ts-expect-error - ignored for now
-                  title={name}
                 />
               )}
               {!isMobile && (
