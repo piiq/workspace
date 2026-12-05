@@ -89,7 +89,7 @@ def refresh_usage_cache(user_uuid: UUID) -> None:
 def handle_add_login(
     user_uuid: UUID,
     ip_address: None | IPvAnyAddress,
-    source: None | Literal["terminal", "hub", "sdk", "pro", "oauth-hub", "excel"],
+    source: None | Literal["terminal", "hub", "sdk", "pro", "oauth-hub"],
 ) -> None:
     try:
         rq_results.rq_que.enqueue(
@@ -107,7 +107,7 @@ def handle_add_login(
 async def check_first_login(
     db: AsyncSession,
     user_uuid: UUID,
-    sources: list[Literal["pro", "oauth-pro", "excel"]] | None = None,
+    sources: list[Literal["pro", "oauth-pro"]] | None = None,
 ) -> bool:
     """Check if the user is logging in for the first time"""
     query = (

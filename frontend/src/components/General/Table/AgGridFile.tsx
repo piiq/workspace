@@ -428,7 +428,6 @@ export default function AgGridFile() {
 
 const dropdownSettings = {
   showSettings: true,
-  showFunctions: false,
   showShare: true,
   showDuplicate: true,
   showExport: true,

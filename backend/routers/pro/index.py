@@ -329,10 +329,7 @@ async def login(  # noqa: PLR0914, PLR0915
 
     time_d = helpers.get_pro_session_expiration(user.remember)
 
-    sources = ["pro", "oauth-pro"] if user.source != "excel" else ["excel"]
-
-    # Delete all other pro sessions, except for excel
-    await auth_helpers.delete_user_pro_sessions(db, db_user.uuid, sources)
+    await auth_helpers.delete_user_pro_sessions(db, db_user.uuid, ["pro", "oauth-pro"])
 
     access_token = await auth_helpers.create_login_token(
         db=db,

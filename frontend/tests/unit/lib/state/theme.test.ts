@@ -81,8 +81,6 @@ describe("useThemeStore", () => {
       initialSelectedSearchTab: "widgets",
       pulseAnimationButtonsAlreadyClicked: false,
       isResizingGridElement: "",
-      excelExportPopup: false,
-      excelExportItem: null,
     });
 
     // Reset document state
@@ -146,8 +144,6 @@ describe("useThemeStore", () => {
       expect(state.initialSelectedSearchTab).toBe("widgets");
       expect(state.pulseAnimationButtonsAlreadyClicked).toBe(false);
       expect(state.isResizingGridElement).toBe("");
-      expect(state.excelExportPopup).toBe(false);
-      expect(state.excelExportItem).toBeNull();
     });
   });
 
@@ -361,17 +357,6 @@ describe("useThemeStore", () => {
     it("should toggle open data platform modal", () => {
       useThemeStore.getState().setOpenDataPlatformModalOpen(true);
       expect(useThemeStore.getState().openDataPlatformModalOpen).toBe(true);
-    });
-
-    it("should toggle excel export popup", () => {
-      useThemeStore.getState().setExcelExportPopup(true);
-      expect(useThemeStore.getState().excelExportPopup).toBe(true);
-    });
-
-    it("should set excel export item", () => {
-      const item = { index: "test-item", data: { name: "Test" } } as any;
-      useThemeStore.getState().setExcelExportItem(item);
-      expect(useThemeStore.getState().excelExportItem).toEqual(item);
     });
   });
 

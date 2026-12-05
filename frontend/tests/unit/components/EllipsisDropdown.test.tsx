@@ -41,12 +41,6 @@ vi.mock("~/components/General/Table/Chart/hooks/useChartOptions", () => ({
   useChartQuickActions: vi.fn(() => []),
 }));
 
-vi.mock("posthog-js/react", () => ({
-  usePostHog: vi.fn(() => ({
-    capture: vi.fn(),
-  })),
-}));
-
 vi.mock("~/components/MoveToDropDown", () => ({
   MoveToTabsDropdownMenu: () => <div data-testid="move-to-tabs">Move</div>,
 }));

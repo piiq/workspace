@@ -20,7 +20,6 @@ export type EllipsisDropdownMenuProps = {
   dispatch?: (value: Partial<DraggableState>) => void;
   settings?: {
     showSettings?: boolean;
-    showFunctions?: boolean;
     showParameters?: boolean;
     showShare?: boolean;
     showDuplicate?: boolean;

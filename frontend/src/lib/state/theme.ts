@@ -1,6 +1,5 @@
 import debounce from "lodash.debounce";
 import isEqual from "lodash.isequal";
-import type { TreeItem } from "react-complex-tree";
 import { persist, subscribeWithSelector } from "zustand/middleware";
 import { useShallow } from "zustand/react/shallow";
 import { createWithEqualityFn } from "zustand/traditional";
@@ -157,10 +156,6 @@ interface ThemeState {
   getDisplaySettings: () => DisplaySettings;
   updateDisplaySettings: (settings: Partial<DisplaySettings>) => void;
   debouncedUpdateSettings: () => Promise<void>;
-  excelExportPopup: boolean;
-  setExcelExportPopup: (popup: boolean) => void;
-  excelExportItem: (TreeItem<any> & { index: string }) | null;
-  setExcelExportItem: (item: (TreeItem<any> & { index: string }) | null) => void;
   setEditAppDialog: (dialogState: Partial<ThemeState["editAppDialog"]>) => void;
   exportFolderPopup: boolean;
   setExportFolderPopup: (popup: boolean) => void;
@@ -453,10 +448,6 @@ export const useThemeStore = createWithEqualityFn<ThemeState>()(
             const settings = get().getDisplaySettings();
             updateUserDisplaySettings(settings);
           }, 5000),
-          excelExportPopup: false,
-          setExcelExportPopup: (popup) => set({ excelExportPopup: popup }),
-          excelExportItem: null,
-          setExcelExportItem: (item) => set({ excelExportItem: item }),
           exportFolderPopup: false,
           setExportFolderPopup: (popup) => set({ exportFolderPopup: popup }),
           exportFolderItem: null,

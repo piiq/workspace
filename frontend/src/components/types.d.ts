@@ -485,10 +485,6 @@ export type Widget = {
   sourceName?: string; // Source name for the widget for external widgets.
   sourceDatabase?: string; // Source database for the widget - only used for snowflake and database widgets
 
-  // 🔹 Computed / Derived Data
-  platformDataFunction?: string[]; // platform functions for the widget data.
-  excelDataFunction?: string[]; // Excel functions for the widget data.
-
   // 🔹 Runtime / Storage
   storage?: Partial<
     {

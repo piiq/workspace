@@ -181,7 +181,7 @@ async def create_login_token(  # noqa: PLR0913,PLR0917
 async def delete_user_pro_sessions(
     db: AsyncSession,
     user_uuid: UUID,
-    sources: list[Literal["pro", "oauth-pro", "excel"]] | None = None,
+    sources: list[Literal["pro", "oauth-pro"]] | None = None,
 ) -> None:
     """Deletes all pro sessions for the given user
 
@@ -191,7 +191,7 @@ async def delete_user_pro_sessions(
         The database session
     user_uuid : UUID
         The user's UUID
-    sources : list[Literal["pro", "oauth-pro", "excel"]] | None
+    sources : list[Literal["pro", "oauth-pro"]] | None
         The sources to be deleted
     """
     filters = [models.Session.user_uuid == user_uuid, models.Session.pro.is_(True)]
@@ -681,7 +681,7 @@ def check_openbb(token: str = Depends(openbb_oauth2_scheme)) -> None:
     token : str
         The token to be checked
     """
-    for sub in ["bot", "openbb", "copilot", "excel", "findb", "pro"]:
+    for sub in ["bot", "openbb", "copilot", "findb", "pro"]:
         with suppress(Exception):
             return token_checker(token, {"sub": sub})
 

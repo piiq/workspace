@@ -95,8 +95,7 @@ export const pricingPlans: PricingPlanData[] = [
     },
     title: "Workspace",
     subtitle: "/Pro",
-    description:
-      "For teams looking for enterprise-grade features, Add-in for Excel, and support.",
+    description: "For teams looking for enterprise-grade features and support.",
     buttonConfig: {
       text: "Get in touch",
       variant: "primary",
@@ -140,9 +139,6 @@ export const pricingPlans: PricingPlanData[] = [
           text: "Role-based access control to efficiently manage user permissions.",
         },
         { text: "Fair use of OpenBB Copilot." },
-        {
-          text: "Add-in for Excel to integrate data from Workspace widgets.",
-        },
       ],
     },
     highlighted: true,
@@ -192,7 +188,7 @@ export const pricingPlans: PricingPlanData[] = [
           text: "Unified access to FRED, IMF, BLS, FOMC, Congress, and many more.",
         },
         {
-          text: "Multiple interfaces to access data: Python, REST API, Excel, Notebook and Workspace.",
+          text: "Multiple interfaces to access data: Python, REST API, Notebook and Workspace.",
         },
         {
           text: "Open and extensible - contribute new datasets and workflows; or work on private ones.",
