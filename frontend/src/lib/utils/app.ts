@@ -876,8 +876,11 @@ export async function resolveWidgetEndpointParams(
     if (!isCurrent()) return null;
     const candidate = values[param.paramName];
     const optionValues = _getEndpointParamOptionValues(options);
-    if (_getEndpointGroupValues(candidate).some((value) => optionValues.has(value))) {
-      resolved[param.paramName] = candidate;
+    const validValues = _getEndpointGroupValues(candidate).filter((value) =>
+      optionValues.has(value),
+    );
+    if (validValues.length) {
+      resolved[param.paramName] = param.multiSelect ? validValues : candidate;
     } else {
       const selected = _getSelectedEndpointParamOptionValues(options);
       resolved[param.paramName] = param.multiSelect ? selected : (selected[0] ?? "");
