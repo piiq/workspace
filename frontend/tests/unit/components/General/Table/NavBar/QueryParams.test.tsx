@@ -287,6 +287,35 @@ describe("RenderParamsForRow", () => {
     expect(mocks.updateWidget).not.toHaveBeenCalled();
   });
 
+  it("treats a 204 endpoint options response as an empty list", async () => {
+    mocks.widget = makeEndpointWidget("All");
+    mocks.useQueries.mockImplementation(({ queries }) =>
+      queries.map(() => ({
+        data: [],
+        isLoading: false,
+        isFetching: false,
+        isError: false,
+        refetch: vi.fn(),
+      })),
+    );
+    render(<ParamsHarness />);
+    const query = mocks.useQueries.mock.calls.at(-1)[0].queries[0];
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(null, { status: 204 }),
+    );
+    const signal = new AbortController().signal;
+    try {
+      await expect(query.queryFn({ signal })).resolves.toEqual([]);
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      expect(fetchMock).toHaveBeenCalledWith(
+        "/options/selection-options",
+        { headers: {}, signal },
+      );
+    } finally {
+      fetchMock.mockRestore();
+    }
+  });
+
   it("wraps boolean params with GroupDropdown so grouping affordances render", () => {
     const booleanParam = {
       paramName: "include_history",

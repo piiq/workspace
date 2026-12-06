@@ -942,6 +942,7 @@ async function _fetchEndpointParamOptions(
   const request = (async () => {
     const response = await fetch(url, reqInit);
     if (!response.ok) return [];
+    if (response.status === 204) return [];
 
     const data = await response.json();
     if (param.query) return data?.rowData ?? [];

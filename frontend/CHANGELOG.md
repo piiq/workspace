@@ -1,3 +1,10 @@
+## Version 7.8.21 - December 6th, 2026
+
+### Bug Fixes and Improvements
+
+- Symbol inputs retain the grouping icon and existing group badge when their options list is empty.
+- Empty HTTP 204 responses for parameter options no longer cause JSON parsing errors.
+
 ## Version 7.8.20 - August 25th, 2026
 
 ### Final Update

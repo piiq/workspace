@@ -380,6 +380,7 @@ export function useWidgetParamsPositions(enabled = true) {
           queryFn: async ({ signal }) => {
             const res = await fetch(url, { ...reqInit, signal });
             if (res.ok) {
+              if (res.status === 204) return [];
               const data = await res.json();
               if (param.query) return data?.rowData;
               return data;
@@ -909,7 +910,11 @@ export const RenderParamsForRow = memo(
       }
 
       return withLabel(
-        <GroupDropdown type="param" paramDef={param} key={`${paramName}-${param.row}`}>
+        <GroupDropdown
+          type={param.type === "endpoint" ? "endpointParam" : "param"}
+          paramDef={param}
+          key={`${paramName}-${param.row}`}
+        >
           <DebouncedInput
             key={`${paramName}-${param.row}-input`}
             type={param.type}
