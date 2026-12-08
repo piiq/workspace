@@ -54,19 +54,13 @@ export function getFiscalPeriodString(
 
 function getLgToSm(values: Record<string, any>, decimals?: number) {
   return Object.keys(values || {})
-    .filter(
-      (key) => values[key] !== undefined && typeof values[key] === "number",
-    )
+    .filter((key) => values[key] !== undefined && typeof values[key] === "number")
     .sort((a, b) => values[b] - values[a])
     .map((key) => ({ label: key, value: formatNumber(values[key], decimals) }));
 }
 
 export function createDefaultSeries(props: CreateDefaultProps) {
-  const {
-    chartType,
-    getParsedPeriod = parsedPeriodDefault,
-    getDecimalPlaces,
-  } = props;
+  const { chartType, getParsedPeriod = parsedPeriodDefault, getDecimalPlaces } = props;
 
   return {
     label: {
@@ -91,8 +85,7 @@ export function createDefaultSeries(props: CreateDefaultProps) {
     tooltip: {
       enabled: true,
       renderer: (params: ToolTipRendererParams): Record<string, any> => {
-        const { xKey, yKey, seriesId, context, stageKey, valueKey, ...rest } =
-          params;
+        const { xKey, yKey, seriesId, context, stageKey, valueKey, ...rest } = params;
         const {
           datum,
           angleName,
@@ -105,18 +98,10 @@ export function createDefaultSeries(props: CreateDefaultProps) {
         const dKey = [xKey, yKey, angleKey, sizeKey, labelKey, stageKey].find(
           (key) => datum?.[key] !== undefined,
         );
-        const lKey = [labelKey, valueKey].find(
-          (key) => datum?.[key] !== undefined,
-        );
+        const lKey = [labelKey, valueKey].find((key) => datum?.[key] !== undefined);
 
-        const dateString = getFiscalPeriodString(
-          datum?.[dKey],
-          getParsedPeriod,
-        );
-        const labelValue = getFiscalPeriodString(
-          datum?.[lKey],
-          getParsedPeriod,
-        );
+        const dateString = getFiscalPeriodString(datum?.[dKey], getParsedPeriod);
+        const labelValue = getFiscalPeriodString(datum?.[lKey], getParsedPeriod);
         // const newLabel = labelName?.includes("AG-GRID") ? labelValue : labelName;
         // const label = datum?.[labelKey] && `${newLabel || labelKey}: ${labelValue}`;
 
@@ -452,10 +437,7 @@ export function processSelectedNode(params: ProcessSelectedNodeParams) {
     }
 
     const params = { value: data[key] } as any;
-    if (
-      colDef?.renderFn?.includes("hoverCard") &&
-      typeof params.value === "object"
-    ) {
+    if (colDef?.renderFn?.includes("hoverCard") && typeof params.value === "object") {
       const { hoverCard } = colDef.renderFnParams;
       const cellField = hoverCard?.cellField || "value";
       params.value = params?.value?.[cellField] ?? "";
@@ -528,8 +510,7 @@ export function getChartData(params: GetChartDataProps) {
 
   const dateField =
     widgetColDefs?.find(
-      (column) =>
-        column.headerName === "Date" || column.cellDataType === "date",
+      (column) => column.headerName === "Date" || column.cellDataType === "date",
     )?.field ?? "date";
 
   const allKeys = Object.keys(selectedRowNodes[0] || {});
@@ -606,8 +587,7 @@ export function getChartData(params: GetChartDataProps) {
     gridApi.forEachNodeAfterFilterAndSort((node) => {
       if (node.rowGroupColumn) {
         const autoColId = node.rowGroupColumn.getColId();
-        if (!columns.includes(autoColId))
-          columns.splice(node.level, 0, autoColId);
+        if (!columns.includes(autoColId)) columns.splice(node.level, 0, autoColId);
       }
       getSelectedRangeData(node, undefined, processData);
     });

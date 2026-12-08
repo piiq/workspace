@@ -3,6 +3,7 @@ import { paintChartCrosshair } from "./ChartCrosshair";
 import type { Box, ChartScene, Primitive, SceneMark } from "./scene";
 import { textLineOffsets } from "./scene";
 import type { ChartFont } from "./types";
+
 const images = new Map<string, Promise<HTMLImageElement | undefined>>();
 function loadImage(url: string) {
   let pending = images.get(url);
@@ -34,8 +35,7 @@ function drawNode(ctx: CanvasRenderingContext2D, node: Primitive) {
     ctx.textBaseline = node.baseline;
     ctx.translate(node.x, node.y);
     if (node.rotation) ctx.rotate((node.rotation * Math.PI) / 180);
-    for (const line of textLineOffsets(node))
-      ctx.fillText(line.text, 0, line.offset);
+    for (const line of textLineOffsets(node)) ctx.fillText(line.text, 0, line.offset);
     ctx.restore();
     return;
   }
@@ -45,12 +45,10 @@ function drawNode(ctx: CanvasRenderingContext2D, node: Primitive) {
       .split(/[ ,]+/)
       .map(Number);
     if (matrix?.length === 6)
-      ctx.transform(
-        ...(matrix as [number, number, number, number, number, number]),
-      );
+      ctx.transform(...(matrix as [number, number, number, number, number, number]));
   }
-  const p = node.paint,
-    path = new Path2D(node.d);
+  const p = node.paint;
+  const path = new Path2D(node.d);
   if (p.shadow) {
     ctx.shadowColor = p.shadow.color;
     ctx.shadowBlur = p.shadow.blur;
@@ -98,28 +96,26 @@ export function SceneView({
   onClick: (mark: SceneMark) => void;
   onReady?: () => void;
 }) {
-  const canvas = useRef<HTMLCanvasElement>(null),
-    highlight = useRef<HTMLCanvasElement>(null),
-    ready = useRef(onReady),
-    previousAnimation = useRef<ChartScene["animation"]>(),
-    hitLayer = useRef<SVGSVGElement>(null),
-    hitBounds = useRef<
-      { index: number; x: number; y: number; width: number; height: number }[]
-    >([]),
-    clipPrefix = useId().replace(/:/g, "");
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const highlight = useRef<HTMLCanvasElement>(null);
+  const ready = useRef(onReady);
+  const previousAnimation = useRef<ChartScene["animation"]>();
+  const hitLayer = useRef<SVGSVGElement>(null);
+  const hitBounds = useRef<
+    { index: number; x: number; y: number; width: number; height: number }[]
+  >([]);
+  const clipPrefix = useId().replace(/:/g, "");
   ready.current = onReady;
   useLayoutEffect(() => {
     hitBounds.current = [
-      ...hitLayer.current!.querySelectorAll<SVGPathElement>(
-        "[data-scene-mark]",
-      ),
+      ...hitLayer.current!.querySelectorAll<SVGPathElement>("[data-scene-mark]"),
     ].map((path) => {
-      const box = path.getBBox(),
-        matrix = path.getCTM()!,
-        a = new DOMPoint(box.x, box.y).matrixTransform(matrix),
-        b = new DOMPoint(box.x + box.width, box.y + box.height).matrixTransform(
-          matrix,
-        );
+      const box = path.getBBox();
+      const matrix = path.getCTM()!;
+      const a = new DOMPoint(box.x, box.y).matrixTransform(matrix);
+      const b = new DOMPoint(box.x + box.width, box.y + box.height).matrixTransform(
+        matrix,
+      );
       return {
         index: Number(path.dataset.sceneMark),
         x: Math.min(a.x, b.x),
@@ -131,46 +127,44 @@ export function SceneView({
     const el = canvas.current!;
     Object.assign(el.parentElement!, { __scene: scene });
     const ratio = devicePixelRatio || 1;
-    const config = scene.animation,
-      previous = previousAnimation.current;
+    const config = scene.animation;
+    const previous = previousAnimation.current;
     previousAnimation.current = config;
     const dataUpdate =
-        config?.type === previous?.type &&
-        previous?.rows.length &&
-        config?.rows !== previous?.rows,
-      animate =
-        config?.enabled &&
-        !dataUpdate &&
-        scene.nodes.some((node) => node.motion) &&
-        !matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let active = true,
-      frame = 0;
+      config?.type === previous?.type &&
+      previous?.rows.length &&
+      config?.rows !== previous?.rows;
+    const animate =
+      config?.enabled &&
+      !dataUpdate &&
+      scene.nodes.some((node) => node.motion) &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let active = true;
+    let frame = 0;
     const paint = (image?: HTMLImageElement) => {
       if (!active) return;
       el.width = Math.round(scene.width * ratio);
       el.height = Math.round(scene.height * ratio);
       const ctx = el.getContext("2d")!;
       ctx.scale(ratio, ratio);
-      const render = (elapsed = Infinity) => {
+      const render = (elapsed = Number.POSITIVE_INFINITY) => {
         ctx.clearRect(0, 0, scene.width, scene.height);
         if (scene.background) {
           ctx.fillStyle = scene.background;
           ctx.fillRect(0, 0, scene.width, scene.height);
         }
         if (image && scene.backgroundImage) {
-          const settings = scene.backgroundImage,
-            width = settings.width ?? scene.width,
-            height = settings.height ?? scene.height,
-            x =
-              settings.left ??
-              (settings.right === undefined
-                ? 0
-                : scene.width - settings.right - width),
-            y =
-              settings.top ??
-              (settings.bottom === undefined
-                ? 0
-                : scene.height - settings.bottom - height);
+          const settings = scene.backgroundImage;
+          const width = settings.width ?? scene.width;
+          const height = settings.height ?? scene.height;
+          const x =
+            settings.left ??
+            (settings.right === undefined ? 0 : scene.width - settings.right - width);
+          const y =
+            settings.top ??
+            (settings.bottom === undefined
+              ? 0
+              : scene.height - settings.bottom - height);
           ctx.save();
           ctx.globalAlpha = settings.opacity ?? 1;
           ctx.drawImage(image, x, y, width, height);
@@ -179,9 +173,7 @@ export function SceneView({
         for (const node of scene.nodes)
           drawNode(
             ctx,
-            Number.isFinite(elapsed) && node.motion
-              ? node.motion(elapsed)
-              : node,
+            Number.isFinite(elapsed) && node.motion ? node.motion(elapsed) : node,
           );
       };
       const done = () => {
@@ -194,13 +186,13 @@ export function SceneView({
         done();
         return;
       }
-      const duration = config.duration,
-        phases = ["radarLine", "radarArea"].includes(config.type)
-          ? 1.25
-          : ["sunburst", "pyramid"].includes(config.type)
-            ? 0.5
-            : 1,
-        started = performance.now();
+      const duration = config.duration;
+      const phases = ["radarLine", "radarArea"].includes(config.type)
+        ? 1.25
+        : ["sunburst", "pyramid"].includes(config.type)
+          ? 0.5
+          : 1;
+      const started = performance.now();
       el.dataset.ready = "false";
       const tick = (time: number) => {
         if (!active) return;
@@ -216,8 +208,7 @@ export function SceneView({
       tick(started);
     };
     const settings = scene.backgroundImage;
-    if (settings?.enabled && settings.url)
-      void loadImage(settings.url).then(paint);
+    if (settings?.enabled && settings.url) void loadImage(settings.url).then(paint);
     else paint();
     return () => {
       active = false;
@@ -230,35 +221,28 @@ export function SceneView({
       "[data-scene-mark]",
     );
     let chosen = target
-        ? hitBounds.current[Number(target.dataset.sceneHit)]
-        : undefined,
-      index = (event.target as Element).closest<SVGPathElement>(
-        "[data-scene-mark]",
-      )?.dataset.sceneMark;
-    const box = event.currentTarget.getBoundingClientRect(),
-      x = event.clientX - box.left,
-      y = event.clientY - box.top,
-      p = scene.plot,
-      inside =
-        x >= p.x && x <= p.x + p.width && y >= p.y && y <= p.y + p.height;
-    if (
-      index === undefined &&
-      inside &&
-      scene.interaction?.nearest !== "exact"
-    ) {
-      let best = Infinity,
-        secondary = Infinity;
+      ? hitBounds.current[Number(target.dataset.sceneHit)]
+      : undefined;
+    let index = (event.target as Element).closest<SVGPathElement>("[data-scene-mark]")
+      ?.dataset.sceneMark;
+    const box = event.currentTarget.getBoundingClientRect();
+    const x = event.clientX - box.left;
+    const y = event.clientY - box.top;
+    const p = scene.plot;
+    const inside = x >= p.x && x <= p.x + p.width && y >= p.y && y <= p.y + p.height;
+    if (index === undefined && inside && scene.interaction?.nearest !== "exact") {
+      let best = Number.POSITIVE_INFINITY;
+      let secondary = Number.POSITIVE_INFINITY;
       for (const hit of hitBounds.current) {
-        const dx = Math.max(hit.x - x, x - hit.x - hit.width, 0),
-          dy = Math.max(hit.y - y, y - hit.y - hit.height, 0),
-          item = Math.hypot(dx, dy),
-          category = Math.abs(
-            scene.interaction?.horizontal
-              ? y - hit.y - hit.height / 2
-              : x - hit.x - hit.width / 2,
-          ),
-          distance =
-            scene.interaction?.nearest === "category" ? category : item;
+        const dx = Math.max(hit.x - x, x - hit.x - hit.width, 0);
+        const dy = Math.max(hit.y - y, y - hit.y - hit.height, 0);
+        const item = Math.hypot(dx, dy);
+        const category = Math.abs(
+          scene.interaction?.horizontal
+            ? y - hit.y - hit.height / 2
+            : x - hit.x - hit.width / 2,
+        );
+        const distance = scene.interaction?.nearest === "category" ? category : item;
         if (distance < best || (distance === best && item < secondary)) {
           best = distance;
           secondary = item;
@@ -267,9 +251,9 @@ export function SceneView({
         }
       }
     }
-    const mark = index === undefined ? undefined : scene.marks[Number(index)],
-      el = highlight.current!,
-      ratio = devicePixelRatio || 1;
+    const mark = index === undefined ? undefined : scene.marks[Number(index)];
+    const el = highlight.current!;
+    const ratio = devicePixelRatio || 1;
     el.width = Math.round(scene.width * ratio);
     el.height = Math.round(scene.height * ratio);
     if (!mark) {
@@ -280,8 +264,8 @@ export function SceneView({
     ctx.scale(ratio, ratio);
     const crosshair = scene.interaction?.crosshair;
     if (crosshair && inside) {
-      const px = crosshair.snap && chosen ? chosen.x + chosen.width / 2 : x,
-        py = crosshair.snap && chosen ? chosen.y + chosen.height / 2 : y;
+      const px = crosshair.snap && chosen ? chosen.x + chosen.width / 2 : x;
+      const py = crosshair.snap && chosen ? chosen.y + chosen.height / 2 : y;
       paintChartCrosshair(ctx, {
         plot: p,
         point: { x: px, y: py },
@@ -327,13 +311,12 @@ export function SceneView({
     const value = mark.detail?.colorValue;
     if (legend && value != null && Number.isFinite(Number(value))) {
       const ratio =
-          legend.min === legend.max
-            ? 0.5
-            : (Number(value) - legend.min) / (legend.max - legend.min),
-        coordinate =
-          (legend.vertical !== legend.reverse ? 1 - ratio : ratio) *
-          legend.length,
-        size = legend.font.fontSize;
+        legend.min === legend.max
+          ? 0.5
+          : (Number(value) - legend.min) / (legend.max - legend.min);
+      const coordinate =
+        (legend.vertical !== legend.reverse ? 1 - ratio : ratio) * legend.length;
+      const size = legend.font.fontSize;
       ctx.save();
       ctx.translate(
         legend.x + (legend.vertical ? -size / 2 : coordinate),
@@ -371,12 +354,14 @@ export function SceneView({
         ref={canvas}
         style={{ width: scene.width, height: scene.height }}
         aria-hidden="true"
+        tabIndex={-1}
       />
       <canvas
         ref={highlight}
         className="workspace-chart-scene-highlight"
         style={{ width: scene.width, height: scene.height }}
         aria-hidden="true"
+        tabIndex={-1}
       />
       <svg
         ref={hitLayer}

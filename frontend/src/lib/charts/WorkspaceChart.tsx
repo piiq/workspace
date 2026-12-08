@@ -25,16 +25,8 @@ import { ChartLegend, deriveChartLegendItems } from "./ChartLegend";
 import { ChartNavigator } from "./ChartNavigator";
 import { ChartTooltipContent } from "./ChartTooltip";
 import { ChartZoomToolbar } from "./ChartZoomToolbar";
-import {
-  categoryText,
-  ChartPerspectiveSession,
-  transposeChartRows,
-} from "./data";
-import {
-  alignChartBars,
-  createChartFigure,
-  preciseChartLayout,
-} from "./figure";
+import { ChartPerspectiveSession, categoryText, transposeChartRows } from "./data";
+import { alignChartBars, createChartFigure, preciseChartLayout } from "./figure";
 import { chartAxisText } from "./layout";
 import {
   applyLegacyChartOptions,
@@ -47,14 +39,10 @@ import {
 import { renderPlotGroupedAxis } from "./plot-grouped-axis";
 import { renderPlotLabels } from "./plot-labels";
 import { animatePlot } from "./plot-motion";
-import { sceneCategoryLabel, serializeScene, type ChartScene } from "./scene";
 import { SceneView } from "./SceneView";
+import { type ChartScene, sceneCategoryLabel, serializeScene } from "./scene";
 import { createSpecializedScene } from "./specialized";
-import {
-  combineChartTooltips,
-  renderChartTooltip,
-  type ChartTooltip,
-} from "./tooltip";
+import { type ChartTooltip, combineChartTooltips, renderChartTooltip } from "./tooltip";
 import type {
   ChartColumn,
   ChartInput,
@@ -79,41 +67,31 @@ function getPlotCrosshair(
   mouse?: { clientX: number; clientY: number },
   point?: any,
 ): ChartCrosshairInput | undefined {
-  const { model, rows } = transposeChartRows(sourceRows, sourceModel),
-    options = model.options!,
-    bounds = element.getBoundingClientRect(),
-    full = element._fullLayout,
-    xAxis = point?.xaxis ?? full?.xaxis,
-    yAxis = point?.yaxis ?? full?.yaxis;
+  const { model, rows } = transposeChartRows(sourceRows, sourceModel);
+  const options = model.options!;
+  const bounds = element.getBoundingClientRect();
+  const full = element._fullLayout;
+  const xAxis = point?.xaxis ?? full?.xaxis;
+  const yAxis = point?.yaxis ?? full?.yaxis;
   if (!xAxis || !yAxis) return;
-  const item = (element as any).calcdata?.[point?.curveNumber]?.[
-      point?.pointNumber
-    ],
-    bar = point?.fullData?.type === "bar",
-    horizontal = point?.fullData?.orientation === "h",
-    xValue = bar
-      ? horizontal
-        ? item?.s1
-        : (item?.p0 + item?.p1) / 2
-      : item?.x,
-    yValue = bar
-      ? horizontal
-        ? (item?.p0 + item?.p1) / 2
-        : item?.s1
-      : item?.y,
-    snap = options.crosshair?.snap !== false,
-    x = snap
-      ? xAxis._offset + xAxis.l2p(xValue ?? xAxis.d2l(point?.x))
-      : (mouse?.clientX ?? bounds.left) - bounds.left,
-    y = snap
-      ? yAxis._offset + yAxis.l2p(yValue ?? yAxis.d2l(point?.y))
-      : (mouse?.clientY ?? bounds.top) - bounds.top,
-    plot = {
-      x: xAxis._offset,
-      y: yAxis._offset,
-      width: xAxis._length,
-      height: yAxis._length,
-    };
+  const item = (element as any).calcdata?.[point?.curveNumber]?.[point?.pointNumber];
+  const bar = point?.fullData?.type === "bar";
+  const horizontal = point?.fullData?.orientation === "h";
+  const xValue = bar ? (horizontal ? item?.s1 : (item?.p0 + item?.p1) / 2) : item?.x;
+  const yValue = bar ? (horizontal ? (item?.p0 + item?.p1) / 2 : item?.s1) : item?.y;
+  const snap = options.crosshair?.snap !== false;
+  const x = snap
+    ? xAxis._offset + xAxis.l2p(xValue ?? xAxis.d2l(point?.x))
+    : (mouse?.clientX ?? bounds.left) - bounds.left;
+  const y = snap
+    ? yAxis._offset + yAxis.l2p(yValue ?? yAxis.d2l(point?.y))
+    : (mouse?.clientY ?? bounds.top) - bounds.top;
+  const plot = {
+    x: xAxis._offset,
+    y: yAxis._offset,
+    width: xAxis._length,
+    height: yAxis._length,
+  };
   if (
     !Number.isFinite(x) ||
     !Number.isFinite(y) ||
@@ -127,21 +105,18 @@ function getPlotCrosshair(
     const settings = options.axes[direction];
     if (settings.type === "category") {
       const index = Math.max(
-          0,
-          Math.min(
-            rows.length - 1,
-            Math.round(axis.p2l(coordinate - axis._offset)),
-          ),
-        ),
-        row = snap
-          ? (point?.customdata?.row ?? rows[point?.pointNumber])
-          : rows[index];
+        0,
+        Math.min(rows.length - 1, Math.round(axis.p2l(coordinate - axis._offset))),
+      );
+      const row = snap
+        ? (point?.customdata?.row ?? rows[point?.pointNumber])
+        : rows[index];
       return row ? sceneCategoryLabel(row, model, columns) : "";
     }
     let value = snap ? point?.[direction] : axis.p2d(coordinate - axis._offset);
     if (settings.type === "time") value = new Date(value);
-    const renderer = (settings as any).crosshairLabelRenderer,
-      rendered = renderer?.({ value });
+    const renderer = (settings as any).crosshairLabelRenderer;
+    const rendered = renderer?.({ value });
     return rendered == null
       ? chartAxisText(value, settings)
       : String(typeof rendered === "object" ? (rendered.text ?? "") : rendered);
@@ -164,13 +139,9 @@ function getPlotCrosshair(
       labelBackground: options.themeParams.crosshairLabelBackgroundColor as
         | string
         | undefined,
-      labelColor: options.themeParams.crosshairLabelTextColor as
-        | string
-        | undefined,
+      labelColor: options.themeParams.crosshairLabelTextColor as string | undefined,
       font: {
-        fontFamily: String(
-          options.themeParams.fontFamily ?? "Verdana, sans-serif",
-        ),
+        fontFamily: String(options.themeParams.fontFamily ?? "Verdana, sans-serif"),
         fontSize: Number(options.themeParams.fontSize ?? 12),
         fontWeight: (options.themeParams.fontWeight as string | number) ?? 400,
         color: options.axes.x.font.color,
@@ -181,7 +152,8 @@ function getPlotCrosshair(
 }
 
 function deferred() {
-  let done!: () => void, fail!: (error: unknown) => void;
+  let done!: () => void;
+  let fail!: (error: unknown) => void;
   const promise = new Promise<void>((resolve, reject) => {
     done = resolve;
     fail = reject;
@@ -201,16 +173,12 @@ function deferred() {
   return result;
 }
 
-function selectedTheme(
-  input: ChartInput,
-  model: Partial<ChartModel> | undefined,
-) {
+function selectedTheme(input: ChartInput, model: Partial<ChartModel> | undefined) {
   const name = model?.chartThemeName;
   if (name && input.themes?.[name]) return input.themes[name];
   if (!name) return input.theme;
   const dark = name.includes("dark");
-  if (typeof input.theme === "string" || !input.theme)
-    return dark ? "dark" : "light";
+  if (typeof input.theme === "string" || !input.theme) return dark ? "dark" : "light";
   return {
     ...input.theme,
     baseTheme: dark ? "dark" : "light",
@@ -224,76 +192,71 @@ function selectedTheme(
 const emptyRows: ChartRow[] = [];
 export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
   function WorkspaceChart(input, ref) {
-    const root = useRef<HTMLDivElement>(null),
-      presentation = useRef<HTMLDivElement>(null),
-      plot = useRef<PlotElement>(null),
-      pointerPosition = useRef<{ x: number; y: number }>(),
-      sceneElement = useRef<HTMLDivElement>(null),
-      sceneRef = useRef<ChartScene>(),
-      plotGestureScene = useRef<ChartScene>(),
-      legendScene = useRef<ChartScene>(),
-      lastValidScene = useRef<ChartScene>(),
-      lastPaintKind = useRef<"none" | "scene" | "plotly">("none"),
-      lastPresentation = useRef<{
-        model: ChartModel;
-        data: ChartRow[];
-        columns: ChartColumn[];
-      }>(),
-      plotly = useRef<Awaited<ReturnType<typeof lazyLoadPlotly>>>(),
-      plotRenderQueue = useRef<Promise<void>>(Promise.resolve()),
-      ready = useRef(deferred()),
-      miniReadiness = useRef<Promise<void>>(Promise.resolve()),
-      renderVersion = useRef(0),
-      preparedVersion = useRef(0),
-      tooltip = useRef<HTMLDivElement>(null),
-      perspectiveSession = useRef(new ChartPerspectiveSession());
+    const root = useRef<HTMLDivElement>(null);
+    const presentation = useRef<HTMLDivElement>(null);
+    const plot = useRef<PlotElement>(null);
+    const pointerPosition = useRef<{ x: number; y: number }>();
+    const sceneElement = useRef<HTMLDivElement>(null);
+    const sceneRef = useRef<ChartScene>();
+    const plotGestureScene = useRef<ChartScene>();
+    const legendScene = useRef<ChartScene>();
+    const lastValidScene = useRef<ChartScene>();
+    const lastPaintKind = useRef<"none" | "scene" | "plotly">("none");
+    const lastPresentation = useRef<{
+      model: ChartModel;
+      data: ChartRow[];
+      columns: ChartColumn[];
+    }>();
+    const plotly = useRef<Awaited<ReturnType<typeof lazyLoadPlotly>>>();
+    const plotRenderQueue = useRef<Promise<void>>(Promise.resolve());
+    const ready = useRef(deferred());
+    const miniReadiness = useRef<Promise<void>>(Promise.resolve());
+    const renderVersion = useRef(0);
+    const preparedVersion = useRef(0);
+    const tooltip = useRef<HTMLDivElement>(null);
+    const perspectiveSession = useRef(new ChartPerspectiveSession());
     const preparedContext = useRef<{ source: ChartRow[]; key: string }>();
     useChartControlTheme(root, input.uiTheme, input.uiThemeSource);
     const [override, setOverride] = useState<{
-        data: ChartRow[];
-        columns?: ChartColumn[];
-      }>(),
-      source = override?.data ?? input.data ?? emptyRows,
-      columns = useMemo(
-        () =>
-          override?.columns?.length
-            ? override.columns
-            : input.columns?.length
-              ? input.columns
-              : inferColumns(source),
-        [override?.columns, input.columns, source],
-      ),
-      [model, setModel] = useState(() =>
-        normalizeModel(
-          input.model,
-          columns,
-          source,
-          selectedTheme(input, input.model),
-        ),
-      ),
-      modelRef = useRef(model),
-      inputRef = useRef(input),
-      [data, setData] = useState<ChartRow[]>([]),
-      dataRef = useRef(data),
-      [preparing, setLoading] = useState(true),
-      [error, setError] = useState(""),
-      [hover, setHover] = useState<ChartTooltip & { x: number; y: number }>(),
-      [crosshair, setCrosshair] = useState<ChartCrosshairInput>(),
-      [settings, setSettings] = useState(input.settingsOpen ?? false),
-      [advanced, setAdvanced] = useState(false),
-      [size, setSize] = useState({ width: 600, height: 400 }),
-      measuredSize = useRef(size),
-      [navigatorBounds, setNavigatorBounds] = useState({
-        left: 20,
-        width: 560,
-        bottom: 380,
-      }),
-      [legendContext, setLegendContext] = useState<{
-        field: string;
-        index?: number;
-        x: number;
-        y: number;
-      }>();
+      data: ChartRow[];
+      columns?: ChartColumn[];
+    }>();
+    const source = override?.data ?? input.data ?? emptyRows;
+    const columns = useMemo(
+      () =>
+        override?.columns?.length
+          ? override.columns
+          : input.columns?.length
+            ? input.columns
+            : inferColumns(source),
+      [override?.columns, input.columns, source],
+    );
+    const [model, setModel] = useState(() =>
+      normalizeModel(input.model, columns, source, selectedTheme(input, input.model)),
+    );
+    const modelRef = useRef(model);
+    const inputRef = useRef(input);
+    const [data, setData] = useState<ChartRow[]>([]);
+    const dataRef = useRef(data);
+    const [preparing, setLoading] = useState(true);
+    const [error, setError] = useState("");
+    const [hover, setHover] = useState<ChartTooltip & { x: number; y: number }>();
+    const [crosshair, setCrosshair] = useState<ChartCrosshairInput>();
+    const [settings, setSettings] = useState(input.settingsOpen ?? false);
+    const [advanced, setAdvanced] = useState(false);
+    const [size, setSize] = useState({ width: 600, height: 400 });
+    const measuredSize = useRef(size);
+    const [navigatorBounds, setNavigatorBounds] = useState({
+      left: 20,
+      width: 560,
+      bottom: 380,
+    });
+    const [legendContext, setLegendContext] = useState<{
+      field: string;
+      index?: number;
+      x: number;
+      y: number;
+    }>();
     inputRef.current = input;
     const markReady = useCallback((completed: ChartModel) => {
       const gate = ready.current;
@@ -305,20 +268,19 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
             !gate.settled
           ) {
             const miniature =
-                completed.options!.navigator.enabled &&
-                completed.options!.navigator.miniChart &&
-                chartHasCartesianAxes(completed.chartType),
-              pending = miniature ? miniReadiness.current : undefined;
+              completed.options!.navigator.enabled &&
+              completed.options!.navigator.miniChart &&
+              chartHasCartesianAxes(completed.chartType);
+            const pending = miniature ? miniReadiness.current : undefined;
             await pending;
             await new Promise<void>((resolve) =>
               requestAnimationFrame(() => resolve()),
             );
-            if (modelRef.current !== completed || ready.current !== gate)
-              return;
+            if (modelRef.current !== completed || ready.current !== gate) return;
             if (pending && pending !== miniReadiness.current) continue;
-            const area = plot.current?.parentElement?.getBoundingClientRect(),
-              currentScene = sceneRef.current,
-              layout = currentScene ?? plot.current?._fullLayout;
+            const area = plot.current?.parentElement?.getBoundingClientRect();
+            const currentScene = sceneRef.current;
+            const layout = currentScene ?? plot.current?._fullLayout;
             if (
               area?.width &&
               area?.height &&
@@ -329,8 +291,7 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
               continue;
             if (
               currentScene &&
-              sceneElement.current?.querySelector("canvas")?.dataset.ready !==
-                "true"
+              sceneElement.current?.querySelector("canvas")?.dataset.ready !== "true"
             )
               continue;
             gate.resolve();
@@ -363,16 +324,16 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
             : "dark"
           : scheme;
       if (!element.matches(":popover-open")) element.showPopover();
-      const bounds = element.getBoundingClientRect(),
-        style = getComputedStyle(element),
-        width =
-          bounds.width -
-          parseFloat(style.borderLeftWidth) -
-          parseFloat(style.borderRightWidth),
-        height =
-          bounds.height -
-          parseFloat(style.borderTopWidth) -
-          parseFloat(style.borderBottomWidth);
+      const bounds = element.getBoundingClientRect();
+      const style = getComputedStyle(element);
+      const width =
+        bounds.width -
+        Number.parseFloat(style.borderLeftWidth) -
+        Number.parseFloat(style.borderRightWidth);
+      const height =
+        bounds.height -
+        Number.parseFloat(style.borderTopWidth) -
+        Number.parseFloat(style.borderBottomWidth);
       let overlay = { left: 0, top: 0, right: innerWidth, bottom: innerHeight };
       for (
         let parent = root.current;
@@ -398,10 +359,10 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
         };
         break;
       }
-      const x = hover.x - width / 2,
-        y = hover.y - height - 8,
-        left = Math.max(overlay.left, Math.min(overlay.right - width - 1, x)),
-        top = Math.max(overlay.top, Math.min(overlay.bottom - height, y));
+      const x = hover.x - width / 2;
+      const y = hover.y - height - 8;
+      const left = Math.max(overlay.left, Math.min(overlay.right - width - 1, x));
+      const top = Math.max(overlay.top, Math.min(overlay.bottom - height, y));
       element.style.left = "0px";
       element.style.top = "0px";
       element.style.translate = `${left}px ${top}px`;
@@ -475,8 +436,8 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
       const version = ++preparedVersion.current;
       setLoading(true);
       setError("");
-      const frozen = modelRef.current.unlinkChart && modelRef.current.snapshot,
-        rows = frozen ? modelRef.current.snapshot! : source;
+      const frozen = modelRef.current.unlinkChart && modelRef.current.snapshot;
+      const rows = frozen ? modelRef.current.snapshot! : source;
       root.current?.setAttribute("data-ready", "false");
       void perspectiveSession.current
         .run(
@@ -521,8 +482,7 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
       const element = presentation.current;
       if (!element) return;
       const observer = new ResizeObserver(measure);
-      if (plot.current?.parentElement)
-        observer.observe(plot.current.parentElement);
+      if (plot.current?.parentElement) observer.observe(plot.current.parentElement);
       observer.observe(element);
       if (plot.current) observer.observe(plot.current);
       measure();
@@ -555,20 +515,17 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
                   width: size.width,
                   height: size.height,
                 });
-            const raw = decodeURIComponent(uri.slice(uri.indexOf(",") + 1)),
-              document = new DOMParser().parseFromString(raw, "image/svg+xml"),
-              svg = document.documentElement,
-              bounds = element.getBoundingClientRect(),
-              plotBounds = (
-                sceneRef.current ? sceneElement.current! : plot.current
-              ).getBoundingClientRect();
+            const raw = decodeURIComponent(uri.slice(uri.indexOf(",") + 1));
+            const document = new DOMParser().parseFromString(raw, "image/svg+xml");
+            const svg = document.documentElement;
+            const bounds = element.getBoundingClientRect();
+            const plotBounds = (
+              sceneRef.current ? sceneElement.current! : plot.current
+            ).getBoundingClientRect();
             svg.setAttribute("width", String(bounds.width));
             svg.setAttribute("height", String(bounds.height));
             svg.setAttribute("viewBox", `0 0 ${bounds.width} ${bounds.height}`);
-            const group = document.createElementNS(
-              "http://www.w3.org/2000/svg",
-              "g",
-            );
+            const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
             group.setAttribute(
               "transform",
               `translate(${plotBounds.x - bounds.x},${plotBounds.y - bounds.y})`,
@@ -591,21 +548,19 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
             );
             if (legend && legendScene.current) {
               const legendDocument = new DOMParser().parseFromString(
-                  serializeScene(legendScene.current),
-                  "image/svg+xml",
-                ),
-                legendGroup = document.createElementNS(
-                  "http://www.w3.org/2000/svg",
-                  "g",
-                ),
-                rect = legend.getBoundingClientRect();
+                serializeScene(legendScene.current),
+                "image/svg+xml",
+              );
+              const legendGroup = document.createElementNS(
+                "http://www.w3.org/2000/svg",
+                "g",
+              );
+              const rect = legend.getBoundingClientRect();
               legendGroup.setAttribute(
                 "transform",
                 `translate(${rect.x - bounds.x},${rect.y - bounds.y})`,
               );
-              for (const child of [
-                ...legendDocument.documentElement.childNodes,
-              ])
+              for (const child of [...legendDocument.documentElement.childNodes])
                 legendGroup.append(document.importNode(child, true));
               svg.append(legendGroup);
             }
@@ -691,14 +646,14 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
       input.onReady?.(handle);
     }, [handle.chartId]);
     const minimum =
-        model.chartType === "bubble"
-          ? 3
-          : model.chartType === "scatter"
-            ? 2
-            : ["treemap", "sunburst"].includes(model.chartType)
-              ? 0
-              : 1,
-      empty = !data.length || (model.series?.length ?? 0) < minimum;
+      model.chartType === "bubble"
+        ? 3
+        : model.chartType === "scatter"
+          ? 2
+          : ["treemap", "sunburst"].includes(model.chartType)
+            ? 0
+            : 1;
+    const empty = !data.length || (model.series?.length ?? 0) < minimum;
     const candidateScene = useMemo(
       () => createSpecializedScene(data, model, columns, size),
       [data, model, columns, size],
@@ -723,8 +678,8 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
       const element = plot.current;
       if (!element || loading) return;
       const version = ++renderVersion.current;
-      let active = true,
-        motion: ReturnType<typeof animatePlot> | undefined;
+      let active = true;
+      let motion: ReturnType<typeof animatePlot> | undefined;
       if (empty) {
         ready.current.resolve();
         root.current?.setAttribute("data-ready", "true");
@@ -752,8 +707,7 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
               ? (imported as unknown as { default: typeof imported }).default
               : imported;
           plotly.current = api;
-          const initial =
-            element._fullLayout?.uirevision !== figure.layout.uirevision;
+          const initial = element._fullLayout?.uirevision !== figure.layout.uirevision;
           const layout: Record<string, any> = preciseChartLayout(
             { ...figure.layout, showlegend: false },
             size,
@@ -802,37 +756,33 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
               )
             )
               return;
-            const current = modelRef.current,
-              options = current.options!,
-              axis = element._fullLayout?.xaxis,
-              domain = element._fullLayout?.meta?.workspaceDomains?.xaxis as
-                | [number, number]
-                | undefined;
+            const current = modelRef.current;
+            const options = current.options!;
+            const axis = element._fullLayout?.xaxis;
+            const domain = element._fullLayout?.meta?.workspaceDomains?.xaxis as
+              | [number, number]
+              | undefined;
             if (!axis || !domain || !domain.every(Number.isFinite)) return;
             const full = domain[1] - domain[0];
             if (full <= 0) return;
             const rawRange =
-                (event["xaxis.range"] as unknown[] | undefined) ??
-                (event["xaxis.range[0]"] !== undefined
-                  ? [event["xaxis.range[0]"], event["xaxis.range[1]"]]
-                  : axis.range),
-              input = rawRange.map((value: unknown) =>
-                axis.type === "date"
-                  ? +new Date(value as string)
-                  : Number(value),
-              ),
-              span = Math.min(full, Math.abs(input[1] - input[0])),
-              min = Math.max(
-                domain[0],
-                Math.min(domain[1] - span, Math.min(...input)),
-              ),
-              range: [number, number] = [min, min + span],
-              previous = options.zoom.rangeX?.map(Number);
+              (event["xaxis.range"] as unknown[] | undefined) ??
+              (event["xaxis.range[0]"] !== undefined
+                ? [event["xaxis.range[0]"], event["xaxis.range[1]"]]
+                : axis.range);
+            const input = rawRange.map((value: unknown) =>
+              axis.type === "date" ? +new Date(value as string) : Number(value),
+            );
+            const span = Math.min(full, Math.abs(input[1] - input[0]));
+            const min = Math.max(
+              domain[0],
+              Math.min(domain[1] - span, Math.min(...input)),
+            );
+            const range: [number, number] = [min, min + span];
+            const previous = options.zoom.rangeX?.map(Number);
             if (
               previous &&
-              range.every(
-                (value, index) => Math.abs(value - previous[index]) < 1e-8,
-              )
+              range.every((value, index) => Math.abs(value - previous[index]) < 1e-8)
             )
               return;
             notify({
@@ -852,21 +802,20 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
           element.removeAllListeners?.("plotly_click");
           element.on?.("plotly_click", (event) => {
             const datum = event.points?.[0]?.customdata;
-            if (datum?.row)
-              inputRef.current.onDatumClick?.(datum.row, datum.field);
+            if (datum?.row) inputRef.current.onDatumClick?.(datum.row, datum.field);
           });
           element.removeAllListeners?.("plotly_hover");
           element.removeAllListeners?.("plotly_unhover");
           element.on?.("plotly_hover", (event) => {
-            const point = event.points?.[0],
-              datum = point?.customdata;
-            const mouse = event.event as MouseEvent | undefined,
-              bounds = element.getBoundingClientRect(),
-              currentModel = {
-                ...transposeChartRows(dataRef.current, modelRef.current).model,
-                switchCategorySeries: false,
-              },
-              options = currentModel.options!;
+            const point = event.points?.[0];
+            const datum = point?.customdata;
+            const mouse = event.event as MouseEvent | undefined;
+            const bounds = element.getBoundingClientRect();
+            const currentModel = {
+              ...transposeChartRows(dataRef.current, modelRef.current).model,
+              switchCategorySeries: false,
+            };
+            const options = currentModel.options!;
             setCrosshair(
               getPlotCrosshair(
                 element,
@@ -886,18 +835,18 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
               setHover(undefined);
               return;
             }
-            const current = currentModel,
-              multiple =
-                current.options!.tooltipMode === "shared" &&
-                !["scatter", "bubble", "histogram"].includes(current.chartType),
-              fields = multiple
-                ? (current.series ?? []).filter(
-                    (field) =>
-                      current.options!.series[field]?.visible !== false &&
-                      current.options!.series[field]?.tooltip !== false &&
-                      datum.row[field] != null,
-                  )
-                : [datum.field];
+            const current = currentModel;
+            const multiple =
+              current.options!.tooltipMode === "shared" &&
+              !["scatter", "bubble", "histogram"].includes(current.chartType);
+            const fields = multiple
+              ? (current.series ?? []).filter(
+                  (field) =>
+                    current.options!.series[field]?.visible !== false &&
+                    current.options!.series[field]?.tooltip !== false &&
+                    datum.row[field] != null,
+                )
+              : [datum.field];
             setHover({
               ...combineChartTooltips(
                 fields.map((field) =>
@@ -925,8 +874,7 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
               previous.left === axis._offset &&
               previous.width === axis._length &&
               previous.bottom ===
-                element._fullLayout!.yaxis._offset +
-                  element._fullLayout!.yaxis._length
+                element._fullLayout!.yaxis._offset + element._fullLayout!.yaxis._length
                 ? previous
                 : {
                     left: axis._offset,
@@ -959,24 +907,24 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
     );
     const zoom = useCallback(
       (factor: number, anchor = 0.5) => {
-        const scene = sceneRef.current,
-          current = modelRef.current;
+        const scene = sceneRef.current;
+        const current = modelRef.current;
         if (current.options!.direction === "horizontal") {
-          const options = current.options!,
-            domain = (scene?.domains?.y ??
-              plot.current?._fullLayout?.meta?.workspaceDomains?.yaxis) as
-              | [number, number]
-              | undefined;
+          const options = current.options!;
+          const domain = (scene?.domains?.y ??
+            plot.current?._fullLayout?.meta?.workspaceDomains?.yaxis) as
+            | [number, number]
+            | undefined;
           if (!domain || !options.zoom.rangeY) return;
-          const full = domain[1] - domain[0],
-            range = options.zoom.rangeY.map(Number),
-            old = range[1] - range[0],
-            span = Math.min(full, old / factor),
-            point = range[0] + old * anchor,
-            min = Math.max(
-              domain[0],
-              Math.min(domain[1] - span, point - span * anchor),
-            );
+          const full = domain[1] - domain[0];
+          const range = options.zoom.rangeY.map(Number);
+          const old = range[1] - range[0];
+          const span = Math.min(full, old / factor);
+          const point = range[0] + old * anchor;
+          const min = Math.max(
+            domain[0],
+            Math.min(domain[1] - span, point - span * anchor),
+          );
           if (
             span < old &&
             !chartZoomHasMinimum(plot.current, current, [min, min + span])
@@ -994,21 +942,19 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
         if (scene && chartHasCartesianAxes(current.chartType)) {
           const domain = scene.domains?.x as [number, number] | undefined;
           if (!domain || !domain.every(Number.isFinite)) return;
-          const options = current.options!,
-            full = domain[1] - domain[0],
-            range = options.zoom.rangeX?.map(Number) ?? [
-              domain[0] +
-                (options.navigator.enabled ? options.navigator.min : 0) * full,
-              domain[0] +
-                (options.navigator.enabled ? options.navigator.max : 1) * full,
-            ],
-            old = range[1] - range[0],
-            span = Math.min(full, old / factor);
-          const point = range[0] + old * anchor,
-            min = Math.max(
-              domain[0],
-              Math.min(domain[1] - span, point - span * anchor),
-            );
+          const options = current.options!;
+          const full = domain[1] - domain[0];
+          const range = options.zoom.rangeX?.map(Number) ?? [
+            domain[0] + (options.navigator.enabled ? options.navigator.min : 0) * full,
+            domain[0] + (options.navigator.enabled ? options.navigator.max : 1) * full,
+          ];
+          const old = range[1] - range[0];
+          const span = Math.min(full, old / factor);
+          const point = range[0] + old * anchor;
+          const min = Math.max(
+            domain[0],
+            Math.min(domain[1] - span, point - span * anchor),
+          );
           notify({
             ...current,
             options: {
@@ -1023,33 +969,30 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
           });
           return;
         }
-        const element = plot.current,
-          api = plotly.current,
-          axis = element?._fullLayout?.xaxis;
+        const element = plot.current;
+        const api = plotly.current;
+        const axis = element?._fullLayout?.xaxis;
         if (!element || !api || !axis) return;
         const domain = element._fullLayout.meta?.workspaceDomains?.xaxis as
           | [number, number]
           | undefined;
         if (!domain || !domain.every(Number.isFinite)) return;
-        const options = current.options!,
-          full = domain[1] - domain[0];
+        const options = current.options!;
+        const full = domain[1] - domain[0];
         if (full <= 0) return;
         const range =
-            options.zoom.rangeX?.map(Number) ??
-            axis.range.map((value: unknown) =>
-              axis.type === "date" ? +new Date(value as string) : Number(value),
-            ),
-          old = Math.abs(range[1] - range[0]),
-          span = Math.min(full, old / factor),
-          point = Math.min(...range) + old * anchor,
-          min = Math.max(
-            domain[0],
-            Math.min(domain[1] - span, point - span * anchor),
+          options.zoom.rangeX?.map(Number) ??
+          axis.range.map((value: unknown) =>
+            axis.type === "date" ? +new Date(value as string) : Number(value),
           );
-        if (
-          span < old &&
-          !chartZoomHasMinimum(element, current, [min, min + span])
-        )
+        const old = Math.abs(range[1] - range[0]);
+        const span = Math.min(full, old / factor);
+        const point = Math.min(...range) + old * anchor;
+        const min = Math.max(
+          domain[0],
+          Math.min(domain[1] - span, point - span * anchor),
+        );
+        if (span < old && !chartZoomHasMinimum(element, current, [min, min + span]))
           return;
         notify({
           ...current,
@@ -1086,24 +1029,22 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
       });
     };
     const pan = (direction: number) => {
-      const scene = sceneRef.current,
-        current = modelRef.current;
+      const scene = sceneRef.current;
+      const current = modelRef.current;
       if (scene && chartHasCartesianAxes(current.chartType)) {
         const domain = scene.domains?.x as [number, number] | undefined;
         if (!domain || !domain.every(Number.isFinite)) return;
-        const options = current.options!,
-          full = domain[1] - domain[0],
-          range = options.zoom.rangeX?.map(Number) ?? [
-            domain[0] +
-              (options.navigator.enabled ? options.navigator.min : 0) * full,
-            domain[0] +
-              (options.navigator.enabled ? options.navigator.max : 1) * full,
-          ],
-          span = range[1] - range[0],
-          min = Math.max(
-            domain[0],
-            Math.min(domain[1] - span, range[0] + span * 0.1 * direction),
-          );
+        const options = current.options!;
+        const full = domain[1] - domain[0];
+        const range = options.zoom.rangeX?.map(Number) ?? [
+          domain[0] + (options.navigator.enabled ? options.navigator.min : 0) * full,
+          domain[0] + (options.navigator.enabled ? options.navigator.max : 1) * full,
+        ];
+        const span = range[1] - range[0];
+        const min = Math.max(
+          domain[0],
+          Math.min(domain[1] - span, range[0] + span * 0.1 * direction),
+        );
         notify({
           ...current,
           options: {
@@ -1124,22 +1065,19 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
         | [number, number]
         | undefined;
       if (!domain || !domain.every(Number.isFinite)) return;
-      const options = current.options!,
-        full = domain[1] - domain[0];
+      const options = current.options!;
+      const full = domain[1] - domain[0];
       if (full <= 0) return;
       const range =
-          options.zoom.rangeX?.map(Number) ??
-          axis.range.map((value: unknown) =>
-            axis.type === "date" ? +new Date(value as string) : Number(value),
-          ),
-        span = Math.min(full, Math.abs(range[1] - range[0])),
-        min = Math.max(
-          domain[0],
-          Math.min(
-            domain[1] - span,
-            Math.min(...range) + span * 0.1 * direction,
-          ),
+        options.zoom.rangeX?.map(Number) ??
+        axis.range.map((value: unknown) =>
+          axis.type === "date" ? +new Date(value as string) : Number(value),
         );
+      const span = Math.min(full, Math.abs(range[1] - range[0]));
+      const min = Math.max(
+        domain[0],
+        Math.min(domain[1] - span, Math.min(...range) + span * 0.1 * direction),
+      );
       notify({
         ...current,
         options: {
@@ -1165,24 +1103,20 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
           loading
         )
           return;
-        const bounds = element.getBoundingClientRect(),
-          currentScene = sceneRef.current,
-          left =
-            currentScene?.plot.x ??
-            plot.current?._fullLayout?.xaxis?._offset ??
-            0,
-          top =
-            currentScene?.plot.y ??
-            plot.current?._fullLayout?.yaxis?._offset ??
-            0,
-          height =
-            currentScene?.plot.height ??
-            plot.current?._fullLayout?.yaxis?._length ??
-            bounds.height,
-          width =
-            currentScene?.plot.width ??
-            plot.current?._fullLayout?.xaxis?._length ??
-            bounds.width;
+        const bounds = element.getBoundingClientRect();
+        const currentScene = sceneRef.current;
+        const left =
+          currentScene?.plot.x ?? plot.current?._fullLayout?.xaxis?._offset ?? 0;
+        const top =
+          currentScene?.plot.y ?? plot.current?._fullLayout?.yaxis?._offset ?? 0;
+        const height =
+          currentScene?.plot.height ??
+          plot.current?._fullLayout?.yaxis?._length ??
+          bounds.height;
+        const width =
+          currentScene?.plot.width ??
+          plot.current?._fullLayout?.xaxis?._length ??
+          bounds.width;
         if (
           event.clientX < bounds.left + left ||
           event.clientX > bounds.left + left + width ||
@@ -1232,10 +1166,9 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
     }, [zoom, loading, empty, !!scene]);
     const changeGesture = useCallback(
       (next: ChartModel) => {
-        const axis =
-            next.options!.direction === "horizontal" ? "rangeY" : "rangeX",
-          range = next.options!.zoom[axis]?.map(Number),
-          previous = modelRef.current.options!.zoom[axis]?.map(Number);
+        const axis = next.options!.direction === "horizontal" ? "rangeY" : "rangeX";
+        const range = next.options!.zoom[axis]?.map(Number);
+        const previous = modelRef.current.options!.zoom[axis]?.map(Number);
         if (
           range &&
           (!previous || range[1] - range[0] < previous[1] - previous[0]) &&
@@ -1243,46 +1176,37 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
         )
           return sceneRef.current ?? plotGestureScene.current;
         notify(next);
-        const current = modelRef.current,
-          generated = createSpecializedScene(
-            dataRef.current,
-            current,
-            columns,
-            size,
-          );
+        const current = modelRef.current;
+        const generated = createSpecializedScene(
+          dataRef.current,
+          current,
+          columns,
+          size,
+        );
         if (generated) {
           sceneRef.current = generated;
           return generated;
-        } else {
-          const figure = createChartFigure(
-              dataRef.current,
-              current,
-              columns,
-              size,
-            ),
-            layout: Record<string, any> = preciseChartLayout(
-              figure.layout,
-              size,
-            ),
-            margin = layout.margin;
-          plotGestureScene.current = {
-            width: size.width,
-            height: size.height,
-            plot: {
-              x: margin.l,
-              y: margin.t,
-              width: size.width - margin.l - margin.r,
-              height: size.height - margin.t - margin.b,
-            },
-            nodes: [],
-            marks: [],
-            domains: {
-              x: layout.meta.workspaceDomains.xaxis,
-              y: layout.meta.workspaceDomains.yaxis,
-            },
-          };
-          return plotGestureScene.current;
         }
+        const figure = createChartFigure(dataRef.current, current, columns, size);
+        const layout: Record<string, any> = preciseChartLayout(figure.layout, size);
+        const margin = layout.margin;
+        plotGestureScene.current = {
+          width: size.width,
+          height: size.height,
+          plot: {
+            x: margin.l,
+            y: margin.t,
+            width: size.width - margin.l - margin.r,
+            height: size.height - margin.t - margin.b,
+          },
+          nodes: [],
+          marks: [],
+          domains: {
+            x: layout.meta.workspaceDomains.xaxis,
+            y: layout.meta.workspaceDomains.yaxis,
+          },
+        };
+        return plotGestureScene.current;
       },
       [notify, columns, size],
     );
@@ -1328,16 +1252,16 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
     );
 
     const painted =
-        (loading || empty) && lastPresentation.current
-          ? lastPresentation.current
-          : { model, data, columns },
-      options = painted.model.options!,
-      legendItems = deriveChartLegendItems(
-        painted.model,
-        painted.data,
-        painted.columns,
-        input.presentation,
-      );
+      (loading || empty) && lastPresentation.current
+        ? lastPresentation.current
+        : { model, data, columns };
+    const options = painted.model.options!;
+    const legendItems = deriveChartLegendItems(
+      painted.model,
+      painted.data,
+      painted.columns,
+      input.presentation,
+    );
     const toggleLegend = (field: string, index?: number, isolate = false) => {
       const next = normalizeModel(
         modelRef.current,
@@ -1350,10 +1274,10 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
         next.options!.hiddenItems = isolate
           ? (() => {
               const otherItems = legendItems.filter(
-                  (item) => item.field !== field || item.index !== index,
-                ),
-                hide = otherItems.some((item) => item.visible),
-                hidden = new Set(next.options!.hiddenItems);
+                (item) => item.field !== field || item.index !== index,
+              );
+              const hide = otherItems.some((item) => item.visible);
+              const hidden = new Set(next.options!.hiddenItems);
               for (const item of otherItems) {
                 const key = `${item.field}:${item.index}`;
                 if (hide) hidden.add(key);
@@ -1401,9 +1325,7 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
               : undefined
           }
           themeParams={options.themeParams}
-          onToggle={(item, isolate) =>
-            toggleLegend(item.field, item.index, isolate)
-          }
+          onToggle={(item, isolate) => toggleLegend(item.field, item.index, isolate)}
           onContext={(item, point) => {
             if (item.toggleable) setLegendContext({ ...item, ...point });
           }}
@@ -1424,9 +1346,7 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
         data-engine="perspective"
         style={
           {
-            background: options.backgroundVisible
-              ? options.background
-              : "transparent",
+            background: options.backgroundVisible ? options.background : "transparent",
             color: options.axes.x.font.color,
             "--chart-chrome": String(
               options.themeParams.chromeBackgroundColor ??
@@ -1506,33 +1426,33 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
                   }
                   onHover={(mark, event) => {
                     const current = {
-                        ...transposeChartRows(dataRef.current, model).model,
-                        switchCategorySeries: false,
-                      },
-                      style = current.options!.series[mark.field];
+                      ...transposeChartRows(dataRef.current, model).model,
+                      switchCategorySeries: false,
+                    };
+                    const style = current.options!.series[mark.field];
                     if (!current.options!.tooltip || style?.tooltip === false) {
                       setHover(undefined);
                       return;
                     }
-                    const category = current.category ?? "__category__",
-                      candidates =
-                        current.options!.tooltipMode === "shared"
-                          ? [
-                              ...new Map(
-                                scene.marks
-                                  .filter(
-                                    (other) =>
-                                      categoryText(other.row[category]) ===
-                                        categoryText(mark.row[category]) &&
-                                      current.options!.series[other.field]
-                                        ?.visible !== false &&
-                                      current.options!.series[other.field]
-                                        ?.tooltip !== false,
-                                  )
-                                  .map((other) => [other.field, other]),
-                              ).values(),
-                            ]
-                          : [mark];
+                    const category = current.category ?? "__category__";
+                    const candidates =
+                      current.options!.tooltipMode === "shared"
+                        ? [
+                            ...new Map(
+                              scene.marks
+                                .filter(
+                                  (other) =>
+                                    categoryText(other.row[category]) ===
+                                      categoryText(mark.row[category]) &&
+                                    current.options!.series[other.field]?.visible !==
+                                      false &&
+                                    current.options!.series[other.field]?.tooltip !==
+                                      false,
+                                )
+                                .map((other) => [other.field, other]),
+                            ).values(),
+                          ]
+                        : [mark];
                     setHover({
                       ...combineChartTooltips(
                         candidates.map((item) =>
@@ -1541,9 +1461,7 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
                             columns,
                             item.row,
                             item.field,
-                            Number(
-                              item.detail?.index ?? data.indexOf(item.row),
-                            ),
+                            Number(item.detail?.index ?? data.indexOf(item.row)),
                             item.detail,
                           ),
                         ),
@@ -1566,9 +1484,7 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
               </div>
             )}
             {options.showToolbar &&
-              !["integrated", "standalone"].includes(
-                input.presentation ?? "",
-              ) && (
+              !["integrated", "standalone"].includes(input.presentation ?? "") && (
                 <div
                   className="workspace-chart-toolbar"
                   style={
@@ -1576,8 +1492,8 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
                       top:
                         12 -
                         (options.legend.position === "top"
-                          ? (presentation.current?.clientHeight ??
-                              size.height) - size.height
+                          ? (presentation.current?.clientHeight ?? size.height) -
+                            size.height
                           : 0),
                       right:
                         13 -
@@ -1612,9 +1528,7 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
                                   label: model.unlinkChart
                                     ? "Link to Grid"
                                     : "Unlink from Grid",
-                                  nativeIcon: model.unlinkChart
-                                    ? "linked"
-                                    : "unlinked",
+                                  nativeIcon: model.unlinkChart ? "linked" : "unlinked",
                                   action: () =>
                                     notify({
                                       ...model,
@@ -1644,9 +1558,7 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
                       );
                     }}
                   >
-                    <span
-                      dangerouslySetInnerHTML={{ __html: gridIcon("menu") }}
-                    />
+                    <span dangerouslySetInnerHTML={{ __html: gridIcon("menu") }} />
                   </button>
                 </div>
               )}
@@ -1658,8 +1570,9 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
                   top={navigatorBounds.bottom - 39}
                   domainY={
                     (scene?.domains?.y ??
-                      plot.current?._fullLayout?.meta?.workspaceDomains
-                        ?.yaxis) as [number, number] | undefined
+                      plot.current?._fullLayout?.meta?.workspaceDomains?.yaxis) as
+                      | [number, number]
+                      | undefined
                   }
                   canZoomIn={(() => {
                     const horizontal = options.direction === "horizontal";
@@ -1671,15 +1584,13 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
                         horizontal ? "yaxis" : "xaxis"
                       ]) as [number, number] | undefined;
                     if (!domain) return false;
-                    const range = options.zoom[
-                        horizontal ? "rangeY" : "rangeX"
-                      ]?.map(Number) ?? [
-                        domain[0] +
-                          (domain[1] - domain[0]) * options.navigator.min,
-                        domain[0] +
-                          (domain[1] - domain[0]) * options.navigator.max,
-                      ],
-                      span = (range[1] - range[0]) * (1 - options.zoom.step);
+                    const range = options.zoom[horizontal ? "rangeY" : "rangeX"]?.map(
+                      Number,
+                    ) ?? [
+                      domain[0] + (domain[1] - domain[0]) * options.navigator.min,
+                      domain[0] + (domain[1] - domain[0]) * options.navigator.max,
+                    ];
+                    const span = (range[1] - range[0]) * (1 - options.zoom.step);
                     return chartZoomHasMinimum(plot.current, model, [
                       range[1] - span,
                       range[1],
@@ -1688,8 +1599,7 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
                   onZoom={(factor) =>
                     zoom(
                       factor,
-                      options.direction === "horizontal" &&
-                        model.profile !== "stock"
+                      options.direction === "horizontal" && model.profile !== "stock"
                         ? 0.5
                         : 1,
                     )
@@ -1864,9 +1774,7 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
                     background: String(
                       options.themeParams.tooltipBackgroundColor ??
                         options.themeParams.chromeBackgroundColor ??
-                        (options.background === "#ffffff"
-                          ? "#fafafa"
-                          : "#252528"),
+                        (options.background === "#ffffff" ? "#fafafa" : "#252528"),
                     ),
                     color: String(
                       options.themeParams.tooltipTextColor ??
@@ -1885,19 +1793,14 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
                         12,
                     ),
                     fontWeight:
-                      (options.themeParams.chromeFontWeight as
-                        | string
-                        | number) ??
+                      (options.themeParams.chromeFontWeight as string | number) ??
                       (options.themeParams.fontWeight as string | number) ??
                       400,
-                    borderColor: String(
-                      options.themeParams.borderColor ?? "#48484a",
-                    ),
+                    borderColor: String(options.themeParams.borderColor ?? "#48484a"),
                     boxShadow:
                       typeof options.themeParams.popupShadow === "string"
                         ? options.themeParams.popupShadow
-                        : model.profile === "stock" ||
-                            options.background === "#ffffff"
+                        : model.profile === "stock" || options.background === "#ffffff"
                           ? "0 0 16px rgba(0,0,0,0.15)"
                           : "0 0 16px rgba(0,0,0,0.33)",
                   }

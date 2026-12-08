@@ -11,9 +11,7 @@ export function categoryValue(value: unknown): string | number | Date {
   return typeof value === "number" ? value : String(value ?? "");
 }
 export function categoryText(value: unknown): string {
-  return value instanceof Date
-    ? value.toISOString()
-    : String(categoryValue(value));
+  return value instanceof Date ? value.toISOString() : String(categoryValue(value));
 }
 export class ChartPerspectiveSession {
   private table?: Table;
@@ -21,9 +19,7 @@ export class ChartPerspectiveSession {
   private schema = "";
   private queue: Promise<void> = Promise.resolve();
   run(rows: ChartRow[], model: ChartModel): Promise<ChartRow[]> {
-    const result = this.queue.then(() =>
-      perspectiveChartData(rows, model, this),
-    );
+    const result = this.queue.then(() => perspectiveChartData(rows, model, this));
     this.queue = result.then(
       () => undefined,
       () => undefined,
@@ -63,47 +59,43 @@ export async function perspectiveChartData(
   session?: ChartPerspectiveSession,
 ): Promise<ChartRow[]> {
   if (!rows.length) return [];
-  const category = model.category ?? "__category__",
-    dimensions = model.categories?.length ? model.categories : [category],
-    fields = [
-      ...new Set([
-        ...dimensions,
-        ...(model.series ?? []),
-        ...(
-          (model.renderSeries as Record<string, unknown>[] | undefined) ?? []
-        ).flatMap((series) =>
+  const category = model.category ?? "__category__";
+  const dimensions = model.categories?.length ? model.categories : [category];
+  const fields = [
+    ...new Set([
+      ...dimensions,
+      ...(model.series ?? []),
+      ...((model.renderSeries as Record<string, unknown>[] | undefined) ?? []).flatMap(
+        (series) =>
           Object.entries(series)
-            .filter(
-              ([key, value]) =>
-                key.endsWith("Key") && typeof value === "string",
-            )
+            .filter(([key, value]) => key.endsWith("Key") && typeof value === "string")
             .map(([, value]) => String(value)),
-        ),
-      ]),
-    ],
-    data = rows.map((row, index) =>
-      Object.fromEntries([
-        ...fields.map((field) => {
-          const value =
-            field === "__category__" || field === "AG-GRID-DEFAULT-CATEGORY"
-              ? index + 1
-              : row[field];
-          return [
-            field,
-            value instanceof Date
-              ? value.getTime()
-              : value && typeof value === "object"
-                ? categoryText(value)
-                : typeof value === "number" && !Number.isFinite(value)
-                  ? null
-                  : (value ?? null),
-          ];
-        }),
-        ["__chart_order__", index],
-      ]),
-    );
-  const owner = session ?? new ChartPerspectiveSession(),
-    table = await owner.acquire(data, rows);
+      ),
+    ]),
+  ];
+  const data = rows.map((row, index) =>
+    Object.fromEntries([
+      ...fields.map((field) => {
+        const value =
+          field === "__category__" || field === "AG-GRID-DEFAULT-CATEGORY"
+            ? index + 1
+            : row[field];
+        return [
+          field,
+          value instanceof Date
+            ? value.getTime()
+            : value && typeof value === "object"
+              ? categoryText(value)
+              : typeof value === "number" && !Number.isFinite(value)
+                ? null
+                : (value ?? null),
+        ];
+      }),
+      ["__chart_order__", index],
+    ]),
+  );
+  const owner = session ?? new ChartPerspectiveSession();
+  const table = await owner.acquire(data, rows);
   let view: Awaited<ReturnType<typeof table.view>> | undefined;
   try {
     if (model.aggFunc && model.aggFunc !== "none" && dimensions.length) {
@@ -128,19 +120,16 @@ export async function perspectiveChartData(
           ),
           ...Object.fromEntries(
             dimensions.map((field, index) => {
-              const value = (row.__ROW_PATH__ as unknown[])[index],
-                key = (value: unknown) =>
-                  value instanceof Date
-                    ? value.getTime()
-                    : typeof value === "string" &&
-                        /^\d{4}-\d{2}-\d{2}(?:T|$)/.test(value)
-                      ? new Date(value).getTime()
-                      : value && typeof value === "object"
-                        ? categoryText(value)
-                        : value,
-                original = rows.find(
-                  (source) => key(source[field]) === key(value),
-                );
+              const value = (row.__ROW_PATH__ as unknown[])[index];
+              const key = (value: unknown) =>
+                value instanceof Date
+                  ? value.getTime()
+                  : typeof value === "string" && /^\d{4}-\d{2}-\d{2}(?:T|$)/.test(value)
+                    ? new Date(value).getTime()
+                    : value && typeof value === "object"
+                      ? categoryText(value)
+                      : value;
+              const original = rows.find((source) => key(source[field]) === key(value));
               return [field, original ? original[field] : value];
             }),
           ),
@@ -153,8 +142,7 @@ export async function perspectiveChartData(
       ...Object.fromEntries(
         dimensions
           .filter(
-            (field) =>
-              field !== "__category__" && field !== "AG-GRID-DEFAULT-CATEGORY",
+            (field) => field !== "__category__" && field !== "AG-GRID-DEFAULT-CATEGORY",
           )
           .map((field) => [field, rows[index][field]]),
       ),
@@ -169,23 +157,21 @@ export function transposeChartRows(
   model: ChartModel,
 ): { rows: ChartRow[]; model: ChartModel } {
   if (!model.switchCategorySeries) return { rows, model };
-  const category = model.category ?? "__category__",
-    inputFields = (model.series ?? []).slice(
-      0,
-      model.chartType === "waterfall"
-        ? 1
-        : ["treemap", "sunburst"].includes(model.chartType)
-          ? 2
-          : undefined,
-    ),
-    fields = rows.map((_, index) => `__series_${index}`),
-    labels = rows.map((row, index) => categoryText(row[category] ?? index + 1));
+  const category = model.category ?? "__category__";
+  const inputFields = (model.series ?? []).slice(
+    0,
+    model.chartType === "waterfall"
+      ? 1
+      : ["treemap", "sunburst"].includes(model.chartType)
+        ? 2
+        : undefined,
+  );
+  const fields = rows.map((_, index) => `__series_${index}`);
+  const labels = rows.map((row, index) => categoryText(row[category] ?? index + 1));
   return {
     rows: inputFields.map((field) => ({
       [category]: field,
-      ...Object.fromEntries(
-        fields.map((key, index) => [key, rows[index][field]]),
-      ),
+      ...Object.fromEntries(fields.map((key, index) => [key, rows[index][field]])),
     })),
     model: {
       ...model,
@@ -212,15 +198,15 @@ export function statistics(rows: ChartRow[], category: string, field: string) {
     { category: unknown; values: number[]; row: ChartRow }
   >();
   for (const row of rows) {
-    const key = categoryText(row[category]),
-      group = groups.get(key) ?? { category: row[category], values: [], row };
+    const key = categoryText(row[category]);
+    const group = groups.get(key) ?? { category: row[category], values: [], row };
     if (row[field] != null && Number.isFinite(Number(row[field])))
       group.values.push(Number(row[field]));
     groups.set(key, group);
   }
   const quantile = (values: number[], fraction: number) => {
-    const index = (values.length - 1) * fraction,
-      lo = Math.floor(index);
+    const index = (values.length - 1) * fraction;
+    const lo = Math.floor(index);
     return values[lo] + (values[Math.ceil(index)] - values[lo]) * (index - lo);
   };
   return [...groups.values()]

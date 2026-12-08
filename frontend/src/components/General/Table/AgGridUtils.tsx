@@ -46,10 +46,7 @@ export function isLink(value: unknown): boolean {
   return typeof value === "string" && value.startsWith("http");
 }
 
-export function formatDate(
-  date: dayjs.ConfigType,
-  template = "YYYY-MM-DD",
-): string {
+export function formatDate(date: dayjs.ConfigType, template = "YYYY-MM-DD"): string {
   // Use UTC mode to avoid timezone shifts when formatting dates
   return dayjs.utc(date).format(template);
 }
@@ -200,10 +197,7 @@ const CellRendererTypes = {
 
 const ChartTypeToCellType = { category: "text" } as const;
 
-const RendererPriority = [
-  "hoverCard",
-  "cellOnClick",
-] as const;
+const RendererPriority = ["hoverCard", "cellOnClick"] as const;
 
 function CellRendererComponent(renderFn: WidgetColumnDefT["renderFn"]) {
   if (!renderFn?.length) return undefined;
@@ -306,12 +300,9 @@ export function getColumnDefs(
       columnDefs[key] = { formatterFn: globalFormatterFn };
     }
 
-    const nonNullValue = fullData?.find(
-      (item) => typeof item?.[key] === type,
-    )?.[key];
+    const nonNullValue = fullData?.find((item) => typeof item?.[key] === type)?.[key];
     const cellDataType =
-      colDef?.cellDataType?.toString() ||
-      ChartTypeToCellType?.[colDef?.chartDataType];
+      colDef?.cellDataType?.toString() || ChartTypeToCellType?.[colDef?.chartDataType];
 
     const dataType =
       cellDataType || inferDataType(nonNullValue, colDef?.headerName ?? key);
@@ -323,11 +314,9 @@ export function getColumnDefs(
       (colDef?.chartDataType !== "series" && isDateorYearField(key));
 
     const chartDataType =
-      colDef?.chartDataType ||
-      inferChartDataType(nonNullValue, { isDateCol, isIndex });
+      colDef?.chartDataType || inferChartDataType(nonNullValue, { isDateCol, isIndex });
 
-    const isNumericType =
-      (transpose && !isIndex) || typeof nonNullValue === "number";
+    const isNumericType = (transpose && !isIndex) || typeof nonNullValue === "number";
 
     if (columnDefs?.[key]) {
       columnDefs[key].chartDataType = chartDataType;
@@ -355,19 +344,11 @@ export function getColumnDefs(
       minWidth: isIndex ? 120 : 50,
       maxWidth: isIndex ? 500 : (colDef?.maxWidth ?? null),
       type: isNumericType ? "numericColumn" : "",
-      filter: determineFilterType(
-        dataType,
-        colDef?.headerName ?? key,
-        nonNullValue,
-      ),
+      filter: determineFilterType(dataType, colDef?.headerName ?? key, nonNullValue),
       filterParams: {
         ...(dataType === "date" ? getDateFilterParams() : {}),
       },
-      hide: considerHide
-        ? transpose
-          ? false
-          : (colDef?.hide ?? false)
-        : false,
+      hide: considerHide ? (transpose ? false : (colDef?.hide ?? false)) : false,
       headerTooltip: colDef?.headerTooltip,
       ...(cellClass && { cellClass }),
       // Add filterValueGetter for columns with hoverCard renderFn to ensure filtering works correctly
@@ -379,12 +360,8 @@ export function getColumnDefs(
           // Handle aggregated values that come as objects
           const value = cellData?.value || cellData;
 
-          if (
-            colDef?.renderFn?.includes("hoverCard") &&
-            typeof cellData === "object"
-          ) {
-            const { cellField = "value" } =
-              colDef?.renderFnParams?.hoverCard ?? {};
+          if (colDef?.renderFn?.includes("hoverCard") && typeof cellData === "object") {
+            const { cellField = "value" } = colDef?.renderFnParams?.hoverCard ?? {};
 
             return cellData?.[cellField] ?? null;
           }
@@ -400,8 +377,7 @@ export function getColumnDefs(
           colDef?.renderFn?.includes("hoverCard") &&
           typeof params.value === "object"
         ) {
-          const { cellField = "value" } =
-            colDef?.renderFnParams?.hoverCard ?? {};
+          const { cellField = "value" } = colDef?.renderFnParams?.hoverCard ?? {};
 
           return params?.value?.[cellField] ?? "";
         }
@@ -431,15 +407,7 @@ export function getColumnDefs(
         enableValue: dataType === "number",
         enablePivot: chartDataType === "category" || dataType === "number",
         ...(dataType === "number" && {
-          allowedAggFuncs: [
-            "sum",
-            "min",
-            "max",
-            "avg",
-            "count",
-            "first",
-            "last",
-          ],
+          allowedAggFuncs: ["sum", "min", "max", "avg", "count", "first", "last"],
           defaultAggFunc: "sum",
         }),
       }),
@@ -449,10 +417,7 @@ export function getColumnDefs(
   }
 
   const colOrderMap = new Map(
-    (widget?.data?.table?.columnsDefs || []).map((col, index) => [
-      col.field,
-      index,
-    ]),
+    (widget?.data?.table?.columnsDefs || []).map((col, index) => [col.field, index]),
   );
 
   newColumnDefs.sort((a, b) => {
@@ -497,11 +462,8 @@ export function checkCellRange(
   const filterFn = (key: string, value: any) =>
     selectedColumns.includes(key) && typeof value === "number";
 
-  const isServerSide =
-    params?.api?.getGridOption("rowModelType") === "serverSide";
-  const nodeFunc = isServerSide
-    ? "forEachNode"
-    : "forEachNodeAfterFilterAndSort";
+  const isServerSide = params?.api?.getGridOption("rowModelType") === "serverSide";
+  const nodeFunc = isServerSide ? "forEachNode" : "forEachNodeAfterFilterAndSort";
 
   const selectedRowNodes = [] as Record<string, any>[];
 
@@ -548,12 +510,7 @@ export const getChartContextMenuItems = (
   ] as { name: string; subTypes: ChartType[]; minSeries: number }[];
 
   const rename = (subType: string) => {
-    const listofname = [
-      "groupedColumn",
-      "stackedColumn",
-      "groupedBar",
-      "stackedBar",
-    ];
+    const listofname = ["groupedColumn", "stackedColumn", "groupedBar", "stackedBar"];
     if (listofname.includes(subType)) {
       //remove Column or Bar from word and capitalize first letter
       return subType
@@ -665,9 +622,7 @@ export const getContextMenuItems = (
   return menuItems;
 };
 
-const dispatchCopilotCommand = (
-  command: string | ((prev: string) => string),
-) => {
+const dispatchCopilotCommand = (command: string | ((prev: string) => string)) => {
   return window.dispatchEvent(
     new CustomEvent("copilotCommand", {
       detail: { command },
@@ -688,10 +643,7 @@ export function getAddToCopilotMenuItem(
 
       for (const i of Array.from(
         {
-          length: Math.max(
-            0,
-            cellRange.rowEndIndex - cellRange.rowStartIndex + 1,
-          ),
+          length: Math.max(0, cellRange.rowEndIndex - cellRange.rowStartIndex + 1),
         },
         (_, index) => cellRange.rowStartIndex + index,
       )) {

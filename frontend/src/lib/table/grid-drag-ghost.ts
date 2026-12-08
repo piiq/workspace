@@ -54,8 +54,8 @@ export function startGridDragGhost(source: HTMLElement, label: string) {
         left: 0,
         top: 0,
       };
-      const width = document.documentElement.clientWidth - 2,
-        height = document.documentElement.clientHeight - 2;
+      const width = document.documentElement.clientWidth - 2;
+      const height = document.documentElement.clientHeight - 2;
       const left = Math.max(
         0,
         Math.min(
@@ -66,9 +66,7 @@ export function startGridDragGhost(source: HTMLElement, label: string) {
       const top = Math.max(
         0,
         Math.min(
-          event.clientY -
-            bounds.top -
-            wrapper.getBoundingClientRect().height / 2,
+          event.clientY - bounds.top - wrapper.getBoundingClientRect().height / 2,
           height + window.scrollY - wrapper.clientHeight,
         ),
       );

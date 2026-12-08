@@ -51,8 +51,7 @@ export function AgGridSSRTable({
     return [quickActions, ...(chartView ? ChartToolPanelActions : [])];
   }, [chartView, quickActions, ChartToolPanelActions]);
 
-  const { renderRow0Params, renderBelowNavbarRows } =
-    useWidgetParamsPositions();
+  const { renderRow0Params, renderBelowNavbarRows } = useWidgetParamsPositions();
   const handleSave = useColumnVisibility(decimalDigitsSettings);
 
   return (
@@ -79,8 +78,7 @@ export function AgGridSSRTable({
       <div
         className={cn("flex grow h-full", {
           "h-[calc(100%-6px)] min-h-[100px]": !chartView,
-          "h-0 w-0 max-h-0 overflow-hidden invisible pointer-events-none":
-            chartView,
+          "h-0 w-0 max-h-0 overflow-hidden invisible pointer-events-none": chartView,
         })}
       >
         <AgGridSSRTableProvider ssrmGridOptions={ssrmGridOptions} />
@@ -130,10 +128,7 @@ export const AgGridSSRTableProvider = memo(
         ...sourceOptions,
         sideBar: {
           ...sourceOptions.sideBar,
-          toolPanels: [
-            ...(sourceOptions.sideBar.toolPanels ?? []),
-            FormulasToolDef,
-          ],
+          toolPanels: [...(sourceOptions.sideBar.toolPanels ?? []), FormulasToolDef],
         },
       };
     }, [sourceOptions, widget.storage?.isPivotMode]);

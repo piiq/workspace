@@ -1,9 +1,3 @@
-import type {
-  IToolPanelParams,
-  ModelUpdatedEvent,
-  ToolPanelDef,
-} from "~/lib/table/types";
-
 import {
   type ChangeEvent,
   forwardRef,
@@ -31,6 +25,11 @@ import Icon from "~/components/Icon";
 import type { Formula } from "~/components/types";
 import { useWidgetContext } from "~/components/Widget.context";
 import { useStateReducer } from "~/hooks/useStateReducer";
+import type {
+  IToolPanelParams,
+  ModelUpdatedEvent,
+  ToolPanelDef,
+} from "~/lib/table/types";
 import { cn, uuidv4 } from "~/lib/utils";
 import {
   type ColumnInfo,

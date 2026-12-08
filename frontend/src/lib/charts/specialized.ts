@@ -2,13 +2,13 @@ import { seriesValueLabel, transposeChartRows } from "./data";
 import { chartAxisText, measureChartLabel } from "./layout";
 import { chartHasCartesianAxes, columnLabel } from "./model";
 import {
+  type Box,
+  type ChartScene,
   paintFor,
   polygonPath,
   sceneCategoryLabel,
   sceneMark,
   sceneText,
-  type Box,
-  type ChartScene,
 } from "./scene";
 import { drawStatisticalScene, drawWaterfallScene } from "./scene-cartesian";
 import { drawHierarchyScene } from "./scene-hierarchy";
@@ -45,36 +45,32 @@ export function createSpecializedScene(
     ].includes(sourceModel.chartType)
   )
     return;
-  const { rows, model } = transposeChartRows(source, sourceModel),
-    options = model.options!,
-    padding = options.padding,
-    titleHeight = options.title.enabled
-      ? options.title.font.fontSize + options.title.spacing
-      : 0,
-    subtitleHeight = options.subtitle.enabled
-      ? options.subtitle.font.fontSize + options.subtitle.spacing
-      : 0;
+  const { rows, model } = transposeChartRows(source, sourceModel);
+  const options = model.options!;
+  const padding = options.padding;
+  const titleHeight = options.title.enabled
+    ? options.title.font.fontSize + options.title.spacing
+    : 0;
+  const subtitleHeight = options.subtitle.enabled
+    ? options.subtitle.font.fontSize + options.subtitle.spacing
+    : 0;
   const plot = {
-      x: padding.left,
-      y: padding.top + titleHeight + subtitleHeight,
-      width: Math.max(1, size.width - padding.left - padding.right),
-      height: Math.max(
-        1,
-        size.height -
-          padding.top -
-          padding.bottom -
-          titleHeight -
-          subtitleHeight,
-      ),
-    },
-    scene: ChartScene = {
-      ...size,
-      plot,
-      nodes: [],
-      marks: [],
-      background: options.backgroundVisible ? options.background : undefined,
-      backgroundImage: options.backgroundImage,
-    };
+    x: padding.left,
+    y: padding.top + titleHeight + subtitleHeight,
+    width: Math.max(1, size.width - padding.left - padding.right),
+    height: Math.max(
+      1,
+      size.height - padding.top - padding.bottom - titleHeight - subtitleHeight,
+    ),
+  };
+  const scene: ChartScene = {
+    ...size,
+    plot,
+    nodes: [],
+    marks: [],
+    background: options.backgroundVisible ? options.background : undefined,
+    backgroundImage: options.backgroundImage,
+  };
   if (options.title.enabled)
     sceneText(
       scene,
@@ -97,28 +93,22 @@ export function createSpecializedScene(
     );
   if (
     !rows.length ||
-    (!model.series?.length &&
-      !["treemap", "sunburst"].includes(model.chartType))
+    (!model.series?.length && !["treemap", "sunburst"].includes(model.chartType))
   )
     return scene;
   if (["treemap", "sunburst", "heatmap"].includes(model.chartType))
     drawHierarchyScene(scene, rows, model, columns);
   else if (
-    [
-      "radarLine",
-      "radarArea",
-      "radialBar",
-      "radialColumn",
-      "nightingale",
-    ].includes(model.chartType)
+    ["radarLine", "radarArea", "radialBar", "radialColumn", "nightingale"].includes(
+      model.chartType,
+    )
   )
     drawPolarScene(scene, rows, model, columns);
   else if (["pie", "donut"].includes(model.chartType))
     drawPieScene(scene, rows, model, columns);
   else if (["rangeBar", "rangeArea", "boxPlot"].includes(model.chartType))
     drawStatisticalScene(scene, rows, model, columns);
-  else if (model.chartType === "waterfall")
-    drawWaterfallScene(scene, rows, model);
+  else if (model.chartType === "waterfall") drawWaterfallScene(scene, rows, model);
   else drawStages(scene, rows, model, columns);
   scene.interaction = {
     nearest: chartHasCartesianAxes(model.chartType)
@@ -142,47 +132,41 @@ export function createSpecializedScene(
       labelBackground: options.themeParams.crosshairLabelBackgroundColor as
         | string
         | undefined,
-      labelColor: options.themeParams.crosshairLabelTextColor as
-        | string
-        | undefined,
+      labelColor: options.themeParams.crosshairLabelTextColor as string | undefined,
       font: {
-        fontFamily: String(
-          options.themeParams.fontFamily ?? "Verdana, sans-serif",
-        ),
+        fontFamily: String(options.themeParams.fontFamily ?? "Verdana, sans-serif"),
         fontSize: Number(options.themeParams.fontSize ?? 12),
         color: options.background,
         fontWeight: (options.themeParams.fontWeight as string | number) ?? 400,
       },
       labels: (mark, point) => {
         const format = (
-            axis: typeof options.axes.x,
-            value: unknown,
-            fallback: string,
-          ) => {
-            const renderer = (
-                axis as typeof axis & {
-                  crosshairLabelRenderer?: (params: {
-                    value: unknown;
-                  }) => unknown;
-                }
-              ).crosshairLabelRenderer,
-              result = renderer?.({ value });
-            return result == null
-              ? fallback
-              : String(
-                  typeof result === "object"
-                    ? ((result as { text?: unknown }).text ?? "")
-                    : result,
-                );
-          },
-          horizontal = options.direction === "horizontal",
-          axis = horizontal ? options.axes.x : options.axes.y,
-          categoryAxis = horizontal ? options.axes.y : options.axes.x,
-          category = format(
-            categoryAxis,
-            mark.row[model.category ?? "__category__"],
-            sceneCategoryLabel(mark.row, model, columns),
-          );
+          axis: typeof options.axes.x,
+          value: unknown,
+          fallback: string,
+        ) => {
+          const renderer = (
+            axis as typeof axis & {
+              crosshairLabelRenderer?: (params: { value: unknown }) => unknown;
+            }
+          ).crosshairLabelRenderer;
+          const result = renderer?.({ value });
+          return result == null
+            ? fallback
+            : String(
+                typeof result === "object"
+                  ? ((result as { text?: unknown }).text ?? "")
+                  : result,
+              );
+        };
+        const horizontal = options.direction === "horizontal";
+        const axis = horizontal ? options.axes.x : options.axes.y;
+        const categoryAxis = horizontal ? options.axes.y : options.axes.x;
+        const category = format(
+          categoryAxis,
+          mark.row[model.category ?? "__category__"],
+          sceneCategoryLabel(mark.row, model, columns),
+        );
         if (model.chartType === "heatmap")
           return [columnLabel(columns, mark.field), category];
         let value =
@@ -191,10 +175,8 @@ export function createSpecializedScene(
             : mark.value;
         if (options.crosshair?.snap === false) {
           const range = (scene.domains?.numericViewport ??
-              scene.domains?.[horizontal ? "x" : "y"]) as
-              | [number, number]
-              | undefined,
-            p = scene.plot;
+            scene.domains?.[horizontal ? "x" : "y"]) as [number, number] | undefined;
+          const p = scene.plot;
           if (range) {
             let ratio = horizontal
               ? (point.x - p.x) / p.width
@@ -210,8 +192,7 @@ export function createSpecializedScene(
   for (const mark of scene.marks)
     mark.detail = {
       ...mark.detail,
-      tooltipEnabled:
-        options.tooltip && options.series[mark.field]?.tooltip !== false,
+      tooltipEnabled: options.tooltip && options.series[mark.field]?.tooltip !== false,
       highlightEnabled:
         !["rangeArea", "radarLine", "radarArea"].includes(model.chartType) ||
         options.series[mark.field]?.markers,
@@ -225,48 +206,40 @@ function drawStages(
   model: ChartModel,
   columns: ChartColumn[],
 ) {
-  const options = model.options!,
-    type = model.chartType,
-    field = model.series![0],
-    style = options.series[field],
-    horizontal = options.direction === "horizontal",
-    category = model.category ?? "__category__",
-    label = (row: ChartRow) => sceneCategoryLabel(row, model, columns),
-    font = style.stageFont ?? {
-      ...options.axes.x.font,
-      fontSize: Number(options.themeParams.fontSize ?? 12),
-      color: String(options.themeParams.textColor ?? "#fff"),
-    },
-    labels = rows.map(label),
-    context = document.createElement("canvas").getContext("2d")!;
+  const options = model.options!;
+  const type = model.chartType;
+  const field = model.series![0];
+  const style = options.series[field];
+  const horizontal = options.direction === "horizontal";
+  const category = model.category ?? "__category__";
+  const label = (row: ChartRow) => sceneCategoryLabel(row, model, columns);
+  const font = style.stageFont ?? {
+    ...options.axes.x.font,
+    fontSize: Number(options.themeParams.fontSize ?? 12),
+    color: String(options.themeParams.textColor ?? "#fff"),
+  };
+  const labels = rows.map(label);
+  const context = document.createElement("canvas").getContext("2d")!;
   context.font = `${font.fontStyle ?? "normal"} ${font.fontWeight ?? 400} ${font.fontSize}px ${font.fontFamily}`;
   context.textAlign = "right";
   const labelSpace = !style.stageLabels
+    ? 0
+    : type === "pyramid"
+      ? Math.max(0, ...labels.map((text) => context.measureText(text).width)) + 12
+      : Math.ceil(
+          Math.max(
+            0,
+            ...labels.map((text) => context.measureText(text).actualBoundingBoxLeft),
+          ) + 11,
+        );
+  const bottomLabels =
+    !horizontal || !style.stageLabels
       ? 0
       : type === "pyramid"
-        ? Math.max(
-            0,
-            ...labels.map((text) => context.measureText(text).width),
-          ) + 12
+        ? Math.ceil(font.fontSize * 1.15) + 12
         : Math.ceil(
-            Math.max(
-              0,
-              ...labels.map(
-                (text) => context.measureText(text).actualBoundingBoxLeft,
-              ),
-            ) + 11,
-          ),
-    bottomLabels =
-      !horizontal || !style.stageLabels
-        ? 0
-        : type === "pyramid"
-          ? Math.ceil(font.fontSize * 1.15) + 12
-          : Math.ceil(
-              Math.max(
-                0,
-                ...labels.map((text) => measureChartLabel(text, font).height),
-              ),
-            ) + 11;
+            Math.max(0, ...labels.map((text) => measureChartLabel(text, font).height)),
+          ) + 11;
   const p: Box = {
     x: scene.plot.x + (horizontal ? 0 : labelSpace),
     y: scene.plot.y + (type === "coneFunnel" ? 20 : 0),
@@ -274,44 +247,37 @@ function drawStages(
     height: scene.plot.height - bottomLabels - (type === "coneFunnel" ? 40 : 0),
   };
   if (type !== "pyramid") scene.plot = p;
-  const values = rows.map((row) => Number(row[field]) || 0),
-    maximum = Math.max(1, ...values.map(Math.abs)),
-    total = values.reduce((sum, value) => sum + value, 0) || 1,
-    paint = paintFor(model, field, 0),
-    fill = paint.fill!,
-    span = horizontal ? p.width : p.height,
-    across = horizontal ? p.height : p.width,
-    band = span / Math.max(1, rows.length - 0.25),
-    barSize = band * 0.75,
-    coneColors =
-      model.profile === "stock" &&
-      Array.isArray(options.themeParams.secondSequentialColors)
-        ? (options.themeParams.secondSequentialColors as string[])
-        : [
-            "#5090dc",
-            "#4882c6",
-            "#4073b0",
-            "#38659a",
-            "#305684",
-            "#28486e",
-            "#203a58",
-            "#182b42",
-          ];
+  const values = rows.map((row) => Number(row[field]) || 0);
+  const maximum = Math.max(1, ...values.map(Math.abs));
+  const total = values.reduce((sum, value) => sum + value, 0) || 1;
+  const paint = paintFor(model, field, 0);
+  const fill = paint.fill!;
+  const span = horizontal ? p.width : p.height;
+  const across = horizontal ? p.height : p.width;
+  const band = span / Math.max(1, rows.length - 0.25);
+  const barSize = band * 0.75;
+  const coneColors =
+    model.profile === "stock" &&
+    Array.isArray(options.themeParams.secondSequentialColors)
+      ? (options.themeParams.secondSequentialColors as string[])
+      : [
+          "#5090dc",
+          "#4882c6",
+          "#4073b0",
+          "#38659a",
+          "#305684",
+          "#28486e",
+          "#203a58",
+          "#182b42",
+        ];
   let cumulative = 0;
-  const stageLabels = { ...scene, nodes: [] as typeof scene.nodes },
-    valueLabels = { ...scene, nodes: [] as typeof scene.nodes };
-  const polygon = (
-    points: number[][],
-    color: string,
-    mark?: number,
-    opacity = 1,
-  ) =>
+  const stageLabels = { ...scene, nodes: [] as typeof scene.nodes };
+  const valueLabels = { ...scene, nodes: [] as typeof scene.nodes };
+  const polygon = (points: number[][], color: string, mark?: number, opacity = 1) =>
     scene.nodes.push({
       kind: "path",
       d: polygonPath(
-        points.map(([a, b]) =>
-          horizontal ? [p.x + b, p.y + a] : [p.x + a, p.y + b],
-        ),
+        points.map(([a, b]) => (horizontal ? [p.x + b, p.y + a] : [p.x + a, p.y + b])),
       ),
       paint: {
         ...paint,
@@ -326,23 +292,21 @@ function drawStages(
               strokeWidth: style.dropoffStrokeWidth ?? 0,
               strokeOpacity: style.dropoffStrokeOpacity ?? 1,
               dash:
-                style.dropoffDashLength === undefined
-                  ? []
-                  : [style.dropoffDashLength],
+                style.dropoffDashLength === undefined ? [] : [style.dropoffDashLength],
             }
           : {}),
       },
       mark,
     });
   for (const [index, row] of rows.entries()) {
-    const value = values[index],
-      rawWidth = (Math.abs(value) / maximum) * across,
-      left = Math.round((across - rawWidth) / 2),
-      right = Math.round((across + rawWidth) / 2),
-      at = Math.round(index * band),
-      mark = sceneMark(scene, row, field, value, {
-        highlightFill: type !== "coneFunnel",
-      });
+    const value = values[index];
+    const rawWidth = (Math.abs(value) / maximum) * across;
+    const left = Math.round((across - rawWidth) / 2);
+    const right = Math.round((across + rawWidth) / 2);
+    const at = Math.round(index * band);
+    const mark = sceneMark(scene, row, field, value, {
+      highlightFill: type !== "coneFunnel",
+    });
     if (type === "funnel") {
       polygon(
         [
@@ -355,9 +319,9 @@ function drawStages(
         mark,
       );
       if (index < rows.length - 1 && style.dropoff) {
-        const nextWidth = (Math.abs(values[index + 1]) / maximum) * across,
-          nextLeft = Math.round((across - nextWidth) / 2),
-          nextRight = Math.round((across + nextWidth) / 2);
+        const nextWidth = (Math.abs(values[index + 1]) / maximum) * across;
+        const nextLeft = Math.round((across - nextWidth) / 2);
+        const nextRight = Math.round((across + nextWidth) / 2);
         polygon(
           [
             [left, at + Math.floor(barSize)],
@@ -372,11 +336,11 @@ function drawStages(
       }
     } else if (type === "coneFunnel") {
       if (index < rows.length - 1 && style.dropoff) {
-        const nextWidth = (Math.abs(values[index + 1]) / maximum) * across,
-          nextLeft = Math.round((across - nextWidth) / 2),
-          nextRight = Math.round((across + nextWidth) / 2),
-          start = (index / Math.max(1, rows.length - 1)) * span,
-          end = ((index + 1) / Math.max(1, rows.length - 1)) * span;
+        const nextWidth = (Math.abs(values[index + 1]) / maximum) * across;
+        const nextLeft = Math.round((across - nextWidth) / 2);
+        const nextRight = Math.round((across + nextWidth) / 2);
+        const start = (index / Math.max(1, rows.length - 1)) * span;
+        const end = ((index + 1) / Math.max(1, rows.length - 1)) * span;
         polygon(
           [
             [left, start],
@@ -389,12 +353,12 @@ function drawStages(
         );
       }
     } else {
-      const spacing = 2,
-        available = span - spacing * (rows.length - 1),
-        a = (cumulative / total) * available + spacing * index,
-        b = ((cumulative + value) / total) * available + spacing * index;
-      let top = (a / span) * across,
-        bottom = (b / span) * across;
+      const spacing = 2;
+      const available = span - spacing * (rows.length - 1);
+      const a = (cumulative / total) * available + spacing * index;
+      const b = ((cumulative + value) / total) * available + spacing * index;
+      let top = (a / span) * across;
+      let bottom = (b / span) * across;
       if ((options.axes.x.reverse !== horizontal) !== !!style.reverse) {
         top = across - top;
         bottom = across - bottom;
@@ -459,12 +423,8 @@ function drawStages(
   );
   if (type === "funnel")
     scene.nodes = [
-      ...scene.nodes.filter(
-        (node) => node.kind === "path" && node.mark === undefined,
-      ),
-      ...scene.nodes.filter(
-        (node) => node.kind === "path" && node.mark !== undefined,
-      ),
+      ...scene.nodes.filter((node) => node.kind === "path" && node.mark === undefined),
+      ...scene.nodes.filter((node) => node.kind === "path" && node.mark !== undefined),
       ...scene.nodes.filter((node) => node.kind === "text"),
     ];
 }

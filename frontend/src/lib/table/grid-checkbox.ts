@@ -4,9 +4,9 @@ export function mountGridCheckbox(
   disabled: boolean,
   change: (value: boolean) => void,
 ) {
-  const wrapper = document.createElement("div"),
-    control = document.createElement("div"),
-    input = document.createElement("input");
+  const wrapper = document.createElement("div");
+  const control = document.createElement("div");
+  const input = document.createElement("input");
   wrapper.className = "table-checkbox-cell";
   wrapper.setAttribute("role", "presentation");
   control.className = "table-checkbox-input-wrapper";
@@ -32,8 +32,7 @@ export function mountGridCheckbox(
     control.classList.toggle("table-checked", next != null && !!next);
     control.classList.toggle("table-indeterminate", next == null);
     control.classList.toggle("table-disabled", locked);
-    const state =
-      next == null ? "Indeterminate" : next ? "Checked" : "Unchecked";
+    const state = next == null ? "Indeterminate" : next ? "Checked" : "Unchecked";
     input.setAttribute(
       "aria-label",
       locked ? state : `Press SPACE to toggle cell value (${state})`,

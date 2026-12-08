@@ -58,9 +58,7 @@ export type ServerSideContext = {
   refreshQuery?: number;
   isPreview: boolean;
   gridRef: MutableRefObject<TableRef | null>;
-  prepareData: (
-    rows: Record<string, any>[],
-  ) => ServerSideTableData["tableData"];
+  prepareData: (rows: Record<string, any>[]) => ServerSideTableData["tableData"];
   resolveQuery: (query: string, parameters: Record<string, any>) => string;
   setRequest: (request: ServerSideContext["request"]) => void;
   fetchRows: (

@@ -6,11 +6,7 @@ import { useWidgetContext } from "~/components/Widget.context";
 import useIsMobile from "~/hooks/useIsMobile";
 import { useComposeRefs } from "~/hooks/useRefHooks";
 import { useStateReducer } from "~/hooks/useStateReducer";
-import type {
-  ChartModel,
-  ColDef,
-  CreateRangeChartParams,
-} from "~/lib/table/types";
+import type { ChartModel, ColDef, CreateRangeChartParams } from "~/lib/table/types";
 import { cn } from "~/lib/utils";
 import { useAgGridContext } from "../hooks";
 import type { ChartDataT } from "../hooks/types";
@@ -26,9 +22,7 @@ export type CreateRangeChart = {
   chartParams: CreateRangeChartParams;
 };
 
-export function createRangeChart(
-  props: CreateRangeChartProps,
-): CreateRangeChart {
+export function createRangeChart(props: CreateRangeChartProps): CreateRangeChart {
   const { chartModel = {}, chartData } = props;
 
   const { rowData, columnDefs, columns } = chartData;
@@ -37,8 +31,7 @@ export function createRangeChart(
     chartType: chartData.chartType ?? "groupedColumn",
     suppressChartRanges: true,
     cellRange: { columns },
-    switchCategorySeries:
-      !!chartData?.transpose || chartModel?.switchCategorySeries,
+    switchCategorySeries: !!chartData?.transpose || chartModel?.switchCategorySeries,
     aggFunc: chartModel?.aggFunc,
     category: chartModel?.category,
     categories: chartModel?.categories,
@@ -93,11 +86,8 @@ export function ChartViewButton() {
   const isMobile = useIsMobile();
   const { widget: { storage: { chartView } = {} } = {}, updateWidget } =
     useWidgetContext();
-  const {
-    gridState,
-    handleChartViewToggleRef,
-    flushColumnStateRef,
-  } = useAgGridContext();
+  const { gridState, handleChartViewToggleRef, flushColumnStateRef } =
+    useAgGridContext();
 
   const [state, dispatch] = useStateReducer({
     tooltipmessage: null as string | null,
@@ -123,12 +113,7 @@ export function ChartViewButton() {
       };
     });
     handleChartViewToggleRef.current?.(enabled);
-  }, [
-    enabled,
-    updateWidget,
-    handleChartViewToggleRef,
-    flushColumnStateRef,
-  ]);
+  }, [enabled, updateWidget, handleChartViewToggleRef, flushColumnStateRef]);
 
   useEffect(() => {
     const columnDefs: ColDef[] = gridState?.columnDefs;
@@ -136,9 +121,7 @@ export function ChartViewButton() {
 
     const hasSeriesData = columnDefs?.some((col) => {
       if (col?.children)
-        return col.children.some(
-          (child: ColDef) => child.chartDataType === "series",
-        );
+        return col.children.some((child: ColDef) => child.chartDataType === "series");
 
       return col?.chartDataType === "series";
     });

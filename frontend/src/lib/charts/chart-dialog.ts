@@ -14,11 +14,9 @@ export function createChartDialog(
   source?: HTMLElement,
   theme?: TableTheme,
 ) {
-  const element = document.createElement("div"),
-    previousFocus =
-      document.activeElement instanceof HTMLElement
-        ? document.activeElement
-        : undefined;
+  const element = document.createElement("div");
+  const previousFocus =
+    document.activeElement instanceof HTMLElement ? document.activeElement : undefined;
   element.className = "workspace-chart-dialog";
   element.setAttribute("role", "dialog");
   element.setAttribute("aria-label", title);
@@ -26,22 +24,20 @@ export function createChartDialog(
   element.innerHTML = `<header><span></span><div class="chart-dialog-title-buttons"><button type="button" aria-label="Maximize" data-maximize>${gridIcon("maximize")}</button><button type="button" aria-label="Close" data-close>${gridIcon("cross")}</button></div></header><div class="chart-dialog-content"></div>`;
   element.querySelector("header>span")!.textContent = title;
   const removeTheme = theme
-      ? applyTableTheme(element, theme)
-      : source
-        ? inheritTableTheme(element, source)
-        : applyTableTheme(
-            element,
-            defaultTheme(
-              document.documentElement.classList.contains("dark")
-                ? "dark"
-                : "light",
-            ),
+    ? applyTableTheme(element, theme)
+    : source
+      ? inheritTableTheme(element, source)
+      : applyTableTheme(
+          element,
+          defaultTheme(
+            document.documentElement.classList.contains("dark") ? "dark" : "light",
           ),
-    header = element.querySelector("header")!,
-    content = element.querySelector<HTMLElement>(".chart-dialog-content")!,
-    maximize = element.querySelector<HTMLButtonElement>("[data-maximize]")!;
-  let width = 850,
-    height = 470;
+        );
+  const header = element.querySelector("header")!;
+  const content = element.querySelector<HTMLElement>(".chart-dialog-content")!;
+  const maximize = element.querySelector<HTMLButtonElement>("[data-maximize]")!;
+  let width = 850;
+  let height = 470;
   if (width > innerWidth * 0.75 || height > innerHeight * 0.75) {
     width = Math.min(width, innerWidth * 0.75);
     height = Math.round(width * 0.553);
@@ -51,94 +47,94 @@ export function createChartDialog(
     }
   }
   let rectangle: Rectangle = {
-      x: Math.max(0, Math.floor((document.body.clientWidth - width) / 2)),
-      y: Math.max(0, Math.floor((document.body.clientHeight - height) / 2)),
-      width,
-      height,
-    },
-    restore: Rectangle | undefined,
-    drag:
-      | {
-          edge: string;
-          x: number;
-          y: number;
-          rect: Rectangle;
-          started?: boolean;
-        }
-      | undefined;
+    x: Math.max(0, Math.floor((document.body.clientWidth - width) / 2)),
+    y: Math.max(0, Math.floor((document.body.clientHeight - height) / 2)),
+    width,
+    height,
+  };
+  let restore: Rectangle | undefined;
+  let drag:
+    | {
+        edge: string;
+        x: number;
+        y: number;
+        rect: Rectangle;
+        started?: boolean;
+      }
+    | undefined;
   const paint = () =>
-      Object.assign(element.style, {
-        left: `${rectangle.x}px`,
-        top: `${rectangle.y}px`,
-        width: `${rectangle.width}px`,
-        height: `${rectangle.height}px`,
-      }),
-    toggleMaximize = () => {
-      if (restore) {
-        rectangle = restore;
-        restore = undefined;
-      } else {
-        restore = { ...rectangle };
-        rectangle = {
-          x: 0,
-          y: 0,
-          width: document.body.clientWidth,
-          height: document.body.clientHeight,
-        };
-      }
-      maximize.setAttribute("aria-label", restore ? "Restore" : "Maximize");
-      maximize.innerHTML = gridIcon(restore ? "minimize" : "maximize");
-      paint();
-    },
-    start = (event: PointerEvent, edge: string) => {
-      if (
-        event.button !== 0 ||
-        (edge === "move" && (event.target as Element).closest("button"))
-      )
-        return;
-      event.preventDefault();
-      (event.currentTarget as Element).setPointerCapture(event.pointerId);
-      drag = {
-        edge,
-        x: event.clientX,
-        y: event.clientY,
-        rect: { ...rectangle },
+    Object.assign(element.style, {
+      left: `${rectangle.x}px`,
+      top: `${rectangle.y}px`,
+      width: `${rectangle.width}px`,
+      height: `${rectangle.height}px`,
+    });
+  const toggleMaximize = () => {
+    if (restore) {
+      rectangle = restore;
+      restore = undefined;
+    } else {
+      restore = { ...rectangle };
+      rectangle = {
+        x: 0,
+        y: 0,
+        width: document.body.clientWidth,
+        height: document.body.clientHeight,
       };
-    },
-    move = (event: PointerEvent) => {
-      if (!drag) return;
-      const dx = event.clientX - drag.x,
-        dy = event.clientY - drag.y,
-        r = { ...drag.rect };
-      if (!drag.started && Math.abs(dx) <= 4 && Math.abs(dy) <= 4) return;
-      drag.started = true;
-      const maxWidth = document.body.clientWidth,
-        maxHeight = document.body.clientHeight;
-      if (drag.edge === "move") {
-        r.x = Math.max(0, Math.min(maxWidth - r.width, r.x + dx));
-        r.y = Math.max(0, Math.min(maxHeight - r.height, r.y + dy));
-      } else {
-        if (drag.edge.includes("e"))
-          r.width = Math.max(250, Math.min(maxWidth - r.x, r.width + dx));
-        if (drag.edge.includes("s"))
-          r.height = Math.max(250, Math.min(maxHeight - r.y, r.height + dy));
-        if (drag.edge.includes("w")) {
-          const x = Math.max(0, Math.min(r.x + r.width - 250, r.x + dx));
-          r.width += r.x - x;
-          r.x = x;
-        }
-        if (drag.edge.includes("n")) {
-          const y = Math.max(0, Math.min(r.y + r.height - 250, r.y + dy));
-          r.height += r.y - y;
-          r.y = y;
-        }
-        restore = undefined;
-        maximize.setAttribute("aria-label", "Maximize");
-        maximize.innerHTML = gridIcon("maximize");
-      }
-      rectangle = r;
-      paint();
+    }
+    maximize.setAttribute("aria-label", restore ? "Restore" : "Maximize");
+    maximize.innerHTML = gridIcon(restore ? "minimize" : "maximize");
+    paint();
+  };
+  const start = (event: PointerEvent, edge: string) => {
+    if (
+      event.button !== 0 ||
+      (edge === "move" && (event.target as Element).closest("button"))
+    )
+      return;
+    event.preventDefault();
+    (event.currentTarget as Element).setPointerCapture(event.pointerId);
+    drag = {
+      edge,
+      x: event.clientX,
+      y: event.clientY,
+      rect: { ...rectangle },
     };
+  };
+  const move = (event: PointerEvent) => {
+    if (!drag) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    const r = { ...drag.rect };
+    if (!drag.started && Math.abs(dx) <= 4 && Math.abs(dy) <= 4) return;
+    drag.started = true;
+    const maxWidth = document.body.clientWidth;
+    const maxHeight = document.body.clientHeight;
+    if (drag.edge === "move") {
+      r.x = Math.max(0, Math.min(maxWidth - r.width, r.x + dx));
+      r.y = Math.max(0, Math.min(maxHeight - r.height, r.y + dy));
+    } else {
+      if (drag.edge.includes("e"))
+        r.width = Math.max(250, Math.min(maxWidth - r.x, r.width + dx));
+      if (drag.edge.includes("s"))
+        r.height = Math.max(250, Math.min(maxHeight - r.y, r.height + dy));
+      if (drag.edge.includes("w")) {
+        const x = Math.max(0, Math.min(r.x + r.width - 250, r.x + dx));
+        r.width += r.x - x;
+        r.x = x;
+      }
+      if (drag.edge.includes("n")) {
+        const y = Math.max(0, Math.min(r.y + r.height - 250, r.y + dy));
+        r.height += r.y - y;
+        r.y = y;
+      }
+      restore = undefined;
+      maximize.setAttribute("aria-label", "Maximize");
+      maximize.innerHTML = gridIcon("maximize");
+    }
+    rectangle = r;
+    paint();
+  };
   for (const edge of ["nw", "n", "ne", "e", "se", "s", "sw", "w"]) {
     const handle = document.createElement("div");
     handle.className = `chart-dialog-resize resize-${edge}`;
@@ -157,11 +153,7 @@ export function createChartDialog(
   maximize.onclick = toggleMaximize;
   element.querySelector<HTMLButtonElement>("[data-close]")!.onclick = close;
   const keyboard = (event: KeyboardEvent) => {
-    if (
-      event.key === "Escape" &&
-      !event.defaultPrevented &&
-      element.isConnected
-    ) {
+    if (event.key === "Escape" && !event.defaultPrevented && element.isConnected) {
       event.preventDefault();
       close();
     }
@@ -176,8 +168,7 @@ export function createChartDialog(
       document.removeEventListener("keydown", keyboard);
       removeTheme();
       element.remove();
-      if (previousFocus?.isConnected)
-        previousFocus.focus({ preventScroll: true });
+      if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
     },
   };
 }

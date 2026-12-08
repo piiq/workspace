@@ -1,4 +1,4 @@
-import { DataEngine, type State } from "./engine";
+import type { DataEngine, State } from "./engine";
 import { formatWorkspaceStatistic } from "./grid-aggregation";
 import {
   cellColor,
@@ -12,13 +12,13 @@ import {
 import { mountGridCheckbox } from "./grid-checkbox";
 import { bindGridDrag, type GridDragPoint } from "./grid-drag";
 import { gridIcon } from "./grid-icons";
-import { columnPopup, type ColumnPopup } from "./grid-menus";
+import { type ColumnPopup, columnPopup } from "./grid-menus";
 import { mountSparkline } from "./grid-sparklines";
 import { menuTooltip } from "./grid-tooltip";
 import "./grid.css";
-import { type Column, type Row } from "./model";
+import type { Column, Row } from "./model";
 import { observeSavedTableTheme } from "./theme";
-import { escape, icon, toast } from "./ui";
+import { escapeHtml, icon, toast } from "./ui";
 
 const canvasLimits = new WeakMap<Document, number>();
 function maximumCanvasHeight(document: Document) {
@@ -411,23 +411,23 @@ export class WorkspaceGrid {
     this.secondaryPaths.clear();
     if (this.state.pivotMode) {
       const fields = Object.keys(this.state.aggregates).filter((field) =>
-          columns.some((column) => column.field === field),
-        ),
-        seen = new Set<string>(),
-        ordered = [...columns].sort((a, b) => {
-          if (this.engine.server) return 0;
-          for (const [index, value] of (a.headerPath ?? []).entries()) {
-            const other = b.headerPath?.[index] ?? "";
-            if (value !== other) return value < other ? -1 : 1;
-          }
-          return fields.indexOf(a.field) - fields.indexOf(b.field);
-        });
+        columns.some((column) => column.field === field),
+      );
+      const seen = new Set<string>();
+      const ordered = [...columns].sort((a, b) => {
+        if (this.engine.server) return 0;
+        for (const [index, value] of (a.headerPath ?? []).entries()) {
+          const other = b.headerPath?.[index] ?? "";
+          if (value !== other) return value < other ? -1 : 1;
+        }
+        return fields.indexOf(a.field) - fields.indexOf(b.field);
+      });
       for (const column of ordered) {
         const path = column.pivotPath ?? [];
         for (const depth of path.keys()) {
           if (!depth || this.engine.server) continue;
-          const prefix = path.slice(0, depth),
-            id = JSON.stringify(prefix);
+          const prefix = path.slice(0, depth);
+          const id = JSON.stringify(prefix);
           if (seen.has(id)) continue;
           seen.add(id);
           for (const field of fields) {
@@ -441,8 +441,8 @@ export class WorkspaceGrid {
       }
     }
     if (this.state.pivotMode && this.state.pivot.length > 1 && !this.engine.server) {
-      const projected: DisplayColumn[] = [],
-        seen = new Set<string>();
+      const projected: DisplayColumn[] = [];
+      const seen = new Set<string>();
       for (const column of columns) {
         const path = column.pivotPath ?? [];
         let depth = 0;
@@ -460,8 +460,8 @@ export class WorkspaceGrid {
           projected.push(column);
           continue;
         }
-        const prefix = path.slice(0, depth),
-          key = `__pivot_total_${JSON.stringify(prefix)}|${column.field}`;
+        const prefix = path.slice(0, depth);
+        const key = `__pivot_total_${JSON.stringify(prefix)}|${column.field}`;
         if (seen.has(key)) continue;
         seen.add(key);
         projected.push({
@@ -517,10 +517,10 @@ export class WorkspaceGrid {
         const path: unknown[] = [];
         for (const field of this.state.group) {
           const definition = this.engine.columns.find(
-              (column) => column.field === field,
-            ),
-            type = definition?.type,
-            value = sourceValue(row[field], definition ?? {});
+            (column) => column.field === field,
+          );
+          const type = definition?.type;
+          const value = sourceValue(row[field], definition ?? {});
           path.push(
             type === "string"
               ? value == null || value === ""
@@ -552,7 +552,8 @@ export class WorkspaceGrid {
       const positions = new Map(order.map((key, index) => [key, index]));
       columns.sort(
         (a, b) =>
-          (positions.get(a.key) ?? Infinity) - (positions.get(b.key) ?? Infinity),
+          (positions.get(a.key) ?? Number.POSITIVE_INFINITY) -
+          (positions.get(b.key) ?? Number.POSITIVE_INFINITY),
       );
     }
     this.display = [
@@ -576,14 +577,14 @@ export class WorkspaceGrid {
       previousColumns.some((column, index) => column.key !== this.display[index]?.key)
     ) {
       const identity = (column: DisplayColumn) =>
-          column.formulaId ? `formula_${column.formulaId}` : column.key,
-        positions = new Map(
-          this.display.map((column, index) => [identity(column), index]),
-        ),
-        mapped = (index: number) =>
-          previousColumns[index]
-            ? positions.get(identity(previousColumns[index]))
-            : undefined;
+        column.formulaId ? `formula_${column.formulaId}` : column.key;
+      const positions = new Map(
+        this.display.map((column, index) => [identity(column), index]),
+      );
+      const mapped = (index: number) =>
+        previousColumns[index]
+          ? positions.get(identity(previousColumns[index]))
+          : undefined;
       this.ranges = this.ranges.flatMap((range) => {
         const columns = rangeColumns(range)
           .map(mapped)
@@ -652,25 +653,25 @@ export class WorkspaceGrid {
   }
   private bindHeaderPointerDrag(handle: HTMLElement, keys: string[], label: string) {
     const fields = [
-        ...new Set(
-          keys.map(
-            (key) =>
-              this.display.find((column) => column.key === key)?.field ??
-              key.split("|").at(-1)!,
-          ),
+      ...new Set(
+        keys.map(
+          (key) =>
+            this.display.find((column) => column.key === key)?.field ??
+            key.split("|").at(-1)!,
         ),
-      ],
-      scope =
-        this.el.closest<HTMLElement>(".grid-frame") ?? this.el.parentElement ?? this.el,
-      startingPin = this.state.pinned[keys[0]];
-    let outside = false,
-      initialHidden: string[] = [],
-      scroll: ReturnType<typeof setInterval> | undefined,
-      point: GridDragPoint | undefined,
-      failedScroll = 0,
-      scrollTicks = 0,
-      scrollDirection = 0,
-      edge: "left" | "right" | undefined;
+      ),
+    ];
+    const scope =
+      this.el.closest<HTMLElement>(".grid-frame") ?? this.el.parentElement ?? this.el;
+    const startingPin = this.state.pinned[keys[0]];
+    let outside = false;
+    let initialHidden: string[] = [];
+    let scroll: ReturnType<typeof setInterval> | undefined;
+    let point: GridDragPoint | undefined;
+    let failedScroll = 0;
+    let scrollTicks = 0;
+    let scrollDirection = 0;
+    let edge: "left" | "right" | undefined;
     const clearHighlight = () => {
       for (const header of this.head.querySelectorAll(
         ".table-header-highlight-before,.table-header-highlight-after",
@@ -714,28 +715,28 @@ export class WorkspaceGrid {
         this.dragColumns = keys;
         scroll = setInterval(() => {
           if (!point || outside || !this.el.contains(point.target)) return;
-          const hovered = targetAt(point.event.clientX),
-            hoveredColumn = hovered
-              ? this.display[Number(hovered.dataset.displayIndex)]
-              : undefined;
+          const hovered = targetAt(point.event.clientX);
+          const hoveredColumn = hovered
+            ? this.display[Number(hovered.dataset.displayIndex)]
+            : undefined;
           if (hoveredColumn && this.pinSide(hoveredColumn)) {
             failedScroll = 0;
             edge = undefined;
             return;
           }
-          const bounds = this.body.getBoundingClientRect(),
-            left = this.display
-              .filter((column) => this.pinSide(column) === "left")
-              .reduce((sum, column) => sum + this.width(column), 0),
-            right = this.display
-              .filter((column) => this.pinSide(column) === "right")
-              .reduce((sum, column) => sum + this.width(column), 0),
-            direction =
-              point.event.clientX < bounds.left + left + 50
-                ? -1
-                : point.event.clientX > bounds.right - right - 50
-                  ? 1
-                  : 0;
+          const bounds = this.body.getBoundingClientRect();
+          const left = this.display
+            .filter((column) => this.pinSide(column) === "left")
+            .reduce((sum, column) => sum + this.width(column), 0);
+          const right = this.display
+            .filter((column) => this.pinSide(column) === "right")
+            .reduce((sum, column) => sum + this.width(column), 0);
+          const direction =
+            point.event.clientX < bounds.left + left + 50
+              ? -1
+              : point.event.clientX > bounds.right - right - 50
+                ? 1
+                : 0;
           if (!direction) {
             failedScroll = 0;
             scrollTicks = 0;
@@ -795,13 +796,13 @@ export class WorkspaceGrid {
             const targetPin = this.pinSide(column);
             if (targetPin) return targetPin !== startingPin ? "pinned" : "move";
           }
-          const bounds = this.body.getBoundingClientRect(),
-            direction =
-              next.event.clientX < bounds.left + 50
-                ? "left"
-                : next.event.clientX > bounds.right - 50
-                  ? "right"
-                  : undefined;
+          const bounds = this.body.getBoundingClientRect();
+          const direction =
+            next.event.clientX < bounds.left + 50
+              ? "left"
+              : next.event.clientX > bounds.right - 50
+                ? "right"
+                : undefined;
           if (direction)
             return {
               icon: failedScroll > 8 ? "pinned" : direction,
@@ -815,8 +816,8 @@ export class WorkspaceGrid {
         if (!this.el.contains(next.target)) return false;
         const target = targetAt(next.event.clientX);
         if (!target) return true;
-        const column = this.display[Number(target.dataset.displayIndex)],
-          pin = edge ?? this.pinSide(column);
+        const column = this.display[Number(target.dataset.displayIndex)];
+        const pin = edge ?? this.pinSide(column);
         if (keys.includes(column.key)) {
           for (const key of keys)
             if (pin) this.state.pinned[key] = pin;
@@ -825,43 +826,43 @@ export class WorkspaceGrid {
           return true;
         }
         const groupTarget = handle.classList.contains("grid-header-group-cell")
-            ? [
-                ...this.head.querySelectorAll<HTMLElement>(
-                  ".grid-header-group-cell[role=columnheader]",
-                ),
-              ].find(
-                (group) =>
-                  group.dataset.level === handle.dataset.level &&
-                  next.event.clientX >= group.getBoundingClientRect().left &&
-                  next.event.clientX < group.getBoundingClientRect().right,
-              )
-            : undefined,
-          targetKeys = groupTarget
-            ? this.headerGroupKeys(
-                Number(groupTarget.dataset.start),
-                Number(groupTarget.dataset.end),
-                Number(groupTarget.dataset.level),
-              )
-            : [column.key],
-          targetBounds = (groupTarget ?? target).getBoundingClientRect(),
-          after = next.event.clientX >= targetBounds.left + targetBounds.width / 2,
-          order = this.state.pivotMode
-            ? (this.state.secondaryOrder ?? [
-                ...this.display
-                  .filter((col) => col.key.startsWith("__ROW_PATH__"))
-                  .map((col) => col.key),
-                ...this.secondaryKeys,
-              ])
-            : this.state.order,
-          remaining = order.filter((key) => !keys.includes(key)),
-          indices = targetKeys
-            .map((key) => remaining.indexOf(key))
-            .filter((index) => index >= 0),
-          index = indices.length
-            ? after
-              ? Math.max(...indices) + 1
-              : Math.min(...indices)
-            : remaining.length;
+          ? [
+              ...this.head.querySelectorAll<HTMLElement>(
+                ".grid-header-group-cell[role=columnheader]",
+              ),
+            ].find(
+              (group) =>
+                group.dataset.level === handle.dataset.level &&
+                next.event.clientX >= group.getBoundingClientRect().left &&
+                next.event.clientX < group.getBoundingClientRect().right,
+            )
+          : undefined;
+        const targetKeys = groupTarget
+          ? this.headerGroupKeys(
+              Number(groupTarget.dataset.start),
+              Number(groupTarget.dataset.end),
+              Number(groupTarget.dataset.level),
+            )
+          : [column.key];
+        const targetBounds = (groupTarget ?? target).getBoundingClientRect();
+        const after = next.event.clientX >= targetBounds.left + targetBounds.width / 2;
+        const order = this.state.pivotMode
+          ? (this.state.secondaryOrder ?? [
+              ...this.display
+                .filter((col) => col.key.startsWith("__ROW_PATH__"))
+                .map((col) => col.key),
+              ...this.secondaryKeys,
+            ])
+          : this.state.order;
+        const remaining = order.filter((key) => !keys.includes(key));
+        const indices = targetKeys
+          .map((key) => remaining.indexOf(key))
+          .filter((index) => index >= 0);
+        const index = indices.length
+          ? after
+            ? Math.max(...indices) + 1
+            : Math.min(...indices)
+          : remaining.length;
         this.moveHeaders(keys, column.key, pin, index);
         return true;
       },
@@ -912,10 +913,10 @@ export class WorkspaceGrid {
       order = this.state.order;
     }
     for (const key of [...keys, target]) if (!order.includes(key)) order.push(key);
-    const targetIndex = insertion ?? order.indexOf(target),
-      moving = new Set(keys),
-      ordered = order.filter((key) => moving.has(key)),
-      remaining = order.filter((key) => !moving.has(key));
+    const targetIndex = insertion ?? order.indexOf(target);
+    const moving = new Set(keys);
+    const ordered = order.filter((key) => moving.has(key));
+    const remaining = order.filter((key) => !moving.has(key));
     remaining.splice(targetIndex, 0, ...ordered);
     order.splice(0, order.length, ...remaining);
     for (const key of keys)
@@ -954,28 +955,29 @@ export class WorkspaceGrid {
     );
     if (!flexible.length) return;
     let remaining = Math.max(
-        0,
-        this.body.clientWidth -
-          this.display
-            .filter((column) => !flexible.includes(column))
-            .reduce((total, column) => total + this.width(column), 0),
-      ),
-      pending = [...flexible];
+      0,
+      this.body.clientWidth -
+        this.display
+          .filter((column) => !flexible.includes(column))
+          .reduce((total, column) => total + this.width(column), 0),
+    );
+    let pending = [...flexible];
     while (pending.length) {
-      const weight = pending.reduce((total, column) => total + column.flex!, 0),
-        constrained = pending.filter((column) => {
-          const width = (remaining * column.flex!) / weight;
-          return (
-            width < (column.minWidth ?? 50) || width > (column.maxWidth ?? Infinity)
-          );
-        });
+      const weight = pending.reduce((total, column) => total + column.flex!, 0);
+      const constrained = pending.filter((column) => {
+        const width = (remaining * column.flex!) / weight;
+        return (
+          width < (column.minWidth ?? 50) ||
+          width > (column.maxWidth ?? Number.POSITIVE_INFINITY)
+        );
+      });
       if (!constrained.length) {
-        let used = 0,
-          consumedWeight = 0;
+        let used = 0;
+        let consumedWeight = 0;
         for (const column of pending) {
           consumedWeight += column.flex!;
-          const next = Math.round((remaining * consumedWeight) / weight),
-            width = next - used;
+          const next = Math.round((remaining * consumedWeight) / weight);
+          const width = next - used;
           this.flexWidths.set(column.key, width);
           used = next;
         }
@@ -984,7 +986,10 @@ export class WorkspaceGrid {
       for (const column of constrained) {
         const width = Math.max(
           column.minWidth ?? 50,
-          Math.min(column.maxWidth ?? Infinity, (remaining * column.flex!) / weight),
+          Math.min(
+            column.maxWidth ?? Number.POSITIVE_INFINITY,
+            (remaining * column.flex!) / weight,
+          ),
         );
         this.flexWidths.set(column.key, width);
         remaining = Math.max(0, remaining - width);
@@ -995,13 +1000,13 @@ export class WorkspaceGrid {
   private fitPinnedViewport() {
     const viewport = this.body.clientWidth;
     if (viewport <= 50) return false;
-    const left = this.display.filter((column) => this.pinSide(column) === "left"),
-      right = this.display.filter((column) => this.pinSide(column) === "right");
+    const left = this.display.filter((column) => this.pinSide(column) === "left");
+    const right = this.display.filter((column) => this.pinSide(column) === "right");
     let excess =
-        [...left, ...right].reduce((sum, column) => sum + this.width(column), 0) -
-        (viewport - 50),
-      index = 0,
-      changed = false;
+      [...left, ...right].reduce((sum, column) => sum + this.width(column), 0) -
+      (viewport - 50);
+    let index = 0;
+    let changed = false;
     while (excess > 0 && (index < left.length || index < right.length)) {
       for (const column of [right[index], left[index]])
         if (column && excess > 0) {
@@ -1018,19 +1023,20 @@ export class WorkspaceGrid {
     const weights = new Map(
       columns.map((column, index) => [column.key, initial[index]]),
     );
-    let pending = [...columns],
-      remaining = target;
+    let pending = [...columns];
+    let remaining = target;
     while (pending.length) {
-      const total = pending.reduce((sum, column) => sum + weights.get(column.key)!, 0),
-        constrained = pending.filter((column) => {
-          const width = (remaining * weights.get(column.key)!) / total;
-          return (
-            width < (column.minWidth ?? 50) || width > (column.maxWidth ?? Infinity)
-          );
-        });
+      const total = pending.reduce((sum, column) => sum + weights.get(column.key)!, 0);
+      const constrained = pending.filter((column) => {
+        const width = (remaining * weights.get(column.key)!) / total;
+        return (
+          width < (column.minWidth ?? 50) ||
+          width > (column.maxWidth ?? Number.POSITIVE_INFINITY)
+        );
+      });
       if (!constrained.length) {
-        let used = 0,
-          weight = 0;
+        let used = 0;
+        let weight = 0;
         for (const column of pending) {
           weight += weights.get(column.key)!;
           const next = Math.round((remaining * weight) / total);
@@ -1043,7 +1049,7 @@ export class WorkspaceGrid {
         const width = Math.max(
           column.minWidth ?? 50,
           Math.min(
-            column.maxWidth ?? Infinity,
+            column.maxWidth ?? Number.POSITIVE_INFINITY,
             (remaining * weights.get(column.key)!) / total,
           ),
         );
@@ -1082,8 +1088,8 @@ export class WorkspaceGrid {
     for (const group of this.head.querySelectorAll<HTMLElement>(
       ".grid-header-group-cell",
     )) {
-      const start = Number(group.dataset.start),
-        end = Number(group.dataset.end);
+      const start = Number(group.dataset.start);
+      const end = Number(group.dataset.end);
       group.classList.toggle("native-pinned", !!this.pinSide(this.display[start]));
       group.style.width = `${this.display.slice(start, end).reduce((sum, col) => sum + this.width(col), 0)}px`;
     }
@@ -1138,8 +1144,8 @@ export class WorkspaceGrid {
       row.style.height = `${headerHeight}px`;
       row.setAttribute("role", "row");
       for (const [start, col] of this.display.entries()) {
-        const path = col.headerPath ?? [],
-          previous = this.display[start - 1];
+        const path = col.headerPath ?? [];
+        const previous = this.display[start - 1];
         if (
           path[level] !== undefined &&
           previous &&
@@ -1199,10 +1205,10 @@ export class WorkspaceGrid {
             level < this.state.pivot.length - 1 &&
             !this.engine.server
           ) {
-            const prefix = (col.pivotPath ?? path).slice(0, level + 1),
-              key = JSON.stringify(prefix),
-              expanded = this.state.pivotExpandedGroups.includes(key),
-              toggle = document.createElement("button");
+            const prefix = (col.pivotPath ?? path).slice(0, level + 1);
+            const key = JSON.stringify(prefix);
+            const expanded = this.state.pivotExpandedGroups.includes(key);
+            const toggle = document.createElement("button");
             group.setAttribute("aria-expanded", String(expanded));
             toggle.type = "button";
             toggle.className = "pivot-group-toggle";
@@ -1224,14 +1230,14 @@ export class WorkspaceGrid {
           group.append(handle);
           handle.onpointerdown = (event) => {
             event.preventDefault();
-            const startX = event.clientX,
-              cols = this.display.slice(start, end),
-              widths = cols.map((c) => this.width(c)),
-              total = widths.reduce((sum, width) => sum + width, 0);
+            const startX = event.clientX;
+            const cols = this.display.slice(start, end);
+            const widths = cols.map((c) => this.width(c));
+            const total = widths.reduce((sum, width) => sum + width, 0);
             let adjacent: DisplayColumn[] = [];
             if (event.shiftKey && end < this.display.length) {
-              const next = this.display[end],
-                prefix = next.headerPath?.slice(0, level + 1).join("\u0000");
+              const next = this.display[end];
+              const prefix = next.headerPath?.slice(0, level + 1).join("\u0000");
               let nextEnd = end + 1;
               while (
                 nextEnd < this.display.length &&
@@ -1244,20 +1250,27 @@ export class WorkspaceGrid {
               if (this.pinSide(next) === this.pinSide(col))
                 adjacent = this.display.slice(end, nextEnd);
             }
-            const adjacentWidths = adjacent.map((column) => this.width(column)),
-              adjacentTotal = adjacentWidths.reduce((sum, width) => sum + width, 0),
-              min = (columns: DisplayColumn[]) =>
-                columns.reduce((sum, column) => sum + (column.minWidth ?? 50), 0),
-              max = (columns: DisplayColumn[]) =>
-                columns.reduce((sum, column) => sum + (column.maxWidth ?? Infinity), 0);
+            const adjacentWidths = adjacent.map((column) => this.width(column));
+            const adjacentTotal = adjacentWidths.reduce((sum, width) => sum + width, 0);
+            const min = (columns: DisplayColumn[]) =>
+              columns.reduce((sum, column) => sum + (column.minWidth ?? 50), 0);
+            const max = (columns: DisplayColumn[]) =>
+              columns.reduce(
+                (sum, column) => sum + (column.maxWidth ?? Number.POSITIVE_INFINITY),
+                0,
+              );
             handle.setPointerCapture(event.pointerId);
             handle.onpointermove = (move) => {
               const delta = Math.max(
                 min(cols) - total,
-                adjacent.length ? adjacentTotal - max(adjacent) : -Infinity,
+                adjacent.length
+                  ? adjacentTotal - max(adjacent)
+                  : Number.NEGATIVE_INFINITY,
                 Math.min(
                   max(cols) - total,
-                  adjacent.length ? adjacentTotal - min(adjacent) : Infinity,
+                  adjacent.length
+                    ? adjacentTotal - min(adjacent)
+                    : Number.POSITIVE_INFINITY,
                   (move.clientX - startX) * (this.pinSide(col) === "right" ? -1 : 1),
                 ),
               );
@@ -1279,16 +1292,16 @@ export class WorkspaceGrid {
     }
     for (const [displayIndex, col] of this.display.entries()) {
       const sortKey =
-          this.state.pivotMode && !col.key.startsWith("__ROW_PATH__")
-            ? col.key
-            : col.field,
-        sort = this.state.sort.find(
-          (s) =>
-            s[0] ===
-            (col.key.startsWith("__ROW_PATH__")
-              ? this.state.group[col.groupLevel ?? 0]
-              : sortKey),
-        );
+        this.state.pivotMode && !col.key.startsWith("__ROW_PATH__")
+          ? col.key
+          : col.field;
+      const sort = this.state.sort.find(
+        (s) =>
+          s[0] ===
+          (col.key.startsWith("__ROW_PATH__")
+            ? this.state.group[col.groupLevel ?? 0]
+            : sortKey),
+      );
       const numeric =
         col.align === "right" ||
         (col.align === undefined && /float|integer/.test(col.type));
@@ -1308,11 +1321,11 @@ export class WorkspaceGrid {
       const arrows =
         col.sortable === false
           ? ""
-          : `<span class="sort-indicators ${sort ? "active" : ""}">${(["asc", "desc"] as const).map((direction) => `<button type="button" tabindex="-1" class="grid-sort-direction ${direction} ${sort?.[1] === direction ? "active" : ""}" aria-label="Sort ${escape(col.label)} ${direction === "asc" ? "ascending" : "descending"}" data-direction="${direction}">${icon("mdi-triangle-down")}</button>`).join("")}</span>`;
-      const label = `<div class="column-label">${escape(col.label)}</div>`;
+          : `<span class="sort-indicators ${sort ? "active" : ""}">${(["asc", "desc"] as const).map((direction) => `<button type="button" tabindex="-1" class="grid-sort-direction ${direction} ${sort?.[1] === direction ? "active" : ""}" aria-label="Sort ${escapeHtml(col.label)} ${direction === "asc" ? "ascending" : "descending"}" data-direction="${direction}">${icon("mdi-triangle-down")}</button>`).join("")}</span>`;
+      const label = `<div class="column-label">${escapeHtml(col.label)}</div>`;
       const menu = this.actions.capabilities?.suppressHeaderMenuButton
         ? ""
-        : `<button type="button" tabindex="-1" class="column-menu ${this.state.filters.some((f) => f.column === col.field) ? "filtered" : ""}" aria-label="${escape(col.label)} column menu">${icon("hamburger-icon")}</button>`;
+        : `<button type="button" tabindex="-1" class="column-menu ${this.state.filters.some((f) => f.column === col.field) ? "filtered" : ""}" aria-label="${escapeHtml(col.label)} column menu">${icon("hamburger-icon")}</button>`;
       cell.innerHTML = `${numeric ? menu : ""}<div class="header-label-wrap">${numeric ? arrows + label : label + arrows}</div>${!numeric ? menu : ""}<span class="column-resize" aria-hidden="true"></span>`;
       for (const arrow of cell.querySelectorAll<HTMLButtonElement>("[data-direction]"))
         arrow.onclick = (event) => {
@@ -1335,10 +1348,10 @@ export class WorkspaceGrid {
         }
         clearTimeout(clickTimer);
         clickTimer = undefined;
-        const index = this.display.findIndex((c) => c.key === col.key),
-          last = this.ranges.at(-1),
-          startCol =
-            event.shiftKey && last ? Math.max(last.start.col, last.end.col) : index;
+        const index = this.display.findIndex((c) => c.key === col.key);
+        const last = this.ranges.at(-1);
+        const startCol =
+          event.shiftKey && last ? Math.max(last.start.col, last.end.col) : index;
         if (this.actions.capabilities?.suppressCellSelection) return;
         if (this.engine.total * (Math.abs(index - startCol) + 1) > 500000) {
           this.ranges = [];
@@ -1414,20 +1427,20 @@ export class WorkspaceGrid {
         event.preventDefault();
         event.stopPropagation();
         if (col.resizable === false) return;
-        const startX = event.clientX,
-          width = this.width(col),
-          pinnedRoom =
-            this.body.clientWidth -
-            50 -
-            this.display
-              .filter((column) => this.pinSide(column))
-              .reduce((sum, column) => sum + this.width(column), 0),
-          next = this.display[displayIndex + 1],
-          adjacent =
-            event.shiftKey && next && this.pinSide(next) === this.pinSide(col)
-              ? next
-              : undefined,
-          adjacentWidth = adjacent ? this.width(adjacent) : 0;
+        const startX = event.clientX;
+        const width = this.width(col);
+        const pinnedRoom =
+          this.body.clientWidth -
+          50 -
+          this.display
+            .filter((column) => this.pinSide(column))
+            .reduce((sum, column) => sum + this.width(column), 0);
+        const next = this.display[displayIndex + 1];
+        const adjacent =
+          event.shiftKey && next && this.pinSide(next) === this.pinSide(col)
+            ? next
+            : undefined;
+        const adjacentWidth = adjacent ? this.width(adjacent) : 0;
         handle.setPointerCapture(event.pointerId);
         handle.onpointermove = (move) => {
           const movement =
@@ -1435,10 +1448,14 @@ export class WorkspaceGrid {
           if (this.pinSide(col) && movement > pinnedRoom) return;
           const delta = Math.max(
             (col.minWidth ?? 50) - width,
-            adjacent ? adjacentWidth - (adjacent.maxWidth ?? Infinity) : -Infinity,
+            adjacent
+              ? adjacentWidth - (adjacent.maxWidth ?? Number.POSITIVE_INFINITY)
+              : Number.NEGATIVE_INFINITY,
             Math.min(
-              (col.maxWidth ?? Infinity) - width,
-              adjacent ? adjacentWidth - (adjacent.minWidth ?? 50) : Infinity,
+              (col.maxWidth ?? Number.POSITIVE_INFINITY) - width,
+              adjacent
+                ? adjacentWidth - (adjacent.minWidth ?? 50)
+                : Number.POSITIVE_INFINITY,
               movement,
             ),
           );
@@ -1487,16 +1504,16 @@ export class WorkspaceGrid {
     }
   }
   private groupHeaderKeydown(event: KeyboardEvent, header: HTMLElement) {
-    const level = Number(header.dataset.level),
-      start = Number(header.dataset.start),
-      end = Number(header.dataset.end),
-      key = header.dataset.groupKey!,
-      columns = this.display.slice(start, end),
-      peers = [
-        ...this.head.querySelectorAll<HTMLElement>(
-          ".grid-header-group-cell[role=columnheader]",
-        ),
-      ].filter((group) => Number(group.dataset.level) === level);
+    const level = Number(header.dataset.level);
+    const start = Number(header.dataset.start);
+    const end = Number(header.dataset.end);
+    const key = header.dataset.groupKey!;
+    const columns = this.display.slice(start, end);
+    const peers = [
+      ...this.head.querySelectorAll<HTMLElement>(
+        ".grid-header-group-cell[role=columnheader]",
+      ),
+    ].filter((group) => Number(group.dataset.level) === level);
     if (event.key === "Enter") {
       const toggle = header.querySelector<HTMLButtonElement>(".pivot-group-toggle");
       if (toggle) {
@@ -1513,12 +1530,12 @@ export class WorkspaceGrid {
     if (event.altKey && ["ArrowLeft", "ArrowRight"].includes(event.key)) {
       event.preventDefault();
       this.headerResizeMultiplier++;
-      const widths = columns.map((column) => this.width(column)),
-        total = widths.reduce((sum, width) => sum + width, 0),
-        delta =
-          (event.key === "ArrowLeft" ? -1 : 1) *
-          (this.pinSide(columns[0]) === "right" ? -1 : 1) *
-          this.headerResizeMultiplier;
+      const widths = columns.map((column) => this.width(column));
+      const total = widths.reduce((sum, width) => sum + width, 0);
+      const delta =
+        (event.key === "ArrowLeft" ? -1 : 1) *
+        (this.pinSide(columns[0]) === "right" ? -1 : 1) *
+        this.headerResizeMultiplier;
       this.setGroupWidths(columns, widths, total + delta);
       void this.actions
         .change()
@@ -1527,8 +1544,8 @@ export class WorkspaceGrid {
     }
     if (event.shiftKey && ["ArrowLeft", "ArrowRight"].includes(event.key)) {
       event.preventDefault();
-      const step = event.key === "ArrowLeft" ? -1 : 1,
-        target = this.display[step < 0 ? start - 1 : end];
+      const step = event.key === "ArrowLeft" ? -1 : 1;
+      const target = this.display[step < 0 ? start - 1 : end];
       if (target)
         void Promise.resolve(
           this.moveHeaders(
@@ -1542,15 +1559,15 @@ export class WorkspaceGrid {
     }
     if (["ArrowLeft", "ArrowRight", "Home", "End", "Tab"].includes(event.key)) {
       event.preventDefault();
-      const index = peers.indexOf(header),
-        step =
-          event.key === "ArrowLeft" || (event.key === "Tab" && event.shiftKey) ? -1 : 1,
-        target =
-          event.key === "Home"
-            ? peers[0]
-            : event.key === "End"
-              ? peers.at(-1)
-              : peers[index + step];
+      const index = peers.indexOf(header);
+      const step =
+        event.key === "ArrowLeft" || (event.key === "Tab" && event.shiftKey) ? -1 : 1;
+      const target =
+        event.key === "Home"
+          ? peers[0]
+          : event.key === "End"
+            ? peers.at(-1)
+            : peers[index + step];
       if (target)
         this.focusGroup(
           target.dataset.groupKey!,
@@ -1597,19 +1614,19 @@ export class WorkspaceGrid {
   }
 
   private focusHeader(key: string) {
-    const index = this.display.findIndex((column) => column.key === key),
-      column = this.display[index];
+    const index = this.display.findIndex((column) => column.key === key);
+    const column = this.display[index];
     if (!column) return;
     if (!this.pinSide(column)) {
       const left = this.display
-          .slice(0, index)
-          .reduce((sum, column) => sum + this.width(column), 0),
-        leftPinned = this.display
-          .filter((column) => this.pinSide(column) === "left")
-          .reduce((sum, column) => sum + this.width(column), 0),
-        rightPinned = this.display
-          .filter((column) => this.pinSide(column) === "right")
-          .reduce((sum, column) => sum + this.width(column), 0);
+        .slice(0, index)
+        .reduce((sum, column) => sum + this.width(column), 0);
+      const leftPinned = this.display
+        .filter((column) => this.pinSide(column) === "left")
+        .reduce((sum, column) => sum + this.width(column), 0);
+      const rightPinned = this.display
+        .filter((column) => this.pinSide(column) === "right")
+        .reduce((sum, column) => sum + this.width(column), 0);
       if (left < this.body.scrollLeft + leftPinned)
         this.body.scrollLeft = left - leftPinned;
       if (
@@ -1681,10 +1698,10 @@ export class WorkspaceGrid {
     return this.availableRows() * this.rowHeight;
   }
   private stretchOffset() {
-    const full = this.modelHeight(),
-      physical = Math.min(full, maximumCanvasHeight(this.el.ownerDocument)),
-      extra = full - physical,
-      range = physical - this.body.clientHeight;
+    const full = this.modelHeight();
+    const physical = Math.min(full, maximumCanvasHeight(this.el.ownerDocument));
+    const extra = full - physical;
+    const range = physical - this.body.clientHeight;
     return extra > 0 && range > 0
       ? Math.round(Math.max(0, Math.min(1, this.body.scrollTop / range)) * extra)
       : 0;
@@ -1693,10 +1710,10 @@ export class WorkspaceGrid {
     return this.body.scrollTop + this.stretchOffset();
   }
   private setLogicalScrollTop(top: number) {
-    const full = this.modelHeight(),
-      physical = Math.min(full, maximumCanvasHeight(this.el.ownerDocument)),
-      logicalRange = Math.max(0, full - this.body.clientHeight),
-      physicalRange = Math.max(0, physical - this.body.clientHeight);
+    const full = this.modelHeight();
+    const physical = Math.min(full, maximumCanvasHeight(this.el.ownerDocument));
+    const logicalRange = Math.max(0, full - this.body.clientHeight);
+    const physicalRange = Math.max(0, physical - this.body.clientHeight);
     this.body.scrollTop = logicalRange
       ? (Math.max(0, Math.min(logicalRange, top)) * physicalRange) / logicalRange
       : 0;
@@ -1732,10 +1749,10 @@ export class WorkspaceGrid {
       this.page = Math.floor(index / this.state.pageSize);
       await this.actions.change();
     }
-    const local = index - (this.state.pagination ? this.page * this.state.pageSize : 0),
-      top = local * this.rowHeight,
-      height = this.body.clientHeight,
-      current = this.logicalScrollTop();
+    const local = index - (this.state.pagination ? this.page * this.state.pageSize : 0);
+    const top = local * this.rowHeight;
+    const height = this.body.clientHeight;
+    const current = this.logicalScrollTop();
     if (position === "top") this.setLogicalScrollTop(top);
     else if (position === "bottom")
       this.setLogicalScrollTop(top + this.rowHeight - height);
@@ -1747,17 +1764,20 @@ export class WorkspaceGrid {
     await this.renderBody();
   }
   private bodyRange() {
-    const pageStart = this.state.pagination ? this.page * this.state.pageSize : 0,
-      available = this.state.pagination
-        ? Math.max(0, Math.min(this.state.pageSize, this.engine.total - pageStart))
-        : this.engine.total,
-      start = Math.max(0, Math.floor(this.logicalScrollTop() / this.rowHeight) - 10),
-      end = Math.min(
-        available,
-        Math.floor(
-          (this.logicalScrollTop() + (this.body.clientHeight || 400)) / this.rowHeight,
-        ) + 11,
-      );
+    const pageStart = this.state.pagination ? this.page * this.state.pageSize : 0;
+    const available = this.state.pagination
+      ? Math.max(0, Math.min(this.state.pageSize, this.engine.total - pageStart))
+      : this.engine.total;
+    const start = Math.max(
+      0,
+      Math.floor(this.logicalScrollTop() / this.rowHeight) - 10,
+    );
+    const end = Math.min(
+      available,
+      Math.floor(
+        (this.logicalScrollTop() + (this.body.clientHeight || 400)) / this.rowHeight,
+      ) + 11,
+    );
     return {
       pageStart,
       available,
@@ -1813,8 +1833,8 @@ export class WorkspaceGrid {
   }
   private async loadBody() {
     while (!this.disposed && !this.headerLoading && this.el.isConnected) {
-      const key = this.prepareBodyCache(),
-        range = this.bodyRange();
+      const key = this.prepareBodyCache();
+      const range = this.bodyRange();
       if (this.cachedRange(range)) {
         await this.paintRows(
           Array.from(
@@ -1827,16 +1847,16 @@ export class WorkspaceGrid {
       }
       // Fetch additional rows without mounting them so DOM scrolling can continue while the worker responds.
       const buffer = Math.max(
-          100,
-          Math.ceil((this.body.clientHeight || 400) / this.rowHeight) * 4,
-        ),
-        start = Math.max(0, range.start - buffer),
-        end = Math.min(range.available, range.end + buffer),
-        result = await this.engine.viewport(
-          this.state,
-          range.pageStart + start,
-          range.pageStart + end,
-        );
+        100,
+        Math.ceil((this.body.clientHeight || 400) / this.rowHeight) * 4,
+      );
+      const start = Math.max(0, range.start - buffer);
+      const end = Math.min(range.available, range.end + buffer);
+      const result = await this.engine.viewport(
+        this.state,
+        range.pageStart + start,
+        range.pageStart + end,
+      );
       if (this.disposed || this.headerLoading) return;
       if (key !== this.prepareBodyCache()) continue;
       await this.projectRows(result.rows);
@@ -1884,28 +1904,28 @@ export class WorkspaceGrid {
     this.rows = rows;
     this.canvas.style.height = `${Math.min(available * this.rowHeight, maximumCanvasHeight(this.el.ownerDocument))}px`;
     this.canvas.style.width = `${this.totalWidth()}px`;
-    const nextRows = new Set<string>(),
-      jobs: (() => void | Promise<void>)[] = [],
-      columns = this.display.map((col) => {
-        const side = this.pinSide(col),
-          pin = this.pinStyle(col),
-          width = `${this.width(col)}px`;
-        return {
-          side,
-          width,
-          left: side === "left" ? (pin.match(/left:([^;]+)/)?.[1] ?? "") : "",
-          right: side === "right" ? (pin.match(/right:([^;]+)/)?.[1] ?? "") : "",
-          signature: JSON.stringify([
-            col,
-            this.state.decimals,
-            this.state.transpose,
-            this.rowHeight,
-            col.format === "sparkline" || col.sparkline ? this.width(col) : 0,
-            col.format === "sparkline" || col.sparkline ? this.engine.revision : 0,
-            col.key.startsWith("__ROW_PATH__") ? this.state.expandedGroups : undefined,
-          ]),
-        };
-      });
+    const nextRows = new Set<string>();
+    const jobs: (() => void | Promise<void>)[] = [];
+    const columns = this.display.map((col) => {
+      const side = this.pinSide(col);
+      const pin = this.pinStyle(col);
+      const width = `${this.width(col)}px`;
+      return {
+        side,
+        width,
+        left: side === "left" ? (pin.match(/left:([^;]+)/)?.[1] ?? "") : "",
+        right: side === "right" ? (pin.match(/right:([^;]+)/)?.[1] ?? "") : "",
+        signature: JSON.stringify([
+          col,
+          this.state.decimals,
+          this.state.transpose,
+          this.rowHeight,
+          col.format === "sparkline" || col.sparkline ? this.width(col) : 0,
+          col.format === "sparkline" || col.sparkline ? this.engine.revision : 0,
+          col.key.startsWith("__ROW_PATH__") ? this.state.expandedGroups : undefined,
+        ]),
+      };
+    });
     const visibleChangeKeys = new Set<string>();
     if (!this.engine.total) {
       for (const row of this.renderedRows.values()) this.disposeRow(row);
@@ -1954,8 +1974,8 @@ export class WorkspaceGrid {
       const rowIndex = String(absolute + 2);
       if (el.getAttribute("aria-rowindex") !== rowIndex)
         el.setAttribute("aria-rowindex", rowIndex);
-      const top = `${(start + index) * this.rowHeight - stretch}px`,
-        height = `${this.rowHeight}px`;
+      const top = `${(start + index) * this.rowHeight - stretch}px`;
+      const height = `${this.rowHeight}px`;
       if (el.style.top !== top) el.style.top = top;
       if (el.style.height !== height) el.style.height = height;
       const path = row.__ROW_PATH__ as string[] | undefined;
@@ -1975,7 +1995,7 @@ export class WorkspaceGrid {
           rendered.cells.set(col.key, record);
         }
         const cell = record.element;
-        let value =
+        const value =
           original === row ||
           col.key.includes("|") ||
           !Object.hasOwn(original, col.field)
@@ -1991,9 +2011,9 @@ export class WorkspaceGrid {
         cell.classList.toggle("numeric", numeric);
         cell.classList.toggle("align-center", col.align === "center");
         if (!cell.hasAttribute("role")) cell.setAttribute("role", "gridcell");
-        const rowIndex = String(absolute),
-          colIndex = String(columnIndex),
-          ariaIndex = String(columnIndex + 1);
+        const rowIndex = String(absolute);
+        const colIndex = String(columnIndex);
+        const ariaIndex = String(columnIndex + 1);
         if (cell.getAttribute("aria-colindex") !== ariaIndex)
           cell.setAttribute("aria-colindex", ariaIndex);
         if (cell.dataset.row !== rowIndex) cell.dataset.row = rowIndex;
@@ -2011,24 +2031,24 @@ export class WorkspaceGrid {
         if (col.enableCellChangeWs || col.renderFn?.includes("showCellChange"))
           visibleChangeKeys.add(changeKey);
         const kind = col.key.startsWith("__ROW_PATH__")
-            ? "group"
-            : path &&
-                path.length <= this.state.group.length &&
-                !this.state.aggregates[col.field]
-              ? "empty"
-              : nativeBoolean
-                ? "checkbox"
-                : col.renderFn?.includes("hoverCard") ||
-                    col.renderFn?.includes("cellOnClick") ||
-                    (typeof col.cellRenderer === "function" &&
-                      !col.cellRenderer.prototype?.getGui)
-                  ? "source"
-                  : col.format === "sparkline" || col.sparkline
-                    ? "sparkline"
-                    : typeof value === "string" && value.startsWith("http")
-                      ? "link"
-                      : "text",
-          contentSignature = `${rendered.version}:${kind}:${columns[columnIndex].signature}:${kind === "group" ? absolute : 0}:${kind === "group" ? this.groupCounts.get(JSON.stringify(path)) : ""}`;
+          ? "group"
+          : path &&
+              path.length <= this.state.group.length &&
+              !this.state.aggregates[col.field]
+            ? "empty"
+            : nativeBoolean
+              ? "checkbox"
+              : col.renderFn?.includes("hoverCard") ||
+                  col.renderFn?.includes("cellOnClick") ||
+                  (typeof col.cellRenderer === "function" &&
+                    !col.cellRenderer.prototype?.getGui)
+                ? "source"
+                : col.format === "sparkline" || col.sparkline
+                  ? "sparkline"
+                  : typeof value === "string" && value.startsWith("http")
+                    ? "link"
+                    : "text";
+        const contentSignature = `${rendered.version}:${kind}:${columns[columnIndex].signature}:${kind === "group" ? absolute : 0}:${kind === "group" ? this.groupCounts.get(JSON.stringify(path)) : ""}`;
         if (
           cell.classList.contains("cell-editing") &&
           cell.querySelector(".native-cell-editor")
@@ -2063,9 +2083,9 @@ export class WorkspaceGrid {
             (!this.state.pivotMode || depth < this.state.group.length);
           const expanded = this.state.expandedGroups.includes(key);
           const groupValue =
-              relevant && depth <= this.state.group.length ? path?.at(-1) : "",
-            count = this.groupCounts.get(key);
-          cell.innerHTML = `${expandable ? `<button class="group-toggle" aria-label="${expanded ? "Collapse" : "Expand"} ${escape(path?.at(-1) ?? "Total")}">${gridIcon(expanded ? "tree-open" : "tree-closed")}</button>` : '<span class="group-spacer"></span>'}<span class="group-value">${relevant && depth <= this.state.group.length ? escape(groupValue == null || groupValue === "" ? "-" : groupValue) : ""}</span>${relevant && count !== undefined ? `<span class="group-child-count">(${count})</span>` : ""}`;
+            relevant && depth <= this.state.group.length ? path?.at(-1) : "";
+          const count = this.groupCounts.get(key);
+          cell.innerHTML = `${expandable ? `<button class="group-toggle" aria-label="${expanded ? "Collapse" : "Expand"} ${escapeHtml(path?.at(-1) ?? "Total")}">${gridIcon(expanded ? "tree-open" : "tree-closed")}</button>` : '<span class="group-spacer"></span>'}<span class="group-value">${relevant && depth <= this.state.group.length ? escapeHtml(groupValue == null || groupValue === "" ? "-" : groupValue) : ""}</span>${relevant && count !== undefined ? `<span class="group-child-count">(${count})</span>` : ""}`;
           cell.querySelector("button")?.addEventListener("click", async (event) => {
             event.stopPropagation();
             await this.engine.toggleGroup(this.state, absolute, !expanded);
@@ -2079,16 +2099,16 @@ export class WorkspaceGrid {
           cell.textContent = nativeBoolean ? "" : "-";
         else if (nativeBoolean) {
           const disabled =
-              !this.canEdit(original, col) ||
-              (!!path && path.length <= this.state.group.length),
-            change = (value: boolean) => {
-              void Promise.resolve(this.actions.edit?.(original, col, value))
-                .then(async () => {
-                  await this.actions.change();
-                  this.el.focus({ preventScroll: true });
-                })
-                .catch((error) => this.error(error));
-            };
+            !this.canEdit(original, col) ||
+            (!!path && path.length <= this.state.group.length);
+          const change = (value: boolean) => {
+            void Promise.resolve(this.actions.edit?.(original, col, value))
+              .then(async () => {
+                await this.actions.change();
+                this.el.focus({ preventScroll: true });
+              })
+              .catch((error) => this.error(error));
+          };
           if (record.checkbox) record.checkbox.update(value, disabled, change);
           else {
             record.checkbox = mountGridCheckbox(cell, value, disabled, change);
@@ -2116,8 +2136,8 @@ export class WorkspaceGrid {
             );
           if (current.source) current.refresh();
           else if (!sameKind) {
-            const generation = current.generation,
-              target = host;
+            const generation = current.generation;
+            const target = host;
             jobs.push(async () => {
               const { mountSourceHoverCell } = await import("./grid-source-cells");
               const mounted = await mountSourceHoverCell(
@@ -2149,8 +2169,8 @@ export class WorkspaceGrid {
               this.rowHeight - 2,
             );
           else {
-            const host = document.createElement("span"),
-              current = record;
+            const host = document.createElement("span");
+            const current = record;
             cell.append(host);
             jobs.push(() => {
               if (!host.isConnected) return;
@@ -2188,11 +2208,11 @@ export class WorkspaceGrid {
             cell.querySelector<HTMLSpanElement>(".cell-value") ??
             document.createElement("span");
           text.className = `cell-value${this.state.transpose && col.field === "Index" ? " transpose-index-value" : ""}`;
-          const numericValue = sourceValue(value, formatColumn),
-            dateField =
-              (String(original.Index ?? formatColumn.field).includes("date") ||
-                formatColumn.cellDataType === "date") &&
-              formatColumn.chartDataType !== "series";
+          const numericValue = sourceValue(value, formatColumn);
+          const dateField =
+            (String(original.Index ?? formatColumn.field).includes("date") ||
+              formatColumn.cellDataType === "date") &&
+            formatColumn.chartDataType !== "series";
           text.classList.toggle(
             "numeric-padding",
             typeof numericValue === "number" &&
@@ -2243,8 +2263,8 @@ export class WorkspaceGrid {
             !col.renderFn?.some((fn) => fn === "hoverCard" || fn === "cellOnClick") &&
             typeof number === "number"
           ) {
-            const key = `${original.id ?? original.symbol ?? absolute}:${col.key}`,
-              previous = this.lastValues.get(key);
+            const key = `${original.id ?? original.symbol ?? absolute}:${col.key}`;
+            const previous = this.lastValues.get(key);
             visibleChangeKeys.add(key);
             clearTimeout(record.changeTimer);
             cell.querySelector(".source-change-delta")?.remove();
@@ -2277,16 +2297,16 @@ export class WorkspaceGrid {
             );
             text.onpointerenter = null;
             if (previous !== undefined && previous !== number) {
-              const delta = document.createElement("span"),
-                difference = Math.abs(number - previous),
-                precision =
-                  difference >= 1
-                    ? 2
-                    : difference >= 0.01
-                      ? 4
-                      : difference >= 0.0001
-                        ? 6
-                        : 8;
+              const delta = document.createElement("span");
+              const difference = Math.abs(number - previous);
+              const precision =
+                difference >= 1
+                  ? 2
+                  : difference >= 0.01
+                    ? 4
+                    : difference >= 0.0001
+                      ? 6
+                      : 8;
               delta.className = `source-change-delta ${number >= previous ? "up" : "down"}`;
               delta.textContent = `${number >= previous ? "↑" : "↓"}${difference.toLocaleString("en-US", { minimumFractionDigits: precision, maximumFractionDigits: precision })}`;
               wrapper.prepend(delta);
@@ -2427,15 +2447,15 @@ export class WorkspaceGrid {
   private subtractLastRange() {
     const cut = this.ranges.at(-1);
     if (!cut) return;
-    const top = Math.min(cut.start.row, cut.end.row),
-      bottom = Math.max(cut.start.row, cut.end.row),
-      removed = new Set(rangeColumns(cut)),
-      next: Range[] = [];
+    const top = Math.min(cut.start.row, cut.end.row);
+    const bottom = Math.max(cut.start.row, cut.end.row);
+    const removed = new Set(rangeColumns(cut));
+    const next: Range[] = [];
     for (const range of this.ranges.slice(0, -1)) {
-      const first = Math.min(range.start.row, range.end.row),
-        last = Math.max(range.start.row, range.end.row),
-        columns = rangeColumns(range),
-        remaining = columns.filter((column) => !removed.has(column));
+      const first = Math.min(range.start.row, range.end.row);
+      const last = Math.max(range.start.row, range.end.row);
+      const columns = rangeColumns(range);
+      const remaining = columns.filter((column) => !removed.has(column));
       if (remaining.length === columns.length || last < top || bottom < first) {
         next.push(range);
         continue;
@@ -2472,8 +2492,8 @@ export class WorkspaceGrid {
       row.setAttribute("aria-selected", String(selected));
     }
     for (const el of this.canvas.querySelectorAll<HTMLElement>('[role="gridcell"]')) {
-      const row = Number(el.dataset.row),
-        col = Number(el.dataset.col);
+      const row = Number(el.dataset.row);
+      const col = Number(el.dataset.col);
       const selected = this.selected(row, col);
       el.classList.toggle("range-selected", selected);
       el.setAttribute("aria-selected", String(selected));
@@ -2499,9 +2519,9 @@ export class WorkspaceGrid {
       );
       const borders = new Set<string>();
       for (const selection of this.ranges) {
-        const top = Math.min(selection.start.row, selection.end.row),
-          bottom = Math.max(selection.start.row, selection.end.row),
-          columns = rangeColumns(selection);
+        const top = Math.min(selection.start.row, selection.end.row);
+        const bottom = Math.max(selection.start.row, selection.end.row);
+        const columns = rangeColumns(selection);
         if (row < top || row > bottom || !columns.includes(col)) continue;
         if (row === top) borders.add("top");
         if (row === bottom) borders.add("bottom");
@@ -2519,10 +2539,10 @@ export class WorkspaceGrid {
       this.display.flatMap((column) => (column.totalDepth ? [column.totalDepth] : [])),
     );
     for (const depth of depths) {
-      const totals = await this.engine.pivotTotals(this.state, depth),
-        byPath = new Map(
-          totals.map((row) => [JSON.stringify(row.__ROW_PATH__ ?? []), row]),
-        );
+      const totals = await this.engine.pivotTotals(this.state, depth);
+      const byPath = new Map(
+        totals.map((row) => [JSON.stringify(row.__ROW_PATH__ ?? []), row]),
+      );
       for (const row of rows) {
         const total = byPath.get(JSON.stringify(row.__ROW_PATH__ ?? []));
         if (!total) continue;
@@ -2553,14 +2573,14 @@ export class WorkspaceGrid {
   ): Promise<{ rows: (Row | undefined)[]; columns: string[] }> {
     const range = this.ranges.at(-1);
     if (!range) return { rows: [], columns: [] };
-    const nodes = await this.engine.chartSelectionNodes(this.state, isServerSide),
-      byIndex = new Map(
-        nodes
-          .filter((node) => node.rowIndex !== null)
-          .map((node) => [node.rowIndex, node.data]),
-      ),
-      first = Math.min(range.start.row, range.end.row),
-      last = Math.max(range.start.row, range.end.row);
+    const nodes = await this.engine.chartSelectionNodes(this.state, isServerSide);
+    const byIndex = new Map(
+      nodes
+        .filter((node) => node.rowIndex !== null)
+        .map((node) => [node.rowIndex, node.data]),
+    );
+    const first = Math.min(range.start.row, range.end.row);
+    const last = Math.max(range.start.row, range.end.row);
     const columns = rangeColumns(range)
       .map((index) => this.display[index])
       .map((column) =>
@@ -2591,14 +2611,14 @@ export class WorkspaceGrid {
 
   async copy(headers = false, groupHeaders = false) {
     if (!this.ranges.length && !this.focusedCell) return;
-    const rows = await this.projectRows(await this.engine.visibleData(this.state)),
-      blocks: string[] = [];
+    const rows = await this.projectRows(await this.engine.visibleData(this.state));
+    const blocks: string[] = [];
     const quote = (value: string) =>
       /[\t\n\r"]/.test(value) ? `"${value.replaceAll('"', '""')}"` : value;
     const ranges = this.ranges.length
-        ? this.ranges
-        : [{ start: this.focusedCell!, end: this.focusedCell! }],
-      rowColumns = new Map<number, Set<number>>();
+      ? this.ranges
+      : [{ start: this.focusedCell!, end: this.focusedCell! }];
+    const rowColumns = new Map<number, Set<number>>();
     for (const range of ranges)
       for (const row of Array.from(
         {
@@ -2616,9 +2636,10 @@ export class WorkspaceGrid {
         rowColumns.set(row, selected);
       }
     const signatures = [...rowColumns.values()].map((columns) =>
-        JSON.stringify([...columns].sort((a, b) => a - b)),
-      ),
-      merge = ranges.length > 1 && signatures.every((value) => value === signatures[0]);
+      JSON.stringify([...columns].sort((a, b) => a - b)),
+    );
+    const merge =
+      ranges.length > 1 && signatures.every((value) => value === signatures[0]);
     const selections = merge
       ? [
           {
@@ -2641,8 +2662,8 @@ export class WorkspaceGrid {
       const lines = selectedRows.map((row) =>
         columns
           .map((column) => {
-            const path = row.__ROW_PATH__ as unknown[] | undefined,
-              group = !!path && path.length <= this.state.group.length;
+            const path = row.__ROW_PATH__ as unknown[] | undefined;
+            const group = !!path && path.length <= this.state.group.length;
             if (column.key.startsWith("__ROW_PATH__"))
               return quote(
                 group &&
@@ -2685,9 +2706,10 @@ export class WorkspaceGrid {
             columns
               .map((column) => {
                 const key = JSON.stringify(
-                    column.headerPath?.slice(0, level + 1) ?? [],
-                  ),
-                  label = key === previous ? "" : (column.headerPath?.[level] ?? "");
+                  column.headerPath?.slice(0, level + 1) ?? [],
+                );
+                const label =
+                  key === previous ? "" : (column.headerPath?.[level] ?? "");
                 previous = key;
                 return quote(label);
               })
@@ -2705,15 +2727,15 @@ export class WorkspaceGrid {
         cell.style.removeProperty("transition");
         cell.classList.add("table-cell-highlight");
         const fade = setTimeout(() => {
-            cell.classList.remove("table-cell-highlight");
-            cell.classList.add("table-cell-highlight-animation");
-            cell.style.transition = "background-color 1000ms";
-          }, 500),
-          end = setTimeout(() => {
-            cell.classList.remove("table-cell-highlight-animation");
-            cell.style.removeProperty("transition");
-            this.copyFlashTimers.delete(cell);
-          }, 1500);
+          cell.classList.remove("table-cell-highlight");
+          cell.classList.add("table-cell-highlight-animation");
+          cell.style.transition = "background-color 1000ms";
+        }, 500);
+        const end = setTimeout(() => {
+          cell.classList.remove("table-cell-highlight-animation");
+          cell.style.removeProperty("transition");
+          this.copyFlashTimers.delete(cell);
+        }, 1500);
         this.copyFlashTimers.set(cell, [fade, end]);
       }
   }
@@ -2727,9 +2749,9 @@ export class WorkspaceGrid {
         ? [{ start: this.focusedCell, end: this.focusedCell }]
         : [];
     for (const range of ranges) {
-      const start = Math.min(range.start.row, range.end.row),
-        end = Math.max(range.start.row, range.end.row),
-        { rows } = await this.engine.viewport(this.state, start, end + 1);
+      const start = Math.min(range.start.row, range.end.row);
+      const end = Math.max(range.start.row, range.end.row);
+      const { rows } = await this.engine.viewport(this.state, start, end + 1);
       for (const row of rows) {
         const path = row.__ROW_PATH__ as unknown[] | undefined;
         if (path && path.length <= this.state.group.length) continue;
@@ -2747,12 +2769,12 @@ export class WorkspaceGrid {
   async paste() {
     if (!this.actions.capabilities?.editable)
       throw new Error("This table is read-only.");
-    const text = await navigator.clipboard.readText(),
-      chars = [...text],
-      records: string[][] = [[]];
-    let value = "",
-      quoted = false,
-      escaped = false;
+    const text = await navigator.clipboard.readText();
+    const chars = [...text];
+    const records: string[][] = [[]];
+    let value = "";
+    let quoted = false;
+    let escaped = false;
     for (const [index, char] of chars.entries()) {
       if (escaped) {
         escaped = false;
@@ -2819,12 +2841,12 @@ export class WorkspaceGrid {
   }
 
   async statistics() {
-    const dataKey = `${this.engine.revision}:${this.bodyGeneration}`,
-      key = JSON.stringify([
-        dataKey,
-        this.ranges,
-        this.display.map((column) => [column.key, column.groupLevel]),
-      ]);
+    const dataKey = `${this.engine.revision}:${this.bodyGeneration}`;
+    const key = JSON.stringify([
+      dataKey,
+      this.ranges,
+      this.display.map((column) => [column.key, column.groupLevel]),
+    ]);
     if (this.statisticsKey === key) {
       await this.statisticsTask;
       return;
@@ -2843,11 +2865,11 @@ export class WorkspaceGrid {
       };
     const task = this.statisticsRows.rows.then((rows) => {
       if (this.disposed || this.statisticsKey !== key) return;
-      let count = 0,
-        numericCount = 0,
-        sum = 0,
-        min: number | null = null,
-        max: number | null = null;
+      let count = 0;
+      let numericCount = 0;
+      let sum = 0;
+      let min: number | null = null;
+      let max: number | null = null;
       for (const [rowIndex, row] of rows.entries()) {
         if (!row) continue;
         for (const [colIndex, column] of this.display.entries()) {
@@ -2900,11 +2922,11 @@ export class WorkspaceGrid {
   }
   private beginEdit(cell: Cell, initial?: string) {
     if (!this.actions.capabilities?.editable) return;
-    const column = this.display[cell.col],
-      row = this.rows[cell.row - this.start],
-      element = this.canvas.querySelector<HTMLElement>(
-        `[data-row="${cell.row}"][data-col="${cell.col}"]`,
-      );
+    const column = this.display[cell.col];
+    const row = this.rows[cell.row - this.start];
+    const element = this.canvas.querySelector<HTMLElement>(
+      `[data-row="${cell.row}"][data-col="${cell.col}"]`,
+    );
     if (
       !column ||
       !row ||
@@ -2916,9 +2938,9 @@ export class WorkspaceGrid {
       return;
     const path = row.__ROW_PATH__ as unknown[] | undefined;
     if (path && path.length <= this.state.group.length) return;
-    const original = sourceRow(row),
-      value = original[column.field],
-      input = document.createElement("input");
+    const original = sourceRow(row);
+    const value = original[column.field];
+    const input = document.createElement("input");
     input.className = "native-cell-editor";
     input.setAttribute("aria-label", `Edit ${column.label || column.field}`);
     input.type = /float|integer/.test(column.type)
@@ -2965,8 +2987,8 @@ export class WorkspaceGrid {
       if (event.key === "Enter" || event.key === "Escape" || event.key === "Tab") {
         event.preventDefault();
         event.stopPropagation();
-        const tab = event.key === "Tab",
-          shift = event.shiftKey;
+        const tab = event.key === "Tab";
+        const shift = event.shiftKey;
         void finish(event.key !== "Escape").then(() => {
           if (tab)
             this.el.dispatchEvent(
@@ -2996,8 +3018,8 @@ export class WorkspaceGrid {
     }
     const header = (event.target as Element).closest<HTMLElement>(".grid-header-cell");
     if (header) {
-      const index = Number(header.dataset.displayIndex),
-        column = this.display[index];
+      const index = Number(header.dataset.displayIndex);
+      const column = this.display[index];
       if (event.key === "ArrowUp") {
         const parent = [
           ...this.head.querySelectorAll<HTMLElement>(
@@ -3031,34 +3053,38 @@ export class WorkspaceGrid {
         event.preventDefault();
         if (event.altKey) {
           this.headerResizeMultiplier++;
-          const width = this.width(column),
-            next = event.shiftKey ? this.display[index + 1] : undefined,
-            adjacent =
-              next && this.pinSide(next) === this.pinSide(column) ? next : undefined,
-            adjacentWidth = adjacent ? this.width(adjacent) : 0,
-            sign =
-              (event.key === "ArrowLeft" ? -1 : 1) *
-              (this.pinSide(column) === "right" ? -1 : 1),
-            room = this.pinSide(column)
-              ? Math.max(
-                  0,
-                  this.body.clientWidth -
-                    50 -
-                    this.display
-                      .filter((column) => this.pinSide(column))
-                      .reduce((sum, column) => sum + this.width(column), 0),
-                )
-              : Infinity,
-            delta = Math.max(
-              (column.minWidth ?? 50) - width,
-              adjacent ? adjacentWidth - (adjacent.maxWidth ?? Infinity) : -Infinity,
-              Math.min(
-                (column.maxWidth ?? Infinity) - width,
-                room,
-                adjacent ? adjacentWidth - (adjacent.minWidth ?? 50) : Infinity,
-                sign * this.headerResizeMultiplier,
-              ),
-            );
+          const width = this.width(column);
+          const next = event.shiftKey ? this.display[index + 1] : undefined;
+          const adjacent =
+            next && this.pinSide(next) === this.pinSide(column) ? next : undefined;
+          const adjacentWidth = adjacent ? this.width(adjacent) : 0;
+          const sign =
+            (event.key === "ArrowLeft" ? -1 : 1) *
+            (this.pinSide(column) === "right" ? -1 : 1);
+          const room = this.pinSide(column)
+            ? Math.max(
+                0,
+                this.body.clientWidth -
+                  50 -
+                  this.display
+                    .filter((column) => this.pinSide(column))
+                    .reduce((sum, column) => sum + this.width(column), 0),
+              )
+            : Number.POSITIVE_INFINITY;
+          const delta = Math.max(
+            (column.minWidth ?? 50) - width,
+            adjacent
+              ? adjacentWidth - (adjacent.maxWidth ?? Number.POSITIVE_INFINITY)
+              : Number.NEGATIVE_INFINITY,
+            Math.min(
+              (column.maxWidth ?? Number.POSITIVE_INFINITY) - width,
+              room,
+              adjacent
+                ? adjacentWidth - (adjacent.minWidth ?? 50)
+                : Number.POSITIVE_INFINITY,
+              sign * this.headerResizeMultiplier,
+            ),
+          );
           this.state.widths[column.key] = width + delta;
           if (adjacent) this.state.widths[adjacent.key] = adjacentWidth - delta;
           void this.actions.change().then(() => this.focusHeader(column.key));
@@ -3073,19 +3099,19 @@ export class WorkspaceGrid {
       }
       if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
         event.preventDefault();
-        const modifier = event.ctrlKey || event.metaKey,
-          next =
-            event.key === "Home" || (modifier && event.key === "ArrowLeft")
-              ? 0
-              : event.key === "End" || (modifier && event.key === "ArrowRight")
-                ? this.display.length - 1
-                : Math.max(
-                    0,
-                    Math.min(
-                      this.display.length - 1,
-                      index + (event.key === "ArrowRight" ? 1 : -1),
-                    ),
-                  );
+        const modifier = event.ctrlKey || event.metaKey;
+        const next =
+          event.key === "Home" || (modifier && event.key === "ArrowLeft")
+            ? 0
+            : event.key === "End" || (modifier && event.key === "ArrowRight")
+              ? this.display.length - 1
+              : Math.max(
+                  0,
+                  Math.min(
+                    this.display.length - 1,
+                    index + (event.key === "ArrowRight" ? 1 : -1),
+                  ),
+                );
         this.focusHeader(this.display[next].key);
         return;
       }
@@ -3162,10 +3188,10 @@ export class WorkspaceGrid {
         }
         return;
       }
-      const focus = this.focusedCell ?? this.ranges.at(-1)?.end,
-        column = focus ? this.display[focus.col] : undefined,
-        row = focus ? this.rows[focus.row - this.start] : undefined,
-        path = row?.__ROW_PATH__ as unknown[] | undefined;
+      const focus = this.focusedCell ?? this.ranges.at(-1)?.end;
+      const column = focus ? this.display[focus.col] : undefined;
+      const row = focus ? this.rows[focus.row - this.start] : undefined;
+      const path = row?.__ROW_PATH__ as unknown[] | undefined;
       if (
         focus &&
         column?.key.startsWith("__ROW_PATH__") &&
@@ -3248,15 +3274,15 @@ export class WorkspaceGrid {
     ) {
       event.preventDefault();
       if (!this.display.length || !this.engine.total) return;
-      const firstRow = this.state.pagination ? this.page * this.state.pageSize : 0,
-        lastRow = Math.min(
-          this.engine.total - 1,
-          this.state.pagination
-            ? firstRow + this.state.pageSize - 1
-            : this.engine.total - 1,
-        ),
-        current = this.focusedCell ??
-          this.ranges.at(-1)?.end ?? { row: firstRow, col: 0 };
+      const firstRow = this.state.pagination ? this.page * this.state.pageSize : 0;
+      const lastRow = Math.min(
+        this.engine.total - 1,
+        this.state.pagination
+          ? firstRow + this.state.pageSize - 1
+          : this.engine.total - 1,
+      );
+      const current = this.focusedCell ??
+        this.ranges.at(-1)?.end ?? { row: firstRow, col: 0 };
       const end = { ...current };
       const page = Math.max(1, Math.floor(this.body.clientHeight / this.rowHeight) - 1);
       if (event.key === "ArrowDown") end.row = modifier ? lastRow : end.row + 1;
@@ -3349,24 +3375,22 @@ export class WorkspaceGrid {
   }
 
   private focusOutsideGrid() {
-    const scope = this.el.getRootNode() as Document | ShadowRoot,
-      candidates = [
-        ...scope.querySelectorAll<HTMLElement>(
-          "button,a[href],input,select,textarea,[tabindex]",
-        ),
-      ].filter(
-        (element) =>
-          element.tabIndex >= 0 &&
-          !element.matches(":disabled") &&
-          element.getClientRects().length &&
-          !this.el.contains(element),
+    const scope = this.el.getRootNode() as Document | ShadowRoot;
+    const candidates = [
+      ...scope.querySelectorAll<HTMLElement>(
+        "button,a[href],input,select,textarea,[tabindex]",
       ),
-      next = candidates.find(
-        (element) =>
-          !!(
-            this.el.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING
-          ),
-      );
+    ].filter(
+      (element) =>
+        element.tabIndex >= 0 &&
+        !element.matches(":disabled") &&
+        element.getClientRects().length &&
+        !this.el.contains(element),
+    );
+    const next = candidates.find(
+      (element) =>
+        !!(this.el.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING),
+    );
     if (next) next.focus();
     else {
       const guard = document.createElement("span");
@@ -3382,10 +3406,10 @@ export class WorkspaceGrid {
       const style = getComputedStyle(element);
       return `${style.fontStyle} ${style.fontWeight} ${style.fontSize}/${style.lineHeight} ${style.fontFamily}`;
     };
-    const measure = document.createElement("span"),
-      cache = new Map<string, number>(),
-      font = fontOf(this.canvas.querySelector(".cell-value") ?? this.el),
-      headerFont = fontOf(this.head.querySelector(".column-label") ?? this.el);
+    const measure = document.createElement("span");
+    const cache = new Map<string, number>();
+    const font = fontOf(this.canvas.querySelector(".cell-value") ?? this.el);
+    const headerFont = fontOf(this.head.querySelector(".column-label") ?? this.el);
     measure.style.cssText =
       'position:fixed;left:-100000px;top:0;width:max-content;white-space:pre;visibility:hidden;font-variant-numeric:tabular-nums;font-feature-settings:"tnum";';
     document.body.append(measure);
@@ -3405,10 +3429,10 @@ export class WorkspaceGrid {
     while (changed) {
       changed = false;
       const pinnedWidth = this.display
-          .filter((column) => this.pinSide(column))
-          .reduce((sum, column) => sum + this.width(column), 0),
-        left = this.body.scrollLeft - 200,
-        right = this.body.scrollLeft + this.body.clientWidth - pinnedWidth + 200;
+        .filter((column) => this.pinSide(column))
+        .reduce((sum, column) => sum + this.width(column), 0);
+      const left = this.body.scrollLeft - 200;
+      const right = this.body.scrollLeft + this.body.clientWidth - pinnedWidth + 200;
       let offset = 0;
       const rendered = new Set(
         this.display
@@ -3430,21 +3454,21 @@ export class WorkspaceGrid {
         completed.add(col.key);
         changed = true;
         const headerCell = this.head.querySelector<HTMLElement>(
-            `[data-display-index="${index}"]`,
-          )!,
-          headerStyle = getComputedStyle(headerCell),
-          padding =
-            Number.parseFloat(headerStyle.paddingLeft) +
-            Number.parseFloat(headerStyle.paddingRight),
-          header =
-            textWidth(col.label, true) +
-            padding +
-            (this.actions.capabilities?.suppressHeaderMenuButton ? 12 : 32),
-          values = [
-            ...this.canvas.querySelectorAll<HTMLElement>(
-              `.grid-cell[data-col="${index}"]`,
-            ),
-          ];
+          `[data-display-index="${index}"]`,
+        )!;
+        const headerStyle = getComputedStyle(headerCell);
+        const padding =
+          Number.parseFloat(headerStyle.paddingLeft) +
+          Number.parseFloat(headerStyle.paddingRight);
+        const header =
+          textWidth(col.label, true) +
+          padding +
+          (this.actions.capabilities?.suppressHeaderMenuButton ? 12 : 32);
+        const values = [
+          ...this.canvas.querySelectorAll<HTMLElement>(
+            `.grid-cell[data-col="${index}"]`,
+          ),
+        ];
         const content = Math.max(
           0,
           ...values.map((cell) => {
@@ -3460,16 +3484,18 @@ export class WorkspaceGrid {
                 padding +
                 (this.state.transpose && col.field === "Index" ? 0 : 4)
               );
-            const style = getComputedStyle(cell),
-              outerPadding =
-                Number.parseFloat(style.paddingLeft) +
-                Number.parseFloat(style.paddingRight) +
-                Number.parseFloat(style.borderLeftWidth) +
-                Number.parseFloat(style.borderRightWidth),
-              toggle = cell.querySelector<HTMLElement>(".group-toggle,.group-spacer"),
-              label = cell.querySelector<HTMLElement>(".group-value"),
-              count = cell.querySelector<HTMLElement>(".group-child-count"),
-              toggleStyle = toggle ? getComputedStyle(toggle) : undefined;
+            const style = getComputedStyle(cell);
+            const outerPadding =
+              Number.parseFloat(style.paddingLeft) +
+              Number.parseFloat(style.paddingRight) +
+              Number.parseFloat(style.borderLeftWidth) +
+              Number.parseFloat(style.borderRightWidth);
+            const toggle = cell.querySelector<HTMLElement>(
+              ".group-toggle,.group-spacer",
+            );
+            const label = cell.querySelector<HTMLElement>(".group-value");
+            const count = cell.querySelector<HTMLElement>(".group-child-count");
+            const toggleStyle = toggle ? getComputedStyle(toggle) : undefined;
             return (
               textWidth(cell.textContent ?? "") +
               outerPadding +
@@ -3483,7 +3509,7 @@ export class WorkspaceGrid {
           }),
         );
         this.state.widths[col.key] = Math.min(
-          col.maxWidth ?? Infinity,
+          col.maxWidth ?? Number.POSITIVE_INFINITY,
           Math.max(col.minWidth ?? 50, Math.round(Math.max(header, content)) + 20),
         );
       }
@@ -3504,12 +3530,12 @@ export class WorkspaceGrid {
         .reverse();
       for (const group of groups) {
         const columns = this.display.slice(
-            Number(group.dataset.start),
-            Number(group.dataset.end),
-          ),
-          widths = columns.map((column) => this.width(column)),
-          current = widths.reduce((sum, width) => sum + width, 0),
-          style = getComputedStyle(group);
+          Number(group.dataset.start),
+          Number(group.dataset.end),
+        );
+        const widths = columns.map((column) => this.width(column));
+        const current = widths.reduce((sum, width) => sum + width, 0);
+        const style = getComputedStyle(group);
         measure.style.font = fontOf(group);
         measure.textContent = group.firstChild?.textContent ?? "";
         const preferred =

@@ -3,9 +3,9 @@ import { downloadData } from "~/components/Charting/utils";
 import DraggableCard, { SetLoadingOnResize } from "~/components/DraggableCard";
 import type { NavBarProps } from "~/components/DraggableCard/NavBar";
 import { useWidgetContext } from "~/components/Widget.context";
-import { WorkspaceChart } from "~/lib/charts/WorkspaceChart";
 import { inferColumns, normalizeChartType } from "~/lib/charts/model";
 import type { ChartModel } from "~/lib/charts/types";
+import { WorkspaceChart } from "~/lib/charts/WorkspaceChart";
 import { useShallowThemeStore } from "~/lib/state/theme";
 import { PerspectiveTable } from "~/lib/table/ReactTable";
 import type { ColumnDefinition } from "~/lib/table/types";
@@ -14,30 +14,28 @@ import { useAgThemes } from "./Chart/themes";
 import { Table, useAgGridContext } from "./hooks";
 
 function ChartFromTableContent() {
-  const { widget, updateWidget } = useWidgetContext(),
-    { gridRef, chartRef, updateAgGrid } = useAgGridContext(),
-    mode = useShallowThemeStore((state) => state.theme),
-    { agTheme, customChartThemes, chartThemes } = useAgThemes(mode),
-    storage = widget.storage ?? {},
-    enabled = storage.chartView?.enabled ?? true;
+  const { widget, updateWidget } = useWidgetContext();
+  const { gridRef, chartRef, updateAgGrid } = useAgGridContext();
+  const mode = useShallowThemeStore((state) => state.theme);
+  const { agTheme, customChartThemes, chartThemes } = useAgThemes(mode);
+  const storage = widget.storage ?? {};
+  const enabled = storage.chartView?.enabled ?? true;
   const source =
-      storage.transpose && storage.transposedT ? storage.transposedT : storage,
-    rowData = source.rowData ?? [],
-    columnDefs = useMemo<ColumnDefinition[]>(
-      () =>
-        (
-          (source.columnDefs?.length
-            ? source.columnDefs
-            : inferColumns(rowData)) as ColumnDefinition[]
-        ).map(({ cellRenderer, ...column }) => column),
-      [source.columnDefs, rowData],
-    );
+    storage.transpose && storage.transposedT ? storage.transposedT : storage;
+  const rowData = source.rowData ?? [];
+  const columnDefs = useMemo<ColumnDefinition[]>(
+    () =>
+      (
+        (source.columnDefs?.length
+          ? source.columnDefs
+          : inferColumns(rowData)) as ColumnDefinition[]
+      ).map(({ cellRenderer, ...column }) => column),
+    [source.columnDefs, rowData],
+  );
   const model = useMemo<Partial<ChartModel>>(
     () => ({
       ...storage.chartModel,
-      chartType: normalizeChartType(
-        storage.chartModel?.chartType ?? storage.chartType,
-      ),
+      chartType: normalizeChartType(storage.chartModel?.chartType ?? storage.chartType),
       switchCategorySeries: storage.transposedT ? false : !!storage.transpose,
       cellRange:
         storage[storage.transpose ? "transposed_CellRange" : "cellRange"] ??
@@ -46,9 +44,7 @@ function ChartFromTableContent() {
         ...storage.chartModel?.options,
         distinctBars: !!storage.chartBarFillEnabled,
         navigator: {
-          enabled: !!(
-            storage.chartNavigatorEnabled || storage.chartMiniChartEnabled
-          ),
+          enabled: !!(storage.chartNavigatorEnabled || storage.chartMiniChartEnabled),
           miniChart: !!storage.chartMiniChartEnabled,
           height: 18,
           min: 0,
@@ -83,14 +79,12 @@ function ChartFromTableContent() {
   const exportFns = useMemo(
     () =>
       ({
-        csvFunction: (title = "report") =>
-          downloadData(rowData, title, "csv", false),
+        csvFunction: (title = "report") => downloadData(rowData, title, "csv", false),
         excelFunction: (title = "report") =>
           downloadData(rowData, title, "excel", false),
         ...(enabled
           ? {
-              pngFunction: (title = "report") =>
-                chartRef.current?.export("png", title),
+              pngFunction: (title = "report") => chartRef.current?.export("png", title),
             }
           : {}),
       }) as NavBarProps["exportFns"],

@@ -64,9 +64,7 @@ export function createConversationContextPayload(
   };
 }
 
-export function sanitizeTableContent(
-  content: object[],
-): Record<string, unknown>[] {
+export function sanitizeTableContent(content: object[]): Record<string, unknown>[] {
   return content.map((row) => {
     const sanitizedRow: Record<string, unknown> = {};
     for (const key in row) {
@@ -140,9 +138,7 @@ export function isPieOrDonutChart(chartType: string | undefined): boolean {
 /**
  * Builds column definitions for chart widgets.
  */
-export function buildChartColumnDefs(
-  chartMeta: ChartMetadata,
-): WidgetColumnDefT[] {
+export function buildChartColumnDefs(chartMeta: ChartMetadata): WidgetColumnDefT[] {
   const { xKey, yKey, chartType, angleKey, calloutLabelKey } = chartMeta;
 
   if (isPieOrDonutChart(chartType)) {

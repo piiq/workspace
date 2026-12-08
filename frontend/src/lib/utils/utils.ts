@@ -1,4 +1,3 @@
-import type { ColumnDefinition } from "~/lib/table/types";
 import dayjs from "dayjs";
 import isoWeek from "dayjs/plugin/isoWeek";
 import isSameOrAfter from "dayjs/plugin/isSameOrAfter";
@@ -18,6 +17,7 @@ import type { CreateWidgetParams } from "~/components/AI/hooks/useCreateWidgetFr
 import { isDate } from "~/components/General/Table/AgGridUtils";
 import { areTruthy } from "~/components/General/Table/utils";
 import type { NewWidgetT } from "~/components/types";
+import type { ColumnDefinition } from "~/lib/table/types";
 import { butterflyTypes, MAX_SKILL_SLUG_LENGTH } from "../constants";
 import { useAppStore } from "../state/app";
 import { useAuthStore } from "../state/auth";

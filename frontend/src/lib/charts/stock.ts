@@ -1,9 +1,4 @@
-import type {
-  ChartFont,
-  ChartOptions,
-  ChartType,
-  SeriesOptions,
-} from "./types";
+import type { ChartFont, ChartOptions, ChartType, SeriesOptions } from "./types";
 
 const font = (size = 12, color = "#181d1f"): ChartFont => ({
   fontFamily: "Verdana, sans-serif",
@@ -38,9 +33,7 @@ export function initializeStockOptions(
     maxHeight: 0,
   });
   Object.assign(options.gradientLegend, {
-    position: ["treemap", "sunburst", "heatmap"].includes(type)
-      ? "right"
-      : "bottom",
+    position: ["treemap", "sunburst", "heatmap"].includes(type) ? "right" : "bottom",
     length: ["treemap", "sunburst", "heatmap"].includes(type) ? 200 : 100,
     font: font(),
   });
@@ -122,9 +115,7 @@ export function initializeStockSeries(
   style.sectorLabels = false;
   style.calloutOffset = 3;
   style.shadowX = style.shadowY = 3;
-  if (
-    ["line", "stackedLine", "normalizedLine", "radarLine"].includes(seriesType)
-  )
+  if (["line", "stackedLine", "normalizedLine", "radarLine"].includes(seriesType))
     style.markers = true;
   if (type === "heatmap") style.labels = false;
   if (["funnel", "coneFunnel", "pyramid"].includes(type)) style.labels = true;

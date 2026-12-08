@@ -52,30 +52,28 @@ export function legendGridLayout({
   itemPaddingY: number;
   itemPaddingX: number;
 }): { pages: LegendPage[]; maxPageWidth: number; maxPageHeight: number } {
-  const horizontal = orientation === "horizontal",
-    primary: Dimension = {
-      max: horizontal ? maxWidth : maxHeight,
-      fn: horizontal ? (box) => box.width : (box) => box.height,
-      padding: horizontal ? itemPaddingX : itemPaddingY,
-    },
-    secondary: Dimension = {
-      max: horizontal ? maxHeight : maxWidth,
-      fn: horizontal ? (box) => box.height : (box) => box.width,
-      padding: horizontal ? itemPaddingY : itemPaddingX,
-    },
-    rawPages: number[][][] = [];
+  const horizontal = orientation === "horizontal";
+  const primary: Dimension = {
+    max: horizontal ? maxWidth : maxHeight,
+    fn: horizontal ? (box) => box.width : (box) => box.height,
+    padding: horizontal ? itemPaddingX : itemPaddingY,
+  };
+  const secondary: Dimension = {
+    max: horizontal ? maxHeight : maxWidth,
+    fn: horizontal ? (box) => box.height : (box) => box.width,
+    padding: horizontal ? itemPaddingY : itemPaddingX,
+  };
+  const rawPages: number[][][] = [];
   let processed = 0;
   while (processed < bboxes.length) {
     const remaining = bboxes.slice(processed);
-    let sum = 0,
-      starting = remaining.length;
+    let sum = 0;
+    let starting = remaining.length;
     for (const [index, box] of remaining.entries()) {
       sum += primary.fn(box) + primary.padding;
       if (sum > primary.max) {
         starting =
-          remaining.length / index < 2
-            ? Math.ceil(remaining.length / 2)
-            : index;
+          remaining.length / index < 2 ? Math.ceil(remaining.length / 2) : index;
         break;
       }
     }
@@ -84,12 +82,12 @@ export function legendGridLayout({
       { length: starting },
       (_, index) => starting - index,
     )) {
-      const page: number[][] = [],
-        maxima: number[] = [];
-      let sumSecondary = 0,
-        maxSecondary = 0,
-        current: number[] = [],
-        failed = false;
+      const page: number[][] = [];
+      const maxima: number[] = [];
+      let sumSecondary = 0;
+      let maxSecondary = 0;
+      let current: number[] = [];
+      let failed = false;
       for (const [index, box] of remaining.entries()) {
         const at = index % guess;
         if (at === 0) {
@@ -98,14 +96,8 @@ export function legendGridLayout({
           if (current.length) page.push(current);
           current = [];
         }
-        maxima[at] = Math.max(
-          maxima[at] ?? 0,
-          primary.fn(box) + primary.padding,
-        );
-        maxSecondary = Math.max(
-          maxSecondary,
-          secondary.fn(box) + secondary.padding,
-        );
+        maxima[at] = Math.max(maxima[at] ?? 0, primary.fn(box) + primary.padding);
+        maxSecondary = Math.max(maxSecondary, secondary.fn(box) + secondary.padding);
         if (sumSecondary + maxSecondary > secondary.max) {
           current = [];
           break;

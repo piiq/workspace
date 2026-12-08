@@ -37,29 +37,27 @@ export function renderChartTooltip(
   index: number,
   detail?: Record<string, unknown>,
 ): ChartTooltip {
-  const options = model.options!,
-    baseStyle = options.series[field],
-    waterfall = model.chartType === "waterfall",
-    itemIndex = waterfall && Number(row[field]) < 0 ? 1 : 0,
-    itemType = itemIndex ? "negative" : "positive",
-    style = (
-      waterfall
-        ? {
-            ...baseStyle,
-            ...(model.profile === "stock"
-              ? (options.themeParams[itemIndex ? "altDown" : "altUp"] as Record<
-                  string,
-                  unknown
-                >)
-              : {}),
-            ...baseStyle?.items?.[itemType],
-          }
-        : baseStyle
-    ) as (typeof options.series)[string] & {
-      tooltipRenderer?: (
-        params: Record<string, any>,
-      ) => Record<string, any> | string;
-    };
+  const options = model.options!;
+  const baseStyle = options.series[field];
+  const waterfall = model.chartType === "waterfall";
+  const itemIndex = waterfall && Number(row[field]) < 0 ? 1 : 0;
+  const itemType = itemIndex ? "negative" : "positive";
+  const style = (
+    waterfall
+      ? {
+          ...baseStyle,
+          ...(model.profile === "stock"
+            ? (options.themeParams[itemIndex ? "altDown" : "altUp"] as Record<
+                string,
+                unknown
+              >)
+            : {}),
+          ...baseStyle?.items?.[itemType],
+        }
+      : baseStyle
+  ) as (typeof options.series)[string] & {
+    tooltipRenderer?: (params: Record<string, any>) => Record<string, any> | string;
+  };
   const family =
     (
       {
@@ -93,78 +91,73 @@ export function renderChartTooltip(
       (options.series[key] as { name?: string } | undefined)?.name ??
         columnLabel(columns, key),
     );
-  const selected = model.series ?? [],
-    type = model.chartType,
-    fieldIndex = Math.max(0, selected.indexOf(field)),
-    xy = model.chartType === "scatter" || model.chartType === "bubble",
-    stride = type === "bubble" ? 3 : 2,
-    ordinal = xy
-      ? model.paired === false
-        ? Math.floor((fieldIndex - 1) / (stride - 1))
-        : Math.floor(fieldIndex / stride)
-      : fieldIndex,
-    xKey = xy
-      ? String(
-          detail?.xField ??
-            selected[model.paired === false ? 0 : ordinal * stride],
-        )
-      : model.category!,
-    yKey = field,
-    sizeKey = xy
-      ? String(
-          detail?.sizeField ??
-            selected[
-              model.paired === false
-                ? 2 + ordinal * (stride - 1)
-                : ordinal * stride + 2
-            ],
-        )
-      : selected[0],
-    legend = deriveChartLegendItems(model, [row], columns).find(
-      (item) => item.field === field,
-    ),
-    pie = ["pie", "donut"].includes(type),
-    paint = String(
-      detail?.fill ??
-        style?.fill ??
-        (pie
-          ? options.palette[
-              ((index % options.palette.length) + options.palette.length) %
-                options.palette.length
-            ]
-          : waterfall
-            ? options.palette[itemIndex % options.palette.length]
-            : (legend?.fill ??
-              options.palette[Math.max(0, ordinal) % options.palette.length])),
-    ),
-    seriesType =
-      model.seriesChartTypes?.find((item) => item.colId === field)?.chartType ??
-      (type === "columnLineCombo"
+  const selected = model.series ?? [];
+  const type = model.chartType;
+  const fieldIndex = Math.max(0, selected.indexOf(field));
+  const xy = model.chartType === "scatter" || model.chartType === "bubble";
+  const stride = type === "bubble" ? 3 : 2;
+  const ordinal = xy
+    ? model.paired === false
+      ? Math.floor((fieldIndex - 1) / (stride - 1))
+      : Math.floor(fieldIndex / stride)
+    : fieldIndex;
+  const xKey = xy
+    ? String(detail?.xField ?? selected[model.paired === false ? 0 : ordinal * stride])
+    : model.category!;
+  const yKey = field;
+  const sizeKey = xy
+    ? String(
+        detail?.sizeField ??
+          selected[
+            model.paired === false ? 2 + ordinal * (stride - 1) : ordinal * stride + 2
+          ],
+      )
+    : selected[0];
+  const legend = deriveChartLegendItems(model, [row], columns).find(
+    (item) => item.field === field,
+  );
+  const pie = ["pie", "donut"].includes(type);
+  const paint = String(
+    detail?.fill ??
+      style?.fill ??
+      (pie
+        ? options.palette[
+            ((index % options.palette.length) + options.palette.length) %
+              options.palette.length
+          ]
+        : waterfall
+          ? options.palette[itemIndex % options.palette.length]
+          : (legend?.fill ??
+            options.palette[Math.max(0, ordinal) % options.palette.length])),
+  );
+  const seriesType =
+    model.seriesChartTypes?.find((item) => item.colId === field)?.chartType ??
+    (type === "columnLineCombo"
+      ? fieldIndex < Math.ceil(selected.length / 2)
+        ? "groupedColumn"
+        : "line"
+      : type === "areaColumnCombo"
         ? fieldIndex < Math.ceil(selected.length / 2)
-          ? "groupedColumn"
-          : "line"
-        : type === "areaColumnCombo"
-          ? fieldIndex < Math.ceil(selected.length / 2)
-            ? "stackedArea"
-            : "groupedColumn"
-          : type === "customCombo"
-            ? "line"
-            : type),
-    line =
-      /line|area/i.test(seriesType) &&
-      !["radialColumn", "radialBar"].includes(seriesType),
-    area = /area/i.test(seriesType),
-    formatValue = (
-      value: unknown,
-      maximumFractionDigits = model.profile === "stock" ? 3 : 2,
-    ) =>
-      typeof value === "number"
-        ? value.toLocaleString("en-US", {
-            maximumFractionDigits,
-            useGrouping: model.profile !== "stock",
-          })
-        : String(value ?? ""),
-    format = (key: string) => formatValue(row[key]);
+          ? "stackedArea"
+          : "groupedColumn"
+        : type === "customCombo"
+          ? "line"
+          : type);
+  const line =
+    /line|area/i.test(seriesType) &&
+    !["radialColumn", "radialBar"].includes(seriesType);
+  const area = /area/i.test(seriesType);
+  const formatValue = (
+    value: unknown,
+    maximumFractionDigits = model.profile === "stock" ? 3 : 2,
+  ) =>
+    typeof value === "number"
+      ? value.toLocaleString("en-US", {
+          maximumFractionDigits,
+          useGrouping: model.profile !== "stock",
+        })
+      : String(value ?? "");
+  const format = (key: string) => formatValue(row[key]);
   const defaults: ChartTooltip = {
     heading: categoryText(row[model.category!] ?? index + 1),
     data: [
@@ -186,9 +179,7 @@ export function renderChartTooltip(
         fillOpacity: style?.fillOpacity ?? 1,
         strokeOpacity: style?.strokeOpacity ?? 1,
         strokeWidth:
-          line || xy
-            ? (style?.markerStrokeWidth ?? 0)
-            : (style?.strokeWidth ?? 0),
+          line || xy ? (style?.markerStrokeWidth ?? 0) : (style?.strokeWidth ?? 0),
         ...(line || xy ? { shape: style?.markerShape ?? "circle" } : {}),
         ...(line ? { enabled: area || style?.markers } : {}),
       },
@@ -197,9 +188,7 @@ export function renderChartTooltip(
             line: {
               stroke:
                 style?.stroke ??
-                (area
-                  ? options.strokes[fieldIndex % options.strokes.length]
-                  : paint),
+                (area ? options.strokes[fieldIndex % options.strokes.length] : paint),
               strokeWidth: style?.strokeWidth ?? 2,
               strokeOpacity: style?.strokeOpacity ?? 1,
               lineDashOffset: style?.lineDashOffset,
@@ -244,9 +233,7 @@ export function renderChartTooltip(
     ];
   }
   if (["heatmap", "treemap", "sunburst"].includes(type)) {
-    defaults.title = String(
-      detail?.title ?? categoryText(row[model.category!]),
-    );
+    defaults.title = String(detail?.title ?? categoryText(row[model.category!]));
     delete defaults.heading;
     if (type === "treemap")
       defaults.data = (
@@ -273,10 +260,7 @@ export function renderChartTooltip(
       ["Max", "max"],
     ].map(([label, key]) => ({
       label,
-      value:
-        model.profile === "stock"
-          ? formatValue(detail[key])
-          : String(detail[key]),
+      value: model.profile === "stock" ? formatValue(detail[key]) : String(detail[key]),
     }));
   }
   if (["rangeBar", "rangeArea"].includes(model.chartType)) {
@@ -285,9 +269,7 @@ export function renderChartTooltip(
   }
   if (model.profile === "stock") {
     if (type.startsWith("normalized"))
-      defaults.data = [
-        { label: name(field), value: `${formatValue(row[field], 0)}%` },
-      ];
+      defaults.data = [{ label: name(field), value: `${formatValue(row[field], 0)}%` }];
     if (xy)
       defaults.data = [xKey, yKey, ...(type === "bubble" ? [sizeKey] : [])].map(
         (key) => ({
@@ -351,9 +333,7 @@ export function renderChartTooltip(
   const value = style.tooltipRenderer({
     datum: detail ? { ...row, "min:0": detail.min, "max:0": detail.max } : row,
     xKey,
-    yKey: ["rangeBar", "rangeArea"].includes(model.chartType)
-      ? undefined
-      : yKey,
+    yKey: ["rangeBar", "rangeArea"].includes(model.chartType) ? undefined : yKey,
     ...(["rangeBar", "rangeArea"].includes(model.chartType)
       ? {
           yLowKey: "min:0",
@@ -393,9 +373,7 @@ export function combineChartTooltips(items: ChartTooltip[]): ChartTooltip {
         color: first.color,
         heading: first.heading,
         items: items.map((item) =>
-          item.heading === first.heading
-            ? { ...item, heading: undefined }
-            : item,
+          item.heading === first.heading ? { ...item, heading: undefined } : item,
         ),
       };
 }

@@ -132,18 +132,12 @@
   left: 0;
   box-sizing: border-box;
   min-width: 100%;
-  background: var(
-    --table-even-row-background-color,
-    var(--table-background-color)
-  );
+  background: var(--table-even-row-background-color, var(--table-background-color));
   border-bottom: var(--table-row-border-width, 0.5px) solid
     var(--table-row-border-color, var(--table-border-color));
 }
 .grid-row.odd {
-  background: var(
-    --table-odd-row-background-color,
-    var(--table-background-color)
-  );
+  background: var(--table-odd-row-background-color, var(--table-background-color));
 }
 .grid-cell {
   position: relative;
@@ -213,8 +207,7 @@
   width: 225px;
   overflow: auto;
   background: var(--table-side-bar-background-color);
-  border-left: var(--table-side-panel-border-width, 1px) solid
-    var(--table-border-color);
+  border-left: var(--table-side-panel-border-width, 1px) solid var(--table-border-color);
 }
 .table-sidebar-buttons {
   grid-column: 3;

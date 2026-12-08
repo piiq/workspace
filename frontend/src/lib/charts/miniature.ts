@@ -2,12 +2,7 @@ import { cloneDeep } from "lodash";
 import { createChartFigure } from "./figure";
 import { niceNumericDomain, niceTimeDomain } from "./layout";
 import { columnLabel, normalizeModel } from "./model";
-import {
-  paintFor,
-  sceneCategoryLabel,
-  sceneText,
-  type ChartScene,
-} from "./scene";
+import { type ChartScene, paintFor, sceneCategoryLabel, sceneText } from "./scene";
 import {
   statisticalGroups,
   styledRectNode,
@@ -21,22 +16,19 @@ export function miniatureModel(
   rows: ChartRow[],
   columns: ChartColumn[],
 ) {
-  const source = model.options!,
-    mini = normalizeModel(
-      { ...model, options: undefined, chartOptions: undefined },
-      columns,
-      rows,
-      source.background === "#ffffff" ? "light" : "dark",
-    ),
-    options = mini.options!;
+  const source = model.options!;
+  const mini = normalizeModel(
+    { ...model, options: undefined, chartOptions: undefined },
+    columns,
+    rows,
+    source.background === "#ffffff" ? "light" : "dark",
+  );
+  const options = mini.options!;
   options.themeParams = cloneDeep(source.themeParams);
   options.palette = [...source.palette];
   options.strokes = [...source.strokes];
   options.backgroundVisible = false;
-  options.navigator.enabled =
-    options.zoom.enabled =
-    options.animation.enabled =
-      false;
+  options.navigator.enabled = options.zoom.enabled = options.animation.enabled = false;
   options.navigator.min = 0;
   options.navigator.max = 1;
   options.legend.enabled = options.gradientLegend.enabled = false;
@@ -50,25 +42,16 @@ export function miniatureModel(
     axis.type = sourceAxis.type;
     axis.reverse =
       direction === "y" ||
-      !["rangeBar", "rangeArea", "boxPlot", "waterfall"].includes(
-        model.chartType,
-      )
+      !["rangeBar", "rangeArea", "boxPlot", "waterfall"].includes(model.chartType)
         ? sourceAxis.reverse
         : false;
-    axis.titleEnabled =
-      axis.grid =
-      axis.line =
-      axis.ticks =
-      axis.crosshair =
-        false;
+    axis.titleEnabled = axis.grid = axis.line = axis.ticks = axis.crosshair = false;
     axis.enabled = direction === "x" && !model.groupedCategory;
     axis.rotation = 0;
     axis.autoRotate = false;
     axis.labelSpacing = 5;
     axis.font = {
-      fontFamily: String(
-        source.themeParams.fontFamily ?? "Verdana, sans-serif",
-      ),
+      fontFamily: String(source.themeParams.fontFamily ?? "Verdana, sans-serif"),
       fontSize: 10,
       fontWeight: (source.themeParams.fontWeight as string | number) ?? 400,
       color: String(
@@ -78,13 +61,13 @@ export function miniatureModel(
     };
   }
   for (const [index, field] of (mini.series ?? []).entries()) {
-    const defaults = options.series[field],
-      style = { ...defaults, ...cloneDeep(source.series[field]) };
+    const defaults = options.series[field];
+    const style = { ...defaults, ...cloneDeep(source.series[field]) };
     if (
       ["line", "stackedLine", "normalizedLine"].includes(model.chartType) ||
       (model.chartType === "columnLineCombo" && index > 0) ||
-      model.seriesChartTypes?.find((series) => series.colId === field)
-        ?.chartType === "line"
+      model.seriesChartTypes?.find((series) => series.colId === field)?.chartType ===
+        "line"
     )
       Object.assign(
         style,
@@ -116,14 +99,14 @@ export function miniatureFigure(
   width: number,
   height: number,
 ) {
-  const mini = miniatureModel(model, rows, columns),
-    labelHeight = model.groupedCategory ? 0 : 17,
-    figure = createChartFigure(rows, mini, columns, {
-      width,
-      height: height + labelHeight,
-    }),
-    layout = figure.layout,
-    traces = figure.data as Record<string, any>[];
+  const mini = miniatureModel(model, rows, columns);
+  const labelHeight = model.groupedCategory ? 0 : 17;
+  const figure = createChartFigure(rows, mini, columns, {
+    width,
+    height: height + labelHeight,
+  });
+  const layout = figure.layout;
+  const traces = figure.data as Record<string, any>[];
   layout.margin = { t: 0, r: 0, b: labelHeight, l: 0 };
   for (const [key, axis] of Object.entries(layout))
     if (/^[xy]axis\d*$/.test(key) && axis && typeof axis === "object") {
@@ -158,8 +141,8 @@ export function miniatureFigure(
       .map(Number);
   const setDomain = (key: string, values: number[], zero = false) => {
     if (!values.length) return;
-    let min = zero ? 0 : Infinity,
-      max = zero ? 0 : -Infinity;
+    let min = zero ? 0 : Number.POSITIVE_INFINITY;
+    let max = zero ? 0 : Number.NEGATIVE_INFINITY;
     for (const value of values) {
       min = Math.min(min, value);
       max = Math.max(max, value);
@@ -177,11 +160,10 @@ export function miniatureFigure(
       autorange: false,
     });
   };
-  const values = traces.flatMap((trace) => finite(trace.y ?? [])),
-    includeZero = traces.some(
-      (trace) =>
-        trace.type === "bar" || trace.fill === "tozeroy" || trace.stackgroup,
-    );
+  const values = traces.flatMap((trace) => finite(trace.y ?? []));
+  const includeZero = traces.some(
+    (trace) => trace.type === "bar" || trace.fill === "tozeroy" || trace.stackgroup,
+  );
   if (
     traces.some((trace) => trace.stackgroup) ||
     ["stackedColumn", "normalizedColumn"].includes(model.chartType)
@@ -225,13 +207,8 @@ export function miniatureFigure(
     const edges = traces
       .flatMap((trace) =>
         (trace.x ?? []).flatMap((value: number, index: number) => {
-          const width = Array.isArray(trace.width)
-            ? trace.width[index]
-            : trace.width;
-          return [
-            Number(value) - Number(width) / 2,
-            Number(value) + Number(width) / 2,
-          ];
+          const width = Array.isArray(trace.width) ? trace.width[index] : trace.width;
+          return [Number(value) - Number(width) / 2, Number(value) + Number(width) / 2];
         }),
       )
       .filter(Number.isFinite);
@@ -247,9 +224,9 @@ export function miniatureScene(
   width: number,
   height: number,
 ): ChartScene | undefined {
-  const mini = miniatureModel(model, rows, columns),
-    options = mini.options!,
-    labelHeight = model.groupedCategory ? 0 : 17;
+  const mini = miniatureModel(model, rows, columns);
+  const options = mini.options!;
+  const labelHeight = model.groupedCategory ? 0 : 17;
   if (model.options!.direction === "horizontal") {
     return {
       width,
@@ -275,25 +252,23 @@ export function miniatureScene(
     };
   if (model.chartType === "heatmap") {
     const scene: ChartScene = {
-        width,
-        height: height + labelHeight,
-        plot: { x: 0, y: 0, width, height },
-        nodes: [],
-        marks: [],
-      },
-      fields = mini.series ?? [],
-      labels = [...new Set(fields.map((field) => columnLabel(columns, field)))],
-      cellWidth = width / Math.max(1, labels.length),
-      cellHeight = height / Math.max(1, rows.length);
+      width,
+      height: height + labelHeight,
+      plot: { x: 0, y: 0, width, height },
+      nodes: [],
+      marks: [],
+    };
+    const fields = mini.series ?? [];
+    const labels = [...new Set(fields.map((field) => columnLabel(columns, field)))];
+    const cellWidth = width / Math.max(1, labels.length);
+    const cellHeight = height / Math.max(1, rows.length);
     for (const [index, row] of rows.entries())
       for (const field of fields) {
-        const x = Math.floor(
-            labels.indexOf(columnLabel(columns, field)) * cellWidth,
-          ),
-          y = Math.floor(index * cellHeight),
-          right = Math.floor(x + cellWidth),
-          bottom = Math.floor(y + cellHeight),
-          style = options.series[field];
+        const x = Math.floor(labels.indexOf(columnLabel(columns, field)) * cellWidth);
+        const y = Math.floor(index * cellHeight);
+        const right = Math.floor(x + cellWidth);
+        const bottom = Math.floor(y + cellHeight);
+        const style = options.series[field];
         scene.nodes.push({
           kind: "path",
           d: `M${x},${y}H${right}V${bottom}H${x}Z`,
@@ -323,9 +298,7 @@ export function miniatureScene(
         );
     return scene;
   }
-  if (
-    !["rangeBar", "rangeArea", "boxPlot", "waterfall"].includes(model.chartType)
-  )
+  if (!["rangeBar", "rangeArea", "boxPlot", "waterfall"].includes(model.chartType))
     return;
   const values: number[] = [];
   if (model.chartType === "waterfall") {
@@ -346,8 +319,8 @@ export function miniatureScene(
           values.push(Number(value));
       }
   if (values.length) {
-    let min = Infinity,
-      max = -Infinity;
+    let min = Number.POSITIVE_INFINITY;
+    let max = Number.NEGATIVE_INFINITY;
     for (const value of values) {
       min = Math.min(min, value);
       max = Math.max(max, value);
@@ -375,7 +348,7 @@ export function miniatureScene(
       ),
     ].sort((a, b) => a - b);
     if (categories.length) {
-      let interval = Infinity;
+      let interval = Number.POSITIVE_INFINITY;
       for (const [index, value] of categories.entries())
         if (index) interval = Math.min(interval, value - categories[index - 1]);
       const padding =
@@ -394,17 +367,17 @@ export function miniatureScene(
   if (!scene) return;
   scene.height = height + labelHeight;
   if (model.chartType === "waterfall" && options.axes.x.type !== "category") {
-    const min = Number(options.axes.x.min),
-      max = Number(options.axes.x.max),
-      domain = scene.domains!.y as number[],
-      connectors: string[] = [];
+    const min = Number(options.axes.x.min);
+    const max = Number(options.axes.x.max);
+    const domain = scene.domains!.y as number[];
+    const connectors: string[] = [];
     let total = 0;
     const at = (index: number) => {
       const value =
-          options.axes.x.type === "time"
-            ? +new Date(rows[index][mini.category!] as string)
-            : Number(rows[index][mini.category!]),
-        ratio = (value - min) / (max - min || 1);
+        options.axes.x.type === "time"
+          ? +new Date(rows[index][mini.category!] as string)
+          : Number(rows[index][mini.category!]);
+      const ratio = (value - min) / (max - min || 1);
       return Math.round((options.axes.x.reverse ? 1 - ratio : ratio) * width);
     };
     const mapped = (value: number) => {
@@ -413,22 +386,22 @@ export function miniatureScene(
     };
     for (const [index, node] of scene.nodes.entries()) {
       if (node.kind !== "path" || node.mark === undefined) continue;
-      const mark = scene.marks[node.mark],
-        style = waterfallItemStyle(mini, mark.value),
-        field = mini.series![0],
-        before = mapped(Number(mark.detail!.from)),
-        after = mapped(Number(mark.detail!.to)),
-        paint = paintFor(
-          {
-            ...mini,
-            options: {
-              ...options,
-              series: { ...options.series, [field]: style },
-            },
+      const mark = scene.marks[node.mark];
+      const style = waterfallItemStyle(mini, mark.value);
+      const field = mini.series![0];
+      const before = mapped(Number(mark.detail!.from));
+      const after = mapped(Number(mark.detail!.to));
+      const paint = paintFor(
+        {
+          ...mini,
+          options: {
+            ...options,
+            series: { ...options.series, [field]: style },
           },
-          field,
-          mark.value < 0 ? 1 : 0,
-        );
+        },
+        field,
+        mark.value < 0 ? 1 : 0,
+      );
       scene.nodes[index] = styledRectNode(
         {
           x: at(node.mark),
@@ -445,13 +418,12 @@ export function miniatureScene(
     for (const [index, row] of rows.entries()) {
       total += Number(row[mini.series![0]]) || 0;
       if (index === rows.length - 1) continue;
-      const ratio = (total - domain[0]) / (domain[1] - domain[0] || 1),
-        y = Math.round((options.axes.y.reverse ? ratio : 1 - ratio) * height);
+      const ratio = (total - domain[0]) / (domain[1] - domain[0] || 1);
+      const y = Math.round((options.axes.y.reverse ? ratio : 1 - ratio) * height);
       connectors.push(`M${at(index) + width},${y}L${at(index + 1)},${y}`);
     }
     for (const node of scene.nodes)
-      if (node.kind === "path" && node.mark === undefined)
-        node.d = connectors.join("");
+      if (node.kind === "path" && node.mark === undefined) node.d = connectors.join("");
   }
   const reverseWaterfall =
     model.chartType === "waterfall" &&
@@ -460,36 +432,34 @@ export function miniatureScene(
   if (reverseWaterfall)
     for (const node of scene.nodes)
       if (node.kind === "path" && node.mark !== undefined) {
-        const step = width / rows.length,
-          index = node.mark,
-          delta =
-            Math.round((rows.length - index - 1 + 0.15) * step) -
-            Math.round((index + 0.15) * step);
+        const step = width / rows.length;
+        const index = node.mark;
+        const delta =
+          Math.round((rows.length - index - 1 + 0.15) * step) -
+          Math.round((index + 0.15) * step);
         node.transform = `matrix(1 0 0 1 ${delta} 0)`;
       }
   if (reverseWaterfall) {
-    const step = width / rows.length,
-      band = step * 0.7,
-      [min, max] = scene.domains!.y as [number, number],
-      field = model.series![0],
-      style = options.series[field],
-      offset = (Math.floor(style.connectorWidth ?? 2) % 2) / 2;
+    const step = width / rows.length;
+    const band = step * 0.7;
+    const [min, max] = scene.domains!.y as [number, number];
+    const field = model.series![0];
+    const style = options.series[field];
+    const offset = (Math.floor(style.connectorWidth ?? 2) % 2) / 2;
     let total = 0;
     const path: string[] = [];
     for (const [index, row] of rows.entries()) {
       total += Number(row[field]) || 0;
       if (index === rows.length - 1) continue;
-      const ratio = (total - min) / (max - min || 1),
-        y =
-          Math.round((options.axes.y.reverse ? ratio : 1 - ratio) * height) +
-          offset,
-        from = Math.round((rows.length - index - 1 + 0.15) * step),
-        to = Math.round((rows.length - index - 2 + 0.15) * step) + band;
+      const ratio = (total - min) / (max - min || 1);
+      const y =
+        Math.round((options.axes.y.reverse ? ratio : 1 - ratio) * height) + offset;
+      const from = Math.round((rows.length - index - 1 + 0.15) * step);
+      const to = Math.round((rows.length - index - 2 + 0.15) * step) + band;
       path.push(`M${from},${y}L${to},${y}`);
     }
     const connector = scene.nodes.find(
-      (node) =>
-        node.kind === "path" && node.mark === undefined && node.paint.stroke,
+      (node) => node.kind === "path" && node.mark === undefined && node.paint.stroke,
     );
     if (connector?.kind === "path") connector.d = path.join("");
   }
@@ -502,34 +472,31 @@ export function miniatureScene(
         !node.paint.stroke &&
         !node.paint.gradient
       )
-        node.d = node.d.replace(
-          /^M([^,]+),/,
-          (_, x) => `M${Math.round(Number(x))},`,
-        );
+        node.d = node.d.replace(/^M([^,]+),/, (_, x) => `M${Math.round(Number(x))},`);
   const labels = (
     model.chartType === "waterfall"
       ? rows
       : statisticalGroups(rows, mini).map((group) => group.row)
   ).map((row) => sceneCategoryLabel(row, mini, columns));
   if (labelHeight && options.axes.x.type === "time") {
-    const min = Number(options.axes.x.min),
-      max = Number(options.axes.x.max),
-      ticks = niceTimeDomain([min, max], 5, min, max).ticks,
-      delta = ticks.length > 1 ? ticks[1] - ticks[0] : max - min,
-      dates = ticks.map((value) => new Date(value)),
-      sameYear = dates.every(
-        (date) => date.getFullYear() === dates[0].getFullYear(),
-      ),
-      pad = (value: number) => String(value).padStart(2, "0"),
-      label = (date: Date) => {
-        const month = date.toLocaleString("en-US", { month: "short" }),
-          day = String(date.getDate()).padStart(2, " "),
-          year = sameYear ? "" : ` ${date.getFullYear()}`;
-        if (delta >= 300 * 86400000) return String(date.getFullYear());
-        if (delta >= 27 * 86400000) return `${month}${year}`;
-        if (delta >= 86400000) return `${month} ${day}${year}`;
-        return `${pad(date.getHours())}:${pad(date.getMinutes())}${delta < 60000 ? `:${pad(date.getSeconds())}` : ""}${delta < 1000 ? `.${String(date.getMilliseconds()).padStart(3, "0")}` : ""}`;
-      };
+    const min = Number(options.axes.x.min);
+    const max = Number(options.axes.x.max);
+    const ticks = niceTimeDomain([min, max], 5, min, max).ticks;
+    const delta = ticks.length > 1 ? ticks[1] - ticks[0] : max - min;
+    const dates = ticks.map((value) => new Date(value));
+    const sameYear = dates.every(
+      (date) => date.getFullYear() === dates[0].getFullYear(),
+    );
+    const pad = (value: number) => String(value).padStart(2, "0");
+    const label = (date: Date) => {
+      const month = date.toLocaleString("en-US", { month: "short" });
+      const day = String(date.getDate()).padStart(2, " ");
+      const year = sameYear ? "" : ` ${date.getFullYear()}`;
+      if (delta >= 300 * 86400000) return String(date.getFullYear());
+      if (delta >= 27 * 86400000) return `${month}${year}`;
+      if (delta >= 86400000) return `${month} ${day}${year}`;
+      return `${pad(date.getHours())}:${pad(date.getMinutes())}${delta < 60000 ? `:${pad(date.getSeconds())}` : ""}${delta < 1000 ? `.${String(date.getMilliseconds()).padStart(3, "0")}` : ""}`;
+    };
     for (const [index, tick] of ticks.entries())
       sceneText(
         scene,
@@ -547,9 +514,9 @@ export function miniatureScene(
     return scene;
   }
   if (labelHeight && options.axes.x.type === "number") {
-    const min = Number(options.axes.x.min),
-      max = Number(options.axes.x.max),
-      ticks = niceNumericDomain([min, max], false, 5, min, max).ticks;
+    const min = Number(options.axes.x.min);
+    const max = Number(options.axes.x.max);
+    const ticks = niceNumericDomain([min, max], false, 5, min, max).ticks;
     for (const tick of ticks.slice(1, -1))
       sceneText(
         scene,
@@ -570,19 +537,10 @@ export function miniatureScene(
             ? Math.floor((index * width) / (labels.length - 1))
             : width / 2
           : Math.floor(
-              ((reverseWaterfall ? labels.length - index - 0.5 : index + 0.5) *
-                width) /
+              ((reverseWaterfall ? labels.length - index - 0.5 : index + 0.5) * width) /
                 labels.length,
             );
-      sceneText(
-        scene,
-        label,
-        x,
-        height + 5,
-        options.axes.x.font,
-        "center",
-        "top",
-      );
+      sceneText(scene, label, x, height + 5, options.axes.x.font, "center", "top");
     }
   return scene;
 }

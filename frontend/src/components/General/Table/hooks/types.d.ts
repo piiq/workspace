@@ -20,18 +20,10 @@ import type {
   VirtualColumnsChangedEvent,
 } from "~/lib/table/types";
 
-import type {
-  Dispatch,
-  MutableRefObject,
-  ReactNode,
-  SetStateAction,
-} from "react";
+import type { Dispatch, MutableRefObject, ReactNode, SetStateAction } from "react";
 import type { WidgetColumnDefT } from "~/components/types";
 import type { DispatchAction } from "~/hooks/useStateReducer";
-import type {
-  AgGridReactProps,
-  CustomCellRendererProps,
-} from "~/lib/table/types";
+import type { AgGridReactProps, CustomCellRendererProps } from "~/lib/table/types";
 import type { CreateChartDataProps } from "../Chart/hooks/useCreateChartData";
 
 type ChartData = {

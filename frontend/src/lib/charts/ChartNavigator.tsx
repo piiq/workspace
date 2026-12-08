@@ -21,26 +21,26 @@ export function ChartNavigator({
   change,
   onReadiness,
 }: Props) {
-  const options = model.options!,
-    navigator = options.navigator;
-  const mini = useRef<HTMLDivElement>(null),
-    drag = useRef<{
-      kind: "min" | "max" | "range";
-      x: number;
-      min: number;
-      max: number;
-    }>();
+  const options = model.options!;
+  const navigator = options.navigator;
+  const mini = useRef<HTMLDivElement>(null);
+  const drag = useRef<{
+    kind: "min" | "max" | "range";
+    x: number;
+    min: number;
+    max: number;
+  }>();
   const [active, setActive] = useState(false);
-  const notifyReadiness = useRef(onReadiness),
-    paintedScene = useRef<ReturnType<typeof miniatureScene>>(),
-    readiness = useRef<{
-      resolve: () => void;
-      reject: (reason: unknown) => void;
-      scene: ReturnType<typeof miniatureScene>;
-    }>();
+  const notifyReadiness = useRef(onReadiness);
+  const paintedScene = useRef<ReturnType<typeof miniatureScene>>();
+  const readiness = useRef<{
+    resolve: () => void;
+    reject: (reason: unknown) => void;
+    scene: ReturnType<typeof miniatureScene>;
+  }>();
   notifyReadiness.current = onReadiness;
-  const width = Math.max(1, bounds.width),
-    height = navigator.height;
+  const width = Math.max(1, bounds.width);
+  const height = navigator.height;
   const labelHeight = model.groupedCategory ? 0 : 17;
   const miniatureKey = JSON.stringify([
     model.chartType,
@@ -69,8 +69,8 @@ export function ChartNavigator({
         : undefined,
     [miniatureKey, rows, columns, width, height, navigator.miniChart],
   );
-  const left = Math.round(width * navigator.min) + 0.5,
-    right = Math.round(width * navigator.max) - 0.5;
+  const left = Math.round(width * navigator.min) + 0.5;
+  const right = Math.round(width * navigator.max) - 0.5;
   const border = String(
     options.themeParams.borderColor ??
       (options.background === "#ffffff" ? "#b7b7b7" : "#48484a"),
@@ -78,15 +78,15 @@ export function ChartNavigator({
   const foreground = options.axes.x.font.color;
   useLayoutEffect(() => {
     if (!notifyReadiness.current) return;
-    let resolve!: () => void, reject!: (reason: unknown) => void;
+    let resolve!: () => void;
+    let reject!: (reason: unknown) => void;
     const pending = new Promise<void>((success, failure) => {
       resolve = success;
       reject = failure;
     });
     readiness.current = { resolve, reject, scene };
     notifyReadiness.current(pending);
-    if (!navigator.miniChart || (scene && paintedScene.current === scene))
-      resolve();
+    if (!navigator.miniChart || (scene && paintedScene.current === scene)) resolve();
     return () => {
       resolve();
       readiness.current = undefined;
@@ -143,10 +143,7 @@ export function ChartNavigator({
       min: Math.max(0, Math.min(max - 0.001, min)),
       max: Math.min(1, Math.max(min + 0.001, max)),
     });
-  const pointerDown = (
-    event: React.PointerEvent,
-    kind: "min" | "max" | "range",
-  ) => {
+  const pointerDown = (event: React.PointerEvent, kind: "min" | "max" | "range") => {
     event.preventDefault();
     event.currentTarget.setPointerCapture(event.pointerId);
     drag.current = {
@@ -164,26 +161,17 @@ export function ChartNavigator({
     if (start.kind === "min") clamp(start.min + delta, start.max);
     else if (start.kind === "max") clamp(start.min, start.max + delta);
     else {
-      const span = start.max - start.min,
-        min = Math.max(0, Math.min(1 - span, start.min + delta));
+      const span = start.max - start.min;
+      const min = Math.max(0, Math.min(1 - span, start.min + delta));
       change({ min, max: min + span });
     }
   };
-  const keyboard = (
-    event: React.KeyboardEvent,
-    kind: "min" | "max" | "range",
-  ) => {
-    const delta =
-      event.key === "ArrowLeft" || event.key === "ArrowDown" ? -0.01 : 0.01;
+  const keyboard = (event: React.KeyboardEvent, kind: "min" | "max" | "range") => {
+    const delta = event.key === "ArrowLeft" || event.key === "ArrowDown" ? -0.01 : 0.01;
     if (
-      ![
-        "ArrowLeft",
-        "ArrowRight",
-        "ArrowDown",
-        "ArrowUp",
-        "Home",
-        "End",
-      ].includes(event.key)
+      !["ArrowLeft", "ArrowRight", "ArrowDown", "ArrowUp", "Home", "End"].includes(
+        event.key,
+      )
     )
       return;
     event.preventDefault();
@@ -206,13 +194,13 @@ export function ChartNavigator({
             : navigator.max + delta,
       );
     else {
-      const span = navigator.max - navigator.min,
-        min =
-          event.key === "Home"
-            ? 0
-            : event.key === "End"
-              ? 1 - span
-              : Math.max(0, Math.min(1 - span, navigator.min + delta));
+      const span = navigator.max - navigator.min;
+      const min =
+        event.key === "Home"
+          ? 0
+          : event.key === "End"
+            ? 1 - span
+            : Math.max(0, Math.min(1 - span, navigator.min + delta));
       change({ min, max: min + span });
     }
   };
@@ -280,8 +268,7 @@ export function ChartNavigator({
               onClick={() => {}}
               onReady={() => {
                 paintedScene.current = scene;
-                if (readiness.current?.scene === scene)
-                  readiness.current.resolve();
+                if (readiness.current?.scene === scene) readiness.current.resolve();
               }}
             />
           ) : (
@@ -316,10 +303,7 @@ export function ChartNavigator({
           stroke={border}
         />
         {[left, right].map((x, index) => (
-          <g
-            key={index}
-            transform={`translate(${x},${Math.round(height / 2)})`}
-          >
+          <g key={index} transform={`translate(${x},${Math.round(height / 2)})`}>
             <rect
               x={-5.5}
               y={-11.5}

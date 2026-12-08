@@ -259,8 +259,7 @@ const ResponseComponent = memo((props: ResponseComponentProps) => {
         <div
           className={cn("relative flex grow", {
             "min-h-[100px]": !chartView,
-            "h-0 w-0 max-h-0 overflow-hidden invisible pointer-events-none":
-              chartView,
+            "h-0 w-0 max-h-0 overflow-hidden invisible pointer-events-none": chartView,
           })}
         >
           <AgGridProvider

@@ -1,4 +1,5 @@
 import { inheritTableTheme } from "./theme";
+
 let lastHidden = 0;
 // AG Grid's MIT TooltipComponent markup and TooltipStateManager hover timings.
 export function menuTooltip(
@@ -8,11 +9,11 @@ export function menuTooltip(
   signal: AbortSignal,
   options?: { location?: "menu" | "header"; shouldShow?: () => boolean },
 ) {
-  let showTimer: ReturnType<typeof setTimeout> | undefined,
-    hideTimer: ReturnType<typeof setTimeout> | undefined,
-    layer: HTMLElement | undefined,
-    removeTheme: () => void = () => {},
-    pointer = { x: 0, y: 0 };
+  let showTimer: ReturnType<typeof setTimeout> | undefined;
+  let hideTimer: ReturnType<typeof setTimeout> | undefined;
+  let layer: HTMLElement | undefined;
+  let removeTheme: () => void = () => {};
+  let pointer = { x: 0, y: 0 };
   const remove = () => {
     clearTimeout(showTimer);
     clearTimeout(hideTimer);
@@ -26,9 +27,7 @@ export function menuTooltip(
   const hide = () => {
     clearTimeout(showTimer);
     if (!layer) return;
-    layer
-      .querySelector(".table-tooltip")!
-      .classList.add("table-tooltip-hiding");
+    layer.querySelector(".table-tooltip")!.classList.add("table-tooltip-hiding");
     lastHidden = Date.now();
     hideTimer = setTimeout(remove, 1000);
   };
@@ -44,9 +43,9 @@ export function menuTooltip(
     layer.append(tooltip);
     document.body.append(layer);
     removeTheme = inheritTableTheme(layer, source);
-    const bounds = source.getBoundingClientRect(),
-      width = Math.ceil(tooltip.getBoundingClientRect().width),
-      height = Math.ceil(tooltip.getBoundingClientRect().height);
+    const bounds = source.getBoundingClientRect();
+    const width = Math.ceil(tooltip.getBoundingClientRect().width);
+    const height = Math.ceil(tooltip.getBoundingClientRect().height);
     tooltip.style.left = `${bounds.left + Math.min(Math.max(pointer.x - bounds.left, 0), Math.abs(source.clientWidth - width))}px`;
     tooltip.style.top = `${bounds.top + Math.min(Math.max(pointer.y - bounds.top + 18, 0), Math.abs(source.clientHeight - height))}px`;
     hideTimer = setTimeout(hide, 10000);

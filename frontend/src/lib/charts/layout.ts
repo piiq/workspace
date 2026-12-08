@@ -42,8 +42,7 @@ function timeInterval(min: number, max: number, count: number): TimeInterval {
       false,
       count,
     );
-    const step =
-      domain.ticks.length > 1 ? domain.ticks[1] - domain.ticks[0] : 1;
+    const step = domain.ticks.length > 1 ? domain.ticks[1] - domain.ticks[0] : 1;
     return { unit: "year", step, duration: step * day * 365 };
   }
   return timeIntervals.reduce((a, b) =>
@@ -51,8 +50,8 @@ function timeInterval(min: number, max: number, count: number): TimeInterval {
   );
 }
 function floorTime(value: number, interval: TimeInterval) {
-  const d = new Date(value),
-    { unit, step } = interval;
+  const d = new Date(value);
+  const { unit, step } = interval;
   if (unit === "millisecond") return Math.floor(value / step) * step;
   d.setMilliseconds(0);
   if (unit === "second") {
@@ -73,8 +72,8 @@ function floorTime(value: number, interval: TimeInterval) {
   if (unit === "day") return +d;
   if (unit === "week") {
     d.setDate(d.getDate() - d.getDay());
-    const epoch = +new Date(1970, 0, 4),
-      weeks = Math.round((+d - epoch) / (day * 7));
+    const epoch = +new Date(1970, 0, 4);
+    const weeks = Math.round((+d - epoch) / (day * 7));
     d.setDate(d.getDate() - (((weeks % step) + step) % step) * 7);
     return +d;
   }
@@ -85,8 +84,8 @@ function floorTime(value: number, interval: TimeInterval) {
   return +d;
 }
 function nextTime(value: number, interval: TimeInterval) {
-  const d = new Date(value),
-    { unit, step } = interval;
+  const d = new Date(value);
+  const { unit, step } = interval;
   if (unit === "year") d.setFullYear(d.getFullYear() + step);
   else if (unit === "month") d.setMonth(d.getMonth() + step);
   else if (unit === "week") d.setDate(d.getDate() + step * 7);
@@ -100,8 +99,8 @@ export function niceTimeDomain(
   minimum?: number,
   maximum?: number,
 ) {
-  let min = minimum ?? Math.min(...values),
-    max = maximum ?? Math.max(...values);
+  let min = minimum ?? Math.min(...values);
+  let max = maximum ?? Math.max(...values);
   if (!Number.isFinite(min) || !Number.isFinite(max)) {
     min = 0;
     max = day;
@@ -113,8 +112,8 @@ export function niceTimeDomain(
     const low = floorTime(min, interval);
     let high = low;
     while (high < max) high = nextTime(high, interval);
-    const nextMin = minimum ?? low,
-      nextMax = maximum ?? high;
+    const nextMin = minimum ?? low;
+    const nextMax = maximum ?? high;
     if (nextMin === min && nextMax === max) break;
     min = nextMin;
     max = nextMax;
@@ -139,8 +138,8 @@ export function niceNumericDomain(
   maximum?: number,
   maximumTicks?: number,
 ) {
-  let min = minimum ?? Math.min(...values),
-    max = maximum ?? Math.max(...values);
+  let min = minimum ?? Math.min(...values);
+  let max = maximum ?? Math.max(...values);
   if (!Number.isFinite(min) || !Number.isFinite(max)) {
     min = 0;
     max = 1;
@@ -154,9 +153,9 @@ export function niceNumericDomain(
     max = max || 1;
   }
   const stepFor = (low: number, high: number) => {
-    const approximate = (high - low) / Math.max(1, count),
-      power = Math.floor(Math.log10(approximate)),
-      error = approximate / 10 ** power;
+    const approximate = (high - low) / Math.max(1, count);
+    const power = Math.floor(Math.log10(approximate));
+    const error = approximate / 10 ** power;
     return (
       (error >= Math.sqrt(50)
         ? 10
@@ -170,9 +169,9 @@ export function niceNumericDomain(
   };
   let step = stepFor(min, max);
   for (const _ of [0, 1, 2, 3, 4]) {
-    const low = minimum ?? Math.floor(min / step) * step,
-      high = maximum ?? Math.ceil(max / step) * step,
-      next = stepFor(low, high);
+    const low = minimum ?? Math.floor(min / step) * step;
+    const high = maximum ?? Math.ceil(max / step) * step;
+    const next = stepFor(low, high);
     min = low;
     max = high;
     if (next === step) break;
@@ -182,8 +181,8 @@ export function niceNumericDomain(
     (max - min) / step >
     (maximumTicks === undefined ? 6 : Math.max(1, maximumTicks - 1))
   ) {
-    const power = 10 ** Math.floor(Math.log10(step)),
-      factor = step / power;
+    const power = 10 ** Math.floor(Math.log10(step));
+    const factor = step / power;
     step = (factor < 2 ? 2 : factor < 5 ? 5 : 10) * power;
     min = minimum ?? Math.floor(min / step) * step;
     max = maximum ?? Math.ceil(max / step) * step;
@@ -212,22 +211,20 @@ export function measureChartLabel(text: string, font: ChartFont) {
   context.font = `${font.fontStyle ?? "normal"} ${font.fontWeight ?? 400} ${font.fontSize}px ${font.fontFamily}`;
   context.textAlign = "start";
   context.textBaseline = "alphabetic";
-  const lines = text.split(/<br>|\n/),
-    metrics = lines.map((line) => context!.measureText(line));
+  const lines = text.split(/<br>|\n/);
+  const metrics = lines.map((line) => context!.measureText(line));
   return {
     width: Math.max(
       0,
       ...metrics.map(
-        (metric) =>
-          metric.actualBoundingBoxLeft + metric.actualBoundingBoxRight,
+        (metric) => metric.actualBoundingBoxLeft + metric.actualBoundingBoxRight,
       ),
     ),
     height:
       Math.max(
         0,
         ...metrics.map(
-          (metric) =>
-            metric.actualBoundingBoxAscent + metric.actualBoundingBoxDescent,
+          (metric) => metric.actualBoundingBoxAscent + metric.actualBoundingBoxDescent,
         ),
       ) * lines.length,
   };
@@ -247,51 +244,37 @@ export function measureChartAxisLabel(
       spanWidth: fallback.width,
       spanHeight: fallback.height,
     };
-  const alignment = chartAxisLabelAlignment(
-    direction,
-    rotation,
-    position,
-    automatic,
-  );
+  const alignment = chartAxisLabelAlignment(direction, rotation, position, automatic);
   context.textAlign = alignment.align;
   context.textBaseline = alignment.baseline;
-  const metrics = text
-    .split(/<br>|\n/)
-    .map((line) => context!.measureText(line));
+  const metrics = text.split(/<br>|\n/).map((line) => context!.measureText(line));
   const first = metrics[0] as TextMetrics & {
-      emHeightAscent?: number;
-      emHeightDescent?: number;
-    },
-    last = metrics.at(-1)!,
-    lineHeight =
-      (first.fontBoundingBoxAscent ?? first.emHeightAscent ?? font.fontSize) +
-      (first.fontBoundingBoxDescent ?? first.emHeightDescent ?? 0),
-    distance = (metrics.length - 1) * lineHeight,
-    left = -Math.max(
-      0,
-      ...metrics.map((metric) => metric.actualBoundingBoxLeft),
-    ),
-    top =
-      -first.actualBoundingBoxAscent -
-      distance *
-        (alignment.baseline === "middle"
-          ? 0.5
-          : alignment.baseline === "bottom"
-            ? 1
-            : 0),
-    width = Math.max(0, ...metrics.map((metric) => metric.width)),
-    height =
-      first.actualBoundingBoxAscent + last.actualBoundingBoxDescent + distance,
-    angle = (rotation * Math.PI) / 180,
-    corners = [
-      [left, top],
-      [left + width, top],
-      [left, top + height],
-      [left + width, top + height],
-    ].map(([x, y]) => ({
-      x: x * Math.cos(angle) - y * Math.sin(angle),
-      y: x * Math.sin(angle) + y * Math.cos(angle),
-    }));
+    emHeightAscent?: number;
+    emHeightDescent?: number;
+  };
+  const last = metrics.at(-1)!;
+  const lineHeight =
+    (first.fontBoundingBoxAscent ?? first.emHeightAscent ?? font.fontSize) +
+    (first.fontBoundingBoxDescent ?? first.emHeightDescent ?? 0);
+  const distance = (metrics.length - 1) * lineHeight;
+  const left = -Math.max(0, ...metrics.map((metric) => metric.actualBoundingBoxLeft));
+  const top =
+    -first.actualBoundingBoxAscent -
+    distance *
+      (alignment.baseline === "middle" ? 0.5 : alignment.baseline === "bottom" ? 1 : 0);
+  const width = Math.max(0, ...metrics.map((metric) => metric.width));
+  const height =
+    first.actualBoundingBoxAscent + last.actualBoundingBoxDescent + distance;
+  const angle = (rotation * Math.PI) / 180;
+  const corners = [
+    [left, top],
+    [left + width, top],
+    [left, top + height],
+    [left + width, top + height],
+  ].map(([x, y]) => ({
+    x: x * Math.cos(angle) - y * Math.sin(angle),
+    y: x * Math.sin(angle) + y * Math.cos(angle),
+  }));
   return {
     width: Math.max(
       0,
@@ -328,9 +311,7 @@ export function chartAxisLabelAlignment(
     };
   return {
     align:
-      angle <= 180 === (position !== "top")
-        ? ("start" as const)
-        : ("end" as const),
+      angle <= 180 === (position !== "top") ? ("start" as const) : ("end" as const),
     baseline: automatic
       ? position === "top"
         ? ("bottom" as const)
@@ -358,55 +339,47 @@ export function layoutCategoryAxisTicks(
   direction: "x" | "y" = "x",
 ) {
   const powerOfTwo = (value: number) =>
-      value < 1 ? 0 : 2 ** Math.floor(Math.log2(value)),
-    metrics = labels.map((text) => measureChartLabel(text, axis.font)),
-    distance = Math.abs(range[1] - range[0]) || 1,
-    overlaps = (indices: number[], rotation: number) => {
-      const angle = (rotation * Math.PI) / 180,
-        padding = axis.labelMinSpacing ?? (rotation ? 0 : 10),
-        boxes: { x: number; y: number; width: number; height: number }[] = [];
-      for (const index of indices) {
-        if (!labels[index]) continue;
-        const position = (index * span) / distance,
-          box = {
-            x:
-              position *
-              (direction === "x" ? Math.cos(angle) : Math.sin(angle)),
-            y:
-              position *
-              (direction === "x" ? -Math.sin(angle) : Math.cos(angle)),
-            width: metrics[index].width,
-            height: metrics[index].height,
-          };
-        if (
-          boxes.some(
-            (previous) =>
-              Math.abs(box.x - previous.x) <
-                (box.width + previous.width) / 2 + padding &&
-              Math.abs(box.y - previous.y) <
-                (box.height + previous.height) / 2 + padding,
-          )
+    value < 1 ? 0 : 2 ** Math.floor(Math.log2(value));
+  const metrics = labels.map((text) => measureChartLabel(text, axis.font));
+  const distance = Math.abs(range[1] - range[0]) || 1;
+  const overlaps = (indices: number[], rotation: number) => {
+    const angle = (rotation * Math.PI) / 180;
+    const padding = axis.labelMinSpacing ?? (rotation ? 0 : 10);
+    const boxes: { x: number; y: number; width: number; height: number }[] = [];
+    for (const index of indices) {
+      if (!labels[index]) continue;
+      const position = (index * span) / distance;
+      const box = {
+        x: position * (direction === "x" ? Math.cos(angle) : Math.sin(angle)),
+        y: position * (direction === "x" ? -Math.sin(angle) : Math.cos(angle)),
+        width: metrics[index].width,
+        height: metrics[index].height,
+      };
+      if (
+        boxes.some(
+          (previous) =>
+            Math.abs(box.x - previous.x) < (box.width + previous.width) / 2 + padding &&
+            Math.abs(box.y - previous.y) < (box.height + previous.height) / 2 + padding,
         )
-          return true;
-        boxes.push(box);
-      }
-      return false;
-    };
+      )
+        return true;
+      boxes.push(box);
+    }
+    return false;
+  };
   let stride = Math.max(
     1,
     powerOfTwo(
-      Math.floor(
-        labels.length / Math.max(1, Math.ceil(span / axis.font.fontSize)),
-      ),
+      Math.floor(labels.length / Math.max(1, Math.ceil(span / axis.font.fontSize))),
     ),
   );
   while (labels.length) {
     // Category ticks use power-of-two intervals with centered remainder space.
-    const inset = powerOfTwo(Math.floor((labels.length % stride) / 2)),
-      indices = Array.from(
-        { length: Math.ceil((labels.length - inset) / stride) },
-        (_, index) => inset + index * stride,
-      );
+    const inset = powerOfTwo(Math.floor((labels.length % stride) / 2));
+    const indices = Array.from(
+      { length: Math.ceil((labels.length - inset) / stride) },
+      (_, index) => inset + index * stride,
+    );
     let rotation = axis.rotation;
     if (axis.enabled && axis.labelAvoidCollisions !== false) {
       if (
@@ -440,12 +413,10 @@ export function resolveChartAxisRotation(
     labels.length < 2
   )
     return axis.rotation;
-  const step = span / Math.max(1, area ? labels.length - 1 : labels.length),
-    widths = labels.map(
-      (label) =>
-        measureChartAxisLabel(label, axis.font, "x", 0, axis.position)
-          .spanWidth,
-    );
+  const step = span / Math.max(1, area ? labels.length - 1 : labels.length);
+  const widths = labels.map(
+    (label) => measureChartAxisLabel(label, axis.font, "x", 0, axis.position).spanWidth,
+  );
   return widths.some(
     (width, index) => index > 0 && (width + widths[index - 1]) / 2 + 5 > step,
   )

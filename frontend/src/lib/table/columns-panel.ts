@@ -14,7 +14,7 @@ import {
 import { gridIcon } from "./grid-icons";
 import type { Column } from "./model";
 import { inheritTableTheme } from "./theme";
-import { escape, icon, toast } from "./ui";
+import { escapeHtml, icon, toast } from "./ui";
 
 type PanelUI = {
   search: string;
@@ -54,19 +54,14 @@ export function mountColumnsPanel(
   ];
   const ordered = [
     ...state.order,
-    ...allColumns
-      .map((c) => c.field)
-      .filter((field) => !state.order.includes(field)),
+    ...allColumns.map((c) => c.field).filter((field) => !state.order.includes(field)),
   ]
     .map((field) => allColumns.find((c) => c.field === field))
     .filter((column): column is Column => !!column);
   const numeric = columnAllowsValue;
   const grouped = columnAllowsGroup;
   const selectable = (column: Column) =>
-    !state.pivotMode ||
-    numeric(column) ||
-    grouped(column) ||
-    columnAllowsPivot(column);
+    !state.pivotMode || numeric(column) || grouped(column) || columnAllowsPivot(column);
   const isSelected = (column: Column) =>
     state.pivotMode
       ? state.group.includes(column.field) ||
@@ -79,9 +74,7 @@ export function mountColumnsPanel(
       if (popup) mountColumnsPanel(panel, engine, state, { changed, popup });
       if (focusField)
         panel
-          .querySelector<HTMLElement>(
-            `[data-column-field="${CSS.escape(focusField)}"]`,
-          )
+          .querySelector<HTMLElement>(`[data-column-field="${CSS.escape(focusField)}"]`)
           ?.focus();
     } catch (error) {
       toast(error instanceof Error ? error.message : String(error), true);
@@ -98,9 +91,9 @@ export function mountColumnsPanel(
     kind = "column",
   ) => {
     const scope = panel.closest<HTMLElement>(".grid-frame") ?? panel;
-    let outside = false,
-      removed = false,
-      initialHidden: string[] = [];
+    let outside = false;
+    let removed = false;
+    let initialHidden: string[] = [];
     bindGridDrag(handle, {
       scope,
       label,
@@ -110,12 +103,12 @@ export function mountColumnsPanel(
         initialHidden = [...state.hidden];
       },
       move: (point) => {
-        const bounds = scope.getBoundingClientRect(),
-          isOutside =
-            point.event.clientX < bounds.left ||
-            point.event.clientX > bounds.right ||
-            point.event.clientY < bounds.top ||
-            point.event.clientY > bounds.bottom;
+        const bounds = scope.getBoundingClientRect();
+        const isOutside =
+          point.event.clientX < bounds.left ||
+          point.event.clientX > bounds.right ||
+          point.event.clientY < bounds.top ||
+          point.event.clientY > bounds.bottom;
         if (isOutside !== outside && kind === "column") {
           outside = isOutside;
           for (const field of fields) {
@@ -131,9 +124,7 @@ export function mountColumnsPanel(
         if (
           kind !== "column" &&
           !removed &&
-          !point.target?.closest(
-            `.native-column-drop-section[data-zone="${kind}"]`,
-          )
+          !point.target?.closest(`.native-column-drop-section[data-zone="${kind}"]`)
         ) {
           removed = true;
           for (const field of fields) {
@@ -146,9 +137,8 @@ export function mountColumnsPanel(
           }
           void apply();
         }
-        const zone = point.target?.closest<HTMLElement>(
-          ".native-column-drop-section",
-        )?.dataset.zone;
+        const zone = point.target?.closest<HTMLElement>(".native-column-drop-section")
+          ?.dataset.zone;
         if (zone)
           return fields.some((field) => {
             const column = allColumns.find((column) => column.field === field);
@@ -195,7 +185,7 @@ export function mountColumnsPanel(
   };
   const root = document.createElement("div");
   root.className = `native-columns-panel ${popup ? "native-popup-columns-panel" : ""}`;
-  root.innerHTML = `<div class="native-panel-resize" aria-hidden="true"></div><label class="native-pivot-mode"><input type="checkbox" class="native-pivot-input" aria-label="Pivot Mode" ${state.pivotMode ? "checked" : ""}><span>Pivot Mode</span></label><div class="native-column-select"><div class="native-column-select-header"><button type="button" class="native-tree-expand" aria-label="Expand or collapse all column groups">${gridIcon("tree-open")}</button><input type="checkbox" aria-label="Toggle All Columns Visibility"><div class="native-column-search table-column-select-header-filter-wrapper"><div class="table-wrapper table-input-wrapper table-text-field-input-wrapper"><input type="text" class="table-input-field-input table-text-field-input" data-column-search aria-label="Filter Columns Input" placeholder="Search..." value="${escape(ui.search)}"></div></div></div><div class="native-column-list" role="tree" aria-label="Column List ${allColumns.length} Columns"></div></div><div class="native-column-sections"></div>`;
+  root.innerHTML = `<div class="native-panel-resize" aria-hidden="true"></div><label class="native-pivot-mode"><input type="checkbox" class="native-pivot-input" aria-label="Pivot Mode" ${state.pivotMode ? "checked" : ""}><span>Pivot Mode</span></label><div class="native-column-select"><div class="native-column-select-header"><button type="button" class="native-tree-expand" aria-label="Expand or collapse all column groups">${gridIcon("tree-open")}</button><input type="checkbox" aria-label="Toggle All Columns Visibility"><div class="native-column-search table-column-select-header-filter-wrapper"><div class="table-wrapper table-input-wrapper table-text-field-input-wrapper"><input type="text" class="table-input-field-input table-text-field-input" data-column-search aria-label="Filter Columns Input" placeholder="Search..." value="${escapeHtml(ui.search)}"></div></div></div><div class="native-column-list" role="tree" aria-label="Column List ${allColumns.length} Columns"></div></div><div class="native-column-sections"></div>`;
   panel.replaceChildren(root);
   root.querySelector<HTMLInputElement>(".native-pivot-mode input")!.onchange = (
     event,
@@ -203,11 +193,11 @@ export function mountColumnsPanel(
     state.pivotMode = (event.target as HTMLInputElement).checked;
     void apply();
   };
-  const tree = root.querySelector<HTMLElement>(".native-column-list")!,
-    toggleAll = root.querySelector<HTMLInputElement>(
-      '[aria-label="Toggle All Columns Visibility"]',
-    )!,
-    expandAll = root.querySelector<HTMLButtonElement>(".native-tree-expand")!;
+  const tree = root.querySelector<HTMLElement>(".native-column-list")!;
+  const toggleAll = root.querySelector<HTMLInputElement>(
+    '[aria-label="Toggle All Columns Visibility"]',
+  )!;
+  const expandAll = root.querySelector<HTMLButtonElement>(".native-tree-expand")!;
   const allWrapper = document.createElement("div");
   allWrapper.className =
     "table-wrapper table-input-wrapper table-checkbox-input-wrapper";
@@ -216,8 +206,8 @@ export function mountColumnsPanel(
   allWrapper.append(toggleAll);
   const treeNodes: TreeNode[] = [];
   for (const column of ordered) {
-    let list = treeNodes,
-      path = "";
+    let list = treeNodes;
+    let path = "";
     for (const group of column.groupPath ?? []) {
       path += `/${group}`;
       let node = list.find((node) => node.path === path);
@@ -237,9 +227,7 @@ export function mountColumnsPanel(
       .toLowerCase()
       .includes(ui.search.toLowerCase());
   const updateAll = () => {
-    const filtered = ordered.filter(
-      (column) => matches(column) && selectable(column),
-    );
+    const filtered = ordered.filter((column) => matches(column) && selectable(column));
     toggleAll.disabled = !filtered.length;
     toggleAll.checked = filtered.length > 0 && filtered.every(isSelected);
     toggleAll.indeterminate = !toggleAll.checked && filtered.some(isSelected);
@@ -248,10 +236,7 @@ export function mountColumnsPanel(
   };
   const setDragData = (event: DragEvent, fields: string[], kind = "column") => {
     event.dataTransfer?.setData("text/plain", fields[0]);
-    event.dataTransfer?.setData(
-      "application/x-openbb-columns",
-      JSON.stringify(fields),
-    );
+    event.dataTransfer?.setData("application/x-openbb-columns", JSON.stringify(fields));
     event.dataTransfer?.setData("application/x-openbb-zone", kind);
   };
   const dragFields = (event: DragEvent): string[] => {
@@ -273,9 +258,9 @@ export function mountColumnsPanel(
       for (const node of nodes) {
         const children = leaves(node).filter(matches);
         if (!children.length) continue;
-        const group = !!node.children,
-          open = !!ui.search || !ui.collapsed.has(node.path),
-          row = document.createElement("div");
+        const group = !!node.children;
+        const open = !!ui.search || !ui.collapsed.has(node.path);
+        const row = document.createElement("div");
         row.className = `native-column-tree-row ${group ? "column-group" : ""}`;
         row.setAttribute("role", "treeitem");
         row.setAttribute("aria-level", String(level));
@@ -291,11 +276,11 @@ export function mountColumnsPanel(
           row.dataset.groupPath = node.path;
           row.setAttribute("aria-expanded", String(open));
         }
-        const allowed = children.filter(selectable),
-          checked = allowed.length > 0 && allowed.every(isSelected),
-          mixed = !checked && allowed.some(isSelected);
+        const allowed = children.filter(selectable);
+        const checked = allowed.length > 0 && allowed.every(isSelected);
+        const mixed = !checked && allowed.some(isSelected);
         if (!allowed.length) row.classList.add("column-readonly");
-        row.innerHTML = `${group ? `<button type="button" class="native-node-expand" aria-label="${open ? "Collapse" : "Expand"} ${escape(node.label)}">${gridIcon(open ? "tree-open" : "tree-closed")}</button>` : ""}<input type="checkbox" aria-label="${escape(node.label)} ${state.pivotMode ? "selection" : "visibility"}" ${checked ? "checked" : ""} ${!allowed.length ? "disabled" : ""}><span class="native-column-grip" aria-hidden="true">${gridIcon("grip")}</span><span class="native-column-label">${escape(node.label)}</span>`;
+        row.innerHTML = `${group ? `<button type="button" class="native-node-expand" aria-label="${open ? "Collapse" : "Expand"} ${escapeHtml(node.label)}">${gridIcon(open ? "tree-open" : "tree-closed")}</button>` : ""}<input type="checkbox" aria-label="${escapeHtml(node.label)} ${state.pivotMode ? "selection" : "visibility"}" ${checked ? "checked" : ""} ${!allowed.length ? "disabled" : ""}><span class="native-column-grip" aria-hidden="true">${gridIcon("grip")}</span><span class="native-column-label">${escapeHtml(node.label)}</span>`;
         const checkbox = row.querySelector<HTMLInputElement>("input")!;
         checkbox.indeterminate = mixed;
         checkbox.tabIndex = -1;
@@ -323,8 +308,7 @@ export function mountColumnsPanel(
         row.ondragover = (event) => {
           if (
             state.pivotMode ||
-            event.dataTransfer?.getData("application/x-openbb-zone") ===
-              "header"
+            event.dataTransfer?.getData("application/x-openbb-zone") === "header"
           )
             return;
           event.preventDefault();
@@ -334,14 +318,13 @@ export function mountColumnsPanel(
         row.ondrop = (event) => {
           if (
             state.pivotMode ||
-            event.dataTransfer?.getData("application/x-openbb-zone") ===
-              "header"
+            event.dataTransfer?.getData("application/x-openbb-zone") === "header"
           )
             return;
           event.preventDefault();
           event.stopPropagation();
-          const fields = dragFields(event),
-            target = children[0].field;
+          const fields = dragFields(event);
+          const target = children[0].field;
           const order = [
             ...state.order,
             ...allColumns
@@ -371,22 +354,20 @@ export function mountColumnsPanel(
           }
           if (["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) {
             event.preventDefault();
-            const rows = [
-                ...tree.querySelectorAll<HTMLElement>('[role="treeitem"]'),
-              ],
-              index = rows.indexOf(row),
-              next =
-                event.key === "Home"
-                  ? 0
-                  : event.key === "End"
-                    ? rows.length - 1
-                    : Math.max(
-                        0,
-                        Math.min(
-                          rows.length - 1,
-                          index + (event.key === "ArrowDown" ? 1 : -1),
-                        ),
-                      );
+            const rows = [...tree.querySelectorAll<HTMLElement>('[role="treeitem"]')];
+            const index = rows.indexOf(row);
+            const next =
+              event.key === "Home"
+                ? 0
+                : event.key === "End"
+                  ? rows.length - 1
+                  : Math.max(
+                      0,
+                      Math.min(
+                        rows.length - 1,
+                        index + (event.key === "ArrowDown" ? 1 : -1),
+                      ),
+                    );
             rows[next]?.focus();
           }
         };
@@ -400,15 +381,12 @@ export function mountColumnsPanel(
     tree.scrollTop = ui.scrollTop;
   };
   tree.onscroll = () => (ui.scrollTop = tree.scrollTop);
-  root.querySelector<HTMLInputElement>("[data-column-search]")!.oninput = (
-    event,
-  ) => {
+  root.querySelector<HTMLInputElement>("[data-column-search]")!.oninput = (event) => {
     ui.search = (event.target as HTMLInputElement).value;
     renderTree();
   };
   toggleAll.onchange = () => {
-    for (const column of ordered.filter(matches))
-      select(column, toggleAll.checked);
+    for (const column of ordered.filter(matches)) select(column, toggleAll.checked);
     void apply();
   };
   expandAll.onclick = () => {
@@ -434,15 +412,14 @@ export function mountColumnsPanel(
       hide(field, false);
     }
     if (kind === "value") delete state.aggregates[field];
-    if (kind === "pivot")
-      state.pivot = state.pivot.filter((value) => value !== field);
+    if (kind === "pivot") state.pivot = state.pivot.filter((value) => value !== field);
     void apply();
   };
   const aggregateMenu = (field: string, anchor: HTMLElement) => {
     const anchorWidth = anchor.clientWidth;
     ui.closeMenu?.();
-    const controller = new AbortController(),
-      menu = document.createElement("div");
+    const controller = new AbortController();
+    const menu = document.createElement("div");
     menu.className = "native-values-menu";
     menu.setAttribute("role", "listbox");
     menu.setAttribute("aria-label", "Aggregation function");
@@ -454,23 +431,12 @@ export function mountColumnsPanel(
     };
     ui.closeMenu = close;
     for (const value of allColumns.find((column) => column.field === field)
-      ?.allowedAggFuncs ?? [
-      "sum",
-      "min",
-      "max",
-      "avg",
-      "count",
-      "first",
-      "last",
-    ]) {
+      ?.allowedAggFuncs ?? ["sum", "min", "max", "avg", "count", "first", "last"]) {
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = value;
       button.setAttribute("role", "option");
-      button.setAttribute(
-        "aria-selected",
-        String(state.aggregates[field] === value),
-      );
+      button.setAttribute("aria-selected", String(state.aggregates[field] === value));
       button.onclick = () => {
         state.aggregates[field] = value;
         close();
@@ -480,8 +446,8 @@ export function mountColumnsPanel(
     }
     document.body.append(menu);
     removeTheme = inheritTableTheme(menu, anchor);
-    const rect = anchor.getBoundingClientRect(),
-      bounds = (panel.closest(".grid-frame") ?? panel).getBoundingClientRect();
+    const rect = anchor.getBoundingClientRect();
+    const bounds = (panel.closest(".grid-frame") ?? panel).getBoundingClientRect();
     menu.style.width = `${anchorWidth}px`;
     menu.style.left = `${Math.max(bounds.left, Math.min(rect.left, bounds.right - menu.offsetWidth))}px`;
     menu.style.top = `${rect.bottom + menu.offsetHeight <= bounds.bottom ? rect.bottom : Math.max(bounds.top, rect.top - menu.offsetHeight)}px`;
@@ -501,8 +467,8 @@ export function mountColumnsPanel(
       { signal: controller.signal },
     );
     menu.onkeydown = (event) => {
-      const buttons = [...menu.querySelectorAll<HTMLButtonElement>("button")],
-        index = buttons.indexOf(document.activeElement as HTMLButtonElement);
+      const buttons = [...menu.querySelectorAll<HTMLButtonElement>("button")];
+      const index = buttons.indexOf(document.activeElement as HTMLButtonElement);
       if (event.key === "Escape") {
         event.preventDefault();
         close();
@@ -556,8 +522,8 @@ export function mountColumnsPanel(
           : Object.keys(state.aggregates)
     ).filter((field) => allColumns.some((column) => column.field === field));
     section.innerHTML = `<header><span class="native-section-icon">${gridIcon(kind === "group" ? "group" : kind === "value" ? "aggregation" : "pivot") || icon(symbol)}</span><span>${label}</span></header><div class="native-drop-list" role="list" aria-label="${label}">${fields.length ? "" : `<div class="native-drop-empty">${hint}</div>`}</div>`;
-    const list = section.querySelector<HTMLElement>(".native-drop-list")!,
-      pendingVisibility = new Set<string>();
+    const list = section.querySelector<HTMLElement>(".native-drop-list")!;
+    const pendingVisibility = new Set<string>();
     for (const [fieldIndex, field] of fields.entries()) {
       const column = allColumns.find((c) => c.field === field);
       if (!column) continue;
@@ -568,10 +534,8 @@ export function mountColumnsPanel(
       pill.dataset.index = String(fieldIndex);
       pill.setAttribute("role", "listitem");
       const text =
-        kind === "value"
-          ? `${state.aggregates[field]}(${column.label})`
-          : column.label;
-      pill.innerHTML = `<span class="native-column-grip" aria-hidden="true">${gridIcon("grip")}</span><button type="button" class="native-pill-label" aria-label="${escape(kind === "value" ? `${column.label} aggregation` : column.label)}">${escape(text)}</button><button type="button" class="native-pill-remove" aria-label="Remove ${escape(column.label)} from ${label}">${gridIcon("cross")}</button>`;
+        kind === "value" ? `${state.aggregates[field]}(${column.label})` : column.label;
+      pill.innerHTML = `<span class="native-column-grip" aria-hidden="true">${gridIcon("grip")}</span><button type="button" class="native-pill-label" aria-label="${escapeHtml(kind === "value" ? `${column.label} aggregation` : column.label)}">${escapeHtml(text)}</button><button type="button" class="native-pill-remove" aria-label="Remove ${escapeHtml(column.label)} from ${label}">${gridIcon("cross")}</button>`;
       pill.ondragstart = (event) => setDragData(event, [field], kind);
       bindDrag(
         pill.querySelector<HTMLElement>(".native-column-grip")!,
@@ -580,15 +544,12 @@ export function mountColumnsPanel(
         kind,
       );
       pill.tabIndex = 0;
-      for (const button of pill.querySelectorAll("button"))
-        button.tabIndex = -1;
+      for (const button of pill.querySelectorAll("button")) button.tabIndex = -1;
       const sort = async (multiple: boolean) => {
-        const current = state.sort.find(([column]) => column === field)?.[1],
-          direction =
-            current === "asc" ? "desc" : current === "desc" ? undefined : "asc";
-        state.sort = multiple
-          ? state.sort.filter(([column]) => column !== field)
-          : [];
+        const current = state.sort.find(([column]) => column === field)?.[1];
+        const direction =
+          current === "asc" ? "desc" : current === "desc" ? undefined : "asc";
+        state.sort = multiple ? state.sort.filter(([column]) => column !== field) : [];
         if (direction) state.sort.push([field, direction]);
         await apply();
       };
@@ -614,8 +575,8 @@ export function mountColumnsPanel(
         }
         if (["ArrowUp", "ArrowDown"].includes(event.key)) {
           event.preventDefault();
-          const index = fields.indexOf(field),
-            next = index + (event.key === "ArrowDown" ? 1 : -1);
+          const index = fields.indexOf(field);
+          const next = index + (event.key === "ArrowDown" ? 1 : -1);
           if (next < 0 || next >= fields.length) return;
           if (!event.shiftKey) {
             (list.children[next] as HTMLElement)?.focus();
@@ -657,8 +618,7 @@ export function mountColumnsPanel(
         event.preventDefault();
         if (kind === "group") {
           const newlyHidden = incoming.filter(
-            (field) =>
-              !state.group.includes(field) && !pendingVisibility.has(field),
+            (field) => !state.group.includes(field) && !pendingVisibility.has(field),
           );
           if (newlyHidden.length) {
             for (const field of newlyHidden) pendingVisibility.add(field);
@@ -667,10 +627,10 @@ export function mountColumnsPanel(
           }
         }
         previewRoleDrop(list, event, incoming, (field) => {
-          const column = allColumns.find((column) => column.field === field)!,
-            pill = document.createElement("div");
+          const column = allColumns.find((column) => column.field === field)!;
+          const pill = document.createElement("div");
           pill.className = "native-column-pill";
-          pill.innerHTML = `<span class="native-column-grip">${gridIcon("grip")}</span><span class="native-pill-label">${escape(kind === "value" ? `${state.aggregates[field] ?? "sum"}(${column.label})` : column.label)}</span><span class="native-pill-remove">${gridIcon("cross")}</span>`;
+          pill.innerHTML = `<span class="native-column-grip">${gridIcon("grip")}</span><span class="native-pill-label">${escapeHtml(kind === "value" ? `${state.aggregates[field] ?? "sum"}(${column.label})` : column.label)}</span><span class="native-pill-remove">${gridIcon("cross")}</span>`;
           return pill;
         });
       }
@@ -703,12 +663,12 @@ export function mountColumnsPanel(
         ".native-column-pill",
       )?.dataset.field;
       const values =
-          kind === "group"
-            ? state.group
-            : kind === "pivot"
-              ? state.pivot
-              : Object.keys(state.aggregates),
-        next = values.filter((field) => !incoming.includes(field));
+        kind === "group"
+          ? state.group
+          : kind === "pivot"
+            ? state.pivot
+            : Object.keys(state.aggregates);
+      const next = values.filter((field) => !incoming.includes(field));
       pendingVisibility.clear();
       const index =
         list.dataset.dropIndex !== undefined
@@ -733,8 +693,8 @@ export function mountColumnsPanel(
   const resize = root.querySelector<HTMLElement>(".native-panel-resize")!;
   resize.onpointerdown = (event) => {
     event.preventDefault();
-    const start = event.clientX,
-      width = panel.getBoundingClientRect().width;
+    const start = event.clientX;
+    const width = panel.getBoundingClientRect().width;
     resize.setPointerCapture(event.pointerId);
     resize.onpointermove = (move) =>
       panel.style.setProperty(

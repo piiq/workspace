@@ -8,13 +8,10 @@ export function automaticNumericViewport(
   bandwidth = 0,
 ): [number, number] | undefined {
   if (view[0] <= categoryDomain[0] && view[1] >= categoryDomain[1]) return;
-  let min = Infinity,
-    max = -Infinity;
+  let min = Number.POSITIVE_INFINITY;
+  let max = Number.NEGATIVE_INFINITY;
   for (const [index, category] of categories.entries()) {
-    if (
-      category + bandwidth / 2 < view[0] ||
-      category - bandwidth / 2 > view[1]
-    )
+    if (category + bandwidth / 2 < view[0] || category - bandwidth / 2 > view[1])
       continue;
     for (const value of values[index] ?? []) {
       if (!Number.isFinite(value)) continue;

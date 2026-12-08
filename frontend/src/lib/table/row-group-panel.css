@@ -28,9 +28,7 @@
   align-items: center;
   flex-shrink: 0;
   box-sizing: border-box;
-  height: calc(
-    var(--table-icon-size, 16px) + var(--table-spacing, 8px) * 0.5 + 2px
-  );
+  height: calc(var(--table-icon-size, 16px) + var(--table-spacing, 8px) * 0.5 + 2px);
   padding: calc(var(--table-spacing, 8px) * 0.25);
   padding-left: calc(var(--table-spacing, 8px) * 0.75);
   border: var(--table-column-drop-cell-border, 1px solid var(--border));

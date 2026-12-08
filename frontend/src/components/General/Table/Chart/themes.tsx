@@ -1,9 +1,5 @@
 import { useMemo } from "react";
-import {
-  chartPalette,
-  chartStrokes,
-  lightChartStrokes,
-} from "~/lib/charts/model";
+import { chartPalette, chartStrokes, lightChartStrokes } from "~/lib/charts/model";
 import type { ChartTheme } from "~/lib/charts/types";
 import { useShallowTableChartThemesStore } from "~/lib/state/tableChartThemes";
 import { savedTableTheme } from "~/lib/table/theme";
@@ -66,13 +62,10 @@ export const OpenBBChartThemes = {
   dark: AgChartDarkTheme,
   light: AgChartLightTheme,
 };
-export const getOpenBBChartTheme = (mode: ThemeMode): ChartTheme =>
-  defaults(mode);
-export function getCustomChartTheme(
-  settings: ChartTheme,
-): ChartTheme {
-  const mode = String(settings?.baseTheme).includes("dark") ? "dark" : "light",
-    base = defaults(mode);
+export const getOpenBBChartTheme = (mode: ThemeMode): ChartTheme => defaults(mode);
+export function getCustomChartTheme(settings: ChartTheme): ChartTheme {
+  const mode = String(settings?.baseTheme).includes("dark") ? "dark" : "light";
+  const base = defaults(mode);
   return {
     ...base,
     ...settings,
@@ -101,10 +94,7 @@ export function useAgThemes(mode: ThemeMode) {
     return {
       themePalette: customChartThemes[`openbb-${mode}`].palette,
       agTheme: savedTableTheme(mode),
-      chartThemes: [
-        `openbb-${mode}`,
-        `openbb-${mode === "dark" ? "light" : "dark"}`,
-      ],
+      chartThemes: [`openbb-${mode}`, `openbb-${mode === "dark" ? "light" : "dark"}`],
       customChartThemes,
     };
   }, [themes.dark, themes.light, mode]);

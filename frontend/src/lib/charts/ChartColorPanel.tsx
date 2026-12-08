@@ -33,13 +33,13 @@ function parse(value: string): Color {
   const context = document.createElement("canvas").getContext("2d")!;
   context.fillStyle = value || "transparent";
   context.fillRect(0, 0, 1, 1);
-  const [red, green, blue, alpha] = context.getImageData(0, 0, 1, 1).data,
-    r = red / 255,
-    g = green / 255,
-    b = blue / 255,
-    max = Math.max(r, g, b),
-    min = Math.min(r, g, b),
-    delta = max - min;
+  const [red, green, blue, alpha] = context.getImageData(0, 0, 1, 1).data;
+  const r = red / 255;
+  const g = green / 255;
+  const b = blue / 255;
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const delta = max - min;
   const hue = !delta
     ? 0
     : max === r
@@ -55,11 +55,11 @@ function parse(value: string): Color {
   };
 }
 function rgb(color: Color) {
-  const { h, s, b } = color,
-    v = h * 6,
-    c = b * s,
-    x = c * (1 - Math.abs((v % 2) - 1)),
-    m = b - c;
+  const { h, s, b } = color;
+  const v = h * 6;
+  const c = b * s;
+  const x = c * (1 - Math.abs((v % 2) - 1));
+  const m = b - c;
   return (
     v < 1
       ? [c, x, 0]
@@ -78,10 +78,7 @@ function rgba(color: Color) {
   return `rgba(${rgb(color).join(", ")}, ${color.a})`;
 }
 function hex(color: Color) {
-  const channels = [
-    ...rgb(color),
-    ...(color.a < 1 ? [Math.round(color.a * 255)] : []),
-  ];
+  const channels = [...rgb(color), ...(color.a < 1 ? [Math.round(color.a * 255)] : [])];
   return `#${channels.map((value) => value.toString(16).padStart(2, "0")).join("")}`.toUpperCase();
 }
 export function chartColorHex(value: string) {
@@ -96,15 +93,15 @@ export function ChartColorPanel({
   onChange: (value: string) => void;
   onClose: () => void;
 }) {
-  const [color, setColor] = useState(() => parse(value)),
-    [draft, setDraft] = useState(() => hex(parse(value))),
-    root = useRef<HTMLDivElement>(null),
-    spectrum = useRef<HTMLDivElement>(null),
-    hue = useRef<HTMLDivElement>(null),
-    alpha = useRef<HTMLDivElement>(null),
-    current = useRef(color),
-    changed = useRef(false),
-    dragging = useRef<"spectrum" | "hue" | "alpha">();
+  const [color, setColor] = useState(() => parse(value));
+  const [draft, setDraft] = useState(() => hex(parse(value)));
+  const root = useRef<HTMLDivElement>(null);
+  const spectrum = useRef<HTMLDivElement>(null);
+  const hue = useRef<HTMLDivElement>(null);
+  const alpha = useRef<HTMLDivElement>(null);
+  const current = useRef(color);
+  const changed = useRef(false);
+  const dragging = useRef<"spectrum" | "hue" | "alpha">();
   const [recent] = useState(() => [...recentColors]);
   current.current = color;
   useEffect(() => {
@@ -116,8 +113,8 @@ export function ChartColorPanel({
     return () => {
       document.removeEventListener("pointerup", stop);
       if (!changed.current) return;
-      const value = rgba(current.current),
-        existing = recentColors.indexOf(value);
+      const value = rgba(current.current);
+      const existing = recentColors.indexOf(value);
       if (existing >= 0) recentColors.splice(existing, 1);
       recentColors.unshift(value);
       recentColors.splice(8);
@@ -136,9 +133,9 @@ export function ChartColorPanel({
     event: React.PointerEvent | React.KeyboardEvent,
   ) => {
     const rect = (
-        kind === "spectrum" ? spectrum : kind === "hue" ? hue : alpha
-      ).current!.getBoundingClientRect(),
-      next = { ...current.current };
+      kind === "spectrum" ? spectrum : kind === "hue" ? hue : alpha
+    ).current!.getBoundingClientRect();
+    const next = { ...current.current };
     const keyboard = "key" in event;
     if (
       keyboard &&
@@ -168,8 +165,8 @@ export function ChartColorPanel({
     else next.a = clamp(x / rect.width);
     update(next);
   };
-  const pure = rgba({ ...color, s: 1, b: 1, a: 1 }),
-    opaque = rgba({ ...color, a: 1 });
+  const pure = rgba({ ...color, s: 1, b: 1, a: 1 });
+  const opaque = rgba({ ...color, a: 1 });
   return (
     <div
       ref={root}
@@ -189,6 +186,9 @@ export function ChartColorPanel({
         tabIndex={0}
         role="slider"
         aria-label="Saturation and brightness"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(color.s * 100)}
         aria-valuetext={`${Math.round(color.s * 100)}% saturation, ${Math.round(color.b * 100)}% brightness`}
         className="chart-color-spectrum"
         style={{ backgroundColor: pure }}

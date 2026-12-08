@@ -1,5 +1,5 @@
 import type { State } from "./engine";
-import { startGridDragGhost, type GridDragIcon } from "./grid-drag-ghost";
+import { type GridDragIcon, startGridDragGhost } from "./grid-drag-ghost";
 
 export type GridDragPoint = {
   event: PointerEvent;
@@ -57,18 +57,15 @@ export function bindGridDrag(handle: HTMLElement, options: Options) {
       (down.target as Element).closest("input,button,a,.column-resize")
     )
       return;
-    let active = false,
-      previous: Element | null = null,
-      last = down,
-      ghost: ReturnType<typeof startGridDragGhost> | undefined;
-    const controller = new AbortController(),
-      signal = controller.signal,
-      transfer = new DataTransfer();
+    let active = false;
+    let previous: Element | null = null;
+    let last = down;
+    let ghost: ReturnType<typeof startGridDragGhost> | undefined;
+    const controller = new AbortController();
+    const signal = controller.signal;
+    const transfer = new DataTransfer();
     transfer.setData("text/plain", options.fields[0] ?? "");
-    transfer.setData(
-      "application/x-openbb-columns",
-      JSON.stringify(options.fields),
-    );
+    transfer.setData("application/x-openbb-columns", JSON.stringify(options.fields));
     transfer.setData("application/x-openbb-zone", options.zone ?? "column");
     const dispatch = (
       type: string,
@@ -118,14 +115,14 @@ export function bindGridDrag(handle: HTMLElement, options: Options) {
         dispatch("dragenter", target, event, previous);
         previous = target;
       }
-      const accepted = dispatch("dragover", target, event),
-        icon = options.move?.({
-          event,
-          target,
-          transfer,
-          accepted,
-          setIcon: (icon, shake) => ghost?.move(event, icon, shake),
-        });
+      const accepted = dispatch("dragover", target, event);
+      const icon = options.move?.({
+        event,
+        target,
+        transfer,
+        accepted,
+        setIcon: (icon, shake) => ghost?.move(event, icon, shake),
+      });
       ghost?.move(
         event,
         typeof icon === "object"
@@ -140,8 +137,8 @@ export function bindGridDrag(handle: HTMLElement, options: Options) {
       (event) => {
         last = event;
         if (active) {
-          const target = hit(event.clientX, event.clientY),
-            accepted = dispatch("dragover", target, event);
+          const target = hit(event.clientX, event.clientY);
+          const accepted = dispatch("dragover", target, event);
           if (
             options.drop?.({ event, target, transfer, accepted }) !== true &&
             accepted
@@ -175,11 +172,8 @@ export function bindGridDrag(handle: HTMLElement, options: Options) {
 }
 
 export function clearRoleDropPreview(list: HTMLElement) {
-  for (const ghost of list.querySelectorAll(".native-role-preview"))
-    ghost.remove();
-  for (const element of list.querySelectorAll<HTMLElement>(
-    "[data-drag-hidden]",
-  )) {
+  for (const ghost of list.querySelectorAll(".native-role-preview")) ghost.remove();
+  for (const element of list.querySelectorAll<HTMLElement>("[data-drag-hidden]")) {
     element.hidden = false;
     delete element.dataset.dragHidden;
   }
@@ -211,16 +205,15 @@ export function previewRoleDrop(
       pill.hidden = true;
       pill.dataset.dragHidden = "true";
     }
-  const remaining = pills.filter((pill) => !pill.hidden),
-    coordinate = horizontal ? event.clientX : event.clientY,
-    index = remaining.findIndex((pill) => {
-      const box = pill.getBoundingClientRect();
-      return (
-        coordinate <
-        (horizontal ? box.left + box.width / 2 : box.top + box.height / 2)
-      );
-    }),
-    position = index < 0 ? remaining.length : index;
+  const remaining = pills.filter((pill) => !pill.hidden);
+  const coordinate = horizontal ? event.clientX : event.clientY;
+  const index = remaining.findIndex((pill) => {
+    const box = pill.getBoundingClientRect();
+    return (
+      coordinate < (horizontal ? box.left + box.width / 2 : box.top + box.height / 2)
+    );
+  });
+  const position = index < 0 ? remaining.length : index;
   list.dataset.dropIndex = String(position);
   for (const field of fields) {
     const ghost = create(field);

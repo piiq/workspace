@@ -1,34 +1,30 @@
 export function makePositionable(
   element: HTMLElement,
   handle: HTMLElement,
-  {
-    minWidth = 250,
-    minHeight = 150,
-  }: { minWidth?: number; minHeight?: number } = {},
+  { minWidth = 250, minHeight = 150 }: { minWidth?: number; minHeight?: number } = {},
 ) {
-  const controller = new AbortController(),
-    edges: HTMLElement[] = [];
+  const controller = new AbortController();
+  const edges: HTMLElement[] = [];
   let active: AbortController | undefined;
   const begin = (event: PointerEvent, edge = "move") => {
     if (
       event.button !== 0 ||
-      (edge === "move" &&
-        (event.target as Element).closest("button,input,select"))
+      (edge === "move" && (event.target as Element).closest("button,input,select"))
     )
       return;
     event.preventDefault();
-    const initial = element.getBoundingClientRect(),
-      x = event.clientX,
-      y = event.clientY;
+    const initial = element.getBoundingClientRect();
+    const x = event.clientX;
+    const y = event.clientY;
     active?.abort();
     active = new AbortController();
     const move = (next: PointerEvent) => {
-      const dx = next.clientX - x,
-        dy = next.clientY - y;
-      let left = initial.left,
-        top = initial.top,
-        width = initial.width,
-        height = initial.height;
+      const dx = next.clientX - x;
+      const dy = next.clientY - y;
+      let left = initial.left;
+      let top = initial.top;
+      let width = initial.width;
+      let height = initial.height;
       if (edge === "move") {
         left = Math.max(0, Math.min(innerWidth - width, left + dx));
         top = Math.max(0, Math.min(innerHeight - 32, top + dy));

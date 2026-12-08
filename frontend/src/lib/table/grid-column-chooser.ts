@@ -8,15 +8,15 @@ export function columnChooser(host: {
   state: State;
   actions: { change: () => Promise<void> };
 }) {
-  const previous = document.activeElement as HTMLElement | null,
-    dialog = document.createElement("dialog");
+  const previous = document.activeElement as HTMLElement | null;
+  const dialog = document.createElement("dialog");
   dialog.className = "native-column-chooser table-ltr";
   dialog.setAttribute("aria-label", "Choose Columns");
   dialog.innerHTML =
     '<header class="native-column-chooser-title"><span>Choose Columns</span><button type="button" aria-label="Close">×</button></header><div class="native-column-chooser-content"></div>';
   document.body.append(dialog);
-  const removeTheme = inheritTableTheme(dialog, host.el),
-    bounds = host.el.getBoundingClientRect();
+  const removeTheme = inheritTableTheme(dialog, host.el);
+  const bounds = host.el.getBoundingClientRect();
   Object.assign(dialog.style, {
     position: "fixed",
     margin: "0",
@@ -29,11 +29,10 @@ export function columnChooser(host: {
     host.state,
     { changed: host.actions.change, popup: true },
   );
-  const removePosition = makePositionable(
-    dialog,
-    dialog.querySelector("header")!,
-    { minWidth: 250, minHeight: 250 },
-  );
+  const removePosition = makePositionable(dialog, dialog.querySelector("header")!, {
+    minWidth: 250,
+    minHeight: 250,
+  });
   let closed = false;
   const close = () => {
     if (closed) return;

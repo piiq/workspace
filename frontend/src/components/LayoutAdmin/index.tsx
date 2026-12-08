@@ -1,3 +1,5 @@
+import { useQuery } from "@tanstack/react-query";
+import type { AxiosError } from "axios";
 import {
   type ReactNode,
   type RefObject,
@@ -8,20 +10,18 @@ import {
 } from "react";
 import type { ImperativePanelHandle } from "react-resizable-panels";
 import { Navigate, Outlet } from "react-router-dom";
+import { toast } from "sonner";
+import { validateAdminAccess } from "~/api/admin.api";
+import NoItems from "~/components/LayoutAuth/NoItems";
+import useSyncItems from "~/components/LayoutAuth/useSyncItems";
 import { usePrivateRoute } from "~/hooks/usePrivateRoute";
 import { useStateReducer } from "~/hooks/useStateReducer";
+import { useShallowAppStore } from "~/lib/state/app";
 import { useAuthStore } from "~/lib/state/auth";
 import { useShallowFeatureFlagsStore } from "~/lib/state/featureFlags";
 import { useShallowThemeStore } from "~/lib/state/theme";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "../ui/Resizable";
 import AdminSidebar from "./AdminSidebar";
-import { useQuery } from "@tanstack/react-query";
-import type { AxiosError } from "axios";
-import { toast } from "sonner";
-import { validateAdminAccess } from "~/api/admin.api";
-import NoItems from "~/components/LayoutAuth/NoItems";
-import useSyncItems from "~/components/LayoutAuth/useSyncItems";
-import { useShallowAppStore } from "~/lib/state/app";
 
 export const MAX_DRAWER_WIDTH_PERCENT = 0.2;
 

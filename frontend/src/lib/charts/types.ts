@@ -399,10 +399,7 @@ export type ChartDataSource = {
     }) => void,
   ) => void;
   getColumnDefs?: () => ChartColumn[];
-  getData?: (options?: {
-    raw?: boolean;
-    filtered?: boolean;
-  }) => Promise<ChartRow[]>;
+  getData?: (options?: { raw?: boolean; filtered?: boolean }) => Promise<ChartRow[]>;
   grid?: { el: HTMLElement };
   getGridOption?: (key: string) => any;
   getChartProjection: (

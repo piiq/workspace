@@ -9,46 +9,43 @@ import {
 import { createPortal } from "react-dom";
 import { WorkspaceTableController } from "./controller";
 import {
+  registerTableCellPortals,
   TableCellPortalOutlet,
   TableCellPortals,
-  registerTableCellPortals,
 } from "./grid-source-cells";
 import "./table.css";
 import { applyTableTheme, defaultTheme, type TableTheme } from "./theme";
 import type { TableOptions, TableRef } from "./types";
 export const PerspectiveTable = forwardRef<TableRef, TableOptions>(
   function PerspectiveTable(props, ref) {
-    const host = useRef<HTMLDivElement>(null),
-      controller = useRef<WorkspaceTableController>(),
-      portals = useRef(new TableCellPortals()),
-      [api, setApi] = useState<WorkspaceTableController>(),
-      [panels, setPanels] = useState<
-        { component: any; props: any; host: HTMLElement }[]
-      >([]),
-      first = useRef(true);
+    const host = useRef<HTMLDivElement>(null);
+    const controller = useRef<WorkspaceTableController>();
+    const portals = useRef(new TableCellPortals());
+    const [api, setApi] = useState<WorkspaceTableController>();
+    const [panels, setPanels] = useState<
+      { component: any; props: any; host: HTMLElement }[]
+    >([]);
+    const first = useRef(true);
     useImperativeHandle(ref, () => ({ api: controller.current! }), [api]);
     useLayoutEffect(() => {
-      const element = host.current!,
-        table = new WorkspaceTableController(
-          element,
-          props,
-          (component, params, host) => {
-            setPanels((previous) => {
-              const current = previous.find((panel) => panel.host === host);
-              if (current?.component === component) return previous;
-              return [
-                ...previous.filter((panel) => panel.host !== host),
-                { component, props: params, host },
-              ];
-            });
-          },
-        );
+      const element = host.current!;
+      const table = new WorkspaceTableController(
+        element,
+        props,
+        (component, params, host) => {
+          setPanels((previous) => {
+            const current = previous.find((panel) => panel.host === host);
+            if (current?.component === component) return previous;
+            return [
+              ...previous.filter((panel) => panel.host !== host),
+              { component, props: params, host },
+            ];
+          });
+        },
+      );
       controller.current = table;
       portals.current.api = table;
-      const unregister = registerTableCellPortals(
-        table.grid.el,
-        portals.current,
-      );
+      const unregister = registerTableCellPortals(table.grid.el, portals.current);
       setApi(table);
       return () => {
         unregister();
@@ -60,9 +57,7 @@ export const PerspectiveTable = forwardRef<TableRef, TableOptions>(
       const theme: TableTheme = props.theme?.params
         ? props.theme
         : defaultTheme(
-            document.documentElement.classList.contains("dark")
-              ? "dark"
-              : "light",
+            document.documentElement.classList.contains("dark") ? "dark" : "light",
           );
       return applyTableTheme(host.current, theme);
     }, [props.theme]);

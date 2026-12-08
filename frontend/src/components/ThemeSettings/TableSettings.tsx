@@ -1,10 +1,3 @@
-import type { ColumnDefinition as ColDef } from "~/lib/table/types";
-import { PerspectiveTable } from "~/lib/table/ReactTable";
-import {
-  getDefaultTableThemeParams,
-  type TableTheme,
-  type TableThemeParams,
-} from "~/lib/table/theme";
 import cloneDeep from "lodash/cloneDeep";
 import isEqual from "lodash.isequal";
 import { useCallback, useEffect, useMemo } from "react";
@@ -24,6 +17,13 @@ import {
   useTableChartThemesStore,
 } from "~/lib/state/tableChartThemes";
 import { useShallowThemeStore } from "~/lib/state/theme";
+import { PerspectiveTable } from "~/lib/table/ReactTable";
+import {
+  getDefaultTableThemeParams,
+  type TableTheme,
+  type TableThemeParams,
+} from "~/lib/table/theme";
+import type { ColumnDefinition as ColDef } from "~/lib/table/types";
 import SettingsMenu from "../ds/molecules/SettingsMenu";
 import { THEME_MODES, ThemeSettingsLayout } from "./ThemeSettingsLayout";
 

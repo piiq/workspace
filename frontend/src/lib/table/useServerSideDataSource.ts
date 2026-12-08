@@ -6,10 +6,7 @@ import type {
   ServerSideResponse,
   UseServerSideDataSource,
 } from "./server-types";
-import {
-  useServerSideContext,
-  useServerSideRequest,
-} from "./serverSideContext";
+import { useServerSideContext, useServerSideRequest } from "./serverSideContext";
 import type {
   ServerSideDatasource,
   ServerSideRequest,
@@ -36,10 +33,7 @@ export function getQueryState(
   };
 }
 
-function gridOptions(
-  pivotMode: boolean,
-  openedToolPanel?: string,
-): TableOptions {
+function gridOptions(pivotMode: boolean, openedToolPanel?: string): TableOptions {
   return {
     statusBar: {
       statusPanels: [
@@ -157,12 +151,7 @@ export const useServerSideDataSource: UseServerSideDataSource =
         query: context.resolveQuery(queryValue, queryParameters),
         serializedQueryParameters: JSON.stringify(queryParameters),
       };
-    }, [
-      context.advanced,
-      storedParameters,
-      context.queryParameters,
-      queryValue,
-    ]);
+    }, [context.advanced, storedParameters, context.queryParameters, queryValue]);
     const previousQuery = useRef({ queryValue, serializedQueryParameters });
     const [requestState, setRequestState] = useState(() =>
       getQueryState(parameters, storedRequest, query, disabled),
@@ -178,8 +167,7 @@ export const useServerSideDataSource: UseServerSideDataSource =
     });
     const initial = useServerSideRequest({
       ...requestState,
-      enabled:
-        !requestState.body?.disableCache && requestState.body?.query === query,
+      enabled: !requestState.body?.disableCache && requestState.body?.query === query,
     });
     const loading = rows.isLoading || initial.isLoading;
     const tableData = useMemo(
@@ -192,10 +180,7 @@ export const useServerSideDataSource: UseServerSideDataSource =
 
     useEffect(() => {
       if (firstRender.current || !query) return;
-      context.publishData(
-        { request: storedRequest } as ServerSideRowsParams,
-        false,
-      );
+      context.publishData({ request: storedRequest } as ServerSideRowsParams, false);
       if (refreshQueryRef.current !== refreshQuery) {
         refreshQueryRef.current = refreshQuery;
         return;
@@ -210,20 +195,13 @@ export const useServerSideDataSource: UseServerSideDataSource =
         return;
       }
       setRequestState(
-        getQueryState(
-          parameters,
-          { startRow: 0, endRow: pageSize },
-          query,
-          pivotMode,
-        ),
+        getQueryState(parameters, { startRow: 0, endRow: pageSize }, query, pivotMode),
       );
     }, [query, refreshQuery]);
 
     useEffect(() => {
       if (loading || firstRender.current || !(storedRequest || query)) return;
-      setRequestState(
-        getQueryState(parameters, storedRequest, query, pivotMode),
-      );
+      setRequestState(getQueryState(parameters, storedRequest, query, pivotMode));
       queueMicrotask(() => {
         if (gridRef.current?.api && !gridRef.current.api.isDestroyed())
           gridRef.current.api.refreshServerSide({ purge: true });
@@ -231,16 +209,12 @@ export const useServerSideDataSource: UseServerSideDataSource =
     }, [gridRef, refreshQuery, serializedQueryParameters]);
 
     useEffect(() => {
-      if (!firstRequest.current && !initial.data?.rowData)
-        firstRequest.current = true;
+      if (!firstRequest.current && !initial.data?.rowData) firstRequest.current = true;
     }, [initial.data?.rowData]);
 
     useEffect(() => {
       if (firstRequest.current)
-        context.publishData(
-          { request: storedRequest } as ServerSideRowsParams,
-          false,
-        );
+        context.publishData({ request: storedRequest } as ServerSideRowsParams, false);
       if (gridRef.current?.api && !gridRef.current.api.isDestroyed())
         gridRef.current.api.refreshServerSide({ purge: true });
       if (isPreview) void rows.refetch();
@@ -251,12 +225,7 @@ export const useServerSideDataSource: UseServerSideDataSource =
 
     useEffect(() => {
       const pending = pendingRefresh.current;
-      if (
-        !pending ||
-        pending.refetchStarted ||
-        gridRef.current?.api ||
-        disabled
-      )
+      if (!pending || pending.refetchStarted || gridRef.current?.api || disabled)
         return;
       const runCommitted =
         pending.query !== query ||
@@ -282,9 +251,7 @@ export const useServerSideDataSource: UseServerSideDataSource =
           finishRefresh();
         })
         .catch((error) =>
-          finishRefresh(
-            error instanceof Error ? error : new Error(String(error)),
-          ),
+          finishRefresh(error instanceof Error ? error : new Error(String(error))),
         );
     }, [query, refreshQuery, disabled, requestState]);
 
@@ -295,9 +262,7 @@ export const useServerSideDataSource: UseServerSideDataSource =
       const root = params.parentNode?.level === -1;
       const firstPage = root && (params.request.startRow ?? 0) === 0;
       const notifyComplete = (
-        detail: Parameters<
-          NonNullable<ServerSideDataSourceConfig["onRunComplete"]>
-        >[0],
+        detail: Parameters<NonNullable<ServerSideDataSourceConfig["onRunComplete"]>>[0],
       ) => {
         if (firstPage) config?.onRunComplete?.(detail);
       };
@@ -319,8 +284,7 @@ export const useServerSideDataSource: UseServerSideDataSource =
       firstRequest.current = false;
       if (response?.error) {
         config?.onError?.(response.error);
-        if (!config?.suppressDefaultErrorToast)
-          context.reportError(response.error);
+        if (!config?.suppressDefaultErrorToast) context.reportError(response.error);
       }
       if (response?.error || !response?.rowData) {
         notifyComplete({
@@ -330,9 +294,7 @@ export const useServerSideDataSource: UseServerSideDataSource =
         });
         params.fail();
         if (firstPage)
-          finishRefresh(
-            new Error(response?.error ?? "Failed to fetch table rows."),
-          );
+          finishRefresh(new Error(response?.error ?? "Failed to fetch table rows."));
         return;
       }
       notifyComplete({
@@ -342,9 +304,7 @@ export const useServerSideDataSource: UseServerSideDataSource =
         rowData: response.rowData,
       });
       params.success({ ...response, pivotResultFields: response.pivotFields });
-      await new Promise<void>((resolve) =>
-        queueMicrotask(() => setTimeout(resolve)),
-      );
+      await new Promise<void>((resolve) => queueMicrotask(() => setTimeout(resolve)));
       if (disposed.current || params.api.isDestroyed()) {
         finishRefresh(new Error("The table widget was closed during refresh."));
         return;
@@ -362,13 +322,8 @@ export const useServerSideDataSource: UseServerSideDataSource =
         getRows: (params) => {
           void getRowsRef.current(params).catch((error) => {
             if (!params.api.isDestroyed()) params.fail();
-            if (
-              params.parentNode?.level === -1 &&
-              (params.request.startRow ?? 0) === 0
-            )
-              finishRefresh(
-                error instanceof Error ? error : new Error(String(error)),
-              );
+            if (params.parentNode?.level === -1 && (params.request.startRow ?? 0) === 0)
+              finishRefresh(error instanceof Error ? error : new Error(String(error)));
           });
         },
       }),

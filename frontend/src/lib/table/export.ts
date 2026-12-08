@@ -65,9 +65,7 @@ export function prepareTableExport({
           ? column.key.split("|").slice(0, -1)
           : (base?.groupPath ?? [])));
     const aggregate =
-      (state.group.length || state.pivotMode) &&
-      base &&
-      state.aggregates[base.field];
+      (state.group.length || state.pivotMode) && base && state.aggregates[base.field];
     const leaf = aggregate
       ? `${aggregate}(${base.label})`
       : virtual
@@ -93,19 +91,18 @@ export function prepareTableExport({
         : path[level];
     }),
   );
-  const csvRows: unknown[][] = [],
-    excelRows: unknown[][] = [],
-    outlineLevels: number[] = [];
+  const csvRows: unknown[][] = [];
+  const excelRows: unknown[][] = [];
+  const outlineLevels: number[] = [];
   for (const row of rows) {
     const path = row.__ROW_PATH__ as unknown[] | undefined;
     const group = !!path && path.length <= state.group.length;
     const source = (row.__source as Row | undefined) ?? row;
-    const csv: unknown[] = [],
-      excel: unknown[] = [];
+    const csv: unknown[] = [];
+    const excel: unknown[] = [];
     for (const [index, column] of display.entries()) {
       const base = baseColumns[index];
-      const def =
-        definition?.(column.key) ?? (base && definition?.(base.field));
+      const def = definition?.(column.key) ?? (base && definition?.(base.field));
       const virtual = column.key.startsWith("__ROW_PATH__");
       const emptyGroupCell =
         group && !virtual && !state.aggregates[base?.field ?? column.field];
@@ -136,8 +133,7 @@ export function prepareTableExport({
       const customFormatter =
         typeof def?.valueFormatter === "function" && !def.workspaceColumn;
       const typed =
-        (typeof raw === "number" && Number.isFinite(raw)) ||
-        typeof raw === "boolean";
+        (typeof raw === "number" && Number.isFinite(raw)) || typeof raw === "boolean";
       const value = emptyGroupCell
         ? null
         : def?.useValueFormatterForExport === false
@@ -195,8 +191,7 @@ export function prepareTableExport({
 }
 
 export function tableExportCsv(data: TableExport, separator = ","): string {
-  const quote = (value: unknown) =>
-    `"${String(value ?? "").replaceAll('"', '""')}"`;
+  const quote = (value: unknown) => `"${String(value ?? "").replaceAll('"', '""')}"`;
   return [...data.headers, ...data.csvRows]
     .map((row) => row.map(quote).join(separator))
     .join("\r\n");

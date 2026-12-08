@@ -1,7 +1,7 @@
 import {
+  type ChartSelectionNode,
   DataEngine,
   evaluateFormula,
-  type ChartSelectionNode,
   type State,
 } from "./engine";
 import type { Column, Row } from "./model";
@@ -60,22 +60,15 @@ export class RemoteDataEngine extends DataEngine {
   displayKey(field: string) {
     return this.fields.includes(field)
       ? field
-          .split(
-            this.api?.getGridOption("serverSidePivotResultFieldSeparator") ??
-              "_",
-          )
+          .split(this.api?.getGridOption("serverSidePivotResultFieldSeparator") ?? "_")
           .join("|")
       : field;
   }
   sourceKey(field: string) {
-    return (
-      this.fields.find((source) => this.displayKey(source) === field) ?? field
-    );
+    return this.fields.find((source) => this.displayKey(source) === field) ?? field;
   }
-  chartFieldId(state: State, field: string, pivotPath: string[] = []) {
-    return this.sourceKey(
-      pivotPath.length ? [...pivotPath, field].join("|") : field,
-    );
+  chartFieldId(_state: State, field: string, pivotPath: string[] = []) {
+    return this.sourceKey(pivotPath.length ? [...pivotPath, field].join("|") : field);
   }
   private displayPaths(state: State) {
     return state.pivotMode
@@ -103,7 +96,7 @@ export class RemoteDataEngine extends DataEngine {
         value == null || value === "" ? "ag-Grid-MissingKey" : String(value),
       )
       .join("-");
-    return `${prefix ? prefix + "-" : ""}${entry.index}`;
+    return `${prefix ? `${prefix}-` : ""}${entry.index}`;
   }
   expandedNodeIds(state: State) {
     return state.expandedGroups.map((key) => {
@@ -114,10 +107,7 @@ export class RemoteDataEngine extends DataEngine {
     });
   }
   private async restoreExpansions(state: State) {
-    const pending = new Set([
-      ...this.pendingExpandedIds,
-      ...state.expandedGroups,
-    ]);
+    const pending = new Set([...this.pendingExpandedIds, ...state.expandedGroups]);
     let progress = true;
     while (progress && pending.size) {
       progress = false;
@@ -177,17 +167,17 @@ export class RemoteDataEngine extends DataEngine {
   }
   private configure(state: State) {
     this.state = state;
-    const request = this.request(state, 0, this.blockSize),
-      key = JSON.stringify({ ...request, startRow: 0, endRow: 0 });
+    const request = this.request(state, 0, this.blockSize);
+    const key = JSON.stringify({ ...request, startRow: 0, endRow: 0 });
     if (this.key && this.key !== key) this.refresh();
     this.key = key;
   }
   private countEntries(state: State, current = this.root): number {
     let count = current.count;
     for (const [index, child] of current.children) {
-      const source = current.rows.get(index),
-        field = state.group[current.keys.length],
-        path = [...current.keys, source?.[field]];
+      const source = current.rows.get(index);
+      const field = state.group[current.keys.length];
+      const path = [...current.keys, source?.[field]];
       if (state.expandedGroups.includes(JSON.stringify(path)))
         count += this.countEntries(state, child);
     }
@@ -196,70 +186,68 @@ export class RemoteDataEngine extends DataEngine {
   private entries(
     state: State,
     start = 0,
-    end = Infinity,
+    end = Number.POSITIVE_INFINITY,
     loadedOnly = true,
   ): Entry[] {
-    const result: Entry[] = [],
-      visit = (current: Store, offset: number) => {
-        let cursor = 0,
-          position = offset;
-        const expanded = [...current.children.entries()]
-          .filter(([index]) =>
-            state.expandedGroups.includes(
-              JSON.stringify([
-                ...current.keys,
-                current.rows.get(index)?.[state.group[current.keys.length]],
-              ]),
-            ),
-          )
-          .sort(([a], [b]) => a - b);
-        const append = (first: number, last: number) => {
-          const firstVisible = Math.max(first, start - position + cursor),
-            lastVisible = Math.min(last, end - position + cursor);
-          if (lastVisible <= firstVisible) return;
-          const indices = loadedOnly
-            ? [...current.rows.keys()]
-                .filter((index) => index >= firstVisible && index < lastVisible)
-                .sort((a, b) => a - b)
-            : Array.from(
-                { length: lastVisible - firstVisible },
-                (_, index) => firstVisible + index,
-              );
-          for (const index of indices) {
-            const row = current.rows.get(index),
-              group = current.keys.length < state.group.length,
-              path = group
-                ? [...current.keys, row?.[state.group[current.keys.length]]]
-                : [...current.keys, index];
-            result.push({
-              store: current,
-              index,
-              absolute: position + index - cursor,
-              row,
-              path,
-              group,
-            });
-          }
-        };
-        for (const [index, child] of expanded) {
-          append(cursor, index + 1);
-          position += index + 1 - cursor;
-          cursor = index + 1;
-          const childCount = this.countEntries(state, child);
-          if (position < end && position + childCount > start)
-            visit(child, position);
-          position += childCount;
+    const result: Entry[] = [];
+    const visit = (current: Store, offset: number) => {
+      let cursor = 0;
+      let position = offset;
+      const expanded = [...current.children.entries()]
+        .filter(([index]) =>
+          state.expandedGroups.includes(
+            JSON.stringify([
+              ...current.keys,
+              current.rows.get(index)?.[state.group[current.keys.length]],
+            ]),
+          ),
+        )
+        .sort(([a], [b]) => a - b);
+      const append = (first: number, last: number) => {
+        const firstVisible = Math.max(first, start - position + cursor);
+        const lastVisible = Math.min(last, end - position + cursor);
+        if (lastVisible <= firstVisible) return;
+        const indices = loadedOnly
+          ? [...current.rows.keys()]
+              .filter((index) => index >= firstVisible && index < lastVisible)
+              .sort((a, b) => a - b)
+          : Array.from(
+              { length: lastVisible - firstVisible },
+              (_, index) => firstVisible + index,
+            );
+        for (const index of indices) {
+          const row = current.rows.get(index);
+          const group = current.keys.length < state.group.length;
+          const path = group
+            ? [...current.keys, row?.[state.group[current.keys.length]]]
+            : [...current.keys, index];
+          result.push({
+            store: current,
+            index,
+            absolute: position + index - cursor,
+            row,
+            path,
+            group,
+          });
         }
-        append(cursor, current.count);
       };
+      for (const [index, child] of expanded) {
+        append(cursor, index + 1);
+        position += index + 1 - cursor;
+        cursor = index + 1;
+        const childCount = this.countEntries(state, child);
+        if (position < end && position + childCount > start) visit(child, position);
+        position += childCount;
+      }
+      append(cursor, current.count);
+    };
     visit(this.root, 0);
     return result;
   }
   private materialize(entry: Entry, state: State): Row {
-    const row: Row = { ...(entry.row ?? {}) },
-      path = entry.path;
-    if (!entry.row)
-      Object.defineProperty(row, "__tablePending", { value: true });
+    const row: Row = { ...(entry.row ?? {}) };
+    const path = entry.path;
+    if (!entry.row) Object.defineProperty(row, "__tablePending", { value: true });
     if (state.pivotMode)
       for (const field of this.fields) row[this.displayKey(field)] = row[field];
     if (state.group.length) row.__ROW_PATH__ = path;
@@ -292,18 +280,18 @@ export class RemoteDataEngine extends DataEngine {
   ) {
     const limit = this.cacheLimit();
     if (limit === undefined) return;
-    const window = this.getRowWindow?.() ?? { first: start, last: end - 1 },
-      midpoint = (window.first + window.last) / 2;
+    const window = this.getRowWindow?.() ?? { first: start, last: end - 1 };
+    const midpoint = (window.first + window.last) / 2;
     for (const [current, missing] of needed) {
-      const distances = new Map<number, number>(),
-        visible = new Set<number>();
+      const distances = new Map<number, number>();
+      const visible = new Set<number>();
       for (const entry of entries) {
         if (entry.store !== current) continue;
         const block = Math.floor(entry.index / this.blockSize) * this.blockSize;
         distances.set(
           block,
           Math.min(
-            distances.get(block) ?? Infinity,
+            distances.get(block) ?? Number.POSITIVE_INFINITY,
             Math.abs(entry.absolute - midpoint),
           ),
         );
@@ -319,16 +307,15 @@ export class RemoteDataEngine extends DataEngine {
           )
           .slice(0, Math.max(limit, visible.size)),
       );
-      for (const block of missing)
-        if (!wanted.has(block)) missing.delete(block);
+      for (const block of missing) if (!wanted.has(block)) missing.delete(block);
     }
   }
   private purgeExcessRows(state: State, start: number, end: number) {
     const limit = this.cacheLimit();
     if (limit === undefined) return;
-    const window = this.getRowWindow?.() ?? { first: start, last: end - 1 },
-      midpoint = (window.first + window.last) / 2,
-      byStore = new Map<Store, Entry[]>();
+    const window = this.getRowWindow?.() ?? { first: start, last: end - 1 };
+    const midpoint = (window.first + window.last) / 2;
+    const byStore = new Map<Store, Entry[]>();
     for (const entry of this.entries(state)) {
       const entries = byStore.get(entry.store) ?? [];
       entries.push(entry);
@@ -337,17 +324,15 @@ export class RemoteDataEngine extends DataEngine {
     let removed = false;
     const discardStore = (current: Store) => {
       for (const index of current.rows.keys())
-        this.backendRows.delete(
-          `remote:${JSON.stringify(current.keys)}:${index}`,
-        );
+        this.backendRows.delete(`remote:${JSON.stringify(current.keys)}:${index}`);
       for (const child of current.children.values()) discardStore(child);
     };
     for (const [current, entries] of byStore) {
-      const blocks = new Map<number, Entry[]>(),
-        visible = new Set<number>();
+      const blocks = new Map<number, Entry[]>();
+      const visible = new Set<number>();
       for (const entry of entries) {
-        const block = Math.floor(entry.index / this.blockSize) * this.blockSize,
-          rows = blocks.get(block) ?? [];
+        const block = Math.floor(entry.index / this.blockSize) * this.blockSize;
+        const rows = blocks.get(block) ?? [];
         rows.push(entry);
         blocks.set(block, rows);
         if (entry.absolute >= window.first && entry.absolute <= window.last)
@@ -356,8 +341,7 @@ export class RemoteDataEngine extends DataEngine {
       const count = blocks.size - Math.max(limit, visible.size);
       if (count <= 0) continue;
       const protectedRow = (entry: Entry) =>
-        (entry.group &&
-          state.expandedGroups.includes(JSON.stringify(entry.path))) ||
+        (entry.group && state.expandedGroups.includes(JSON.stringify(entry.path))) ||
         entry.absolute === window.focused ||
         (this.api?.getGridOption("groupAllowUnbalanced") &&
           entry.group &&
@@ -392,24 +376,17 @@ export class RemoteDataEngine extends DataEngine {
       this.workerRevision++;
     }
   }
-  private async fetchStore(
-    current: Store,
-    start: number,
-    end: number,
-    state: State,
-  ) {
+  private async fetchStore(current: Store, start: number, end: number, state: State) {
     if (!this.datasource || !this.api)
       throw new Error("The table datasource is not configured.");
-    const id = `${JSON.stringify(current.keys)}:${start}:${end}`,
-      existing = this.pending.get(id);
+    const id = `${JSON.stringify(current.keys)}:${start}:${end}`;
+    const existing = this.pending.get(id);
     if (existing) return existing;
-    const generation = this.generation,
-      request = {
-        ...this.request(state, start, end),
-        groupKeys: current.keys.map((value) =>
-          value == null ? "" : String(value),
-        ),
-      };
+    const generation = this.generation;
+    const request = {
+      ...this.request(state, start, end),
+      groupKeys: current.keys.map((value) => (value == null ? "" : String(value))),
+    };
     const promise = new Promise<void>((resolve, reject) => {
       let complete = false;
       const cancel = () => finish();
@@ -436,8 +413,8 @@ export class RemoteDataEngine extends DataEngine {
                     JSON.stringify(entry.path) === JSON.stringify(current.keys),
                 );
                 if (entry)
-                  void this.toggleGroup(state, entry.absolute, expanded).then(
-                    () => this.api?.refreshServerSide({ purge: false }),
+                  void this.toggleGroup(state, entry.absolute, expanded).then(() =>
+                    this.api?.refreshServerSide({ purge: false }),
                   );
               },
             } as RowNode,
@@ -448,8 +425,8 @@ export class RemoteDataEngine extends DataEngine {
               }
               const rows = response.rowData ?? [];
               for (const [offset, source] of rows.entries()) {
-                const index = start + offset,
-                  id = `remote:${JSON.stringify(current.keys)}:${index}`;
+                const index = start + offset;
+                const id = `remote:${JSON.stringify(current.keys)}:${index}`;
                 Object.defineProperty(source, "__tableRowId", {
                   value: id,
                   configurable: true,
@@ -457,24 +434,19 @@ export class RemoteDataEngine extends DataEngine {
                 current.rows.set(index, source);
                 this.backendRows.set(id, source);
               }
-              if (
-                Number.isFinite(response.rowCount) &&
-                response.rowCount! >= 0
-              ) {
+              if (Number.isFinite(response.rowCount) && response.rowCount! >= 0) {
                 current.count = response.rowCount!;
                 current.known = true;
               } else if (rows.length < end - start) {
                 current.count = start + rows.length;
                 current.known = true;
               } else current.count = Math.max(current.count, end + 1);
-              if (response.pivotResultFields)
-                this.fields = response.pivotResultFields;
+              if (response.pivotResultFields) this.fields = response.pivotResultFields;
               this.workerRevision++;
               this.revision++;
               finish();
             },
-            fail: () =>
-              finish(new Error("The data source could not load table rows.")),
+            fail: () => finish(new Error("The data source could not load table rows.")),
           }),
         ).catch(finish);
       } catch (error) {
@@ -488,14 +460,14 @@ export class RemoteDataEngine extends DataEngine {
   }
   private async syncWorker() {
     if (this.syncedRevision === this.workerRevision) return;
-    const rows = [...this.backendRows.values()],
-      schema = await this.table.schema(),
-      missing = this.columns.some(
-        (column) =>
-          (!column.field.startsWith("formula_") ||
-            typeof (column as any).valueGetter !== "string") &&
-          (!(column.field in schema) || schema[column.field] !== column.type),
-      );
+    const rows = [...this.backendRows.values()];
+    const schema = await this.table.schema();
+    const missing = this.columns.some(
+      (column) =>
+        (!column.field.startsWith("formula_") ||
+          typeof (column as any).valueGetter !== "string") &&
+        (!(column.field in schema) || schema[column.field] !== column.type),
+    );
     if (missing || this.syncedGeneration !== this.generation) {
       await super.replace(rows, this.columns);
       this.view = await this.table.view({ columns: ["__psp_id__"] });
@@ -540,7 +512,7 @@ export class RemoteDataEngine extends DataEngine {
               current,
               first,
               Math.min(
-                current.known ? current.count : Infinity,
+                current.known ? current.count : Number.POSITIVE_INFINITY,
                 first + this.blockSize,
               ),
               state,
@@ -565,9 +537,7 @@ export class RemoteDataEngine extends DataEngine {
       const entry = this.entries(state, index, index + 1, false)[0];
       if (!entry?.group) return;
       const key = JSON.stringify(entry.path);
-      state.expandedGroups = state.expandedGroups.filter(
-        (value) => value !== key,
-      );
+      state.expandedGroups = state.expandedGroups.filter((value) => value !== key);
       if (expand) {
         state.expandedGroups.push(key);
         let child = entry.store.children.get(entry.index);
@@ -638,46 +608,44 @@ export class RemoteDataEngine extends DataEngine {
     ]);
     if (this.nodeCache?.key === key) return this.nodeCache.nodes;
     const root: any = {
-        group: true,
-        displayed: false,
-        expanded: true,
-        rowIndex: null,
-        level: -1,
-        childrenAfterFilter: [],
-      },
-      byPath = new Map<string, any>([["[]", root]]),
-      nodes: any[] = [];
+      group: true,
+      displayed: false,
+      expanded: true,
+      rowIndex: null,
+      level: -1,
+      childrenAfterFilter: [],
+    };
+    const byPath = new Map<string, any>([["[]", root]]);
+    const nodes: any[] = [];
     for (const entry of this.entries(state)) {
       if (!entry.row) continue;
-      const field = entry.group
-          ? state.group[entry.store.keys.length]
-          : undefined,
-        parent = byPath.get(JSON.stringify(entry.store.keys)) ?? root,
-        node: any = {
-          id: this.nativeNodeId(entry),
-          data: entry.row,
-          groupData:
-            entry.group && field
-              ? { [`ag-Grid-AutoColumn-${field}`]: entry.path.at(-1) }
-              : undefined,
-          group: entry.group,
-          displayed: true,
-          expanded: state.expandedGroups.includes(JSON.stringify(entry.path)),
-          rowIndex: entry.absolute,
-          level: entry.store.keys.length,
-          key: entry.group ? entry.path.at(-1) : undefined,
-          field,
-          groupValue: entry.group ? entry.path.at(-1) : undefined,
-          path: entry.path,
-          rowGroupColumn: field ? this.api?.getColumn(field) : undefined,
-          setExpanded: (expanded: boolean) => {
-            void this.toggleGroup(state, entry.absolute, expanded).then(() =>
-              this.api?.refreshServerSide({ purge: false }),
-            );
-          },
-          parent,
-          ...(entry.group ? { childrenAfterFilter: [] } : {}),
-        };
+      const field = entry.group ? state.group[entry.store.keys.length] : undefined;
+      const parent = byPath.get(JSON.stringify(entry.store.keys)) ?? root;
+      const node: any = {
+        id: this.nativeNodeId(entry),
+        data: entry.row,
+        groupData:
+          entry.group && field
+            ? { [`ag-Grid-AutoColumn-${field}`]: entry.path.at(-1) }
+            : undefined,
+        group: entry.group,
+        displayed: true,
+        expanded: state.expandedGroups.includes(JSON.stringify(entry.path)),
+        rowIndex: entry.absolute,
+        level: entry.store.keys.length,
+        key: entry.group ? entry.path.at(-1) : undefined,
+        field,
+        groupValue: entry.group ? entry.path.at(-1) : undefined,
+        path: entry.path,
+        rowGroupColumn: field ? this.api?.getColumn(field) : undefined,
+        setExpanded: (expanded: boolean) => {
+          void this.toggleGroup(state, entry.absolute, expanded).then(() =>
+            this.api?.refreshServerSide({ purge: false }),
+          );
+        },
+        parent,
+        ...(entry.group ? { childrenAfterFilter: [] } : {}),
+      };
       parent.childrenAfterFilter?.push(node);
       if (entry.group) byPath.set(JSON.stringify(entry.path), node);
       nodes.push(node);
@@ -694,45 +662,42 @@ export class RemoteDataEngine extends DataEngine {
     range?: { startRow: number; endRow: number },
   ) {
     const selected = this.entries(
-        state,
-        range ? Math.min(range.startRow, range.endRow) : 0,
-        range ? Math.max(range.startRow, range.endRow) + 1 : Infinity,
-      ),
-      entries = selected.filter(
-        (entry) =>
-          entry.row &&
-          !state.expandedGroups.includes(JSON.stringify(entry.path)),
-      ),
-      pivotColumns = this.fields.map((field) => {
-        const parts = this.displayKey(field).split("|"),
-          base = this.columns.find((column) => column.field === parts.at(-1)),
-          label = [...parts.slice(0, -1), base?.label ?? parts.at(-1)!].join(
-            " - ",
-          );
-        return {
-          ...base,
-          field,
-          label,
-          headerName: label,
-          width: base?.width ?? 200,
-          type: base?.type ?? "float",
-          cellDataType: base?.cellDataType ?? "number",
-          chartDataType: "series",
-        } as Column;
-      }),
-      columns = state.pivotMode
-        ? pivotColumns
-        : this.columns.map((column) => ({
-            ...column,
-            headerName: column.label,
-          })),
-      series = state.chartSeriesExplicit
-        ? (state.chartSeries ?? []).map((field) => this.sourceKey(field))
-        : state.pivotMode
-          ? this.fields
-          : this.columns
-              .filter((column) => column.chartDataType === "series")
-              .map((column) => column.field);
+      state,
+      range ? Math.min(range.startRow, range.endRow) : 0,
+      range ? Math.max(range.startRow, range.endRow) + 1 : Number.POSITIVE_INFINITY,
+    );
+    const entries = selected.filter(
+      (entry) =>
+        entry.row && !state.expandedGroups.includes(JSON.stringify(entry.path)),
+    );
+    const pivotColumns = this.fields.map((field) => {
+      const parts = this.displayKey(field).split("|");
+      const base = this.columns.find((column) => column.field === parts.at(-1));
+      const label = [...parts.slice(0, -1), base?.label ?? parts.at(-1)!].join(" - ");
+      return {
+        ...base,
+        field,
+        label,
+        headerName: label,
+        width: base?.width ?? 200,
+        type: base?.type ?? "float",
+        cellDataType: base?.cellDataType ?? "number",
+        chartDataType: "series",
+      } as Column;
+    });
+    const columns = state.pivotMode
+      ? pivotColumns
+      : this.columns.map((column) => ({
+          ...column,
+          headerName: column.label,
+        }));
+    const series = state.chartSeriesExplicit
+      ? (state.chartSeries ?? []).map((field) => this.sourceKey(field))
+      : state.pivotMode
+        ? this.fields
+        : this.columns
+            .filter((column) => column.chartDataType === "series")
+            .map((column) => column.field);
     if (!state.group.length) {
       const category = state.chartCategoryExplicit
         ? state.chartCategory
@@ -742,9 +707,7 @@ export class RemoteDataEngine extends DataEngine {
       return {
         data: entries.map((entry, index) => ({
           ...this.materialize(entry, state),
-          ...(category === "AG-GRID-DEFAULT-CATEGORY"
-            ? { [category]: index + 1 }
-            : {}),
+          ...(category === "AG-GRID-DEFAULT-CATEGORY" ? { [category]: index + 1 } : {}),
         })),
         category,
         series,
@@ -752,27 +715,27 @@ export class RemoteDataEngine extends DataEngine {
       };
     }
     const category =
-        state.chartCategoryExplicit &&
-        state.chartCategory &&
-        state.chartCategory !== "__ROW_PATH__"
-          ? state.chartCategory
-          : `ag-Grid-AutoColumn-${state.group[0]}`,
-      values = new Map<string, any>(),
-      data = entries.map((entry, index) => {
-        const path = entry.group ? entry.path : entry.store.keys,
-          labels = path.map((value) => (value == null ? " " : String(value))),
-          token = JSON.stringify(labels);
-        let wrapped = values.get(token);
-        if (!wrapped) {
-          wrapped = {
-            id: index,
-            value: labels,
-            toString: () => labels.join(" - "),
-          };
-          values.set(token, wrapped);
-        }
-        return { ...this.materialize(entry, state), [category]: wrapped };
-      });
+      state.chartCategoryExplicit &&
+      state.chartCategory &&
+      state.chartCategory !== "__ROW_PATH__"
+        ? state.chartCategory
+        : `ag-Grid-AutoColumn-${state.group[0]}`;
+    const values = new Map<string, any>();
+    const data = entries.map((entry, index) => {
+      const path = entry.group ? entry.path : entry.store.keys;
+      const labels = path.map((value) => (value == null ? " " : String(value)));
+      const token = JSON.stringify(labels);
+      let wrapped = values.get(token);
+      if (!wrapped) {
+        wrapped = {
+          id: index,
+          value: labels,
+          toString: () => labels.join(" - "),
+        };
+        values.set(token, wrapped);
+      }
+      return { ...this.materialize(entry, state), [category]: wrapped };
+    });
     return {
       data,
       category,

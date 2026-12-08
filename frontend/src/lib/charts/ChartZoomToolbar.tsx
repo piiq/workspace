@@ -1,9 +1,9 @@
 import {
+  type CSSProperties,
+  type KeyboardEvent,
   useEffect,
   useRef,
   useState,
-  type CSSProperties,
-  type KeyboardEvent,
 } from "react";
 import "./chart-zoom-toolbar.css";
 import type { ChartModel } from "./types";
@@ -25,16 +25,14 @@ export function ChartZoomToolbar({
   onPan: (direction: number) => void;
   onReset: () => void;
 }) {
-  const root = useRef<HTMLDivElement>(null),
-    [visible, setVisible] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
   useEffect(() => {
     const parent = root.current?.parentElement;
     if (!parent) return;
     const move = (event: PointerEvent) =>
-        setVisible(
-          event.clientY - parent.getBoundingClientRect().top > top - 43,
-        ),
-      leave = () => setVisible(false);
+      setVisible(event.clientY - parent.getBoundingClientRect().top > top - 43);
+    const leave = () => setVisible(false);
     parent.addEventListener("pointermove", move);
     parent.addEventListener("pointerleave", leave);
     return () => {
@@ -44,56 +42,53 @@ export function ChartZoomToolbar({
   }, [top]);
   useEffect(
     () =>
-      setVisible(
-        model.options!.navigator.min > 0 || model.options!.navigator.max < 1,
-      ),
+      setVisible(model.options!.navigator.min > 0 || model.options!.navigator.max < 1),
     [model.options!.navigator.min, model.options!.navigator.max],
   );
-  const [focused, setFocused] = useState(0),
-    options = model.options!,
-    { min, max } = options.navigator,
-    full =
-      min <= 1e-10 &&
-      max >= 1 - 1e-10 &&
-      (!options.zoom.rangeY ||
-        !domainY ||
-        (Number(options.zoom.rangeY[0]) <= domainY[0] + 1e-10 &&
-          Number(options.zoom.rangeY[1]) >= domainY[1] - 1e-10)),
-    buttons = [
-      {
-        label: "Zoom out",
-        icon: "zoom-out",
-        disabled: full,
-        action: () => onZoom(1 / (1 + options.zoom.step)),
-      },
-      {
-        label: "Zoom in",
-        icon: "zoom-in",
-        disabled: !canZoomIn,
-        action: () => onZoom(1 / (1 - options.zoom.step)),
-      },
-      {
-        label: "Pan left",
-        icon: "pan-left",
-        disabled: min <= 1e-10,
-        action: () => onPan(-1),
-      },
-      {
-        label: "Pan right",
-        icon: "pan-right",
-        disabled: max >= 1 - 1e-10,
-        action: () => onPan(1),
-      },
-      {
-        label: "Reset the zoom",
-        icon: "reset",
-        disabled: full,
-        action: onReset,
-      },
-    ];
+  const [focused, setFocused] = useState(0);
+  const options = model.options!;
+  const { min, max } = options.navigator;
+  const full =
+    min <= 1e-10 &&
+    max >= 1 - 1e-10 &&
+    (!options.zoom.rangeY ||
+      !domainY ||
+      (Number(options.zoom.rangeY[0]) <= domainY[0] + 1e-10 &&
+        Number(options.zoom.rangeY[1]) >= domainY[1] - 1e-10));
+  const buttons = [
+    {
+      label: "Zoom out",
+      icon: "zoom-out",
+      disabled: full,
+      action: () => onZoom(1 / (1 + options.zoom.step)),
+    },
+    {
+      label: "Zoom in",
+      icon: "zoom-in",
+      disabled: !canZoomIn,
+      action: () => onZoom(1 / (1 - options.zoom.step)),
+    },
+    {
+      label: "Pan left",
+      icon: "pan-left",
+      disabled: min <= 1e-10,
+      action: () => onPan(-1),
+    },
+    {
+      label: "Pan right",
+      icon: "pan-right",
+      disabled: max >= 1 - 1e-10,
+      action: () => onPan(1),
+    },
+    {
+      label: "Reset the zoom",
+      icon: "reset",
+      disabled: full,
+      action: onReset,
+    },
+  ];
   const keyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    const offset =
-      event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+    const offset = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
     if (!offset && event.key !== "Home" && event.key !== "End") return;
     event.preventDefault();
     const next =

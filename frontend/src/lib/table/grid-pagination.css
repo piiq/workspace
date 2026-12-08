@@ -28,12 +28,8 @@
   align-items: center;
   box-sizing: border-box;
   min-width: 50px;
-  min-height: max(
-    var(--table-list-item-height),
-    calc(var(--table-spacing) * 4)
-  );
-  padding: 0 var(--table-spacing) 0
-    calc(var(--table-cell-horizontal-padding) / 2);
+  min-height: max(var(--table-list-item-height), calc(var(--table-spacing) * 4));
+  padding: 0 var(--table-spacing) 0 calc(var(--table-cell-horizontal-padding) / 2);
   background: var(--table-picker-button-background-color);
   border: var(--table-picker-button-border);
   border-radius: 5px;

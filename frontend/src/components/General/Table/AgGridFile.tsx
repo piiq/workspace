@@ -10,17 +10,8 @@ import { useStateReducer } from "~/hooks/useStateReducer";
 import { useJsonData } from "~/lib/api";
 import type { Widget } from "~/lib/state/app";
 import { useShallowThemeStore } from "~/lib/state/theme";
-import {
-  cn,
-  formatNumberNoMagnitude,
-  magnitudeRegex,
-  numberRegex,
-} from "~/lib/utils";
-import {
-  getColumnDefs,
-  getContextMenuItems,
-  onPivotModeChanged,
-} from "./AgGridUtils";
+import { cn, formatNumberNoMagnitude, magnitudeRegex, numberRegex } from "~/lib/utils";
+import { getColumnDefs, getContextMenuItems, onPivotModeChanged } from "./AgGridUtils";
 import { ChartViewButton, ChartViewElement } from "./Chart/AgChartView";
 import useChartOptions, {
   useChartToolPanelAction,
@@ -58,9 +49,7 @@ async function getCSVData(data: string, resolve: (value: object[]) => void) {
           return Object.values(value)[0] !== "";
         }
         // Otherwise, apply the original filter logic
-        return !(
-          Object.keys(value).length < 2 && Object.values(value)[0] !== ""
-        );
+        return !(Object.keys(value).length < 2 && Object.values(value)[0] !== "");
       });
       resolve(final);
     },
@@ -179,9 +168,7 @@ async function getExcelData(
         const headerCell = headerRow.findCell(colNumber);
         const colName = getCellValue(headerCell);
 
-        const key: string = JSON.stringify(
-          colName ? colName : `Column ${colNumber}`,
-        );
+        const key: string = JSON.stringify(colName ? colName : `Column ${colNumber}`);
 
         obj[key] = getCellValue(cell);
       });
@@ -247,9 +234,7 @@ export default function AgGridFile() {
       responseCb: async (response, resolve, reject) => {
         if (fileType === FileType.xls) {
           return reject(
-            new Error(
-              "XLS files are not supported. Please convert to XLSX format.",
-            ),
+            new Error("XLS files are not supported. Please convert to XLSX format."),
           );
         }
         if (fileType === FileType.json) {
@@ -264,11 +249,7 @@ export default function AgGridFile() {
         }
 
         if (fileType === FileType.xlsx) {
-          return getExcelWorkBook(
-            await response.arrayBuffer(),
-            resolve,
-            reject,
-          );
+          return getExcelWorkBook(await response.arrayBuffer(), resolve, reject);
         }
 
         reject("Unsupported file type");
@@ -287,9 +268,7 @@ export default function AgGridFile() {
     const tempSheet =
       sheets.find((sheet) => sheet.name === currentSheet?.name) ?? sheets[0];
 
-    getExcelData(workbook, tempSheet, (value) =>
-      dispatch({ sheetData: value }),
-    );
+    getExcelData(workbook, tempSheet, (value) => dispatch({ sheetData: value }));
   }, [data, currentSheet, dispatch]);
 
   const rowData = useMemo(() => {
@@ -305,13 +284,11 @@ export default function AgGridFile() {
         external: true,
         storage: { enableAdvanced: state.enableSettings.enableAdvanced },
       };
-      return getColumnDefs(rowData, fakeWidget, decimalDigitsToUse).map(
-        (column) => {
-          // Need to remove quotes from the column header name
-          column.headerName = column.headerName?.replace(/"/g, "");
-          return column;
-        },
-      );
+      return getColumnDefs(rowData, fakeWidget, decimalDigitsToUse).map((column) => {
+        // Need to remove quotes from the column header name
+        column.headerName = column.headerName?.replace(/"/g, "");
+        return column;
+      });
     }
     return [];
   }, [rowData, decimalDigitsToUse, state.enableSettings.enableAdvanced]);
@@ -392,9 +369,7 @@ export default function AgGridFile() {
             }))}
             selected={currentSheet?.id.toString()}
             onSelect={(value) => {
-              const sheet = data.sheets.find(
-                (sheet) => sheet.id.toString() === value,
-              );
+              const sheet = data.sheets.find((sheet) => sheet.id.toString() === value);
               if (sheet) {
                 setCurrentSheet(sheet);
               }
@@ -433,8 +408,7 @@ export default function AgGridFile() {
       <div
         className={cn("grid", {
           "h-[calc(100%-5px)] min-h-[100px]": !chartView,
-          "h-0 w-0 max-h-0 overflow-hidden invisible pointer-events-none":
-            chartView,
+          "h-0 w-0 max-h-0 overflow-hidden invisible pointer-events-none": chartView,
         })}
       >
         <AgGridProvider

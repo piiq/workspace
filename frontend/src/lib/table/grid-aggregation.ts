@@ -1,7 +1,4 @@
-export function aggregateLikeWorkspace(
-  kind: string,
-  values: unknown[],
-): unknown {
+export function aggregateLikeWorkspace(kind: string, values: unknown[]): unknown {
   if (kind === "first") return values.length ? values[0] : null;
   if (kind === "last") return values.length ? values.at(-1) : null;
   if (kind === "count")
@@ -18,8 +15,8 @@ export function aggregateLikeWorkspace(
       ),
     };
   if (kind === "avg") {
-    let total: number | bigint = 0,
-      count = 0;
+    let total: number | bigint = 0;
+    let count = 0;
     for (const entry of values) {
       let amount: number | bigint | undefined;
       if (typeof entry === "number" || typeof entry === "bigint") {
@@ -28,8 +25,7 @@ export function aggregateLikeWorkspace(
       } else if (entry && typeof entry === "object") {
         const weighted = entry as { value?: unknown; count?: unknown };
         if (
-          (typeof weighted.value === "number" ||
-            typeof weighted.value === "bigint") &&
+          (typeof weighted.value === "number" || typeof weighted.value === "bigint") &&
           typeof weighted.count === "number"
         ) {
           amount =

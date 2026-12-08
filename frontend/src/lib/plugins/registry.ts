@@ -89,10 +89,7 @@ export class PluginRegistry {
     this.emit();
   }
 
-  registerPlugin(
-    plugin: PluginDefinition,
-    host: PluginHost,
-  ): Promise<void> {
+  registerPlugin(plugin: PluginDefinition, host: PluginHost): Promise<void> {
     if (this.plugins.has(plugin.name)) {
       throw new Error(`Plugin already registered: ${plugin.name}`);
     }
@@ -181,7 +178,6 @@ export class PluginRegistry {
   getRenderers(): RegisteredRenderer[] {
     return [...this.renderers.values()];
   }
-
 }
 
 export const widgetRegistry = new PluginRegistry();

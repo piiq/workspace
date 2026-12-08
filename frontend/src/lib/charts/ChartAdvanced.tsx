@@ -52,52 +52,50 @@ const nonCartesian = new Set([
 
 export function ChartAdvanced({ model, change, close, anchor, theme }: Props) {
   const [portal] = useState(() => {
-      const element = document.createElement("div"),
-        source =
-          anchor ??
-          (document.activeElement instanceof HTMLElement
-            ? document.activeElement
-            : null);
-      if (theme) applyTableTheme(element, theme);
-      else if (source?.closest(".workspace-table-theme"))
-        inheritTableTheme(element, source);
-      else
-        applyTableTheme(
-          element,
-          defaultTheme(
-            document.documentElement.classList.contains("dark") ||
-              document.documentElement.dataset.theme === "dark"
-              ? "dark"
-              : "light",
-          ),
-        );
-      return { element };
-    }),
-    popup = useRef<HTMLDivElement>(null),
-    content = useRef<HTMLDivElement>(null),
-    previousFocus = useRef<HTMLElement | null>(null),
-    active = useRef<ChartModel>(model),
-    drag = useRef<{
-      side: string;
-      x: number;
-      y: number;
-      rect: Rectangle;
-      started?: boolean;
-    }>(),
-    [rectangle, setRectangle] = useState<Rectangle>(() => ({
-      x: Math.max(0, (document.body.clientWidth - 300) / 2),
-      y: Math.max(0, (document.body.clientHeight - 400) / 2),
-      width: 300,
-      height: 400,
-    }));
+    const element = document.createElement("div");
+    const source =
+      anchor ??
+      (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+    if (theme) applyTableTheme(element, theme);
+    else if (source?.closest(".workspace-table-theme"))
+      inheritTableTheme(element, source);
+    else
+      applyTableTheme(
+        element,
+        defaultTheme(
+          document.documentElement.classList.contains("dark") ||
+            document.documentElement.dataset.theme === "dark"
+            ? "dark"
+            : "light",
+        ),
+      );
+    return { element };
+  });
+  const popup = useRef<HTMLDivElement>(null);
+  const content = useRef<HTMLDivElement>(null);
+  const previousFocus = useRef<HTMLElement | null>(null);
+  const active = useRef<ChartModel>(model);
+  const drag = useRef<{
+    side: string;
+    x: number;
+    y: number;
+    rect: Rectangle;
+    started?: boolean;
+  }>();
+  const [rectangle, setRectangle] = useState<Rectangle>(() => ({
+    x: Math.max(0, (document.body.clientWidth - 300) / 2),
+    y: Math.max(0, (document.body.clientHeight - 400) / 2),
+    width: 300,
+    height: 400,
+  }));
   active.current = model;
-  const options = model.options!,
-    cartesian = !nonCartesian.has(model.chartType),
-    crosshair = options.crosshair ?? {
-      label: false,
-      snap: true,
-      color: "#7a7a7b",
-    };
+  const options = model.options!;
+  const cartesian = !nonCartesian.has(model.chartType);
+  const crosshair = options.crosshair ?? {
+    label: false,
+    snap: true,
+    color: "#7a7a7b",
+  };
   const update = (callback: (next: ChartModel) => void) => {
     const next = {
       ...active.current,
@@ -111,13 +109,10 @@ export function ChartAdvanced({ model, change, close, anchor, theme }: Props) {
     document.body.append(portal.element);
     const source =
       anchor ??
-      (document.activeElement instanceof HTMLElement
-        ? document.activeElement
-        : null);
+      (document.activeElement instanceof HTMLElement ? document.activeElement : null);
     previousFocus.current = source?.matches("button")
       ? source
-      : (source?.querySelector<HTMLElement>('[aria-label="Chart menu"]') ??
-        source);
+      : (source?.querySelector<HTMLElement>('[aria-label="Chart menu"]') ?? source);
     content.current?.querySelector<HTMLInputElement>("input")?.focus();
     return () => {
       portal.element.remove();
@@ -134,21 +129,15 @@ export function ChartAdvanced({ model, change, close, anchor, theme }: Props) {
     }
     if (event.key !== "Tab" || event.defaultPrevented) return;
     const elements = [
-      ...content.current!.querySelectorAll<HTMLElement>(
-        "input,button,[tabindex='0']",
-      ),
+      ...content.current!.querySelectorAll<HTMLElement>("input,button,[tabindex='0']"),
     ].filter(
-      (element) =>
-        element.checkVisibility() && !element.hasAttribute("disabled"),
+      (element) => element.checkVisibility() && !element.hasAttribute("disabled"),
     );
     if (!elements.length) return;
     event.preventDefault();
-    const index = elements.indexOf(document.activeElement as HTMLElement),
-      next =
-        elements[
-          (index + (event.shiftKey ? -1 : 1) + elements.length) %
-            elements.length
-        ];
+    const index = elements.indexOf(document.activeElement as HTMLElement);
+    const next =
+      elements[(index + (event.shiftKey ? -1 : 1) + elements.length) % elements.length];
     next.focus();
   };
   const start = (event: React.PointerEvent, side: string) => {
@@ -169,21 +158,15 @@ export function ChartAdvanced({ model, change, close, anchor, theme }: Props) {
   const move = (event: React.PointerEvent) => {
     const current = drag.current;
     if (!current) return;
-    const dx = event.clientX - current.x,
-      dy = event.clientY - current.y,
-      parent = document.body,
-      rect = { ...current.rect };
+    const dx = event.clientX - current.x;
+    const dy = event.clientY - current.y;
+    const parent = document.body;
+    const rect = { ...current.rect };
     if (!current.started && Math.abs(dx) <= 4 && Math.abs(dy) <= 4) return;
     current.started = true;
     if (current.side === "move") {
-      rect.x = Math.max(
-        0,
-        Math.min(parent.clientWidth - rect.width, rect.x + dx),
-      );
-      rect.y = Math.max(
-        0,
-        Math.min(parent.clientHeight - rect.height, rect.y + dy),
-      );
+      rect.x = Math.max(0, Math.min(parent.clientWidth - rect.width, rect.x + dx));
+      rect.y = Math.max(0, Math.min(parent.clientHeight - rect.height, rect.y + dy));
     } else {
       if (current.side.includes("right"))
         rect.width = Math.max(
@@ -201,10 +184,7 @@ export function ChartAdvanced({ model, change, close, anchor, theme }: Props) {
         rect.x = x;
       }
       if (current.side.includes("top")) {
-        const y = Math.max(
-          0,
-          Math.min(rect.y + rect.height - 250, rect.y + dy),
-        );
+        const y = Math.max(0, Math.min(rect.y + rect.height - 250, rect.y + dy));
         rect.height += rect.y - y;
         rect.y = y;
       }
@@ -345,17 +325,12 @@ export function ChartAdvanced({ model, change, close, anchor, theme }: Props) {
                 min={0}
                 step="any"
                 value={
-                  options.animation.durationCustom
-                    ? options.animation.duration
-                    : ""
+                  options.animation.durationCustom ? options.animation.duration : ""
                 }
                 onChange={(event) => {
                   const value = event.target.value;
                   update((next) => {
-                    next.options!.animation.duration = Math.max(
-                      0,
-                      Number(value),
-                    );
+                    next.options!.animation.duration = Math.max(0, Number(value));
                     next.options!.animation.durationCustom = value !== "";
                   });
                 }}

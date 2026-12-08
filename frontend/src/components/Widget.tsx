@@ -20,7 +20,6 @@ import EmptyDashboardCTA from "./General/EmptyDashboardCTA";
 import SearchResultsNotFound from "./General/SearchResultsNotFound";
 import { Table } from "./General/Table/hooks/useTableContext";
 import RenderIfVisible from "./RenderIfVisible";
-import type { WidgetT } from "./types";
 import { useWidgetContext, WidgetProvider } from "./Widget.context";
 import Widgets, { getWidgetComponent, isTableWidget } from "./Widgets";
 

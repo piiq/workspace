@@ -20,8 +20,7 @@ type RowDataEvent =
 
 export function getGridData(params: RowDataEvent) {
   const filterModel = params.api.getFilterModel();
-  const hiddenColIds =
-    params.api.getState()?.columnVisibility?.hiddenColIds || [];
+  const hiddenColIds = params.api.getState()?.columnVisibility?.hiddenColIds || [];
   const rowNodes = [] as any[];
 
   params.api.forEachNodeAfterFilterAndSort((node) => {
@@ -151,8 +150,7 @@ export function useCopilotFilteredWidgetData(
     ];
     for (const event of events) api.addEventListener(event, onColumnVisible);
     return () => {
-      for (const event of events)
-        api.removeEventListener(event, onColumnVisible);
+      for (const event of events) api.removeEventListener(event, onColumnVisible);
     };
   }, [gridRef?.current, onColumnVisible]);
 

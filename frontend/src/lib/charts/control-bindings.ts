@@ -1,5 +1,5 @@
 import { cloneDeep } from "lodash";
-import { chartControlSchemas, type ChartControlSpec } from "./control-schema";
+import { type ChartControlSpec, chartControlSchemas } from "./control-schema";
 import type { ChartModel } from "./types";
 
 export const controlKey = (field: ChartControlSpec) =>
@@ -23,19 +23,14 @@ export function controlStyleFamily(type: string): string {
     ].includes(type)
   )
     return "bar";
-  if (["line", "stackedLine", "normalizedLine", "Line"].includes(type))
-    return "line";
-  if (["area", "stackedArea", "normalizedArea", "Area"].includes(type))
-    return "area";
+  if (["line", "stackedLine", "normalizedLine", "Line"].includes(type)) return "line";
+  if (["area", "stackedArea", "normalizedArea", "Area"].includes(type)) return "area";
   return type;
 }
 export function seriesFamily(type: string) {
   if (["columnLineCombo", "customCombo"].includes(type)) return "Line";
   if (type === "areaColumnCombo") return "Area";
-  if (
-    type.toLowerCase().includes("column") ||
-    type.toLowerCase().includes("bar")
-  )
+  if (type.toLowerCase().includes("column") || type.toLowerCase().includes("bar"))
     return type.startsWith("radial") ? "Radial Bar" : "Column";
   if (type.toLowerCase().includes("area")) return "Area";
   if (type.toLowerCase().includes("line")) return "Line";
@@ -43,16 +38,11 @@ export function seriesFamily(type: string) {
 }
 export function controlSeriesFields(model: ChartModel, selectedFamily: string) {
   const fields = model.series ?? [];
-  if (
-    !["columnLineCombo", "areaColumnCombo", "customCombo"].includes(
-      model.chartType,
-    )
-  )
+  if (!["columnLineCombo", "areaColumnCombo", "customCombo"].includes(model.chartType))
     return fields;
   return fields.filter((field, index) => {
     const type =
-      model.seriesChartTypes?.find((value) => value.colId === field)
-        ?.chartType ??
+      model.seriesChartTypes?.find((value) => value.colId === field)?.chartType ??
       (model.chartType === "columnLineCombo"
         ? index < Math.ceil(fields.length / 2)
           ? "groupedColumn"
@@ -73,14 +63,11 @@ function fontPath(label: string) {
     Color: "color",
   }[label];
 }
-export function controlPath(
-  field: ChartControlSpec,
-  itemType = "positive",
-): string[] {
-  const [section, group, subgroup] = field.path,
-    label = field.label,
-    font = fontPath(label),
-    path = (value: string) => value.split(".");
+export function controlPath(field: ChartControlSpec, itemType = "positive"): string[] {
+  const [section, group, subgroup] = field.path;
+  const label = field.label;
+  const font = fontPath(label);
+  const path = (value: string) => value.split(".");
   if (section === "Chart Style")
     return path(
       group === "Padding"
@@ -91,26 +78,24 @@ export function controlPath(
     );
   if (section === "Titles") {
     const root =
-        group === "Chart Title"
-          ? "title"
-          : group === "Subtitle"
-            ? "subtitle"
-            : group === "Polar Axis Title"
-              ? "polarTitle"
-              : group === "Horizontal Axis Title"
-                ? "axes.x"
-                : "axes.y",
-      axis = root.startsWith("axes");
+      group === "Chart Title"
+        ? "title"
+        : group === "Subtitle"
+          ? "subtitle"
+          : group === "Polar Axis Title"
+            ? "polarTitle"
+            : group === "Horizontal Axis Title"
+              ? "axes.x"
+              : "axes.y";
+    const axis = root.startsWith("axes");
     return path(
       `${root}.${font ? `${axis ? "titleFont" : "font"}.${font}` : label === "Title" ? (axis ? "title" : "text") : label === "Spacing" ? (axis ? "titleSpacing" : "spacing") : axis ? "titleEnabled" : "enabled"}`,
     );
   }
   if (section === "Legend") {
-    const gradient = [
-      "Reverse Direction",
-      "Thickness",
-      "Preferred Length",
-    ].some((name) => field.label === name);
+    const gradient = ["Reverse Direction", "Thickness", "Preferred Length"].some(
+      (name) => field.label === name,
+    );
     const key = {
       Enabled: "enabled",
       Position: "position",
@@ -254,8 +239,7 @@ export function controlPath(
         "Line Opacity": "dropoffStrokeOpacity",
         "Fill Opacity": "dropoffOpacity",
       }[label];
-    else if (group === "Stage Labels")
-      key = font ? `stageFont.${font}` : "stageLabels";
+    else if (group === "Stage Labels") key = font ? `stageFont.${font}` : "stageLabels";
     else
       key = {
         "Stroke Width": "strokeWidth",
@@ -277,10 +261,7 @@ export function controlPath(
   throw new Error(`Unknown chart control binding: ${controlKey(field)}`);
 }
 function get(object: unknown, path: string[]) {
-  return path.reduce(
-    (value, key) => value?.[key],
-    object as Record<string, any>,
-  );
+  return path.reduce((value, key) => value?.[key], object as Record<string, any>);
 }
 function put(object: Record<string, any>, path: string[], value: unknown) {
   let target = object;
@@ -312,14 +293,12 @@ export function readControl(
   const seriesFields = controlSeriesFields(model, selectedFamily);
   path = path.map((key) => (key === "$field" ? (seriesFields[0] ?? "") : key));
   const value = get(model.options, path);
-  if (field.label === "Tooltip Mode")
-    return value ?? model.options!.tooltipMode;
+  if (field.label === "Tooltip Mode") return value ?? model.options!.tooltipMode;
   if (field.label === "Auto Rotate") {
     const axis = get(model.options, path.slice(0, -1));
     return axis.rotationExplicit || axis.rotation
       ? false
-      : (axis.autoRotate ??
-          (axis.type === "category" && !model.groupedCategory));
+      : (axis.autoRotate ?? (axis.type === "category" && !model.groupedCategory));
   }
   if (field.path[0] === "Titles" && field.label === "Title" && value === "") {
     const enabled = get(model.options, [
@@ -329,8 +308,7 @@ export function readControl(
     if (!enabled) return field.value ?? "";
   }
   if (field.label === "Weight") {
-    const italic =
-      get(model.options, [...path.slice(0, -1), "fontStyle"]) === "italic";
+    const italic = get(model.options, [...path.slice(0, -1), "fontStyle"]) === "italic";
     if (value === "bold") return italic ? "boldItalic" : "bold";
     if (value === "normal") return italic ? "italic" : "normal";
     return value === undefined
@@ -338,9 +316,7 @@ export function readControl(
       : "predefined";
   }
   if (field.label === "Axis Type")
-    return (
-      get(model.options, [...path.slice(0, -1), "controlType"]) ?? field.value
-    );
+    return get(model.options, [...path.slice(0, -1), "controlType"]) ?? field.value;
   return value ?? field.value ?? "";
 }
 export function changeControl(
@@ -350,31 +326,25 @@ export function changeControl(
   selectedFamily: string,
   itemType = "positive",
 ) {
-  const next = cloneDeep(model),
-    path = controlPath(field, itemType),
-    options = next.options!,
-    originalValue = String(value);
+  const next = cloneDeep(model);
+  const path = controlPath(field, itemType);
+  const options = next.options!;
+  const originalValue = String(value);
   const weightKey = predefinedWeightKey(model, field, selectedFamily);
-  if (
-    field.label === "Weight" &&
-    !Object.hasOwn(next.controlValues ?? {}, weightKey)
-  ) {
+  if (field.label === "Weight" && !Object.hasOwn(next.controlValues ?? {}, weightKey)) {
     const target = path.map((key) =>
-        key === "$field"
-          ? (controlSeriesFields(model, selectedFamily)[0] ?? "")
-          : key,
-      ),
-      weight = get(model.options, target),
-      style =
-        get(model.options, [...target.slice(0, -1), "fontStyle"]) ?? "normal";
+      key === "$field" ? (controlSeriesFields(model, selectedFamily)[0] ?? "") : key,
+    );
+    const weight = get(model.options, target);
+    const style = get(model.options, [...target.slice(0, -1), "fontStyle"]) ?? "normal";
     if (weight !== undefined && !["normal", "bold"].includes(String(weight)))
       (next.controlValues ??= {})[weightKey] = { weight, style };
   }
   if (field.path[0] === "Titles" && field.path[1] === "Polar Axis Title")
     (next.controlValues ??= {})[controlKey(field)] = value;
   if (field.path[1] === "Stage Labels") {
-    const values = (next.controlValues ??= {}),
-      family = controlStyleFamily(model.chartType);
+    const values = (next.controlValues ??= {});
+    const family = controlStyleFamily(model.chartType);
     for (const stageField of chartControlSchemas[model.chartType].fields.filter(
       (candidate) => candidate.path[1] === "Stage Labels",
     )) {
@@ -397,11 +367,7 @@ export function changeControl(
     field.label === "Axis Type"
   )
     value = String(value).toLowerCase();
-  if (
-    field.type === "range" ||
-    field.type === "number" ||
-    field.label === "Size"
-  )
+  if (field.type === "range" || field.type === "number" || field.label === "Size")
     value = Number(value);
   if (field.label === "Tooltip Mode")
     value = ["multiple", "shared"].includes(String(value).toLowerCase())
@@ -429,14 +395,10 @@ export function changeControl(
         text: "",
         spacing: 10,
         font: {
-          fontFamily: String(
-            options.themeParams.fontFamily ?? "Verdana, sans-serif",
-          ),
+          fontFamily: String(options.themeParams.fontFamily ?? "Verdana, sans-serif"),
           fontWeight: String(options.themeParams.fontWeight ?? 400),
           fontSize: 13,
-          color: String(
-            options.themeParams.textColor ?? options.legend.font.color,
-          ),
+          color: String(options.themeParams.textColor ?? options.legend.font.color),
         },
       };
     const fontIndex = target.findIndex((key) =>
@@ -450,9 +412,9 @@ export function changeControl(
       ].includes(key),
     );
     if (fontIndex >= 0 && !get(options, target.slice(0, fontIndex + 1))) {
-      const field = target[0] === "series" ? target[1] : undefined,
-        key = target[fontIndex],
-        style = field ? options.series[field] : undefined;
+      const field = target[0] === "series" ? target[1] : undefined;
+      const key = target[fontIndex];
+      const style = field ? options.series[field] : undefined;
       const base =
         key === "sectorFont"
           ? style?.labelFont
@@ -469,16 +431,14 @@ export function changeControl(
     put(options, target, value);
     if (target[0] === "series" && target.at(-1) === "markers")
       put(options, [...target.slice(0, -1), "markersExplicit"], true);
-    if (target.join(".") === "legend.enabled")
-      options.legend.enabledExplicit = true;
+    if (target.join(".") === "legend.enabled") options.legend.enabledExplicit = true;
     if (field.label === "Weight")
       put(
         options,
         [...target.slice(0, -1), "fontStyle"],
         originalValue === "predefined"
-          ? ((
-              next.controlValues?.[weightKey] as { style?: unknown } | undefined
-            )?.style ?? "normal")
+          ? ((next.controlValues?.[weightKey] as { style?: unknown } | undefined)
+              ?.style ?? "normal")
           : ["italic", "boldItalic"].includes(originalValue)
             ? "italic"
             : "normal",
@@ -488,8 +448,8 @@ export function changeControl(
     if (target[0] === "axes" && target.at(-1) === "rotation")
       put(options, [...target.slice(0, -1), "rotationExplicit"], true);
     if (target[0] === "axes" && target.at(-1) === "autoRotate") {
-      const axis = target.slice(0, -1),
-        key = `${axis.join(".")}.rotationBeforeAutoRotate`;
+      const axis = target.slice(0, -1);
+      const key = `${axis.join(".")}.rotationBeforeAutoRotate`;
       if (value) {
         (next.controlValues ??= {})[key] = {
           rotation: get(model.options, [...axis, "rotation"]),
@@ -502,11 +462,7 @@ export function changeControl(
           | { rotation?: number; explicit?: boolean }
           | undefined;
         put(options, [...axis, "rotation"], previous?.rotation ?? 0);
-        put(
-          options,
-          [...axis, "rotationExplicit"],
-          previous?.explicit ?? false,
-        );
+        put(options, [...axis, "rotationExplicit"], previous?.explicit ?? false);
       }
     }
     if (target.at(-1) === "lineWidth")
@@ -522,22 +478,18 @@ export function changeControl(
         put(
           options,
           titlePath,
-          field.path[1] === "Polar Axis Title"
-            ? "Axis Title"
-            : titleField!.value,
+          field.path[1] === "Polar Axis Title" ? "Axis Title" : titleField!.value,
         );
     }
   }
   if (path[0] === "series" && path[1] === "$field") {
-    const combo = [
-        "columnLineCombo",
-        "areaColumnCombo",
-        "customCombo",
-      ].includes(model.chartType),
-      family = controlStyleFamily(combo ? selectedFamily : model.chartType),
-      defaults = (options.seriesDefaults ??= {}),
-      style = (defaults[family] ??= {}),
-      relative = path.slice(2);
+    const combo = ["columnLineCombo", "areaColumnCombo", "customCombo"].includes(
+      model.chartType,
+    );
+    const family = controlStyleFamily(combo ? selectedFamily : model.chartType);
+    const defaults = (options.seriesDefaults ??= {});
+    const style = (defaults[family] ??= {});
+    const relative = path.slice(2);
     put(style, relative, value);
     if (relative.length === 1 && relative[0] === "markers")
       style.markersExplicit = true;
@@ -546,9 +498,8 @@ export function changeControl(
         style,
         [...relative.slice(0, -1), "fontStyle"],
         originalValue === "predefined"
-          ? ((
-              next.controlValues?.[weightKey] as { style?: unknown } | undefined
-            )?.style ?? "normal")
+          ? ((next.controlValues?.[weightKey] as { style?: unknown } | undefined)
+              ?.style ?? "normal")
           : ["italic", "boldItalic"].includes(originalValue)
             ? "italic"
             : "normal",

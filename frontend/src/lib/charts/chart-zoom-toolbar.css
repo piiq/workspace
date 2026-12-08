@@ -94,7 +94,7 @@ SOFTWARE.
   display: block;
   width: 20px;
   height: 20px;
-  mask: var(--zoom-icon) center/contain no-repeat;
+  mask: var(--zoom-icon) center / contain no-repeat;
   background-color: currentColor;
   pointer-events: none;
 }

@@ -1,13 +1,13 @@
 import { categoryText } from "./data";
 import { columnLabel } from "./model";
 import {
+  type Box,
+  type ChartScene,
   paintFor,
   point,
   sceneMark,
   sceneText,
   sectorPath,
-  type Box,
-  type ChartScene,
 } from "./scene";
 import type { ChartColumn, ChartFont, ChartModel, ChartRow } from "./types";
 
@@ -31,27 +31,25 @@ export function drawPieScene(
   model: ChartModel,
   columns: ChartColumn[],
 ) {
-  const options = model.options!,
-    donut = model.chartType === "donut",
-    fields = donut ? model.series! : model.series!.slice(0, 1),
-    p = scene.plot,
-    cx = p.x + p.width / 2,
-    cy = p.y + p.height / 2,
-    initialRadius = Math.min(p.width, p.height) / 2,
-    context = document.createElement("canvas").getContext("2d")!,
-    titleFont: ChartFont = {
-      ...options.axes.x.font,
-      fontSize: Math.round(
-        (Number(options.themeParams.fontSize ?? 12) * 7) / 6,
-      ),
-      color: String(options.themeParams.subtleTextColor ?? "#7a7a7b"),
-    },
-    defaultCalloutFont: ChartFont = {
-      ...options.axes.x.font,
-      fontSize: Number(options.themeParams.fontSize ?? 12),
-      color: String(options.themeParams.textColor ?? options.axes.x.font.color),
-    },
-    offset = fields.length > 1 ? 20 : 40;
+  const options = model.options!;
+  const donut = model.chartType === "donut";
+  const fields = donut ? model.series! : model.series!.slice(0, 1);
+  const p = scene.plot;
+  const cx = p.x + p.width / 2;
+  const cy = p.y + p.height / 2;
+  const initialRadius = Math.min(p.width, p.height) / 2;
+  const context = document.createElement("canvas").getContext("2d")!;
+  const titleFont: ChartFont = {
+    ...options.axes.x.font,
+    fontSize: Math.round((Number(options.themeParams.fontSize ?? 12) * 7) / 6),
+    color: String(options.themeParams.subtleTextColor ?? "#7a7a7b"),
+  };
+  const defaultCalloutFont: ChartFont = {
+    ...options.axes.x.font,
+    fontSize: Number(options.themeParams.fontSize ?? 12),
+    color: String(options.themeParams.textColor ?? options.axes.x.font.color),
+  };
+  const offset = fields.length > 1 ? 20 : 40;
   const textBox = (
     text: string,
     x: number,
@@ -68,8 +66,7 @@ export function drawPieScene(
       x: x - Math.max(0, metrics.actualBoundingBoxLeft),
       y: y - metrics.actualBoundingBoxAscent,
       width: metrics.width,
-      height:
-        metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent,
+      height: metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent,
     };
   };
   const intersects = (a: Box, b: Box) =>
@@ -78,29 +75,27 @@ export function drawPieScene(
     a.y < b.y + b.height &&
     a.y + a.height > b.y;
   const rings = fields.map((field, ringIndex) => {
-    const style = options.series[field],
-      total = rows.reduce(
-        (sum, row, index) =>
-          sum +
-          (options.hiddenItems.includes(`${field}:${index}`)
-            ? 0
-            : Math.max(0, Number(row[field]) || 0)),
-        0,
-      );
+    const style = options.series[field];
+    const total = rows.reduce(
+      (sum, row, index) =>
+        sum +
+        (options.hiddenItems.includes(`${field}:${index}`)
+          ? 0
+          : Math.max(0, Number(row[field]) || 0)),
+      0,
+    );
     let angle = -Math.PI / 2;
     const slices: Slice[] = rows.map((row, index) => {
-      const value = Number(row[field]) || 0,
-        start = angle;
+      const value = Number(row[field]) || 0;
+      const start = angle;
       angle +=
-        ((options.hiddenItems.includes(`${field}:${index}`)
-          ? 0
-          : Math.max(0, value)) /
+        ((options.hiddenItems.includes(`${field}:${index}`) ? 0 : Math.max(0, value)) /
           (total || 1)) *
         Math.PI *
         2;
-      const middle = (start + angle) / 2,
-        quadrant =
-          ((Math.floor((middle + Math.PI * 0.75) / (Math.PI / 2)) % 4) + 4) % 4;
+      const middle = (start + angle) / 2;
+      const quadrant =
+        ((Math.floor((middle + Math.PI * 0.75) / (Math.PI / 2)) % 4) + 4) % 4;
       return {
         index,
         value,
@@ -108,12 +103,8 @@ export function drawPieScene(
         end: angle,
         middle,
         text: categoryText(row[model.category ?? "__category__"]),
-        align: ["center", "left", "center", "right"][
-          quadrant
-        ] as CanvasTextAlign,
-        baseline: ["bottom", "middle", "top", "middle"][
-          quadrant
-        ] as CanvasTextBaseline,
+        align: ["center", "left", "center", "right"][quadrant] as CanvasTextAlign,
+        baseline: ["bottom", "middle", "top", "middle"][quadrant] as CanvasTextBaseline,
         offset: 0,
         hidden: false,
       };
@@ -123,8 +114,8 @@ export function drawPieScene(
   const layoutLabels = (radius: number, hide: boolean) => {
     const boxes: Box[] = [];
     for (const ring of rings) {
-      const { ringIndex, style, slices } = ring,
-        calloutFont = style.calloutFont ?? defaultCalloutFont;
+      const { ringIndex, style, slices } = ring;
+      const calloutFont = style.calloutFont ?? defaultCalloutFont;
       ring.outer = Math.max(0, radius - (donut ? ringIndex * offset * 2 : 0));
       ring.inner = donut
         ? Math.max(
@@ -149,8 +140,7 @@ export function drawPieScene(
       const candidates = style.calloutLabels
         ? slices.filter(
             (slice) =>
-              slice.end - slice.start > (0.001 * Math.PI) / 180 &&
-              ring.outer > 0,
+              slice.end - slice.start > (0.001 * Math.PI) / 180 && ring.outer > 0,
           )
         : [];
       const place = (slice: Slice) => {
@@ -181,8 +171,7 @@ export function drawPieScene(
           .sort((a, b) => Math.sin(a.middle) - Math.sin(b.middle));
         const middle = labels.indexOf(
           [...labels].sort(
-            (a, b) =>
-              Math.abs(Math.sin(a.middle)) - Math.abs(Math.sin(b.middle)),
+            (a, b) => Math.abs(Math.sin(a.middle)) - Math.abs(Math.sin(b.middle)),
           )[0],
         );
         for (const direction of [-1, 1]) {
@@ -192,9 +181,9 @@ export function drawPieScene(
             index >= 0 && index < labels.length;
             index += direction
           ) {
-            const slice = labels[index],
-              box = place(slice),
-              before = previous.box!;
+            const slice = labels[index];
+            const box = place(slice);
+            const before = previous.box!;
             if (
               box.x < before.x + before.width + 4 &&
               box.x + box.width + 4 > before.x
@@ -210,8 +199,8 @@ export function drawPieScene(
         }
       }
       for (const slice of candidates) {
-        const box = slice.box!,
-          surrounding = ringIndex ? rings[ringIndex - 1].inner : undefined;
+        const box = slice.box!;
+        const surrounding = ringIndex ? rings[ringIndex - 1].inner : undefined;
         const outsideRing =
           surrounding !== undefined &&
           [
@@ -248,19 +237,13 @@ export function drawPieScene(
       continue;
     }
     const horizontal = Math.max(
-        0,
-        ...boxes.flatMap((box) => [
-          -radius - box.x,
-          box.x + box.width - radius,
-        ]),
-      ),
-      vertical = Math.max(
-        0,
-        ...boxes.flatMap((box) => [
-          -radius - box.y,
-          box.y + box.height - radius,
-        ]),
-      );
+      0,
+      ...boxes.flatMap((box) => [-radius - box.x, box.x + box.width - radius]),
+    );
+    const vertical = Math.max(
+      0,
+      ...boxes.flatMap((box) => [-radius - box.y, box.y + box.height - radius]),
+    );
     radius = Math.max(
       initialRadius / 2,
       Math.min(p.width / 2 - horizontal, p.height / 2 - vertical),
@@ -280,8 +263,8 @@ export function drawPieScene(
     })),
   };
   for (const ring of rings) {
-    const { field, ringIndex, style } = ring,
-      calloutFont = style.calloutFont ?? defaultCalloutFont;
+    const { field, ringIndex, style } = ring;
+    const calloutFont = style.calloutFont ?? defaultCalloutFont;
     for (const slice of ring.slices) {
       if (slice.end <= slice.start || !ring.outer) continue;
       scene.nodes.push({
@@ -297,11 +280,8 @@ export function drawPieScene(
         ),
         paint: {
           ...paintFor(model, field, ringIndex),
-          fill:
-            style.fill ?? options.palette[slice.index % options.palette.length],
-          stroke:
-            style.stroke ??
-            options.strokes[slice.index % options.strokes.length],
+          fill: style.fill ?? options.palette[slice.index % options.palette.length],
+          stroke: style.stroke ?? options.strokes[slice.index % options.strokes.length],
         },
         mark: sceneMark(scene, rows[slice.index], field, slice.value, {
           category: slice.text,
@@ -317,19 +297,14 @@ export function drawPieScene(
         slice.end <= slice.start
       )
         continue;
-      const [x0, y0] = point(cx, cy, ring.outer, slice.middle),
-        [x1, y1] = point(
-          cx,
-          cy,
-          ring.outer + style.calloutLength,
-          slice.middle,
-        ),
-        [x, y] = point(
-          cx,
-          cy,
-          ring.outer + style.calloutLength + style.calloutOffset,
-          slice.middle,
-        );
+      const [x0, y0] = point(cx, cy, ring.outer, slice.middle);
+      const [x1, y1] = point(cx, cy, ring.outer + style.calloutLength, slice.middle);
+      const [x, y] = point(
+        cx,
+        cy,
+        ring.outer + style.calloutLength + style.calloutOffset,
+        slice.middle,
+      );
       scene.nodes.push({
         kind: "path",
         d: `M${x0},${y0}L${x1},${y1 + slice.offset}`,
@@ -354,26 +329,24 @@ export function drawPieScene(
       for (const slice of ring.slices) {
         if (slice.end <= slice.start || !ring.outer) continue;
         const [x, y] = point(
-            0,
-            0,
-            ring.inner * (1 - style.sectorPosition) +
-              ring.outer * style.sectorPosition,
-            slice.middle,
-          ),
-          text = String(slice.value),
-          font = style.sectorFont ?? style.labelFont,
-          box = textBox(text, x, y, font, "center", "middle");
+          0,
+          0,
+          ring.inner * (1 - style.sectorPosition) + ring.outer * style.sectorPosition,
+          slice.middle,
+        );
+        const text = String(slice.value);
+        const font = style.sectorFont ?? style.labelFont;
+        const box = textBox(text, x, y, font, "center", "middle");
         const inside = [
           [box.x, box.y],
           [box.x + box.width, box.y],
           [box.x + box.width, box.y + box.height],
           [box.x, box.y + box.height],
         ].every(([px, py]) => {
-          const distance = Math.hypot(px, py),
-            angle =
-              (((Math.atan2(py, px) - slice.start) % (Math.PI * 2)) +
-                Math.PI * 2) %
-              (Math.PI * 2);
+          const distance = Math.hypot(px, py);
+          const angle =
+            (((Math.atan2(py, px) - slice.start) % (Math.PI * 2)) + Math.PI * 2) %
+            (Math.PI * 2);
           return (
             distance >= ring.inner &&
             distance <= ring.outer &&

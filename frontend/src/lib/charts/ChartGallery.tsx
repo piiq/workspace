@@ -21,10 +21,7 @@ const groups: [string, ChartType[]][] = [
   ["Line", ["line", "stackedLine", "normalizedLine"]],
   ["Area", ["area", "stackedArea", "normalizedArea"]],
   ["X Y (Scatter)", ["scatter", "bubble"]],
-  [
-    "Polar",
-    ["radarLine", "radarArea", "nightingale", "radialColumn", "radialBar"],
-  ],
+  ["Polar", ["radarLine", "radarArea", "nightingale", "radialColumn", "radialBar"]],
   ["Statistical", ["boxPlot", "histogram", "rangeBar", "rangeArea"]],
   ["Hierarchical", ["treemap", "sunburst"]],
   ["Specialized", ["heatmap", "waterfall"]],
@@ -40,14 +37,14 @@ const geometryKey = (type: ChartType) =>
     }) as Partial<Record<ChartType, string>>
   )[type] ?? chartTypes.find(([value]) => value === type)![1];
 function Thumbnail({ type, model }: { type: ChartType; model: ChartModel }) {
-  const canvas = useRef<HTMLCanvasElement>(null),
-    palette = model.options!.palette,
-    strokes = model.options!.strokes,
-    scheme =
-      model.chartThemeName?.includes("light") ||
-      (!model.chartThemeName && model.options!.background === "#ffffff")
-        ? "light"
-        : "dark";
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const palette = model.options!.palette;
+  const strokes = model.options!.strokes;
+  const scheme =
+    model.chartThemeName?.includes("light") ||
+    (!model.chartThemeName && model.options!.background === "#ffffff")
+      ? "light"
+      : "dark";
   useEffect(() => {
     let disposed = false;
     geometry ??= fetch("/charts/thumbnails.json").then((response) => {
@@ -62,24 +59,22 @@ function Thumbnail({ type, model }: { type: ChartType; model: ChartModel }) {
       canvas.current.height = 58 * ratio;
       const ctx = canvas.current.getContext("2d")!;
       ctx.scale(ratio, ratio);
-      const colorContext = document.createElement("canvas").getContext("2d")!,
-        channels = (color: string) => {
-          colorContext.clearRect(0, 0, 1, 1);
-          colorContext.fillStyle = color;
-          colorContext.fillRect(0, 0, 1, 1);
-          return [...colorContext.getImageData(0, 0, 1, 1).data];
-        },
-        sourceGradient = Array.from(
-          { length: 9 },
-          (_, index) =>
-            `rgb(${[80, 144, 220].map((value, channel) => Math.min(255, Math.max(0, Math.round(value + ([255, 160, 58][channel] - value) * index * 0.2)))).join(", ")})`,
-        ),
-        gradient =
-          model.profile === "stock"
-            ? stockPalettes.default.divergingColors
-            : palette,
-        gradientStart = channels(gradient[0]),
-        gradientEnd = channels(gradient[1] ?? gradient[0]);
+      const colorContext = document.createElement("canvas").getContext("2d")!;
+      const channels = (color: string) => {
+        colorContext.clearRect(0, 0, 1, 1);
+        colorContext.fillStyle = color;
+        colorContext.fillRect(0, 0, 1, 1);
+        return [...colorContext.getImageData(0, 0, 1, 1).data];
+      };
+      const sourceGradient = Array.from(
+        { length: 9 },
+        (_, index) =>
+          `rgb(${[80, 144, 220].map((value, channel) => Math.min(255, Math.max(0, Math.round(value + ([255, 160, 58][channel] - value) * index * 0.2)))).join(", ")})`,
+      );
+      const gradient =
+        model.profile === "stock" ? stockPalettes.default.divergingColors : palette;
+      const gradientStart = channels(gradient[0]);
+      const gradientEnd = channels(gradient[1] ?? gradient[0]);
       const color = (value: string, kind: "fill" | "stroke") => {
         if (
           model.profile === "stock" &&
@@ -87,8 +82,7 @@ function Thumbnail({ type, model }: { type: ChartType; model: ChartModel }) {
           ["treemap", "heatmap"].includes(type)
         )
           return "#ffffff";
-        const gradientIndex =
-          type === "heatmap" ? sourceGradient.indexOf(value) : -1;
+        const gradientIndex = type === "heatmap" ? sourceGradient.indexOf(value) : -1;
         if (gradientIndex >= 0) {
           const result = gradientStart.map((value, channel) =>
             Math.min(
@@ -106,13 +100,9 @@ function Thumbnail({ type, model }: { type: ChartType; model: ChartModel }) {
         const index = chartPalette.indexOf(value);
         if (index >= 0) {
           const fill = palette[index % palette.length];
-          if (
-            model.profile === "stock" &&
-            type === "boxPlot" &&
-            kind === "fill"
-          ) {
-            const a = channels(fill),
-              b = channels("#ffffff");
+          if (model.profile === "stock" && type === "boxPlot" && kind === "fill") {
+            const a = channels(fill);
+            const b = channels("#ffffff");
             return `rgb(${a
               .slice(0, 3)
               .map((value, channel) =>
@@ -162,8 +152,7 @@ function Thumbnail({ type, model }: { type: ChartType; model: ChartModel }) {
           ctx.rect(r.x, r.y, r.width, r.height);
           ctx.clip();
         }
-        if (node.type === "group")
-          for (const child of node.children ?? []) draw(child);
+        if (node.type === "group") for (const child of node.children ?? []) draw(child);
         else {
           ctx.beginPath();
           if (node.type === "line") {
@@ -243,6 +232,7 @@ function Thumbnail({ type, model }: { type: ChartType; model: ChartModel }) {
       height={58}
       style={{ width: 58, height: 58 }}
       aria-hidden="true"
+      tabIndex={-1}
     />
   );
 }

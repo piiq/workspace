@@ -1,7 +1,7 @@
-import type { ColDef } from "~/lib/table/types";
 import { useCallback } from "react";
 import type { WidgetT } from "~/components/types";
 import { useWidgetContext } from "~/components/Widget.context";
+import type { ColDef } from "~/lib/table/types";
 import type { AgGridElement, ChartDataT } from "../../hooks/types";
 import { getChartData } from "../utils";
 

@@ -8,7 +8,7 @@ import {
 } from "./grid-drag";
 import { gridIcon } from "./grid-icons";
 import "./row-group-panel.css";
-import { escape, toast } from "./ui";
+import { escapeHtml, toast } from "./ui";
 
 export function mountRowGroupPanel(
   host: HTMLElement,
@@ -18,17 +18,15 @@ export function mountRowGroupPanel(
 ) {
   host.classList.add("native-row-group-panel");
   host.setAttribute("role", "presentation");
-  const change = () =>
-    void changed().catch((error) => toast(String(error), true));
+  const change = () => void changed().catch((error) => toast(String(error), true));
   const remove = (field: string) => {
     state.group = state.group.filter((value) => value !== field);
     state.hidden = state.hidden.filter((value) => value !== field);
     change();
   };
   const sort = (field: string, multiple = false) => {
-    const current = state.sort.find((sort) => sort[0] === field)?.[1],
-      next =
-        current === "asc" ? "desc" : current === "desc" ? undefined : "asc";
+    const current = state.sort.find((sort) => sort[0] === field)?.[1];
+    const next = current === "asc" ? "desc" : current === "desc" ? undefined : "asc";
     state.sort = multiple ? state.sort.filter((sort) => sort[0] !== field) : [];
     if (next) state.sort.push([field, next]);
     change();
@@ -43,8 +41,8 @@ export function mountRowGroupPanel(
   const drop = (event: DragEvent, index = state.group.length) => {
     event.preventDefault();
     event.stopPropagation();
-    const position = host.querySelector<HTMLElement>(".native-row-group-list")!
-      .dataset.dropIndex;
+    const position = host.querySelector<HTMLElement>(".native-row-group-list")!.dataset
+      .dropIndex;
     pendingVisibility.clear();
     clearRoleDropPreview(list);
     const accepted = fields(event).filter((field) => {
@@ -54,10 +52,7 @@ export function mountRowGroupPanel(
     if (!accepted.length) return;
     const remaining = state.group.filter((field) => !accepted.includes(field));
     remaining.splice(
-      Math.min(
-        position !== undefined ? Number(position) : index,
-        remaining.length,
-      ),
+      Math.min(position !== undefined ? Number(position) : index, remaining.length),
       0,
       ...accepted,
     );
@@ -67,12 +62,12 @@ export function mountRowGroupPanel(
     change();
   };
   host.innerHTML = `${gridIcon("group")}<div class="native-row-group-list" role="${state.group.length ? "listbox" : "presentation"}" aria-label="Row Groups">${state.group.length ? "" : '<span class="native-row-group-hint">Drag here to set row groups</span>'}</div>`;
-  const list = host.querySelector<HTMLElement>(".native-row-group-list")!,
-    pendingVisibility = new Set<string>();
+  const list = host.querySelector<HTMLElement>(".native-row-group-list")!;
+  const pendingVisibility = new Set<string>();
   for (const [index, field] of state.group.entries()) {
-    const column = engine.columns.find((column) => column.field === field),
-      direction = state.sort.find((sort) => sort[0] === field)?.[1],
-      pill = document.createElement("span");
+    const column = engine.columns.find((column) => column.field === field);
+    const direction = state.sort.find((sort) => sort[0] === field)?.[1];
+    const pill = document.createElement("span");
     pill.className = "native-row-group-pill";
     pill.setAttribute("role", "option");
     pill.setAttribute(
@@ -84,7 +79,7 @@ export function mountRowGroupPanel(
     pill.tabIndex = 0;
     pill.draggable = true;
     pill.dataset.field = field;
-    pill.innerHTML = `${gridIcon("grip")}<span class="native-row-group-label">${escape(column?.label ?? field)}</span>${direction ? gridIcon(direction) : ""}<button type="button" aria-label="Remove ${escape(column?.label ?? field)} from Row Groups">${gridIcon("cross")}</button>`;
+    pill.innerHTML = `${gridIcon("grip")}<span class="native-row-group-label">${escapeHtml(column?.label ?? field)}</span>${direction ? gridIcon(direction) : ""}<button type="button" aria-label="Remove ${escapeHtml(column?.label ?? field)} from Row Groups">${gridIcon("cross")}</button>`;
     pill.querySelector("button")!.onclick = (event) => {
       event.stopPropagation();
       remove(field);
@@ -146,11 +141,9 @@ export function mountRowGroupPanel(
             state.hidden = state.hidden.filter((value) => value !== field);
             change();
           }
-          const zone = point.target?.closest<HTMLElement>(
-            ".native-column-drop-section",
-          )?.dataset.zone;
-          return point.target?.closest(".native-row-group-panel") ||
-            zone === "group"
+          const zone = point.target?.closest<HTMLElement>(".native-column-drop-section")
+            ?.dataset.zone;
+          return point.target?.closest(".native-row-group-panel") || zone === "group"
             ? "group"
             : point.accepted
               ? "move"
@@ -171,8 +164,7 @@ export function mountRowGroupPanel(
     ) {
       event.preventDefault();
       const newlyHidden = incoming.filter(
-        (field) =>
-          !state.group.includes(field) && !pendingVisibility.has(field),
+        (field) => !state.group.includes(field) && !pendingVisibility.has(field),
       );
       if (newlyHidden.length) {
         for (const field of newlyHidden) pendingVisibility.add(field);
@@ -185,7 +177,7 @@ export function mountRowGroupPanel(
         (field) => {
           const pill = document.createElement("span");
           pill.className = "native-row-group-pill";
-          pill.innerHTML = `${gridIcon("grip")}<span class="native-row-group-label">${escape(engine.columns.find((column) => column.field === field)?.label ?? field)}</span><button>${gridIcon("cross")}</button>`;
+          pill.innerHTML = `${gridIcon("grip")}<span class="native-row-group-label">${escapeHtml(engine.columns.find((column) => column.field === field)?.label ?? field)}</span><button>${gridIcon("cross")}</button>`;
           return pill;
         },
         true,

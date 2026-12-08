@@ -1,8 +1,8 @@
-import type { CellSelectionChangedEvent } from "~/lib/table/types";
 import { type JSX, useCallback, useEffect, useMemo, useState } from "react";
 import { useWidgetContext } from "~/components/Widget.context";
 import { getConfig } from "~/lib/runtimeConfig";
 import { useShallowThemeStore } from "~/lib/state/theme";
+import type { CellSelectionChangedEvent } from "~/lib/table/types";
 import { useAgGridContext } from "../hooks";
 
 const showChartGenerationFF = getConfig().ui.showChartGeneration;

@@ -23,12 +23,7 @@ import type {
 import { isSSRMType } from "~/lib/utils";
 import { ensureAgGrid, someTruthy } from "../utils";
 import { ignoreSources } from "./constants";
-import type {
-  AgGridEvents,
-  AgGridProps,
-  GridStateT,
-  SavedState,
-} from "./types";
+import type { AgGridEvents, AgGridProps, GridStateT, SavedState } from "./types";
 import { useAgGridContext } from "./useTableContext";
 import {
   getAverageWidth,
@@ -96,9 +91,7 @@ export function getCellRangeState(
   const pivotMode = isPivotMode ?? getWidgetStorage(widget)?.isPivotMode;
   const storedState = getStateStorage(widget, pivotMode);
   const chartModel: Partial<ChartModel> =
-    storedState?.chartModel ??
-    (pivotMode ? {} : widget?.storage?.chartModel) ??
-    {};
+    storedState?.chartModel ?? (pivotMode ? {} : widget?.storage?.chartModel) ?? {};
   chartType =
     chartType ??
     chartModel?.chartType ??
@@ -106,9 +99,7 @@ export function getCellRangeState(
     (pivotMode ? "groupedColumn" : chartView?.chartType);
 
   const stateCellRange: CellRangeParams =
-    storedState?.[chartType]?.cellRange ??
-    chartModel?.cellRange ??
-    (noChartType && {});
+    storedState?.[chartType]?.cellRange ?? chartModel?.cellRange ?? (noChartType && {});
 
   return { stateCellRange, chartType, chartModel };
 }
@@ -122,9 +113,7 @@ export function getNewCellRange(
   const newColIds = gridState?.columnOrder?.orderedColIds;
 
   const stateColOrder = columnState?.columnOrder?.orderedColIds || [];
-  const newColumnsAdded = newColIds?.filter(
-    (colId) => !stateColOrder?.includes(colId),
-  );
+  const newColumnsAdded = newColIds?.filter((colId) => !stateColOrder?.includes(colId));
   const newColumnsRemoved = stateColOrder?.filter(
     (colId) => !newColIds?.includes(colId),
   );
@@ -194,13 +183,8 @@ export const useUpdateColumnState = (
       const { columnDefs } = getGridState();
       if (columnDefs?.length === 0) return;
 
-      const {
-        scroll,
-        cellSelection,
-        rangeSelection,
-        focusedCell,
-        ...gridState
-      } = params?.state ?? {};
+      const { scroll, cellSelection, rangeSelection, focusedCell, ...gridState } =
+        params?.state ?? {};
       const orderedColIds = gridState?.columnOrder?.orderedColIds;
       const openToolPanel = gridState?.sideBar?.openToolPanel;
 
@@ -232,16 +216,11 @@ export const useUpdateColumnState = (
         isPivotMode,
       );
 
-      let newCellRange = getNewCellRange(
-        gridState,
-        columnState,
-        stateCellRange,
-      );
+      let newCellRange = getNewCellRange(gridState, columnState, stateCellRange);
 
       if (toggledHide && stateCellRange?.columns?.length > 0) {
         const newHiddenColIds = gridState?.columnVisibility?.hiddenColIds || [];
-        const stateHiddenColIds =
-          columnState?.columnVisibility?.hiddenColIds || [];
+        const stateHiddenColIds = columnState?.columnVisibility?.hiddenColIds || [];
 
         // check what the difference in columnVisibility is
         const changedCols = stateHiddenColIds?.filter(
@@ -385,18 +364,12 @@ export const useUpdateColumnState = (
     (params: VirtualColumnsChangedEvent) => {
       if (chartRef.current || isFirstRender) return;
 
-      if (
-        params.afterScroll &&
-        params.api?.getAllDisplayedColumns()?.length >= 10
-      ) {
+      if (params.afterScroll && params.api?.getAllDisplayedColumns()?.length >= 10) {
         const gridColumns = params.api?.getAllDisplayedVirtualColumns();
         const colsToSize = gridColumns
           ?.filter(
             (col) =>
-              !(
-                col?.isPinned() ||
-                resizedColsRef.current?.includes(col?.getId())
-              ),
+              !(col?.isPinned() || resizedColsRef.current?.includes(col?.getId())),
           )
           ?.map((col) => col?.getId());
 
@@ -408,8 +381,7 @@ export const useUpdateColumnState = (
   );
 
   const onNewColumnsLoaded = useCallbackRef((params: NewColumnsLoadedEvent) => {
-    if (["gridInitializing", "gridOptionsChanged"].includes(params.source))
-      return;
+    if (["gridInitializing", "gridOptionsChanged"].includes(params.source)) return;
 
     if (chartRef.current) return;
 
@@ -458,12 +430,9 @@ export const useUpdateColumnState = (
   const initialState = useMemo(() => {
     const widget = getWidget();
     const stateKey = getStateKey(widget);
-    const columnState = widget?.data?.table?.columnState?.[
-      stateKey
-    ] as GridState;
+    const columnState = widget?.data?.table?.columnState?.[stateKey] as GridState;
 
-    if (Array.isArray(columnState) || isSavedState(columnState))
-      return undefined;
+    if (Array.isArray(columnState) || isSavedState(columnState)) return undefined;
 
     const { scroll, cellSelection, focusedCell, ...rest } = columnState ?? {};
 
@@ -476,8 +445,7 @@ export const useUpdateColumnState = (
           : {}),
       sideBar: {
         ...rest.sideBar,
-        openToolPanel:
-          rest.sideBar?.openToolPanel ?? widget.storage.openedToolPanel,
+        openToolPanel: rest.sideBar?.openToolPanel ?? widget.storage.openedToolPanel,
       },
     };
   }, [getWidget]);
@@ -566,8 +534,7 @@ export function useApplyColumnState() {
     ) => {
       const { columnDefs } = getGridState();
 
-      if (!ensureAgGrid(params) || (columnDefs?.length === 0 && checkColDefs))
-        return;
+      if (!ensureAgGrid(params) || (columnDefs?.length === 0 && checkColDefs)) return;
 
       if (isSavedState(savedColumnState)) {
         const { openColumnGroupIds, expandedRowGroupIds, columnSizingModel } =
@@ -655,10 +622,7 @@ export function useApplyColumnState() {
 
         const currentColumnState = params?.api?.getColumnState();
 
-        const columnState = getSavedColumnState(
-          currentColumnState,
-          savedColumnState,
-        );
+        const columnState = getSavedColumnState(currentColumnState, savedColumnState);
 
         if (savedColumnState?.sideBar?.openToolPanel)
           params.api.openToolPanel(savedColumnState?.sideBar?.openToolPanel);

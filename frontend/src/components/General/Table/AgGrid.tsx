@@ -40,9 +40,7 @@ import {
   isDateTime,
   isLink,
 } from "./AgGridUtils";
-import CellOnHover, {
-  type CellOnHoverProps,
-} from "./CellRenderers/CellOnHover";
+import CellOnHover, { type CellOnHoverProps } from "./CellRenderers/CellOnHover";
 import type {
   CellHoverCardProps,
   CellOnClickedProps,
@@ -67,9 +65,8 @@ function checkCellCount(cellCount: number) {
     toast.error(`Selection range is limited to ${TOTAL_CELL_LIMIT} cells.`, {
       description: (
         <div className="mb-2">
-          Your selection contains {formatNumberThousands(cellCount)} cells.
-          Please refine your selection to a smaller range to avoid performance
-          issues.
+          Your selection contains {formatNumberThousands(cellCount)} cells. Please
+          refine your selection to a smaller range to avoid performance issues.
         </div>
       ),
     });
@@ -97,18 +94,13 @@ export const CustomHeader = memo(
 
     const onMenuClicked = useCallback(
       (e: ReactMouseEvent) => {
-        if (!(props?.showColumnMenuAfterMouseClick && refButton?.current))
-          return;
+        if (!(props?.showColumnMenuAfterMouseClick && refButton?.current)) return;
         e.stopPropagation();
         e.preventDefault();
 
         props.showColumnMenuAfterMouseClick(e as any);
       },
-      [
-        props?.showColumnMenuAfterMouseClick,
-        refButton?.current,
-        isFilterActive,
-      ],
+      [props?.showColumnMenuAfterMouseClick, refButton?.current, isFilterActive],
     );
 
     const onSortRequested = useDebouncedCallback(
@@ -190,11 +182,7 @@ export const CustomHeader = memo(
           })}
           onClick={onMenuClicked}
         >
-          <Icon
-            id="hamburger-icon"
-            className="h-4 w-4"
-            key={`${colId}-menu-icon`}
-          />
+          <Icon id="hamburger-icon" className="h-4 w-4" key={`${colId}-menu-icon`} />
         </div>
       );
     }, [isFilterActive, refButton, onMenuClicked]);
@@ -222,8 +210,7 @@ export const CustomHeader = memo(
             <Icon
               id="mdi-triangle-down"
               className={clsx("h-2 w-2 rotate-180", {
-                "text-light-400 dark:text-light-500":
-                  sortState.current !== "asc",
+                "text-light-400 dark:text-light-500": sortState.current !== "asc",
                 "text-brand-darker": sortState.current === "asc",
               })}
             />
@@ -239,8 +226,7 @@ export const CustomHeader = memo(
             <Icon
               id="mdi-triangle-down"
               className={clsx("h-2 w-2", {
-                "text-light-400 dark:text-light-500":
-                  sortState.current !== "desc",
+                "text-light-400 dark:text-light-500": sortState.current !== "desc",
                 "text-brand-darker": sortState.current === "desc",
               })}
             />
@@ -270,12 +256,8 @@ export const CustomHeader = memo(
           if (e.shiftKey && currentSelection.length > 0) {
             const lastRange = currentSelection[currentSelection.length - 1];
             const lastColumn = lastRange.columns[lastRange.columns.length - 1];
-            const lastColumnIndex = props.api
-              .getAllGridColumns()
-              .indexOf(lastColumn);
-            const currentColumnIndex = props.api
-              .getAllGridColumns()
-              .indexOf(column);
+            const lastColumnIndex = props.api.getAllGridColumns().indexOf(lastColumn);
+            const currentColumnIndex = props.api.getAllGridColumns().indexOf(column);
             const start = Math.min(lastColumnIndex, currentColumnIndex);
             const end = Math.max(lastColumnIndex, currentColumnIndex);
             const columns = props.api.getAllGridColumns().slice(start, end + 1);
@@ -291,9 +273,7 @@ export const CustomHeader = memo(
               rowEndIndex: rowCount - 1,
               columns: columns,
             });
-          } else if (
-            currentSelection.some((range) => range.columns.includes(column))
-          ) {
+          } else if (currentSelection.some((range) => range.columns.includes(column))) {
             props.api.clearCellSelection();
           } else {
             if (currentSelection) {
@@ -428,9 +408,7 @@ export const colDefFormatter = (
     }
     if (
       !["normalizedPercent", "percent"].includes(colDef?.formatterFn) &&
-      ["income_statement", "balance_sheet", "cash_flow_statement"].includes(
-        widgetId,
-      )
+      ["income_statement", "balance_sheet", "cash_flow_statement"].includes(widgetId)
     ) {
       if (params.value > 1_000 || params.value < -1_000) {
         value = formatNumberMagnitude(params.value, 0, true, true);
@@ -491,8 +469,7 @@ function getCellRenderer(
   decimalPlaces: number,
 ) {
   const widgetColDefs = params?.widgetColDefs ?? {};
-  const colField =
-    params?.data?.Index ?? params.colDef?.colId ?? params.colDef?.field;
+  const colField = params?.data?.Index ?? params.colDef?.colId ?? params.colDef?.field;
 
   const colDef = widgetColDefs?.[colField] ?? {};
   const chartDataType = colDef?.chartDataType ?? params?.colDef?.chartDataType;
@@ -551,10 +528,7 @@ function getCellRenderer(
       return { value: formatObjectValue(value) };
     }
 
-    return colDefFormatter(
-      { ...params, value },
-      { widgetId, decimalPlaces, colDef },
-    );
+    return colDefFormatter({ ...params, value }, { widgetId, decimalPlaces, colDef });
   }
 
   if (typeof params.value === "string" && isLink(params.value)) {
@@ -617,9 +591,7 @@ export function HoverCardCellRenderer(params: CellHoverCardProps) {
     const isObject = typeof params.value === "object";
     const paramsKey = isObject ? "value" : "data";
 
-    const defaultMarkdown = Object.entries(
-      (isObject && params.value) ?? {},
-    ).reduce(
+    const defaultMarkdown = Object.entries((isObject && params.value) ?? {}).reduce(
       (acc, [key, value]) => {
         if (key === cellField) return acc;
         const label = convertToReadableLabel(key);

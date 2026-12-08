@@ -43,10 +43,7 @@ export function useChartControlTheme(
 }
 function Arrow({ name = "small-down" }: { name?: string }) {
   return (
-    <span
-      aria-hidden="true"
-      dangerouslySetInnerHTML={{ __html: gridIcon(name) }}
-    />
+    <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: gridIcon(name) }} />
   );
 }
 function useNumberWheel(ref: React.RefObject<HTMLInputElement>) {
@@ -138,19 +135,12 @@ export function ControlGroup({
   path?: string;
 }) {
   const heading = toggle ? (
-    <ControlToggle
-      label={title}
-      value={toggle.value}
-      onChange={toggle.onChange}
-    />
+    <ControlToggle label={title} value={toggle.value} onChange={toggle.onChange} />
   ) : (
     <span>{title}</span>
   );
   const body = (
-    <div
-      className="chart-control-group-body"
-      hidden={!!toggle && !toggle.value}
-    >
+    <div className="chart-control-group-body" hidden={!!toggle && !toggle.value}>
       {children}
     </div>
   );
@@ -221,9 +211,9 @@ export function ControlNumber({
   range?: boolean;
   disabled?: boolean;
 }) {
-  const [draft, setDraft] = useState(String(value)),
-    number = useRef<HTMLInputElement>(null),
-    maximum = max === undefined ? undefined : Math.max(Number(value) || 0, max);
+  const [draft, setDraft] = useState(String(value));
+  const number = useRef<HTMLInputElement>(null);
+  const maximum = max === undefined ? undefined : Math.max(Number(value) || 0, max);
   useLayoutEffect(() => {
     if (number.current !== document.activeElement) setDraft(String(value));
   }, [value]);
@@ -283,10 +273,10 @@ export function ControlAngle({
   value: number;
   onChange: (value: number) => void;
 }) {
-  const [draft, setDraft] = useState(String(value < 0 ? 360 + value : value)),
-    input = useRef<HTMLInputElement>(null),
-    dragging = useRef(false),
-    circle = useRef<HTMLDivElement>(null);
+  const [draft, setDraft] = useState(String(value < 0 ? 360 + value : value));
+  const input = useRef<HTMLInputElement>(null);
+  const dragging = useRef(false);
+  const circle = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     if (input.current !== document.activeElement)
       setDraft(String(value < 0 ? 360 + value : value));
@@ -299,11 +289,11 @@ export function ControlAngle({
     onChange(Math.floor((radians / Math.PI) * 180));
   };
   const move = (event: React.PointerEvent) => {
-    const r = circle.current!.getBoundingClientRect(),
-      radians = Math.atan2(
-        event.clientY - r.top - r.height / 2,
-        event.clientX - r.left - r.width / 2,
-      );
+    const r = circle.current!.getBoundingClientRect();
+    const radians = Math.atan2(
+      event.clientY - r.top - r.height / 2,
+      event.clientX - r.left - r.width / 2,
+    );
     onChange(Math.floor((radians / Math.PI) * 180));
   };
   const radians = (value / 180) * Math.PI;
@@ -382,15 +372,14 @@ export function ControlSelect({
   icon?: string;
   pickerGap?: number;
 }) {
-  const trigger = useRef<HTMLButtonElement>(null),
-    contentRef = useCallback((element: HTMLDivElement | null) => {
-      if (element && trigger.current)
-        inheritTableTheme(element, trigger.current);
-    }, []),
-    list = choices.map((choice) =>
-      typeof choice === "string" ? { value: choice, label: choice } : choice,
-    ),
-    current = list.find((choice) => choice.value === value);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const contentRef = useCallback((element: HTMLDivElement | null) => {
+    if (element && trigger.current) inheritTableTheme(element, trigger.current);
+  }, []);
+  const list = choices.map((choice) =>
+    typeof choice === "string" ? { value: choice, label: choice } : choice,
+  );
+  const current = list.find((choice) => choice.value === value);
   if (!current && value) list.push({ value, label: value });
   return (
     <label className="chart-control-field">
@@ -444,13 +433,12 @@ export function ControlColor({
   onChange: (value: string) => void;
   disabled?: boolean;
 }) {
-  const trigger = useRef<HTMLButtonElement>(null),
-    contentRef = useCallback((element: HTMLDivElement | null) => {
-      if (element && trigger.current)
-        inheritTableTheme(element, trigger.current);
-    }, []),
-    [open, setOpen] = useState(false),
-    [position, setPosition] = useState({ left: 0, top: 0 });
+  const trigger = useRef<HTMLButtonElement>(null);
+  const contentRef = useCallback((element: HTMLDivElement | null) => {
+    if (element && trigger.current) inheritTableTheme(element, trigger.current);
+  }, []);
+  const [open, setOpen] = useState(false);
+  const [position, setPosition] = useState({ left: 0, top: 0 });
   const setVisible = (visible: boolean) => {
     if (visible && trigger.current) {
       const rect = trigger.current.getBoundingClientRect();

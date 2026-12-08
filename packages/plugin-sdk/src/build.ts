@@ -52,9 +52,7 @@ export async function buildPlugin(
   const root = resolve(options.root ?? process.cwd());
   const entry = resolve(root, options.entry);
   const output = resolve(root, options.outdir ?? "dist");
-  if (
-    [root, dirname(entry), process.cwd()].some((path) => contains(output, path))
-  ) {
+  if ([root, dirname(entry), process.cwd()].some((path) => contains(output, path))) {
     throw new Error(
       "Build output must not contain the project, entry source directory, or working directory.",
     );
@@ -72,9 +70,7 @@ export async function buildPlugin(
     }
     return { source, path };
   });
-  const packageJson = JSON.parse(
-    await readFile(join(root, "package.json"), "utf8"),
-  );
+  const packageJson = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
 
   // Each registration evaluates the bundle against that host's dependency instances.
   const result = await build({
@@ -117,24 +113,18 @@ export async function buildPlugin(
       `Failed to build ${packageJson.name}:\n${result.logs.map(String).join("\n")}`,
     );
   }
-  const plugin: PluginDefinition = (await import(pathToFileURL(entry).href))
-    .default;
+  const plugin: PluginDefinition = (await import(pathToFileURL(entry).href)).default;
   if (!plugin || typeof plugin !== "object") {
     throw new Error(`${options.entry} must default-export a PluginDefinition.`);
   }
-  if (
-    plugin.name !== packageJson.name ||
-    plugin.version !== packageJson.version
-  ) {
+  if (plugin.name !== packageJson.name || plugin.version !== packageJson.version) {
     throw new Error(
       "Plugin name and version must match its package.json. Use definePlugin(packageJson, declarations).",
     );
   }
   createPluginDescriptor(plugin, { entry: "entry.js" });
 
-  const bundle = result.outputs.find(
-    (artifact) => artifact.kind === "entry-point",
-  );
+  const bundle = result.outputs.find((artifact) => artifact.kind === "entry-point");
   if (!bundle)
     throw new Error(`Build produced no entry module for ${packageJson.name}.`);
 

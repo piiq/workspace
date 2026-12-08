@@ -64,11 +64,7 @@ export function useGetTableData(
         }
       },
     };
-  }, [
-    widget.data?.mainTicker?.symbol,
-    widget?.endpoint,
-    widget?.storage?.params,
-  ]);
+  }, [widget.data?.mainTicker?.symbol, widget?.endpoint, widget?.storage?.params]);
 
   const {
     data: queryData,
@@ -128,9 +124,7 @@ export function useGetTableData(
     return {
       rowHeight: 32,
       headerHeight:
-        period.toLowerCase() === "quarter" && widget?.storage?.transpose
-          ? 22
-          : 32,
+        period.toLowerCase() === "quarter" && widget?.storage?.transpose ? 22 : 32,
       statusBar: widget.storage.enableStats
         ? {
             statusPanels: [
@@ -230,8 +224,7 @@ export default function AgGridTable() {
 
   const exportFns = useAgExportFuncs();
 
-  const { renderRow0Params, renderBelowNavbarRows } =
-    useWidgetParamsPositions();
+  const { renderRow0Params, renderBelowNavbarRows } = useWidgetParamsPositions();
 
   const onColumnPivotModeChanged = useCallback(
     (event: AgGridEvents) => onPivotModeChanged(event, updateWidget),
@@ -276,8 +269,7 @@ export default function AgGridTable() {
       <div
         className={cn("flex grow h-full", {
           "h-[calc(100%-6px)] min-h-[100px]": !chartView,
-          "h-0 w-0 max-h-0 overflow-hidden invisible pointer-events-none":
-            chartView,
+          "h-0 w-0 max-h-0 overflow-hidden invisible pointer-events-none": chartView,
         })}
       >
         <AgGridProvider

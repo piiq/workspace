@@ -42,8 +42,7 @@
   background: var(--table-toggle-button-off-background-color);
   position: relative;
   padding: 0;
-  margin: 0 var(--table-spacing) 0
-    var(--table-widget-container-horizontal-padding);
+  margin: 0 var(--table-spacing) 0 var(--table-widget-container-horizontal-padding);
 }
 .native-columns-panel .native-pivot-mode input:before {
   content: "";
@@ -52,11 +51,13 @@
   top: var(--table-toggle-button-switch-inset);
   width: calc(
     var(--table-toggle-button-height) -
-      var(--table-toggle-button-switch-inset) * 2
+    var(--table-toggle-button-switch-inset) *
+    2
   );
   height: calc(
     var(--table-toggle-button-height) -
-      var(--table-toggle-button-switch-inset) * 2
+    var(--table-toggle-button-switch-inset) *
+    2
   );
   border-radius: 50%;
   background: var(--table-toggle-button-switch-background-color);
@@ -66,8 +67,9 @@
 }
 .native-columns-panel .native-pivot-mode input:checked:before {
   left: calc(
-    100% - var(--table-toggle-button-height) +
-      var(--table-toggle-button-switch-inset)
+    100% -
+    var(--table-toggle-button-height) +
+    var(--table-toggle-button-switch-inset)
   );
 }
 .native-columns-panel .native-column-select {
@@ -111,9 +113,7 @@
   margin: 0;
 }
 .native-columns-panel
-  input[type="checkbox"]:not(.native-pivot-input):not(
-    .table-checkbox-input
-  ):checked,
+  input[type="checkbox"]:not(.native-pivot-input):not(.table-checkbox-input):checked,
 .native-columns-panel input[type="checkbox"]:indeterminate {
   background: var(--table-checkbox-checked-background-color);
   border-color: var(--table-checkbox-checked-border-color);
@@ -188,8 +188,7 @@
   gap: var(--table-widget-horizontal-spacing);
   height: var(--table-list-item-height);
   margin: 0 var(--table-widget-container-horizontal-padding);
-  padding: 0 0 0
-    calc(var(--column-level, 0) * var(--table-column-select-indent-size));
+  padding: 0 0 0 calc(var(--column-level, 0) * var(--table-column-select-indent-size));
   white-space: nowrap;
 }
 .native-columns-panel .native-column-tree-row:first-child {
@@ -252,8 +251,8 @@
   display: flex;
   align-items: center;
   flex: none;
-  padding: var(--table-widget-container-vertical-padding)
-    calc(var(--table-spacing) * 2) 0;
+  padding: var(--table-widget-container-vertical-padding) calc(var(--table-spacing) * 2)
+    0;
 }
 .native-columns-panel .native-section-icon {
   width: var(--table-icon-size);
@@ -310,8 +309,8 @@
   border: 0;
   flex: 1 1 auto;
   text-align: left;
-  line-height: normal;
   font: inherit;
+  line-height: normal;
   color: inherit;
 }
 .native-columns-panel .native-pill-remove {
@@ -374,9 +373,7 @@
   border: 0;
 }
 .native-columns-panel
-  input[type="checkbox"]:not(.native-pivot-input):not(
-    .table-checkbox-input
-  ):focus {
+  input[type="checkbox"]:not(.native-pivot-input):not(.table-checkbox-input):focus {
   box-shadow: var(--table-focus-shadow);
   outline: none;
 }

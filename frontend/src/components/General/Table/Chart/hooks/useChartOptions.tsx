@@ -1,26 +1,15 @@
 import merge from "lodash.merge";
 import { useCallback, useContext, useMemo } from "react";
-import type {
-  ExtraAction,
-  ExtraActionT,
-} from "~/components/DraggableCard/NavBar";
+import type { ExtraAction, ExtraActionT } from "~/components/DraggableCard/NavBar";
 import { useWidgetContext } from "~/components/Widget.context";
 import { normalizeChartType } from "~/lib/charts/model";
-import type {
-  ChartModel,
-  ChartThemeOverrides,
-  ChartType,
-} from "~/lib/charts/types";
+import type { ChartModel, ChartThemeOverrides, ChartType } from "~/lib/charts/types";
 import { useShallowThemeStore } from "~/lib/state/theme";
 import { useAgGridContext } from "../../hooks";
 import { AgGridContext } from "../../hooks/useTableContext";
 import { getCellRangeState, getStateKey } from "../../hooks/useUpdateColumnState";
 import { getOpenBBChartTheme } from "../themes";
-import {
-  createDefaultAxis,
-  createDefaultSeries,
-  getSeriesType,
-} from "../utils";
+import { createDefaultAxis, createDefaultSeries, getSeriesType } from "../utils";
 
 export function getDefaultChartOptions(
   options: Record<string, any>,
@@ -82,10 +71,10 @@ export function useChartToolPanelAction() {
 export function useChartBarFillQuickAction() {
   const { widget, updateWidget } = useWidgetContext();
   const chartRef = useContext(AgGridContext)?.chartRef;
-  const storage = widget.storage ?? {},
-    type = normalizeChartType(
-      getCellRangeState(widget).chartType ?? storage.chartType,
-    );
+  const storage = widget.storage ?? {};
+  const type = normalizeChartType(
+    getCellRangeState(widget).chartType ?? storage.chartType,
+  );
   return useMemo<ExtraAction | undefined>(
     () =>
       chartRef && storage.chartView?.enabled && getSeriesType(type) === "bar"
@@ -97,8 +86,8 @@ export function useChartBarFillQuickAction() {
               : "Distinct bar colors",
             disabled: storage.totalSeries > 1,
             onClick: () => {
-              const enabled = !storage.chartBarFillEnabled,
-                ref = chartRef?.current;
+              const enabled = !storage.chartBarFillEnabled;
+              const ref = chartRef?.current;
               if (ref)
                 ref.update({
                   options: {
@@ -140,8 +129,8 @@ export function useChartQuickActions() {
             id: `toggle-${key}`,
             label: `${storage[key] ? "Hide" : "Show"} ${label}`,
             onClick: () => {
-              const enabled = !storage[key],
-                ref = chartRef?.current;
+              const enabled = !storage[key];
+              const ref = chartRef?.current;
               if (ref) {
                 const model = ref.getModel();
                 ref.update({
@@ -150,8 +139,7 @@ export function useChartQuickActions() {
                     navigator: {
                       ...model.options!.navigator,
                       enabled: key === "chartNavigatorEnabled" ? enabled : true,
-                      miniChart:
-                        key === "chartMiniChartEnabled" ? enabled : false,
+                      miniChart: key === "chartMiniChartEnabled" ? enabled : false,
                     },
                   },
                 });
@@ -182,16 +170,12 @@ export function useChartQuickActions() {
   );
 }
 export default function useChartOptions(
-  props: {
-    chartSeries?: Record<string, any>;
-    chartAxis?: Record<string, any>;
-  } = {},
+  props: { chartSeries?: Record<string, any>; chartAxis?: Record<string, any> } = {},
 ) {
-  const { widget, widgetFromJSON, updateWidget, getWidget } =
-      useWidgetContext(),
-    theme = useShallowThemeStore((state) => state.theme),
-    decimalDigits = useShallowThemeStore((state) => state.decimalDigits),
-    { chartRef } = useAgGridContext();
+  const { widget, widgetFromJSON, updateWidget, getWidget } = useWidgetContext();
+  const theme = useShallowThemeStore((state) => state.theme);
+  const decimalDigits = useShallowThemeStore((state) => state.decimalDigits);
+  const { chartRef } = useAgGridContext();
   const type = normalizeChartType(
     getCellRangeState(widget).chartType ??
       widgetFromJSON?.data?.table?.chartView?.chartType,
@@ -229,17 +213,20 @@ export default function useChartOptions(
           .find((item: ChartModel) => item.chartId === event.chartId) ??
         chartRef?.current?.getModel();
       if (!model) return;
-      const current = getWidget(),
-        pivotMode = !!event.api?.getGridOption?.("pivotMode"),
-        key = getStateKey(current, pivotMode);
+      const current = getWidget();
+      const pivotMode = !!event.api?.getGridOption?.("pivotMode");
+      const key = getStateKey(current, pivotMode);
       updateWidget((previous) => ({
         ...previous,
         storage: {
           ...previous.storage,
           ...(!pivotMode ? { chartType: model.chartType, chartModel: model } : {}),
-          totalSeries:
-            model.series?.length ?? getTotalSeries(event, model.cellRange),
-          [key]: { ...previous.storage?.[key], chartModel: model, chartType: model.chartType },
+          totalSeries: model.series?.length ?? getTotalSeries(event, model.cellRange),
+          [key]: {
+            ...previous.storage?.[key],
+            chartModel: model,
+            chartType: model.chartType,
+          },
         },
       }));
     },
@@ -253,10 +240,10 @@ export function getTotalSeries(
 ) {
   return (range?.columns ?? []).filter((column) => {
     const key =
-        typeof column === "string"
-          ? column
-          : (column as { getColId?: () => string }).getColId?.(),
-      definition = event.api?.getColumn?.(key)?.getColDef?.();
+      typeof column === "string"
+        ? column
+        : (column as { getColId?: () => string }).getColId?.();
+    const definition = event.api?.getColumn?.(key)?.getColDef?.();
     return (
       definition?.chartDataType === "series" &&
       (definition.cellDataType === "number" || !definition.cellDataType)

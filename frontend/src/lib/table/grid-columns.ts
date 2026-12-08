@@ -12,5 +12,4 @@ export const columnAllowsGroup = (column: Column) =>
     ? column.chartDataType === "category"
     : column.cellDataType === "object" || !/float|integer/.test(column.type));
 export const columnAllowsPivot = (column: Column) =>
-  column.enablePivot ??
-  (columnAllowsGroup(column) || columnAllowsValue(column));
+  column.enablePivot ?? (columnAllowsGroup(column) || columnAllowsValue(column));

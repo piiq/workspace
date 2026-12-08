@@ -1,8 +1,4 @@
-import type {
-  BaseCellDataType,
-  Column,
-  GridState,
-} from "~/lib/table/types";
+import type { BaseCellDataType, Column, GridState } from "~/lib/table/types";
 import type { ChartModel, ChartType } from "~/lib/charts/types";
 import type { MutableRefObject } from "react";
 import type { Layout } from "react-grid-layout";

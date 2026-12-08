@@ -1,5 +1,3 @@
-import type { ChartRenderOptions, ChartTheme, ChartThemeName } from "~/lib/charts/types";
-import { ChartOptionsView } from "~/lib/charts/WorkspaceChart";
 import cloneDeep from "lodash/cloneDeep";
 import get from "lodash/get";
 import isEqual from "lodash.isequal";
@@ -17,6 +15,12 @@ import { ColorPicker } from "~/components/ds/molecules/ColorPicker";
 import { cn } from "~/components/ds/utils";
 import Tooltip from "~/components/Tooltip";
 import { type DispatchAction, useStateReducer } from "~/hooks/useStateReducer";
+import type {
+  ChartRenderOptions,
+  ChartTheme,
+  ChartThemeName,
+} from "~/lib/charts/types";
+import { ChartOptionsView } from "~/lib/charts/WorkspaceChart";
 import {
   type ChartThemePalette,
   type ChartThemeParams,

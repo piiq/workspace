@@ -368,8 +368,8 @@
 
 .workspace-grid {
   font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Oxygen-Sans",
-    Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Oxygen-Sans", Ubuntu,
+    Cantarell, "Helvetica Neue", sans-serif;
 }
 .workspace-grid {
   color: #fff;
@@ -779,9 +779,7 @@
   margin-right: var(--table-cell-widget-spacing, 12px);
 }
 .workspace-grid .group-spacer {
-  width: calc(
-    var(--table-icon-size, 16px) + var(--table-cell-widget-spacing, 12px)
-  );
+  width: calc(var(--table-icon-size, 16px) + var(--table-cell-widget-spacing, 12px));
 }
 .workspace-grid .group-value {
   min-width: 0;
@@ -941,28 +939,22 @@
   );
   background-image: var(--native-row-hover);
 }
-.workspace-grid
-  .grid-cell.native-pinned[data-range-count="2"]:not(.cell-focused),
-.workspace-grid
-  .grid-cell.native-pinned[data-range-count="3"]:not(.cell-focused),
-.workspace-grid
-  .grid-cell.native-pinned[data-range-count="4"]:not(.cell-focused) {
+.workspace-grid .grid-cell.native-pinned[data-range-count="2"]:not(.cell-focused),
+.workspace-grid .grid-cell.native-pinned[data-range-count="3"]:not(.cell-focused),
+.workspace-grid .grid-cell.native-pinned[data-range-count="4"]:not(.cell-focused) {
   --native-range-layer-2: linear-gradient(
     var(--table-range-selection-background-color),
     var(--table-range-selection-background-color)
   );
 }
-.workspace-grid
-  .grid-cell.native-pinned[data-range-count="3"]:not(.cell-focused),
-.workspace-grid
-  .grid-cell.native-pinned[data-range-count="4"]:not(.cell-focused) {
+.workspace-grid .grid-cell.native-pinned[data-range-count="3"]:not(.cell-focused),
+.workspace-grid .grid-cell.native-pinned[data-range-count="4"]:not(.cell-focused) {
   --native-range-layer-3: linear-gradient(
     var(--table-range-selection-background-color),
     var(--table-range-selection-background-color)
   );
 }
-.workspace-grid
-  .grid-cell.native-pinned[data-range-count="4"]:not(.cell-focused) {
+.workspace-grid .grid-cell.native-pinned[data-range-count="4"]:not(.cell-focused) {
   --native-range-layer-4: linear-gradient(
     var(--table-range-selection-background-color),
     var(--table-range-selection-background-color)

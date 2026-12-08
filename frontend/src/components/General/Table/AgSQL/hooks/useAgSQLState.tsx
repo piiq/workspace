@@ -1,13 +1,11 @@
-import type { ColDef } from "~/lib/table/types";
-import type { AgGridReact } from "~/lib/table/types";
 import isEqual from "lodash.isequal";
-
 import { type Dispatch, useCallback, useEffect } from "react";
 import type { DBType } from "~/api/dataConnectors";
 import type { TSaveAs } from "~/components/DataConnectors/NamePopup";
 import { useWidgetContext } from "~/components/Widget.context";
 import { type DispatchAction, useStateReducer } from "~/hooks/useStateReducer";
 import { useShallowAppStore } from "~/lib/state/app";
+import type { AgGridReact, ColDef } from "~/lib/table/types";
 import { query } from "~/utils/zodForms";
 import { ensureAgGrid, useAgGridContext } from "../../hooks";
 import { getNewQuery, getReset } from "../utils";

@@ -46,20 +46,12 @@ export type Column = {
   prefix?: string;
   suffix?: string;
   filterType?: "text" | "number" | "date" | "set";
-  cellDataType?:
-    | "text"
-    | "number"
-    | "boolean"
-    | "date"
-    | "dateString"
-    | "object";
+  cellDataType?: "text" | "number" | "boolean" | "date" | "dateString" | "object";
   chartDataType?: "category" | "series" | "time" | "excluded";
   headerTooltip?: string;
   enableCellChangeWs?: boolean;
   exportRaw?: boolean;
-  cellRendererParams?:
-    | Record<string, any>
-    | ((params: any) => Record<string, any>);
+  cellRendererParams?: Record<string, any> | ((params: any) => Record<string, any>);
   renderFn?: (
     | "greenRed"
     | "titleCase"
@@ -199,20 +191,19 @@ export type Column = {
 export function inferColumns(rows: Row[]): Column[] {
   return Object.keys(rows[0] ?? {}).map((field) => {
     const values = rows
-        .slice(0, 100)
-        .map((row) => row[field])
-        .filter((value) => value != null),
-      value = values[0],
-      date =
-        typeof value === "string" && /^\d{4}-\d{2}-\d{2}(?:$|T)/.test(value),
-      type: Column["type"] =
-        typeof value === "number"
-          ? "float"
-          : typeof value === "boolean"
-            ? "boolean"
-            : date
-              ? "date"
-              : "string";
+      .slice(0, 100)
+      .map((row) => row[field])
+      .filter((value) => value != null);
+    const value = values[0];
+    const date = typeof value === "string" && /^\d{4}-\d{2}-\d{2}(?:$|T)/.test(value);
+    const type: Column["type"] =
+      typeof value === "number"
+        ? "float"
+        : typeof value === "boolean"
+          ? "boolean"
+          : date
+            ? "date"
+            : "string";
     return {
       field,
       label: field

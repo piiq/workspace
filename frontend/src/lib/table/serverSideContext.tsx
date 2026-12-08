@@ -78,8 +78,7 @@ export function useServerSideContext(): ServerSideContext {
     },
     run: () => {
       if (advanced) dispatchRunParams(widget.id);
-      else
-        updateWidget((previous) => ({ ...previous, refreshQuery: Date.now() }));
+      else updateWidget((previous) => ({ ...previous, refreshQuery: Date.now() }));
     },
     publishData: (params, captureExecutedParams, rowData) =>
       publishData(params, { captureExecutedParams, rowData }),
@@ -133,8 +132,7 @@ function useAddCopilotWidgetData() {
 
   const backendSchemas = useShallowBackendConnectorStore(
     (state) =>
-      isSSRMType(widget.type) &&
-      state.getApiSourceById(widget.sourceId || "")?.schemas,
+      isSSRMType(widget.type) && state.getApiSourceById(widget.sourceId || "")?.schemas,
   );
 
   const sqlSchemas = useMemo(() => {
@@ -189,8 +187,7 @@ function useAddCopilotWidgetData() {
       options: CopilotSnapshotOptions = {},
     ) => {
       const columnCount = Object.keys(data?.[0] || {}).length;
-      if (columnCount * data?.length > TOTAL_CELL_LIMIT)
-        return Promise.resolve();
+      if (columnCount * data?.length > TOTAL_CELL_LIMIT) return Promise.resolve();
 
       const { name, description, source, metadata } = widgetInfo;
 
@@ -223,19 +220,14 @@ function useAddCopilotWidgetData() {
   );
 
   const addWidgetData = useCallbackRef(
-    async (
-      params: IServerSideGetRowsParams,
-      options: CopilotSnapshotOptions = {},
-    ) => {
+    async (params: IServerSideGetRowsParams, options: CopilotSnapshotOptions = {}) => {
       const ssmRequest = params.request;
       if (options.rowData)
         return addWidgetFullData(options.rowData, ssmRequest, options);
-      if (!ensureAgGrid(params))
-        return addWidgetFullData([], ssmRequest, options);
+      if (!ensureAgGrid(params)) return addWidgetFullData([], ssmRequest, options);
       await params.api.whenReady();
       if (params.api.isDestroyed()) return;
-      const hiddenColIds =
-        params.api.getState()?.columnVisibility?.hiddenColIds || [];
+      const hiddenColIds = params.api.getState()?.columnVisibility?.hiddenColIds || [];
 
       const selectedRowNodes = [] as Record<string, any>[];
 
@@ -256,9 +248,8 @@ function useAddCopilotWidgetData() {
           selectedRowNodes,
           isServerSide: true,
           filterFn: (key, value) =>
-            !(
-              hiddenColIds.includes(key) || key.startsWith("ag-Grid-AutoColumn")
-            ) && typeof value !== "object",
+            !(hiddenColIds.includes(key) || key.startsWith("ag-Grid-AutoColumn")) &&
+            typeof value !== "object",
         });
       });
 

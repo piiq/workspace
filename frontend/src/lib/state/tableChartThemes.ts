@@ -1,5 +1,3 @@
-import type { ChartThemeName } from "~/lib/charts/types";
-import { registerTableThemeStore, type TableThemeParams } from "~/lib/table/theme";
 import isEqual from "lodash.isequal";
 import { toast } from "sonner";
 import { subscribeWithSelector } from "zustand/middleware";
@@ -8,6 +6,8 @@ import { createWithEqualityFn } from "zustand/traditional";
 import { shallow } from "zustand/vanilla/shallow";
 import { updateEntityThemeSettings } from "~/api/admin.api";
 import { getEntityThemeSettings } from "~/api/auth.api";
+import type { ChartThemeName } from "~/lib/charts/types";
+import { registerTableThemeStore, type TableThemeParams } from "~/lib/table/theme";
 import type { Selector } from "./app";
 
 export type ThemeDefaultParamsT = TableThemeParams & {

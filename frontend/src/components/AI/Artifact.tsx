@@ -1,8 +1,3 @@
-import type { ChartRenderOptions, ChartTheme } from "~/lib/charts/types";
-import { ChartOptionsView } from "~/lib/charts/WorkspaceChart";
-import { PerspectiveTable } from "~/lib/table/ReactTable";
-import { savedTableTheme } from "~/lib/table/theme";
-import { useTableChartThemesStore } from "~/lib/state/tableChartThemes";
 import DOMPurify from "dompurify";
 import Markdown from "markdown-to-jsx";
 import {
@@ -20,6 +15,8 @@ import { toast } from "sonner";
 import { Button } from "~/components/ds/atoms/Button";
 import { BaseDialog } from "~/components/ds/dialogs/BaseDialog";
 import { DialogTitle } from "~/components/ds/dialogs/Dialog";
+import type { ChartRenderOptions, ChartTheme } from "~/lib/charts/types";
+import { ChartOptionsView } from "~/lib/charts/WorkspaceChart";
 import { IFRAME_SRCDOC_SANDBOX_ATTRIBUTES } from "~/lib/constants";
 import { getConfig } from "~/lib/runtimeConfig";
 import { useShallowAppStore } from "~/lib/state/app";
@@ -35,7 +32,10 @@ import {
   useShallowCopilotStore,
 } from "~/lib/state/copilot";
 import { useShallowSidebarStore } from "~/lib/state/sidebar";
+import { useTableChartThemesStore } from "~/lib/state/tableChartThemes";
 import { useShallowThemeStore } from "~/lib/state/theme";
+import { PerspectiveTable } from "~/lib/table/ReactTable";
+import { savedTableTheme } from "~/lib/table/theme";
 import { createCustomTemplateTab } from "~/lib/utils/createTemplates";
 import { HTML_SANITIZE_CONFIG } from "~/lib/utils/sanitize";
 import { ConfirmDialog } from "../ds/dialogs/ConfirmDialog";

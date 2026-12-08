@@ -94,15 +94,7 @@ export function useGridSync(rowData: any[], columnDefs: ColDef[]) {
         formulaExpression: description.trim(),
         enableValue: true,
         enablePivot: true,
-        allowedAggFuncs: [
-          "sum",
-          "min",
-          "max",
-          "avg",
-          "count",
-          "first",
-          "last",
-        ],
+        allowedAggFuncs: ["sum", "min", "max", "avg", "count", "first", "last"],
         defaultAggFunc: "sum",
       } as ColDef<any, any>;
     });
@@ -302,16 +294,14 @@ export function useUpdateChartView(
         chartModel,
       });
 
-      const rangeChartParams =
-        agGrid.createRangeChartParamsCbRef.current(chartParams);
+      const rangeChartParams = agGrid.createRangeChartParamsCbRef.current(chartParams);
       const columns = rangeChartParams.cellRange.columns || [];
 
-      const defaultColumns = tableChartView?.cellRangeCols?.[chartType]?.filter(
-        (col) => columnDefs.some((def) => def.field === col),
+      const defaultColumns = tableChartView?.cellRangeCols?.[chartType]?.filter((col) =>
+        columnDefs.some((def) => def.field === col),
       );
 
-      const validStateRange =
-        cellRangeColumns && stateCellRange?.columns?.length > 1;
+      const validStateRange = cellRangeColumns && stateCellRange?.columns?.length > 1;
 
       if (cellRangeColumns && validStateRange) {
         rangeChartParams.cellRange = stateCellRange;
@@ -326,10 +316,9 @@ export function useUpdateChartView(
         rangeChartParams.cellRange.columns = defaultColumns;
       }
 
-      rangeChartParams.cellRange.columns =
-        rangeChartParams.cellRange.columns.filter((col) =>
-          columns.includes(col),
-        );
+      rangeChartParams.cellRange.columns = rangeChartParams.cellRange.columns.filter(
+        (col) => columns.includes(col),
+      );
 
       columnDefs.sort(
         (a, b) =>
@@ -432,12 +421,9 @@ export function useUpdateChartView(
 type GridOptions = Partial<ManagedGridOptions>;
 
 export function useSyncTableData(gridOptions: GridOptions) {
-  const { chartRef, gridRef, columnDefsRef, gridState, ...agGrid } =
-    useAgGridContext();
+  const { chartRef, gridRef, columnDefsRef, gridState, ...agGrid } = useAgGridContext();
 
-  const tablePagination = useShallowThemeStore(
-    (state) => state.tablePagination,
-  );
+  const tablePagination = useShallowThemeStore((state) => state.tablePagination);
   const {
     chartView,
     enableStats = false,
@@ -469,14 +455,12 @@ export function useSyncTableData(gridOptions: GridOptions) {
     (chartViewEnabled: boolean) => {
       if (!ensureAgGrid(gridRef.current)) return;
       const { rowData, columnDefs } = gridState;
-      const pagination =
-        isServerSide || (rowData?.length > 100 && enablePagination);
+      const pagination = isServerSide || (rowData?.length > 100 && enablePagination);
       const isReallyTransposed = agGrid.isReallyTransposedRef.current;
 
       const updateState = { pagination, loading: false } as GridStateT;
       if (chartViewEnabled && chartRef.current) {
-        if (!isServerSide)
-          gridRef.current?.api?.updateGridOptions({ loading: true });
+        if (!isServerSide) gridRef.current?.api?.updateGridOptions({ loading: true });
         if (!ensureAgGrid(gridRef.current)) return;
         if (!isServerSide) Object.assign(updateState, { rowData, columnDefs });
 
@@ -512,8 +496,7 @@ export function useSyncTableData(gridOptions: GridOptions) {
 
   useEffect(() => {
     if (isFirstRender) return;
-    const { rowData, columnDefs, gridReady, needsUpdate, dataRevision } =
-      gridState;
+    const { rowData, columnDefs, gridReady, needsUpdate, dataRevision } = gridState;
     const pagination = rowData?.length > 100 && enablePagination;
 
     if (columnDefsRef.current?.length === 0 && columnDefs?.length > 0)
@@ -554,8 +537,7 @@ export function useSyncTableData(gridOptions: GridOptions) {
     if (rowData?.length > 0 && !isServerSide) {
       updateState.pagination = pagination;
       updateState.paginationAutoPageSize = rowData?.length < 100;
-      updateState.paginationPageSize =
-        gridOptions?.paginationPageSize ?? pageSize;
+      updateState.paginationPageSize = gridOptions?.paginationPageSize ?? pageSize;
     }
 
     const newGridOptions = { ...(gridOptions || {}) };
@@ -570,11 +552,7 @@ export function useSyncTableData(gridOptions: GridOptions) {
       ...updateState,
     });
     lastDataRevisionRef.current = dataRevision;
-  }, [
-    gridState?.dataRevision,
-    isFirstServerSideRenderRef,
-    lastDataRevisionRef,
-  ]);
+  }, [gridState?.dataRevision, isFirstServerSideRenderRef, lastDataRevisionRef]);
 
   useLayoutEffect(() => {
     if (isFirstRender) return;
@@ -593,8 +571,7 @@ export function useSyncTableData(gridOptions: GridOptions) {
     if (rowData?.length > 0 && !isServerSide) {
       newGridOptions.pagination = pagination;
       newGridOptions.paginationAutoPageSize = rowData?.length < 100;
-      newGridOptions.paginationPageSize =
-        gridOptions?.paginationPageSize ?? pageSize;
+      newGridOptions.paginationPageSize = gridOptions?.paginationPageSize ?? pageSize;
     }
 
     if (!enableStats) newGridOptions.statusBar = undefined;
@@ -628,10 +605,7 @@ const AgGridProvider = memo(
     const { agTheme, chartThemes, customChartThemes } = useAgThemes(theme);
 
     const createChartContainer = useCreateChart();
-    const gridOptions = useMemo(
-      () => callerGridOptions ?? {},
-      [callerGridOptions],
-    );
+    const gridOptions = useMemo(() => callerGridOptions ?? {}, [callerGridOptions]);
 
     const columnDefs = useGridSync(rest?.rowData, rest?.columnDefs);
 
@@ -674,20 +648,15 @@ const AgGridProvider = memo(
           ref={composeRefs}
           pagination={
             rest?.rowModelType === "serverSide" ||
-            (rest?.rowData?.length > 100 &&
-              (enablePagination ?? tablePagination))
+            (rest?.rowData?.length > 100 && (enablePagination ?? tablePagination))
           }
           paginationPageSizeSelector={paginationPageSizeSelector}
           suppressColumnVirtualisation={
             rest?.rowModelType === "serverSide" || columnDefs?.length < 10
           }
-          infiniteInitialRowCount={
-            rest?.rowModelType !== "serverSide" ? 100 : 500
-          }
+          infiniteInitialRowCount={rest?.rowModelType !== "serverSide" ? 100 : 500}
           serverSideInitialRowCount={
-            rest?.rowModelType === "serverSide"
-              ? rest?.paginationPageSize
-              : undefined
+            rest?.rowModelType === "serverSide" ? rest?.paginationPageSize : undefined
           }
           noRowsOverlayComponent={NoRowsOverlay}
           {...gridOptions}
@@ -697,9 +666,7 @@ const AgGridProvider = memo(
           customChartThemes={customChartThemes}
           chartThemes={chartThemes}
           popupParent={rest?.popupParent ?? document.body}
-          rowData={
-            rest?.rowModelType !== "serverSide" ? rest?.rowData : undefined
-          }
+          rowData={rest?.rowModelType !== "serverSide" ? rest?.rowData : undefined}
           columnDefs={columnDefs}
           onGridReady={onGridReady}
           onStateUpdated={onStateUpdated}
@@ -816,9 +783,7 @@ export function useQuickActionsSettings(transpose?: boolean | undefined) {
   return memoizedQuickActions;
 }
 
-export function getSideBarOptions(
-  storage: WidgetT["storage"],
-): SideBarDef | undefined {
+export function getSideBarOptions(storage: WidgetT["storage"]): SideBarDef | undefined {
   const isPivotMode = storage?.isPivotMode;
   const openedToolPanel = storage?.openedToolPanel;
   const sideBarToolPanels: ToolPanelDef[] = [];
@@ -833,8 +798,7 @@ export function getSideBarOptions(
     });
   }
 
-  if (!isPivotMode && storage?.enableFormulas)
-    sideBarToolPanels.push(FormulasToolDef);
+  if (!isPivotMode && storage?.enableFormulas) sideBarToolPanels.push(FormulasToolDef);
 
   return sideBarToolPanels.length
     ? {

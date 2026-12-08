@@ -94,21 +94,13 @@ export function ChartControls({
       <div className="workspace-chart-controls-body" role="tabpanel">
         {tab === "Chart" && <ChartGallery model={model} change={chooseType} />}
         {tab === "Set Up" && (
-          <ChartSetup
-            model={model}
-            rows={rows}
-            columns={columns}
-            change={change}
-          />
+          <ChartSetup model={model} rows={rows} columns={columns} change={change} />
         )}
         {tab === "Customize" && (
           <ChartCustomize model={model} rows={rows} change={change} />
         )}
         {tab === "Actions" && actions && (
-          <section
-            className="workspace-chart-actions"
-            aria-label="Chart actions"
-          >
+          <section className="workspace-chart-actions" aria-label="Chart actions">
             {actions.map((action) => (
               <button
                 type="button"
@@ -134,7 +126,7 @@ export function ChartControls({
         )}
       </div>
       {tab === "Chart" && (
-        <div className="workspace-chart-palette" aria-label="Chart themes">
+        <div className="workspace-chart-palette" role="group" aria-label="Chart themes">
           <button
             type="button"
             aria-label="Previous chart theme"

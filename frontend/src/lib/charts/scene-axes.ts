@@ -8,7 +8,7 @@ import {
   niceTimeDomain,
   resolveChartAxisRotation,
 } from "./layout";
-import { sceneText, type ChartScene } from "./scene";
+import { type ChartScene, sceneText } from "./scene";
 import { automaticNumericViewport } from "./scene-auto-zoom";
 import type { ChartModel } from "./types";
 
@@ -22,88 +22,77 @@ export function cartesianLayout(
   categoryNumericValues?: number[][],
 ) {
   const firstAxisNode = scene.nodes.length;
-  const options = model.options!,
-    horizontal = options.direction === "horizontal",
-    xAxis = { ...options.axes.x },
-    yAxis = { ...options.axes.y },
-    numberAxis = horizontal ? xAxis : yAxis,
-    categoryAxis = horizontal ? yAxis : xAxis,
-    continuous = categoryAxis.type !== "category",
-    numberView = options.zoom[horizontal ? "rangeX" : "rangeY"],
-    stockTickLimit =
-      model.profile === "stock" && !horizontal
-        ? Math.max(
-            2,
-            Math.floor(
-              ((horizontal ? scene.plot.width : scene.plot.height) -
-                chartAxisSpace(
-                  categoryAxis,
-                  labels,
-                  horizontal ? "y" : "x",
-                  horizontal ? scene.plot.height : scene.plot.width,
-                  area,
-                ) -
-                (!horizontal && options.navigator.enabled
-                  ? options.navigator.height +
-                    10 +
-                    (options.navigator.miniChart ? 17 : 0)
-                  : 0)) /
-                50,
-            ) + 1,
-          )
-        : undefined,
-    domain = niceNumericDomain(
-      values,
-      false,
-      stockTickLimit ?? 5,
-      numberAxis.min,
-      numberAxis.max,
-      stockTickLimit,
-    ),
-    p = { ...scene.plot };
+  const options = model.options!;
+  const horizontal = options.direction === "horizontal";
+  const xAxis = { ...options.axes.x };
+  const yAxis = { ...options.axes.y };
+  const numberAxis = horizontal ? xAxis : yAxis;
+  const categoryAxis = horizontal ? yAxis : xAxis;
+  const continuous = categoryAxis.type !== "category";
+  const numberView = options.zoom[horizontal ? "rangeX" : "rangeY"];
+  const stockTickLimit =
+    model.profile === "stock" && !horizontal
+      ? Math.max(
+          2,
+          Math.floor(
+            ((horizontal ? scene.plot.width : scene.plot.height) -
+              chartAxisSpace(
+                categoryAxis,
+                labels,
+                horizontal ? "y" : "x",
+                horizontal ? scene.plot.height : scene.plot.width,
+                area,
+              ) -
+              (!horizontal && options.navigator.enabled
+                ? options.navigator.height + 10 + (options.navigator.miniChart ? 17 : 0)
+                : 0)) /
+              50,
+          ) + 1,
+        )
+      : undefined;
+  const domain = niceNumericDomain(
+    values,
+    false,
+    stockTickLimit ?? 5,
+    numberAxis.min,
+    numberAxis.max,
+    stockTickLimit,
+  );
+  const p = { ...scene.plot };
   const toNumber = (value: unknown) =>
-      value instanceof Date
-        ? +value
-        : value !== "" && Number.isFinite(Number(value))
-          ? Number(value)
-          : Date.parse(String(value)),
-    categories = categoryValues.map(toNumber),
-    distinctCategories = [...new Set(categories.filter(Number.isFinite))].sort(
-      (a, b) => a - b,
-    ),
-    categoryInterval =
-      distinctCategories.length > 1
-        ? Math.min(
-            ...distinctCategories
-              .slice(1)
-              .map((value, index) => value - distinctCategories[index]),
-          )
-        : 1,
-    continuousBars = continuous && !area,
-    categoryMin = categoryAxis.min,
-    categoryMax = categoryAxis.max,
-    categoryDomainValues =
-      continuousBars && !horizontal && categoryAxis.type === "number"
-        ? [
-            Math.min(...distinctCategories) - categoryInterval / 2,
-            Math.max(...distinctCategories) + categoryInterval / 2,
-          ]
-        : categories.filter(Number.isFinite),
-    categoryReverse =
-      categoryAxis.reverse !== (horizontal && categoryAxis.type === "number"),
-    categoryText = (value: number) =>
-      chartAxisText(
-        categoryAxis.type === "time" ? new Date(value) : value,
-        categoryAxis,
-      );
+    value instanceof Date
+      ? +value
+      : value !== "" && Number.isFinite(Number(value))
+        ? Number(value)
+        : Date.parse(String(value));
+  const categories = categoryValues.map(toNumber);
+  const distinctCategories = [...new Set(categories.filter(Number.isFinite))].sort(
+    (a, b) => a - b,
+  );
+  const categoryInterval =
+    distinctCategories.length > 1
+      ? Math.min(
+          ...distinctCategories
+            .slice(1)
+            .map((value, index) => value - distinctCategories[index]),
+        )
+      : 1;
+  const continuousBars = continuous && !area;
+  const categoryMin = categoryAxis.min;
+  const categoryMax = categoryAxis.max;
+  const categoryDomainValues =
+    continuousBars && !horizontal && categoryAxis.type === "number"
+      ? [
+          Math.min(...distinctCategories) - categoryInterval / 2,
+          Math.max(...distinctCategories) + categoryInterval / 2,
+        ]
+      : categories.filter(Number.isFinite);
+  const categoryReverse =
+    categoryAxis.reverse !== (horizontal && categoryAxis.type === "number");
+  const categoryText = (value: number) =>
+    chartAxisText(categoryAxis.type === "time" ? new Date(value) : value, categoryAxis);
   let categoryDomain = continuous
-    ? niceNumericDomain(
-        categoryDomainValues,
-        false,
-        5,
-        categoryMin,
-        categoryMax,
-      )
+    ? niceNumericDomain(categoryDomainValues, false, 5, categoryMin, categoryMax)
     : {
         min: area ? 0 : -0.5,
         max: area ? Math.max(1, labels.length - 1) : labels.length - 0.5,
@@ -114,12 +103,7 @@ export function cartesianLayout(
     for (const count of [5, 4, 3, 2]) {
       categoryDomain =
         categoryAxis.type === "time"
-          ? niceTimeDomain(
-              categoryDomainValues,
-              count,
-              categoryMin,
-              categoryMax,
-            )
+          ? niceTimeDomain(categoryDomainValues, count, categoryMin, categoryMax)
           : niceNumericDomain(
               categoryDomainValues,
               false,
@@ -127,11 +111,7 @@ export function cartesianLayout(
               categoryMin,
               categoryMax,
             );
-      if (
-        categoryAxis.type === "time" &&
-        categoryDomain.ticks.length > 6 &&
-        count > 2
-      )
+      if (categoryAxis.type === "time" && categoryDomain.ticks.length > 6 && count > 2)
         continue;
       const positions = categoryDomain.ticks.map((value) => ({
         position:
@@ -159,40 +139,38 @@ export function cartesianLayout(
     }
   }
   const categoryView = options.zoom[horizontal ? "rangeY" : "rangeX"]?.map(
-      toNumber,
-    ) ?? [
-      categoryDomain.min +
-        (options.navigator.enabled ? options.navigator.min : 0) *
-          (categoryDomain.max - categoryDomain.min),
-      categoryDomain.min +
-        (options.navigator.enabled ? options.navigator.max : 1) *
-          (categoryDomain.max - categoryDomain.min),
-    ],
-    autoView =
-      !horizontal && !numberView && categoryNumericValues
-        ? automaticNumericViewport(
-            continuous ? categories : labels.map((_, index) => index),
-            categoryNumericValues,
-            [categoryDomain.min, categoryDomain.max],
-            [domain.min, domain.max],
-            categoryView as [number, number],
-            area ? 0 : continuous ? categoryInterval : 0.7,
-          )
-        : undefined,
-    numericView = numberView?.map(Number) ?? autoView,
-    visibleDomain = numericView
-      ? niceNumericDomain(numericView, false, 5, numericView[0], numericView[1])
-      : domain,
-    numericLabels = visibleDomain.ticks.map((value) =>
-      chartAxisText(value, numberAxis),
-    );
-  const categoryLabels = continuous
-      ? categoryDomain.ticks.map(categoryText)
-      : labels,
-    xLabels = horizontal ? numericLabels : categoryLabels,
-    yLabels = horizontal ? categoryLabels : numericLabels,
-    xTick = xAxis.ticks ? xAxis.tickSize : 0,
-    yTick = yAxis.ticks ? yAxis.tickSize : 0;
+    toNumber,
+  ) ?? [
+    categoryDomain.min +
+      (options.navigator.enabled ? options.navigator.min : 0) *
+        (categoryDomain.max - categoryDomain.min),
+    categoryDomain.min +
+      (options.navigator.enabled ? options.navigator.max : 1) *
+        (categoryDomain.max - categoryDomain.min),
+  ];
+  const autoView =
+    !horizontal && !numberView && categoryNumericValues
+      ? automaticNumericViewport(
+          continuous ? categories : labels.map((_, index) => index),
+          categoryNumericValues,
+          [categoryDomain.min, categoryDomain.max],
+          [domain.min, domain.max],
+          categoryView as [number, number],
+          area ? 0 : continuous ? categoryInterval : 0.7,
+        )
+      : undefined;
+  const numericView = numberView?.map(Number) ?? autoView;
+  const visibleDomain = numericView
+    ? niceNumericDomain(numericView, false, 5, numericView[0], numericView[1])
+    : domain;
+  const numericLabels = visibleDomain.ticks.map((value) =>
+    chartAxisText(value, numberAxis),
+  );
+  const categoryLabels = continuous ? categoryDomain.ticks.map(categoryText) : labels;
+  const xLabels = horizontal ? numericLabels : categoryLabels;
+  const yLabels = horizontal ? categoryLabels : numericLabels;
+  const xTick = xAxis.ticks ? xAxis.tickSize : 0;
+  const yTick = yAxis.ticks ? yAxis.tickSize : 0;
   xAxis.rotation = resolveChartAxisRotation(
     xAxis,
     xLabels,
@@ -201,94 +179,88 @@ export function cartesianLayout(
   );
   const autoX = xAxis.rotation !== options.axes.x.rotation;
   const left = yAxis.enabled
-      ? Math.ceil(
-          Math.max(
-            0,
-            ...yLabels.map(
-              (label) =>
-                measureChartAxisLabel(
-                  label,
-                  yAxis.font,
-                  "y",
-                  yAxis.rotation,
-                  yAxis.position,
-                ).width,
-            ),
-          ) +
-            yAxis.labelSpacing +
-            yTick,
-        )
-      : 0,
-    bottom = xAxis.enabled
-      ? Math.ceil(
-          Math.max(
-            0,
-            ...xLabels.map(
-              (label) =>
-                measureChartAxisLabel(
-                  label,
-                  xAxis.font,
-                  "x",
-                  xAxis.rotation,
-                  xAxis.position,
-                  autoX,
-                ).height,
-            ),
-          ) +
-            xAxis.labelSpacing +
-            xTick,
-        )
-      : 0;
+    ? Math.ceil(
+        Math.max(
+          0,
+          ...yLabels.map(
+            (label) =>
+              measureChartAxisLabel(
+                label,
+                yAxis.font,
+                "y",
+                yAxis.rotation,
+                yAxis.position,
+              ).width,
+          ),
+        ) +
+          yAxis.labelSpacing +
+          yTick,
+      )
+    : 0;
+  const bottom = xAxis.enabled
+    ? Math.ceil(
+        Math.max(
+          0,
+          ...xLabels.map(
+            (label) =>
+              measureChartAxisLabel(
+                label,
+                xAxis.font,
+                "x",
+                xAxis.rotation,
+                xAxis.position,
+                autoX,
+              ).height,
+          ),
+        ) +
+          xAxis.labelSpacing +
+          xTick,
+      )
+    : 0;
   const ySpace =
-      left +
-      (yAxis.titleEnabled
-        ? Math.ceil(yAxis.titleFont.fontSize * 1.15) +
-          (yAxis.titleSpacing ?? 10)
-        : 0),
-    xSpace =
-      bottom +
-      (xAxis.titleEnabled
-        ? Math.ceil(xAxis.titleFont.fontSize * 1.15) +
-          (xAxis.titleSpacing ?? 10)
-        : 0);
+    left +
+    (yAxis.titleEnabled
+      ? Math.ceil(yAxis.titleFont.fontSize * 1.15) + (yAxis.titleSpacing ?? 10)
+      : 0);
+  const xSpace =
+    bottom +
+    (xAxis.titleEnabled
+      ? Math.ceil(xAxis.titleFont.fontSize * 1.15) + (xAxis.titleSpacing ?? 10)
+      : 0);
   if (yAxis.position !== "right") p.x += ySpace;
   if (xAxis.position === "top") p.y += xSpace;
   p.width -= ySpace;
   p.height -= xSpace;
   if (options.navigator.enabled)
-    p.height -=
-      options.navigator.height + 10 + (options.navigator.miniChart ? 17 : 0);
+    p.height -= options.navigator.height + 10 + (options.navigator.miniChart ? 17 : 0);
   scene.plot = p;
-  const range = horizontal ? [p.x, p.x + p.width] : [p.y + p.height, p.y],
-    map = (value: number) =>
-      range[numberAxis.reverse ? 1 : 0] +
-      ((value - visibleDomain.min) /
-        (visibleDomain.max - visibleDomain.min || 1)) *
-        (range[numberAxis.reverse ? 0 : 1] - range[numberAxis.reverse ? 1 : 0]);
-  const categoryStart = horizontal ? p.y : p.x,
-    categoryEnd = horizontal ? p.y + p.height : p.x + p.width,
-    span = categoryEnd - categoryStart,
-    view = options.zoom[horizontal ? "rangeY" : "rangeX"];
-  const min = view ? toNumber(view[0]) : categoryDomain.min,
-    max = view ? toNumber(view[1]) : categoryDomain.max,
-    minRatio = view
-      ? (min - categoryDomain.min) /
-        (categoryDomain.max - categoryDomain.min || 1)
-      : options.navigator.enabled
-        ? options.navigator.min
-        : 0,
-    maxRatio = view
-      ? (max - categoryDomain.min) /
-        (categoryDomain.max - categoryDomain.min || 1)
-      : options.navigator.enabled
-        ? options.navigator.max
-        : 1,
-    expanded = span / Math.max(0.001, maxRatio - minRatio),
-    start = categoryStart - minRatio * expanded,
-    end = start + expanded,
-    categoryStep = expanded / Math.max(1, labels.length),
-    categoryInset = (expanded - categoryStep * (labels.length - 0.3)) / 2,
-    categoryBand = categoryStep * 0.7;
+  const range = horizontal ? [p.x, p.x + p.width] : [p.y + p.height, p.y];
+  const map = (value: number) =>
+    range[numberAxis.reverse ? 1 : 0] +
+    ((value - visibleDomain.min) / (visibleDomain.max - visibleDomain.min || 1)) *
+      (range[numberAxis.reverse ? 0 : 1] - range[numberAxis.reverse ? 1 : 0]);
+  const categoryStart = horizontal ? p.y : p.x;
+  const categoryEnd = horizontal ? p.y + p.height : p.x + p.width;
+  const span = categoryEnd - categoryStart;
+  const view = options.zoom[horizontal ? "rangeY" : "rangeX"];
+  const min = view ? toNumber(view[0]) : categoryDomain.min;
+  const max = view ? toNumber(view[1]) : categoryDomain.max;
+  const minRatio = view
+    ? (min - categoryDomain.min) / (categoryDomain.max - categoryDomain.min || 1)
+    : options.navigator.enabled
+      ? options.navigator.min
+      : 0;
+  const maxRatio = view
+    ? (max - categoryDomain.min) / (categoryDomain.max - categoryDomain.min || 1)
+    : options.navigator.enabled
+      ? options.navigator.max
+      : 1;
+  const expanded = span / Math.max(0.001, maxRatio - minRatio);
+  const start = categoryStart - minRatio * expanded;
+  const end = start + expanded;
+  const categoryStep = expanded / Math.max(1, labels.length);
+  const categoryInset = (expanded - categoryStep * (labels.length - 0.3)) / 2;
+  const categoryBand = categoryStep * 0.7;
   const center = (index: number) =>
     continuous
       ? start +
@@ -301,44 +273,35 @@ export function cartesianLayout(
           (end - start)
       : area
         ? start +
-          (labels.length > 1 ? index / (labels.length - 1) : 0.5) *
-            (end - start)
+          (labels.length > 1 ? index / (labels.length - 1) : 0.5) * (end - start)
         : start + categoryInset + categoryStep * index + categoryBand / 2;
   const grid =
-      numberAxis.gridColor ??
-      String(
-        options.themeParams.gridLineColor ??
-          (options.background === "#ffffff" ? "#e6e6e6" : "#515153"),
-      ),
-    line =
-      categoryAxis.lineColor ??
-      String(
-        options.themeParams.axisColor ??
-          (options.background === "#ffffff" ? "#bfbfbf" : "#c1c1c2"),
-      );
+    numberAxis.gridColor ??
+    String(
+      options.themeParams.gridLineColor ??
+        (options.background === "#ffffff" ? "#e6e6e6" : "#515153"),
+    );
+  const line =
+    categoryAxis.lineColor ??
+    String(
+      options.themeParams.axisColor ??
+        (options.background === "#ffffff" ? "#bfbfbf" : "#c1c1c2"),
+    );
   const tick = (axis: typeof xAxis, coordinate: number, x: boolean) => {
     if (!axis.ticks) return;
     const side = x
-        ? xAxis.position === "top"
-          ? p.y
-          : p.y + p.height
-        : yAxis.position === "right"
-          ? p.x + p.width
-          : p.x,
-      delta =
-        axis.tickSize *
-        (x
-          ? xAxis.position === "top"
-            ? -1
-            : 1
-          : yAxis.position === "right"
-            ? 1
-            : -1);
+      ? xAxis.position === "top"
+        ? p.y
+        : p.y + p.height
+      : yAxis.position === "right"
+        ? p.x + p.width
+        : p.x;
+    const delta =
+      axis.tickSize *
+      (x ? (xAxis.position === "top" ? -1 : 1) : yAxis.position === "right" ? 1 : -1);
     scene.nodes.push({
       kind: "path",
-      d: x
-        ? `M${coordinate},${side}v${delta}`
-        : `M${side},${coordinate}h${delta}`,
+      d: x ? `M${coordinate},${side}v${delta}` : `M${side},${coordinate}h${delta}`,
       paint: {
         stroke: axis.tickColor ?? axis.lineColor ?? line,
         strokeWidth: axis.tickWidth ?? 1,
@@ -373,9 +336,7 @@ export function cartesianLayout(
           stroke: grid,
           strokeWidth: numberAxis.gridWidth ?? 1,
           dash:
-            numberAxis.gridDashLength === undefined
-              ? []
-              : [numberAxis.gridDashLength],
+            numberAxis.gridDashLength === undefined ? [] : [numberAxis.gridDashLength],
         },
       });
     tick(numberAxis, coordinate, horizontal);
@@ -445,13 +406,9 @@ export function cartesianLayout(
       ).spanWidth /
         2 >
       categoryEnd;
-  for (const [
-    labelIndex,
-    { label, position },
-  ] of displayedCategories.entries()) {
+  for (const [labelIndex, { label, position }] of displayedCategories.entries()) {
     const coordinate = Math.floor(position);
-    if (coordinate < categoryStart - 1 || coordinate > categoryEnd + 1)
-      continue;
+    if (coordinate < categoryStart - 1 || coordinate > categoryEnd + 1) continue;
     if (categoryAxis.grid)
       scene.nodes.push({
         kind: "path",

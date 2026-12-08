@@ -252,19 +252,22 @@
   top: var(--table-toggle-button-switch-inset);
   width: calc(
     var(--table-toggle-button-height) -
-      var(--table-toggle-button-switch-inset) * 2
+    var(--table-toggle-button-switch-inset) *
+    2
   );
   height: calc(
     var(--table-toggle-button-height) -
-      var(--table-toggle-button-switch-inset) * 2
+    var(--table-toggle-button-switch-inset) *
+    2
   );
   border-radius: 50%;
   background: var(--table-toggle-button-switch-background-color);
 }
 .chart-control-toggle-track.is-on > span {
   left: calc(
-    var(--table-toggle-button-width) - var(--table-toggle-button-height) +
-      var(--table-toggle-button-switch-inset)
+    var(--table-toggle-button-width) -
+    var(--table-toggle-button-height) +
+    var(--table-toggle-button-switch-inset)
   );
 }
 .chart-control-toggle-track:focus-within {
@@ -384,9 +387,7 @@
   flex: 1;
   overflow: hidden;
 }
-.workspace-chart-setup
-  .workspace-chart-pills
-  > [role="option"][draggable="false"] {
+.workspace-chart-setup .workspace-chart-pills > [role="option"][draggable="false"] {
   cursor: default;
 }
 .workspace-chart-setup .workspace-chart-pills > [role="option"] > button {
@@ -394,9 +395,7 @@
   width: var(--table-icon-size);
   height: var(--table-icon-size);
 }
-.workspace-chart-setup
-  .workspace-chart-pills
-  + .chart-control-toggle.label-left {
+.workspace-chart-setup .workspace-chart-pills + .chart-control-toggle.label-left {
   margin-bottom: 0;
 }
 .workspace-chart-setup .chart-control-group.no-collapse {

@@ -36,8 +36,7 @@ export default function ChartGeneration({
       const specificRangeParams = cellRangeParams[cellRangeParams.length - 1];
       const { startColumn, endRow, columns } = specificRangeParams;
 
-      let rowNode =
-        params.api.getRowNode(endRow.rowIndex.toString())?.data || null;
+      let rowNode = params.api.getRowNode(endRow.rowIndex.toString())?.data || null;
 
       if (startColumn?.colId === columns[0]?.colId) {
         column = columns[columns.length - 1];
@@ -72,16 +71,13 @@ export default function ChartGeneration({
         preventDefault: () => {},
       };
 
-      const contextParams =
-        gridRef?.current as unknown as GetContextMenuItemsParams;
+      const contextParams = gridRef?.current as unknown as GetContextMenuItemsParams;
 
       params.api.updateGridOptions({
         getContextMenuItems: () => {
           const menus = getContextMenuItems(contextParams);
 
-          const chartMenu = menus.find(
-            (menu: any) => menu?.name === "Chart",
-          ) as any;
+          const chartMenu = menus.find((menu: any) => menu?.name === "Chart") as any;
 
           return chartMenu.subMenu;
         },
@@ -102,8 +98,7 @@ export default function ChartGeneration({
     pulseAnimationButtonsAlreadyClicked,
     setPulseAnimationButtonsAlreadyClicked,
   } = useShallowThemeStore((state) => ({
-    pulseAnimationButtonsAlreadyClicked:
-      state.pulseAnimationButtonsAlreadyClicked,
+    pulseAnimationButtonsAlreadyClicked: state.pulseAnimationButtonsAlreadyClicked,
     setPulseAnimationButtonsAlreadyClicked:
       state.setPulseAnimationButtonsAlreadyClicked,
   }));

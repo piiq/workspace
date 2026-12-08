@@ -71,15 +71,15 @@ export type ChartScene = {
   domains?: Record<string, unknown>;
 };
 export function textLineOffsets(node: Extract<Primitive, { kind: "text" }>) {
-  const lines = node.text.split("\n"),
-    height = Math.ceil(node.font.fontSize * 1.15),
-    modifier =
-      node.baseline === "middle"
-        ? 0.5
-        : ["bottom", "ideographic"].includes(node.baseline)
-          ? 1
-          : 0,
-    origin = modifier * height * (1 - lines.length);
+  const lines = node.text.split("\n");
+  const height = Math.ceil(node.font.fontSize * 1.15);
+  const modifier =
+    node.baseline === "middle"
+      ? 0.5
+      : ["bottom", "ideographic"].includes(node.baseline)
+        ? 1
+        : 0;
+  const origin = modifier * height * (1 - lines.length);
   return lines.map((text, index) => ({
     text,
     offset: origin + index * height,
@@ -94,7 +94,7 @@ export const point = (
 export const rectPath = (x: number, y: number, width: number, height: number) =>
   `M${x},${y}h${width}v${height}h${-width}Z`;
 export const polygonPath = (points: number[][]) =>
-  points.map(([x, y], index) => `${index ? "L" : "M"}${x},${y}`).join("") + "Z";
+  `${points.map(([x, y], index) => `${index ? "L" : "M"}${x},${y}`).join("")}Z`;
 export function markerPath(
   x: number,
   y: number,
@@ -103,18 +103,20 @@ export function markerPath(
   pixelOrigin = { x: 0, y: 0 },
 ) {
   if (shape === "circle") {
-    const r = size / 2,
-      c = r * 0.5522847498307936;
+    const r = size / 2;
+    const c = r * 0.5522847498307936;
     return `M${x + r},${y}C${x + r},${y + c} ${x + c},${y + r} ${x},${y + r}C${x - c},${y + r} ${x - r},${y + c} ${x - r},${y}C${x - r},${y - c} ${x - c},${y - r} ${x},${y - r}C${x + c},${y - r} ${x + r},${y - c} ${x + r},${y}Z`;
   }
   if (shape === "square") {
-    const ratio = globalThis.devicePixelRatio || 1,
-      left = Math.round((x - size / 2 + pixelOrigin.x) * ratio) / ratio - pixelOrigin.x,
-      top = Math.round((y - size / 2 + pixelOrigin.y) * ratio) / ratio - pixelOrigin.y,
-      right =
-        Math.round((x + size / 2 + pixelOrigin.x) * ratio) / ratio - pixelOrigin.x,
-      bottom =
-        Math.round((y + size / 2 + pixelOrigin.y) * ratio) / ratio - pixelOrigin.y;
+    const ratio = globalThis.devicePixelRatio || 1;
+    const left =
+      Math.round((x - size / 2 + pixelOrigin.x) * ratio) / ratio - pixelOrigin.x;
+    const top =
+      Math.round((y - size / 2 + pixelOrigin.y) * ratio) / ratio - pixelOrigin.y;
+    const right =
+      Math.round((x + size / 2 + pixelOrigin.x) * ratio) / ratio - pixelOrigin.x;
+    const bottom =
+      Math.round((y + size / 2 + pixelOrigin.y) * ratio) / ratio - pixelOrigin.y;
     return rectPath(left, top, right - left, bottom - top);
   }
   const polygons: Record<string, number[][]> = {
@@ -168,7 +170,7 @@ export function markerPath(
       String(Number(value) * size + (index++ % 2 ? y : x)),
     );
   }
-  return arcPath(x, y, size / 2, 0, Math.PI * 2) + "Z";
+  return `${arcPath(x, y, size / 2, 0, Math.PI * 2)}Z`;
 }
 export function arcPath(
   cx: number,
@@ -178,16 +180,16 @@ export function arcPath(
   end: number,
   move = true,
 ) {
-  const count = Math.max(1, Math.ceil(Math.abs(end - start) / (Math.PI / 2))),
-    step = (end - start) / count,
-    first = point(cx, cy, radius, start);
+  const count = Math.max(1, Math.ceil(Math.abs(end - start) / (Math.PI / 2)));
+  const step = (end - start) / count;
+  const first = point(cx, cy, radius, start);
   let path = move ? `M${first.join(",")}` : "";
   for (const index of Array.from({ length: count }, (_, index) => index)) {
-    const a = start + index * step,
-      b = a + step,
-      k = (4 / 3) * Math.tan(step / 4),
-      p = point(cx, cy, radius, a),
-      q = point(cx, cy, radius, b);
+    const a = start + index * step;
+    const b = a + step;
+    const k = (4 / 3) * Math.tan(step / 4);
+    const p = point(cx, cy, radius, a);
+    const q = point(cx, cy, radius, b);
     path += `C${p[0] - Math.sin(a) * radius * k},${p[1] + Math.cos(a) * radius * k} ${q[0] + Math.sin(b) * radius * k},${q[1] - Math.cos(b) * radius * k} ${q[0]},${q[1]}`;
   }
   return path;
@@ -204,18 +206,18 @@ export function sectorPath(
   if (end < start) [start, end] = [end, start];
   const span = Math.min(Math.PI * 2, end - start);
   if (span <= 0 || outer <= 0 || outer <= inner) return "";
-  const outerInset = inset / Math.max(1, outer),
-    innerInset = inner ? inset / Math.max(1, inner) : 0;
+  const outerInset = inset / Math.max(1, outer);
+  const innerInset = inner ? inset / Math.max(1, inner) : 0;
   if (outerInset * 2 >= span || (inner && innerInset * 2 >= span)) return "";
-  const a = start + outerInset,
-    b = start + span - outerInset,
-    c = start + span - innerInset,
-    d = start + innerInset;
+  const a = start + outerInset;
+  const b = start + span - outerInset;
+  const c = start + span - innerInset;
+  const d = start + innerInset;
   let path = arcPath(cx, cy, outer, a, b);
   const innerEnd = point(cx, cy, inner, c);
   path += `L${innerEnd.join(",")}`;
   if (inner) path += arcPath(cx, cy, inner, c, d, false);
-  return path + "Z";
+  return `${path}Z`;
 }
 export function sceneText(
   scene: ChartScene,
@@ -250,8 +252,8 @@ export function sceneMark(
   return index;
 }
 export function paintFor(model: ChartModel, field: string, index: number): Paint {
-  const options = model.options!,
-    style = options.series[field];
+  const options = model.options!;
+  const style = options.series[field];
   return {
     fill: style?.fill ?? options.palette[index % options.palette.length],
     stroke: style?.stroke ?? options.strokes[index % options.strokes.length],
@@ -279,7 +281,7 @@ export function paintFor(model: ChartModel, field: string, index: number): Paint
       : undefined,
   };
 }
-const escape = (value: unknown) =>
+const escapeXml = (value: unknown) =>
   String(value ?? "").replace(
     /[&<>"']/g,
     (char) =>
@@ -292,8 +294,8 @@ const escape = (value: unknown) =>
       })[char]!,
   );
 export function serializeScene(scene: ChartScene) {
-  const definitions: string[] = [],
-    clips = new Map<string, string>();
+  const definitions: string[] = [];
+  const clips = new Map<string, string>();
   const body = scene.nodes
     .map((node, index) => {
       let clip = "";
@@ -310,45 +312,45 @@ export function serializeScene(scene: ChartScene) {
         clip = ` clip-path="url(#${id})"`;
       }
       if (node.kind === "text")
-        return `<text${clip} x="${node.x}" y="${node.y}" fill="${escape(node.font.color)}" fill-opacity="${node.opacity ?? 1}" font-family="${escape(node.font.fontFamily)}" font-size="${node.font.fontSize}" font-weight="${node.font.fontWeight ?? 400}" font-style="${node.font.fontStyle ?? "normal"}" text-anchor="${node.align === "left" || node.align === "start" ? "start" : node.align === "right" || node.align === "end" ? "end" : "middle"}" dominant-baseline="${node.baseline === "top" ? "text-before-edge" : node.baseline === "bottom" ? "text-after-edge" : node.baseline}"${node.rotation ? ` transform="rotate(${node.rotation},${node.x},${node.y})"` : ""}>${textLineOffsets(
+        return `<text${clip} x="${node.x}" y="${node.y}" fill="${escapeXml(node.font.color)}" fill-opacity="${node.opacity ?? 1}" font-family="${escapeXml(node.font.fontFamily)}" font-size="${node.font.fontSize}" font-weight="${node.font.fontWeight ?? 400}" font-style="${node.font.fontStyle ?? "normal"}" text-anchor="${node.align === "left" || node.align === "start" ? "start" : node.align === "right" || node.align === "end" ? "end" : "middle"}" dominant-baseline="${node.baseline === "top" ? "text-before-edge" : node.baseline === "bottom" ? "text-after-edge" : node.baseline}"${node.rotation ? ` transform="rotate(${node.rotation},${node.x},${node.y})"` : ""}>${textLineOffsets(
           node,
         )
           .map(
             (line) =>
-              `<tspan x="${node.x}" y="${node.y + line.offset}">${escape(line.text)}</tspan>`,
+              `<tspan x="${node.x}" y="${node.y + line.offset}">${escapeXml(line.text)}</tspan>`,
           )
           .join("")}</text>`;
       const p = node.paint;
       let fill = p.fill ?? "none";
       if (p.gradient) {
-        const gradient = p.gradient,
-          id = `scene-gradient-${index}`;
+        const gradient = p.gradient;
+        const id = `scene-gradient-${index}`;
         definitions.push(
-          `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${gradient.x1}" y1="${gradient.y1}" x2="${gradient.x2}" y2="${gradient.y2}">${gradient.stops.map((stop) => `<stop offset="${stop.offset}" stop-color="${escape(stop.color)}"/>`).join("")}</linearGradient>`,
+          `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${gradient.x1}" y1="${gradient.y1}" x2="${gradient.x2}" y2="${gradient.y2}">${gradient.stops.map((stop) => `<stop offset="${stop.offset}" stop-color="${escapeXml(stop.color)}"/>`).join("")}</linearGradient>`,
         );
         fill = `url(#${id})`;
       }
       if (p.shadow && (p.fill || p.gradient)) {
-        const id = `scene-shadow-${index}`,
-          geometry = `d="${node.d}"${clip}${node.transform ? ` transform="${node.transform}"` : ""}`;
+        const id = `scene-shadow-${index}`;
+        const geometry = `d="${node.d}"${clip}${node.transform ? ` transform="${node.transform}"` : ""}`;
         definitions.push(
-          `<filter id="${id}" filterUnits="userSpaceOnUse" x="0" y="0" width="${scene.width}" height="${scene.height}"><feDropShadow dx="${p.shadow.x}" dy="${p.shadow.y}" stdDeviation="${p.shadow.blur / 2}" flood-color="${escape(p.shadow.color)}"/></filter>`,
+          `<filter id="${id}" filterUnits="userSpaceOnUse" x="0" y="0" width="${scene.width}" height="${scene.height}"><feDropShadow dx="${p.shadow.x}" dy="${p.shadow.y}" stdDeviation="${p.shadow.blur / 2}" flood-color="${escapeXml(p.shadow.color)}"/></filter>`,
         );
-        return `<path ${geometry} fill="${escape(fill)}" fill-opacity="${p.fillOpacity ?? 1}" stroke="none" filter="url(#${id})"/>${p.stroke && p.strokeWidth ? `<path ${geometry} fill="none" stroke="${escape(p.stroke)}" stroke-width="${p.strokeWidth}" stroke-opacity="${p.strokeOpacity ?? 1}" stroke-dasharray="${p.dash?.join(" ") ?? ""}" stroke-dashoffset="${p.dashOffset ?? 0}"/>` : ""}`;
+        return `<path ${geometry} fill="${escapeXml(fill)}" fill-opacity="${p.fillOpacity ?? 1}" stroke="none" filter="url(#${id})"/>${p.stroke && p.strokeWidth ? `<path ${geometry} fill="none" stroke="${escapeXml(p.stroke)}" stroke-width="${p.strokeWidth}" stroke-opacity="${p.strokeOpacity ?? 1}" stroke-dasharray="${p.dash?.join(" ") ?? ""}" stroke-dashoffset="${p.dashOffset ?? 0}"/>` : ""}`;
       }
-      return `<path d="${node.d}" fill="${escape(fill)}" fill-opacity="${p.fillOpacity ?? 1}" stroke="${escape(p.stroke ?? "none")}" stroke-width="${p.strokeWidth ?? 0}" stroke-opacity="${p.strokeOpacity ?? 1}" stroke-dasharray="${p.dash?.join(" ") ?? ""}" stroke-dashoffset="${p.dashOffset ?? 0}"${clip}${node.transform ? ` transform="${node.transform}"` : ""}/>`;
+      return `<path d="${node.d}" fill="${escapeXml(fill)}" fill-opacity="${p.fillOpacity ?? 1}" stroke="${escapeXml(p.stroke ?? "none")}" stroke-width="${p.strokeWidth ?? 0}" stroke-opacity="${p.strokeOpacity ?? 1}" stroke-dasharray="${p.dash?.join(" ") ?? ""}" stroke-dashoffset="${p.dashOffset ?? 0}"${clip}${node.transform ? ` transform="${node.transform}"` : ""}/>`;
     })
     .join("");
-  const image = scene.backgroundImage,
-    imageWidth = image?.width ?? scene.width,
-    imageHeight = image?.height ?? scene.height,
-    imageX =
-      image?.left ??
-      (image?.right === undefined ? 0 : scene.width - image.right - imageWidth),
-    imageY =
-      image?.top ??
-      (image?.bottom === undefined ? 0 : scene.height - image.bottom - imageHeight);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${scene.width}" height="${scene.height}" viewBox="0 0 ${scene.width} ${scene.height}"><defs>${definitions.join("")}</defs>${scene.background ? `<rect width="100%" height="100%" fill="${escape(scene.background)}"/>` : ""}${image?.enabled && image.url ? `<image href="${escape(image.url)}" x="${imageX}" y="${imageY}" width="${imageWidth}" height="${imageHeight}" opacity="${image.opacity ?? 1}" preserveAspectRatio="none"/>` : ""}${body}</svg>`;
+  const image = scene.backgroundImage;
+  const imageWidth = image?.width ?? scene.width;
+  const imageHeight = image?.height ?? scene.height;
+  const imageX =
+    image?.left ??
+    (image?.right === undefined ? 0 : scene.width - image.right - imageWidth);
+  const imageY =
+    image?.top ??
+    (image?.bottom === undefined ? 0 : scene.height - image.bottom - imageHeight);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${scene.width}" height="${scene.height}" viewBox="0 0 ${scene.width} ${scene.height}"><defs>${definitions.join("")}</defs>${scene.background ? `<rect width="100%" height="100%" fill="${escapeXml(scene.background)}"/>` : ""}${image?.enabled && image.url ? `<image href="${escapeXml(image.url)}" x="${imageX}" y="${imageY}" width="${imageWidth}" height="${imageHeight}" opacity="${image.opacity ?? 1}" preserveAspectRatio="none"/>` : ""}${body}</svg>`;
 }
 
 export function sceneCategoryLabel(
@@ -357,16 +359,17 @@ export function sceneCategoryLabel(
   columns: ChartColumn[],
   field = model.category ?? "__category__",
 ) {
-  const column = columns.find((column) => (column.field ?? column.colId) === field),
-    raw = row[field],
-    date = /date|time/i.test(String(column?.cellDataType ?? column?.type ?? "")),
-    value = date && typeof raw === "number" ? new Date(raw) : raw,
-    axis = model.options!.axes[model.options!.direction === "horizontal" ? "y" : "x"],
-    formatter = (
-      axis as typeof axis & {
-        formatter?: (params: Record<string, unknown>) => unknown;
-      }
-    ).formatter;
+  const column = columns.find((column) => (column.field ?? column.colId) === field);
+  const raw = row[field];
+  const date = /date|time/i.test(String(column?.cellDataType ?? column?.type ?? ""));
+  const value = date && typeof raw === "number" ? new Date(raw) : raw;
+  const axis =
+    model.options!.axes[model.options!.direction === "horizontal" ? "y" : "x"];
+  const formatter = (
+    axis as typeof axis & {
+      formatter?: (params: Record<string, unknown>) => unknown;
+    }
+  ).formatter;
   if (formatter) {
     const getColumn = (field: string) => {
       const column = columns.find((column) => (column.field ?? column.colId) === field);

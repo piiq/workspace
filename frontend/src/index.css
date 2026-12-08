@@ -1154,7 +1154,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 @media (max-width: 639px) {
-
   .workspace-grid .grid-cell {
     font-size: 14px !important;
   }

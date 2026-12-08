@@ -2,13 +2,13 @@ import { useMemo, useRef, useState } from "react";
 import {
   ControlAngle,
   ControlCheck,
+  type ControlChoice,
   ControlColor,
   ControlGroup,
   ControlNumber,
   ControlSelect,
   ControlText,
   useChartControlTheme,
-  type ControlChoice,
 } from "./ChartControlFields";
 import {
   changeControl,
@@ -18,9 +18,9 @@ import {
   seriesFamily,
 } from "./control-bindings";
 import {
-  chartControlSchemas,
   type ChartControlSchema,
   type ChartControlSpec,
+  chartControlSchemas,
 } from "./control-schema";
 import { resolveHistogramBins } from "./figure";
 import type { ChartModel, ChartRow } from "./types";
@@ -96,9 +96,7 @@ function choices(
         .sort((a, b) => Number(a) - Number(b))
         .map(String);
     case "Series Type":
-      return ["Area", "Column", "Line"].filter((family) =>
-        families.includes(family),
-      );
+      return ["Area", "Column", "Line"].filter((family) => families.includes(family));
     case "Item Type":
       return ["positive", "negative"].map((value) => ({
         value,
@@ -140,15 +138,7 @@ function choices(
       return (
         field.path[0] === "Polar Axis"
           ? ["circle", "polygon"]
-          : [
-              "square",
-              "circle",
-              "cross",
-              "diamond",
-              "plus",
-              "triangle",
-              "heart",
-            ]
+          : ["square", "circle", "cross", "diamond", "plus", "triangle", "heart"]
       ).map((value) => ({ value, label: titleCase(value) }));
     case "Orientation":
       return ["fixed", "parallel", "perpendicular"].map((value) => ({
@@ -183,19 +173,15 @@ function tree(schema: ChartControlSchema) {
         collapsible: group.expanded !== null,
         fields: [],
         children: [],
-        order: Infinity,
+        order: Number.POSITIVE_INFINITY,
       });
   }
   for (const [index, field] of schema.fields.entries()) {
     const node = nodes.get(field.path.join("/"));
-    if (!node)
-      throw new Error(`Chart field has no group: ${controlKey(field)}`);
+    if (!node) throw new Error(`Chart field has no group: ${controlKey(field)}`);
     node.fields.push(field);
     for (const parent of nodes.values())
-      if (
-        field.path.slice(0, parent.path.length).join("/") ===
-        parent.path.join("/")
-      )
+      if (field.path.slice(0, parent.path.length).join("/") === parent.path.join("/"))
         parent.order = Math.min(parent.order, index);
   }
   const roots: GroupNode[] = [];
@@ -215,88 +201,73 @@ export function ChartCustomize({
   change: (model: ChartModel) => void;
   rows: ChartRow[];
 }) {
-  const root = useRef<HTMLDivElement>(null),
-    [selected, setSelected] = useState(""),
-    [itemType, setItemType] = useState("positive"),
-    available = [
-      ...new Set(
-        (model.series ?? []).map((field, index) =>
-          seriesFamily(
-            model.seriesChartTypes?.find((value) => value.colId === field)
-              ?.chartType ??
-              (model.chartType === "columnLineCombo"
+  const root = useRef<HTMLDivElement>(null);
+  const [selected, setSelected] = useState("");
+  const [itemType, setItemType] = useState("positive");
+  const available = [
+    ...new Set(
+      (model.series ?? []).map((field, index) =>
+        seriesFamily(
+          model.seriesChartTypes?.find((value) => value.colId === field)?.chartType ??
+            (model.chartType === "columnLineCombo"
+              ? index < Math.ceil((model.series?.length ?? 0) / 2)
+                ? "groupedColumn"
+                : "line"
+              : model.chartType === "areaColumnCombo"
                 ? index < Math.ceil((model.series?.length ?? 0) / 2)
-                  ? "groupedColumn"
-                  : "line"
-                : model.chartType === "areaColumnCombo"
-                  ? index < Math.ceil((model.series?.length ?? 0) / 2)
-                    ? "stackedArea"
-                    : "groupedColumn"
-                  : model.chartType === "customCombo"
-                    ? "line"
-                    : model.chartType),
-          ),
+                  ? "stackedArea"
+                  : "groupedColumn"
+                : model.chartType === "customCombo"
+                  ? "line"
+                  : model.chartType),
         ),
       ),
-    ],
-    baseSchema = chartControlSchemas[model.chartType],
-    defaultSelected = String(
-      baseSchema.fields.find((field) => field.label === "Series Type")?.value ??
-        available[0] ??
-        "",
     ),
-    family = available.includes(selected)
-      ? selected
-      : available.includes(defaultSelected)
-        ? defaultSelected
-        : (available[0] ?? defaultSelected),
-    schema = useMemo(() => {
-      if (
-        !["columnLineCombo", "areaColumnCombo", "customCombo"].includes(
-          model.chartType,
-        )
-      )
-        return baseSchema;
-      const source =
-          chartControlSchemas[
-            family === "Column"
-              ? "groupedColumn"
-              : family === "Area"
-                ? "area"
-                : "line"
-          ],
-        seriesFields = source.fields.filter(
-          (field) => field.path[0] === "Series",
-        ),
-        originalSeriesType = baseSchema.fields.find(
-          (field) => field.label === "Series Type",
-        )!,
-        before = baseSchema.fields.filter(
-          (field) => field.path[0] !== "Series",
-        );
-      const fields: ChartControlSpec[] = [];
-      let inserted = false;
-      for (const field of baseSchema.fields) {
-        if (field.path[0] !== "Series") fields.push(field);
-        else if (!inserted) {
-          fields.push(originalSeriesType, ...seriesFields);
-          inserted = true;
-        }
+  ];
+  const baseSchema = chartControlSchemas[model.chartType];
+  const defaultSelected = String(
+    baseSchema.fields.find((field) => field.label === "Series Type")?.value ??
+      available[0] ??
+      "",
+  );
+  const family = available.includes(selected)
+    ? selected
+    : available.includes(defaultSelected)
+      ? defaultSelected
+      : (available[0] ?? defaultSelected);
+  const schema = useMemo(() => {
+    if (
+      !["columnLineCombo", "areaColumnCombo", "customCombo"].includes(model.chartType)
+    )
+      return baseSchema;
+    const source =
+      chartControlSchemas[
+        family === "Column" ? "groupedColumn" : family === "Area" ? "area" : "line"
+      ];
+    const seriesFields = source.fields.filter((field) => field.path[0] === "Series");
+    const originalSeriesType = baseSchema.fields.find(
+      (field) => field.label === "Series Type",
+    )!;
+    const before = baseSchema.fields.filter((field) => field.path[0] !== "Series");
+    const fields: ChartControlSpec[] = [];
+    let inserted = false;
+    for (const field of baseSchema.fields) {
+      if (field.path[0] !== "Series") fields.push(field);
+      else if (!inserted) {
+        fields.push(originalSeriesType, ...seriesFields);
+        inserted = true;
       }
-      const index = baseSchema.groups.findIndex(
-          (group) => group.path[0] === "Series",
-        ),
-        groups = baseSchema.groups.filter(
-          (group) => group.path[0] !== "Series",
-        );
-      groups.splice(
-        index,
-        0,
-        ...source.groups.filter((group) => group.path[0] === "Series"),
-      );
-      return { groups, fields };
-    }, [baseSchema, model.chartType, family]),
-    roots = useMemo(() => tree(schema), [schema]);
+    }
+    const index = baseSchema.groups.findIndex((group) => group.path[0] === "Series");
+    const groups = baseSchema.groups.filter((group) => group.path[0] !== "Series");
+    groups.splice(
+      index,
+      0,
+      ...source.groups.filter((group) => group.path[0] === "Series"),
+    );
+    return { groups, fields };
+  }, [baseSchema, model.chartType, family]);
+  const roots = useMemo(() => tree(schema), [schema]);
   useChartControlTheme(root);
   const changed = (field: ChartControlSpec, value: unknown) => {
     if (field.label === "Series Type") {
@@ -311,35 +282,29 @@ export function ChartCustomize({
   };
   const fieldNode = (field: ChartControlSpec) => {
     if (field.path[0].endsWith("Axis") && field.path[0] !== "Polar Axis") {
-      const axis =
-        model.options!.axes[field.path[0] === "Horizontal Axis" ? "x" : "y"];
+      const axis = model.options!.axes[field.path[0] === "Horizontal Axis" ? "x" : "y"];
       if (field.label === "Time Format" && axis.type !== "time") return null;
       if (field.label === "Axis Type") {
         const categoryAxis =
-            (model.options!.direction === "horizontal"
-              ? "Vertical Axis"
-              : "Horizontal Axis") === field.path[0],
-          dimensions = model.categories?.length
-            ? model.categories
-            : [model.category ?? "__category__"],
-          numeric = dimensions.every(
-            (field) =>
-              ["__category__", "AG-GRID-DEFAULT-CATEGORY"].includes(field) ||
-              Number.isFinite(Number.parseFloat(String(rows[0]?.[field]))),
-          );
+          (model.options!.direction === "horizontal"
+            ? "Vertical Axis"
+            : "Horizontal Axis") === field.path[0];
+        const dimensions = model.categories?.length
+          ? model.categories
+          : [model.category ?? "__category__"];
+        const numeric = dimensions.every(
+          (field) =>
+            ["__category__", "AG-GRID-DEFAULT-CATEGORY"].includes(field) ||
+            Number.isFinite(Number.parseFloat(String(rows[0]?.[field]))),
+        );
         if (
           !categoryAxis ||
           !numeric ||
           model.groupedCategory ||
           model.switchCategorySeries ||
-          [
-            "heatmap",
-            "histogram",
-            "boxPlot",
-            "rangeBar",
-            "scatter",
-            "bubble",
-          ].includes(model.chartType)
+          ["heatmap", "histogram", "boxPlot", "rangeBar", "scatter", "bubble"].includes(
+            model.chartType,
+          )
         )
           return null;
       }
@@ -347,16 +312,11 @@ export function ChartCustomize({
         (model.options!.direction === "horizontal"
           ? "Vertical Axis"
           : "Horizontal Axis") === field.path[0];
-      if (
-        field.label === "Auto Rotate" &&
-        model.groupedCategory &&
-        categoryAxis
-      )
+      if (field.label === "Auto Rotate" && model.groupedCategory && categoryAxis)
         return null;
       if (
         field.label === "Rotation °" &&
-        (axis.autoRotate ??
-          (axis.type === "category" && !model.groupedCategory)) &&
+        (axis.autoRotate ?? (axis.type === "category" && !model.groupedCategory)) &&
         !axis.rotationExplicit &&
         !axis.rotation
       )
@@ -374,16 +334,12 @@ export function ChartCustomize({
           : String(value).toLowerCase();
     if (["Position", "Shape", "Orientation", "Placement"].includes(field.label))
       value = String(value).toLowerCase();
-    const label = field.label,
-      onChange = (value: unknown) => changed(field, value),
-      key = controlKey(field);
+    const label = field.label;
+    const onChange = (value: unknown) => changed(field, value);
+    const key = controlKey(field);
     const content =
       field.label === "Rotation °" ? (
-        <ControlAngle
-          label={label}
-          value={Number(value) || 0}
-          onChange={onChange}
-        />
+        <ControlAngle label={label} value={Number(value) || 0} onChange={onChange} />
       ) : field.type === "checkbox" ? (
         <ControlCheck label={label} value={!!value} onChange={onChange} />
       ) : field.type === "color" ? (
@@ -425,17 +381,17 @@ export function ChartCustomize({
   };
   const groupNode = (node: GroupNode): React.ReactNode => {
     const header = node.fields.find(
-        (field) => field.type === "checkbox" && field.label === node.title,
-      ),
-      fields = node.fields.filter((field) => field !== header),
-      entries = [
-        ...fields.map((field) => ({
-          order: schema.fields.indexOf(field),
-          field,
-        })),
-        ...node.children.map((group) => ({ order: group.order, group })),
-      ].sort((a, b) => a.order - b.order),
-      output: React.ReactNode[] = [];
+      (field) => field.type === "checkbox" && field.label === node.title,
+    );
+    const fields = node.fields.filter((field) => field !== header);
+    const entries = [
+      ...fields.map((field) => ({
+        order: schema.fields.indexOf(field),
+        field,
+      })),
+      ...node.children.map((group) => ({ order: group.order, group })),
+    ].sort((a, b) => a.order - b.order);
+    const output: React.ReactNode[] = [];
     for (const [index, entry] of entries.entries()) {
       if ("group" in entry) {
         output.push(groupNode(entry.group));
@@ -458,10 +414,7 @@ export function ChartCustomize({
         next.field.label === "Color"
       )
         output.push(
-          <div
-            className="chart-control-font-size-color"
-            key={controlKey(field)}
-          >
+          <div className="chart-control-font-size-color" key={controlKey(field)}>
             {fieldNode(field)}
             {fieldNode(next.field)}
           </div>,

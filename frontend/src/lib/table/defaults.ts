@@ -1,4 +1,5 @@
 import type { TableOptions } from "./types";
+
 let defaults: TableOptions = {
   rowHeight: 32,
   headerHeight: 32,

@@ -1,7 +1,7 @@
 import "./context-menu.css";
 import { gridIcon } from "./grid-icons";
 import { menuTooltip } from "./grid-tooltip";
-export function escape(value: unknown): string {
+export function escapeHtml(value: unknown): string {
   return String(value ?? "").replace(
     /[&<>"']/g,
     (c) =>
@@ -22,9 +22,9 @@ const icons: Record<string, string> = {
 export const icon = (id: string) =>
   id === "pause-icon"
     ? '<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>'
-    : `<svg aria-hidden="true"><use href="/assets/icons/sprite.svg#${escape(icons[id] ?? id)}"></use></svg>`;
+    : `<svg aria-hidden="true"><use href="/assets/icons/sprite.svg#${escapeHtml(icons[id] ?? id)}"></use></svg>`;
 export const option = (value: string, label = value, selected = false) =>
-  `<option value="${escape(value)}" ${selected ? "selected" : ""}>${escape(label)}</option>`;
+  `<option value="${escapeHtml(value)}" ${selected ? "selected" : ""}>${escapeHtml(label)}</option>`;
 
 import { toast as notify } from "sonner";
 export function toast(message: string, error: boolean | "warning" = false) {
@@ -108,14 +108,14 @@ export function menu(
       button.setAttribute("aria-disabled", String(!!item.disabled));
       button.disabled = !!item.disabled;
       button.tabIndex = -1;
-      button.innerHTML = `<span class="check">${item.checked ? icon("check") : item.nativeIcon ? gridIcon(item.nativeIcon) : item.icon && ["copy", "save"].includes(item.icon) ? icon(item.icon === "copy" ? "copy-03" : "download-icon") : item.icon && ["cut", "paste"].includes(item.icon) ? gridIcon(item.icon) : item.icon ? icon(item.icon) : item.label === "Copy with Headers" || item.label === "Copy with Group Headers" ? icon("copy-03") : item.label === "Export" ? icon("download-icon") : item.label === "CSV Export" || item.label === "Excel Export" ? icon("file-02") : ""}</span><span class="menu-label">${escape(item.label)}</span><span class="menu-shortcut">${escape(item.shortcut ?? "")}</span><span class="submenu-arrow">${item.children ? icon("chevron-right") : ""}</span>`;
+      button.innerHTML = `<span class="check">${item.checked ? icon("check") : item.nativeIcon ? gridIcon(item.nativeIcon) : item.icon && ["copy", "save"].includes(item.icon) ? icon(item.icon === "copy" ? "copy-03" : "download-icon") : item.icon && ["cut", "paste"].includes(item.icon) ? gridIcon(item.icon) : item.icon ? icon(item.icon) : item.label === "Copy with Headers" || item.label === "Copy with Group Headers" ? icon("copy-03") : item.label === "Export" ? icon("download-icon") : item.label === "CSV Export" || item.label === "Excel Export" ? icon("file-02") : ""}</span><span class="menu-label">${escapeHtml(item.label)}</span><span class="menu-shortcut">${escapeHtml(item.shortcut ?? "")}</span><span class="submenu-arrow">${item.children ? icon("chevron-right") : ""}</span>`;
       wrapper.append(button);
       buttons.push(button);
       if (item.tooltip && options?.source)
         menuTooltip(wrapper, item.tooltip, options.source, controller.signal);
-      let submenu: HTMLElement | undefined,
-        openTimer: ReturnType<typeof setTimeout> | undefined,
-        closeTimer: ReturnType<typeof setTimeout> | undefined;
+      let submenu: HTMLElement | undefined;
+      let openTimer: ReturnType<typeof setTimeout> | undefined;
+      let closeTimer: ReturnType<typeof setTimeout> | undefined;
       const close = () => {
         clearTimeout(openTimer);
         wrapper.classList.remove("submenu-open");
@@ -208,8 +208,8 @@ export function menu(
         if (["ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) {
           event.preventDefault();
           event.stopPropagation();
-          const enabled = buttons.filter((button) => !button.disabled),
-            index = enabled.indexOf(button);
+          const enabled = buttons.filter((button) => !button.disabled);
+          const index = enabled.indexOf(button);
           enabled[
             event.key === "Home"
               ? 0

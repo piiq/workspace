@@ -1,6 +1,6 @@
 import "./grid-pagination.css";
 import { inheritTableTheme } from "./theme";
-import { escape } from "./ui";
+import { escapeHtml } from "./ui";
 
 type Pagination = {
   page: number;
@@ -19,19 +19,19 @@ export function mountPagination(
 ) {
   const restoreFocus = host.contains(document.activeElement);
   mounts.get(host)?.();
-  const pages = Math.max(0, Math.ceil(state.total / state.pageSize)),
-    page = Math.max(0, Math.min(state.page, pages - 1)),
-    numeric = (value: number) =>
-      `<span class="table-page-number">${value.toLocaleString("en-US")}</span>`,
-    listId = `table-page-size-${++sequence}`;
+  const pages = Math.max(0, Math.ceil(state.total / state.pageSize));
+  const page = Math.max(0, Math.min(state.page, pages - 1));
+  const numeric = (value: number) =>
+    `<span class="table-page-number">${value.toLocaleString("en-US")}</span>`;
+  const listId = `table-page-size-${++sequence}`;
   const nav = (action: string, label: string, disabled: boolean) =>
     `<button type="button" data-page="${action}" aria-label="${label}" aria-disabled="${disabled}">${icon(action)}</button>`;
   host.classList.add("table-pagination");
-  host.innerHTML = `<span class="table-page-size"><span aria-hidden="true">Page Size:</span><div class="table-page-picker" tabindex="0" role="combobox" aria-label="Page Size" aria-expanded="false" aria-controls="${listId}"><span class="table-page-display">${state.options.includes(state.pageSize) ? escape(state.pageSize) : ""}</span>${icon("small-down")}</div></span><span class="table-page-summary">${numeric(state.total ? page * state.pageSize + 1 : 0)} to ${numeric(Math.min(state.total, (page + 1) * state.pageSize))} of ${numeric(state.total)}</span><span class="table-page-navigation">${nav("first", "First Page", page === 0)}${nav("previous", "Previous Page", page === 0)}<span class="table-page-description">Page ${numeric(pages ? page + 1 : 0)} of ${numeric(pages)}</span>${nav("next", "Next Page", !pages || page === pages - 1)}${nav("last", "Last Page", !pages || page === pages - 1)}</span>`;
+  host.innerHTML = `<span class="table-page-size"><span aria-hidden="true">Page Size:</span><div class="table-page-picker" tabindex="0" role="combobox" aria-label="Page Size" aria-expanded="false" aria-controls="${listId}"><span class="table-page-display">${state.options.includes(state.pageSize) ? escapeHtml(state.pageSize) : ""}</span>${icon("small-down")}</div></span><span class="table-page-summary">${numeric(state.total ? page * state.pageSize + 1 : 0)} to ${numeric(Math.min(state.total, (page + 1) * state.pageSize))} of ${numeric(state.total)}</span><span class="table-page-navigation">${nav("first", "First Page", page === 0)}${nav("previous", "Previous Page", page === 0)}<span class="table-page-description">Page ${numeric(pages ? page + 1 : 0)} of ${numeric(pages)}</span>${nav("next", "Next Page", !pages || page === pages - 1)}${nav("last", "Last Page", !pages || page === pages - 1)}</span>`;
   const picker = host.querySelector<HTMLElement>(".table-page-picker")!;
-  let list: HTMLDivElement | undefined,
-    uninherit: (() => void) | undefined,
-    active = Math.max(0, state.options.indexOf(state.pageSize));
+  let list: HTMLDivElement | undefined;
+  let uninherit: (() => void) | undefined;
+  let active = Math.max(0, state.options.indexOf(state.pageSize));
   const close = (focus = false) => {
     list?.remove();
     list = undefined;
@@ -70,7 +70,7 @@ export function mountPagination(
     list.innerHTML = state.options
       .map(
         (size, index) =>
-          `<div id="${listId}-${index}" role="option" aria-posinset="${index + 1}" aria-setsize="${state.options.length}" ${size === state.pageSize ? 'aria-selected="true"' : ""}>${escape(size)}</div>`,
+          `<div id="${listId}-${index}" role="option" aria-posinset="${index + 1}" aria-setsize="${state.options.length}" ${size === state.pageSize ? 'aria-selected="true"' : ""}>${escapeHtml(size)}</div>`,
       )
       .join("");
     document.body.append(list);
@@ -94,8 +94,7 @@ export function mountPagination(
       event.preventDefault();
     if (event.key === "Escape") return close(true);
     if (event.key === "Tab") return close();
-    if (["Enter", " "].includes(event.key))
-      return list ? select(active) : open();
+    if (["Enter", " "].includes(event.key)) return list ? select(active) : open();
     if (["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) {
       if (!list) return open();
       markActive(
@@ -112,18 +111,13 @@ export function mountPagination(
       );
       markActive(
         next < 0
-          ? state.options.findIndex((value) =>
-              String(value).startsWith(event.key),
-            )
+          ? state.options.findIndex((value) => String(value).startsWith(event.key))
           : next,
       );
     }
   };
   const outside = (event: PointerEvent) => {
-    if (
-      !picker.contains(event.target as Node) &&
-      !list?.contains(event.target as Node)
-    )
+    if (!picker.contains(event.target as Node) && !list?.contains(event.target as Node))
       close();
   };
   document.addEventListener("pointerdown", outside, true);

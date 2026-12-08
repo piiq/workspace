@@ -64,9 +64,7 @@ export function getSelectedRangeData<T = Record<string, any>>(
 
   if (isServerSide && node.group && node.expanded) return;
 
-  const hiddenChildren = node.childrenAfterFilter?.some(
-    (child) => !child.displayed,
-  );
+  const hiddenChildren = node.childrenAfterFilter?.some((child) => !child.displayed);
 
   if (node.group && (node.displayed || hiddenChildren)) {
     const baseRow = { ...(isServerSide && node.data) } as T;
@@ -152,9 +150,7 @@ export function useCreateChart() {
 
       const api = gridRef.current.api;
       const existing =
-        api
-          .getChartModels()
-          .find((model) => model.chartId === chartRef.chartId) ??
+        api.getChartModels().find((model) => model.chartId === chartRef.chartId) ??
         chartRef.getModel();
       const chartModel = {
         ...existing,
@@ -168,16 +164,12 @@ export function useCreateChart() {
         range?.columns ??
         api.getColumnDefs().map((column) => column.colId ?? column.field)
       )
-        .map((column) =>
-          typeof column === "string" ? column : column.getColId(),
-        )
+        .map((column) => (typeof column === "string" ? column : column.getColId()))
         .filter(Boolean);
       const selectedRowNodes: Record<string, any>[] = [];
       const start = range?.rowStartIndex ?? range?.startRow?.rowIndex ?? 0;
       const end =
-        range?.rowEndIndex ??
-        range?.endRow?.rowIndex ??
-        Number.MAX_SAFE_INTEGER;
+        range?.rowEndIndex ?? range?.endRow?.rowIndex ?? Number.MAX_SAFE_INTEGER;
       const options = {
         rowStartIndex: Math.min(start, end),
         rowEndIndex: Math.max(start, end),
@@ -221,14 +213,10 @@ export function useCreateChart() {
       const snapshotPromise = api.getSelectionSnapshot();
       const snapshot = await snapshotPromise;
       if (!selectedRowNodes.length && !hasAutoColumn)
-        for (const row of snapshot.rawRows.length
-          ? snapshot.rawRows
-          : snapshot.rows)
+        for (const row of snapshot.rawRows.length ? snapshot.rawRows : snapshot.rows)
           selectedRowNodes.push(
             Object.fromEntries(
-              Object.entries(row).filter(
-                ([, value]) => typeof value !== "object",
-              ),
+              Object.entries(row).filter(([, value]) => typeof value !== "object"),
             ),
           );
       const selectedFields = columns.filter(

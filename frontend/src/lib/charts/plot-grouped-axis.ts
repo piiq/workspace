@@ -3,29 +3,27 @@ import type { ChartModel } from "./types";
 
 export function renderPlotGroupedAxis(element: HTMLElement, model: ChartModel) {
   element
-    .querySelectorAll(
-      ".workspace-chart-grouped-axis,.workspace-chart-grouped-grid",
-    )
+    .querySelectorAll(".workspace-chart-grouped-axis,.workspace-chart-grouped-grid")
     .forEach((node) => node.remove());
-  const plot = element as HTMLElement & { _fullLayout?: Record<string, any> },
-    layout = plot._fullLayout,
-    grouped = layout?.meta?.groupedCategory,
-    svg = element.querySelector("svg.main-svg");
+  const plot = element as HTMLElement & { _fullLayout?: Record<string, any> };
+  const layout = plot._fullLayout;
+  const grouped = layout?.meta?.groupedCategory;
+  const svg = element.querySelector("svg.main-svg");
   if (!model.groupedCategory || !grouped || !svg) return;
-  const horizontal = model.options!.direction === "horizontal",
-    direction = horizontal ? "y" : "x",
-    axis = model.options!.axes[direction],
-    x = layout!.xaxis,
-    y = layout!.yaxis,
-    active = horizontal ? y : x,
-    span = active._length,
-    result = layoutGroupedCategoryAxis(grouped.labels, axis, span, direction),
-    side = axis.position ?? (horizontal ? "left" : "bottom"),
-    left = horizontal && side === "right" ? x._offset + x._length : x._offset,
-    top = !horizontal && side === "bottom" ? y._offset + y._length : y._offset,
-    ns = "http://www.w3.org/2000/svg",
-    layer = document.createElementNS(ns, "g"),
-    gridLayer = document.createElementNS(ns, "g");
+  const horizontal = model.options!.direction === "horizontal";
+  const direction = horizontal ? "y" : "x";
+  const axis = model.options!.axes[direction];
+  const x = layout!.xaxis;
+  const y = layout!.yaxis;
+  const active = horizontal ? y : x;
+  const span = active._length;
+  const result = layoutGroupedCategoryAxis(grouped.labels, axis, span, direction);
+  const side = axis.position ?? (horizontal ? "left" : "bottom");
+  const left = horizontal && side === "right" ? x._offset + x._length : x._offset;
+  const top = !horizontal && side === "bottom" ? y._offset + y._length : y._offset;
+  const ns = "http://www.w3.org/2000/svg";
+  const layer = document.createElementNS(ns, "g");
+  const gridLayer = document.createElementNS(ns, "g");
   layer.classList.add("workspace-chart-grouped-axis");
   layer.style.pointerEvents = "none";
   layer.setAttribute("transform", `translate(${left},${top})`);
@@ -78,8 +76,8 @@ export function renderPlotGroupedAxis(element: HTMLElement, model: ChartModel) {
     const position = Math.round(project(index - 0.5));
     if (position < 0 || position > span) continue;
     if (axis.grid) {
-      const length = horizontal ? x._length : y._length,
-        sign = side === "bottom" || side === "right" ? -1 : 1;
+      const length = horizontal ? x._length : y._length;
+      const sign = side === "bottom" || side === "right" ? -1 : 1;
       line(
         horizontal ? 0 : position,
         horizontal ? position : 0,
@@ -100,9 +98,9 @@ export function renderPlotGroupedAxis(element: HTMLElement, model: ChartModel) {
   }
   for (const label of result.labels) {
     if (!label.text.trim()) continue;
-    const position = project((label.start + label.end) / 2),
-      labelX = horizontal ? label.x : position,
-      labelY = horizontal ? position : label.y;
+    const position = project((label.start + label.end) / 2);
+    const labelX = horizontal ? label.x : position;
+    const labelY = horizontal ? position : label.y;
     if (position < 0 || position > span) continue;
     const node = document.createElementNS(ns, "text");
     node.textContent = label.text;
@@ -119,18 +117,15 @@ export function renderPlotGroupedAxis(element: HTMLElement, model: ChartModel) {
     }))
       node.setAttribute(name, String(value));
     if (label.rotation)
-      node.setAttribute(
-        "transform",
-        `rotate(${label.rotation},${labelX},${labelY})`,
-      );
+      node.setAttribute("transform", `rotate(${label.rotation},${labelX},${labelY})`);
     layer.append(node);
   }
   if (axis.titleEnabled && axis.title) {
-    const node = document.createElementNS(ns, "text"),
-      sign = side === "top" || side === "left" ? -1 : 1,
-      offset = sign * (result.thickness + (axis.titleSpacing ?? 25)),
-      titleX = horizontal ? offset : span / 2,
-      titleY = horizontal ? span / 2 : offset;
+    const node = document.createElementNS(ns, "text");
+    const sign = side === "top" || side === "left" ? -1 : 1;
+    const offset = sign * (result.thickness + (axis.titleSpacing ?? 25));
+    const titleX = horizontal ? offset : span / 2;
+    const titleY = horizontal ? span / 2 : offset;
     node.classList.add("workspace-chart-grouped-title");
     node.textContent = axis.title;
     for (const [name, value] of Object.entries({
@@ -146,10 +141,7 @@ export function renderPlotGroupedAxis(element: HTMLElement, model: ChartModel) {
     }))
       node.setAttribute(name, String(value));
     if (horizontal)
-      node.setAttribute(
-        "transform",
-        `rotate(${sign * 90},${titleX},${titleY})`,
-      );
+      node.setAttribute("transform", `rotate(${sign * 90},${titleX},${titleY})`);
     layer.append(node);
   }
   svg.insertBefore(gridLayer, svg.querySelector(":scope > .cartesianlayer"));

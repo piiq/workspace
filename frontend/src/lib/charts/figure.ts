@@ -1,9 +1,4 @@
-import {
-  categoryText,
-  categoryValue,
-  statistics,
-  transposeChartRows,
-} from "./data";
+import { categoryText, categoryValue, statistics, transposeChartRows } from "./data";
 import { layoutGroupedCategoryAxis } from "./grouped-axis";
 import {
   chartAxisSpace,
@@ -31,33 +26,30 @@ export type ChartFigure = {
 };
 
 export function resolveHistogramBins(source: unknown[], requestedCount = 0) {
-  const values = source
-    .map(finite)
-    .filter((value) => value !== null) as number[];
+  const values = source.map(finite).filter((value) => value !== null) as number[];
   if (!values.length) return [];
-  const low = Math.min(...values),
-    high = Math.max(...values),
-    count = requestedCount || 10,
-    approximate = (high - low) / count || 1,
-    power = 10 ** Math.floor(Math.log10(approximate)),
-    step =
-      [1, 2, 5, 10].reduce(
-        (best, factor) =>
-          Math.abs(Math.ceil((high - low) / (factor * power)) - count) <
-          Math.abs(Math.ceil((high - low) / (best * power)) - count)
-            ? factor
-            : best,
-        1,
-      ) * power,
-    start = requestedCount
-      ? Math.floor(Math.floor(low) / power) * power
-      : (Math.ceil(low / step) - 1) * step,
-    size = requestedCount ? (high - Math.floor(low)) / count || 1 : step,
-    length =
-      requestedCount ||
-      Math.round((Math.floor(high / step) * step - start) / step) + 1;
-  let precision = 10,
-    magnitude = size;
+  const low = Math.min(...values);
+  const high = Math.max(...values);
+  const count = requestedCount || 10;
+  const approximate = (high - low) / count || 1;
+  const power = 10 ** Math.floor(Math.log10(approximate));
+  const step =
+    [1, 2, 5, 10].reduce(
+      (best, factor) =>
+        Math.abs(Math.ceil((high - low) / (factor * power)) - count) <
+        Math.abs(Math.ceil((high - low) / (best * power)) - count)
+          ? factor
+          : best,
+      1,
+    ) * power;
+  const start = requestedCount
+    ? Math.floor(Math.floor(low) / power) * power
+    : (Math.ceil(low / step) - 1) * step;
+  const size = requestedCount ? (high - Math.floor(low)) / count || 1 : step;
+  const length =
+    requestedCount || Math.round((Math.floor(high / step) * step - start) / step) + 1;
+  let precision = 10;
+  let magnitude = size;
   while (magnitude > 0 && magnitude < 1) {
     precision *= 10;
     magnitude *= 10;
@@ -87,97 +79,89 @@ export function resolveHistogramBins(source: unknown[], requestedCount = 0) {
 export function alignChartBars(element: HTMLElement, progress = 1) {
   const layout = (element as any)._fullLayout;
   if (!layout) return;
-  for (const group of element.querySelectorAll<SVGGElement>(
-    ".barlayer .trace",
-  )) {
-    const items = (group as any).__data__ as any[] | undefined,
-      trace = items?.[0]?.trace;
+  for (const group of element.querySelectorAll<SVGGElement>(".barlayer .trace")) {
+    const items = (group as any).__data__ as any[] | undefined;
+    const trace = items?.[0]?.trace;
     if (!trace || trace.marker?.cornerradius) continue;
-    const horizontal = trace.orientation === "h",
-      xaxis = layout[`xaxis${(trace.xaxis ?? "x").slice(1)}`],
-      yaxis = layout[`yaxis${(trace.yaxis ?? "y").slice(1)}`],
-      inset = (Number(trace.marker?.line?.width) || 0) / 2;
+    const horizontal = trace.orientation === "h";
+    const xaxis = layout[`xaxis${(trace.xaxis ?? "x").slice(1)}`];
+    const yaxis = layout[`yaxis${(trace.yaxis ?? "y").slice(1)}`];
+    const inset = (Number(trace.marker?.line?.width) || 0) / 2;
     for (const point of group.querySelectorAll<SVGGElement>(".point")) {
-      const item = (point as any).__data__,
-        path = point.querySelector("path");
+      const item = (point as any).__data__;
+      const path = point.querySelector("path");
       if (!item || !path || item.isBlank) continue;
       const project = (axis: any, value: number) => {
-          const low = axis.r2l(axis.range[0]),
-            high = axis.r2l(axis.range[1]);
-          return (
-            ((axis._id[0] === "y" ? high - value : value - low) /
-              (high - low)) *
-            axis._length
-          );
-        },
-        grow = (axis: any, value: number) => {
-          const zero = project(axis, 0);
-          return zero + (project(axis, value) - zero) * progress;
-        },
-        categoryAxis = horizontal ? yaxis : xaxis,
-        groups = layout.meta?.continuousBarGroups,
-        categoryDomain = layout.meta?.categoryDomain,
-        interval = layout.meta?.categoryInterval,
-        fullSpan = categoryDomain?.[1] - categoryDomain?.[0],
-        visibleSpan =
-          categoryAxis.r2l(categoryAxis.range[1]) -
-          categoryAxis.r2l(categoryAxis.range[0]),
-        band =
-          groups && interval && fullSpan
-            ? (categoryAxis._length * fullSpan) /
-              Math.abs(visibleSpan) /
-              (fullSpan / interval + 1)
-            : undefined,
-        groupWidth = band === undefined ? undefined : Math.floor(band / groups),
-        groupIndex = groups
-          ? Math.round(
-              (Number(trace.offset) - layout.meta.barOffset) /
-                layout.meta.barStep,
-            )
-          : 0,
-        categoryStart =
-          groupWidth === undefined
-            ? undefined
-            : project(categoryAxis, item.p) -
-              groupWidth / 2 +
-              Math.round((band! - groupWidth * groups) / 2) +
-              groupIndex * groupWidth,
-        ax = horizontal
-          ? grow(xaxis, item.s0)
-          : (categoryStart ?? project(xaxis, item.p0)),
-        bx = horizontal
-          ? grow(xaxis, item.s1)
-          : categoryStart === undefined
-            ? project(xaxis, item.p1)
-            : categoryStart + groupWidth!,
-        ay = horizontal
-          ? (categoryStart ?? project(yaxis, item.p0))
-          : grow(yaxis, item.s0),
-        by = horizontal
-          ? categoryStart === undefined
-            ? project(yaxis, item.p1)
-            : categoryStart + groupWidth!
-          : grow(yaxis, item.s1),
-        x0 = Math.round(Math.min(ax, bx)) + inset,
-        y0 = Math.round(Math.min(ay, by)) + inset,
-        width =
-          ax === bx
-            ? 0
-            : Math.max(
-                1,
-                Math.round(Math.max(ax, bx)) -
-                  Math.round(Math.min(ax, bx)) -
-                  inset * 2,
-              ),
-        height =
-          ay === by
-            ? 0
-            : Math.max(
-                1,
-                Math.round(Math.max(ay, by)) -
-                  Math.round(Math.min(ay, by)) -
-                  inset * 2,
-              );
+        const low = axis.r2l(axis.range[0]);
+        const high = axis.r2l(axis.range[1]);
+        return (
+          ((axis._id[0] === "y" ? high - value : value - low) / (high - low)) *
+          axis._length
+        );
+      };
+      const grow = (axis: any, value: number) => {
+        const zero = project(axis, 0);
+        return zero + (project(axis, value) - zero) * progress;
+      };
+      const categoryAxis = horizontal ? yaxis : xaxis;
+      const groups = layout.meta?.continuousBarGroups;
+      const categoryDomain = layout.meta?.categoryDomain;
+      const interval = layout.meta?.categoryInterval;
+      const fullSpan = categoryDomain?.[1] - categoryDomain?.[0];
+      const visibleSpan =
+        categoryAxis.r2l(categoryAxis.range[1]) -
+        categoryAxis.r2l(categoryAxis.range[0]);
+      const band =
+        groups && interval && fullSpan
+          ? (categoryAxis._length * fullSpan) /
+            Math.abs(visibleSpan) /
+            (fullSpan / interval + 1)
+          : undefined;
+      const groupWidth = band === undefined ? undefined : Math.floor(band / groups);
+      const groupIndex = groups
+        ? Math.round(
+            (Number(trace.offset) - layout.meta.barOffset) / layout.meta.barStep,
+          )
+        : 0;
+      const categoryStart =
+        groupWidth === undefined
+          ? undefined
+          : project(categoryAxis, item.p) -
+            groupWidth / 2 +
+            Math.round((band! - groupWidth * groups) / 2) +
+            groupIndex * groupWidth;
+      const ax = horizontal
+        ? grow(xaxis, item.s0)
+        : (categoryStart ?? project(xaxis, item.p0));
+      const bx = horizontal
+        ? grow(xaxis, item.s1)
+        : categoryStart === undefined
+          ? project(xaxis, item.p1)
+          : categoryStart + groupWidth!;
+      const ay = horizontal
+        ? (categoryStart ?? project(yaxis, item.p0))
+        : grow(yaxis, item.s0);
+      const by = horizontal
+        ? categoryStart === undefined
+          ? project(yaxis, item.p1)
+          : categoryStart + groupWidth!
+        : grow(yaxis, item.s1);
+      const x0 = Math.round(Math.min(ax, bx)) + inset;
+      const y0 = Math.round(Math.min(ay, by)) + inset;
+      const width =
+        ax === bx
+          ? 0
+          : Math.max(
+              1,
+              Math.round(Math.max(ax, bx)) - Math.round(Math.min(ax, bx)) - inset * 2,
+            );
+      const height =
+        ay === by
+          ? 0
+          : Math.max(
+              1,
+              Math.round(Math.max(ay, by)) - Math.round(Math.min(ay, by)) - inset * 2,
+            );
       path.setAttribute("d", `M${x0},${y0}h${width}v${height}h${-width}Z`);
     }
   }
@@ -189,35 +173,32 @@ export function preciseChartLayout(
 ) {
   const original = source.margin;
   if (!original || !source.xaxis || !source.yaxis) return source;
-  const left = Number(original.l ?? 0),
-    top = Number(original.t ?? 0),
-    width = Math.max(1, size.width - left - Number(original.r ?? 0)),
-    height = Math.max(1, size.height - top - Number(original.b ?? 0));
-  if (
-    [left, top, width, height, size.width, size.height].every(Number.isInteger)
-  )
+  const left = Number(original.l ?? 0);
+  const top = Number(original.t ?? 0);
+  const width = Math.max(1, size.width - left - Number(original.r ?? 0));
+  const height = Math.max(1, size.height - top - Number(original.b ?? 0));
+  if ([left, top, width, height, size.width, size.height].every(Number.isInteger))
     return source;
-  const l = Math.floor(left),
-    t = Math.floor(top),
-    w = Math.ceil(left - l + width),
-    h = Math.ceil(top - t + height),
-    xDomain = [(left - l) / w, (left - l + width) / w],
-    yDomain = [1 - (top - t + height) / h, 1 - (top - t) / h],
-    layout = {
-      ...source,
-      margin: {
-        ...original,
-        l,
-        t,
-        r: Math.round(size.width) - l - w,
-        b: Math.round(size.height) - t - h,
-      },
-    };
+  const l = Math.floor(left);
+  const t = Math.floor(top);
+  const w = Math.ceil(left - l + width);
+  const h = Math.ceil(top - t + height);
+  const xDomain = [(left - l) / w, (left - l + width) / w];
+  const yDomain = [1 - (top - t + height) / h, 1 - (top - t) / h];
+  const layout = {
+    ...source,
+    margin: {
+      ...original,
+      l,
+      t,
+      r: Math.round(size.width) - l - w,
+      b: Math.round(size.height) - t - h,
+    },
+  };
   for (const [key, axis] of Object.entries(source)) {
-    if (!/^[xy]axis\d*$/.test(key) || !axis || typeof axis !== "object")
-      continue;
-    const direction = key[0],
-      settings = axis as Record<string, any>;
+    if (!/^[xy]axis\d*$/.test(key) || !axis || typeof axis !== "object") continue;
+    const direction = key[0];
+    const settings = axis as Record<string, any>;
     layout[key] = {
       ...settings,
       domain: direction === "x" ? xDomain : yDomain,
@@ -241,8 +222,8 @@ function secondaryNumericDomain(
   zero: boolean,
 ) {
   const raw = values.filter(Number.isFinite);
-  let low = settings.min ?? Math.min(...raw),
-    high = settings.max ?? Math.max(...raw);
+  let low = settings.min ?? Math.min(...raw);
+  let high = settings.max ?? Math.max(...raw);
   if (zero) {
     if (settings.min === undefined) low = Math.min(0, low);
     if (settings.max === undefined) high = Math.max(0, high);
@@ -265,17 +246,16 @@ function secondaryNumericDomain(
     low -= unit * Math.floor((count - 1) / 2);
     high = low + unit * (count - 1);
   }
-  const intervals = count - 1,
-    magnitude =
-      10 ** Math.floor(Math.log10((high - Math.floor(low)) / intervals)),
-    start = Math.floor(Math.floor(low) / magnitude) * magnitude,
-    target = (high - start) / intervals,
-    power = 10 ** Math.floor(Math.log10(target)),
-    step = [1, 2, 5, 10].find((factor) => factor * power >= target)! * power,
-    aligned = Math.floor(start / step) * step,
-    alignedEnd = aligned + step * intervals,
-    min = aligned <= low && alignedEnd >= high ? aligned : start,
-    max = min + step * intervals;
+  const intervals = count - 1;
+  const magnitude = 10 ** Math.floor(Math.log10((high - Math.floor(low)) / intervals));
+  const start = Math.floor(Math.floor(low) / magnitude) * magnitude;
+  const target = (high - start) / intervals;
+  const power = 10 ** Math.floor(Math.log10(target));
+  const step = [1, 2, 5, 10].find((factor) => factor * power >= target)! * power;
+  const aligned = Math.floor(start / step) * step;
+  const alignedEnd = aligned + step * intervals;
+  const min = aligned <= low && alignedEnd >= high ? aligned : start;
+  const max = min + step * intervals;
   return {
     min,
     max,
@@ -286,7 +266,7 @@ function secondaryNumericDomain(
 }
 const alpha = (color: string, opacity: number) =>
   /^#[0-9a-f]{6}$/i.test(color)
-    ? `rgba(${parseInt(color.slice(1, 3), 16)},${parseInt(color.slice(3, 5), 16)},${parseInt(color.slice(5, 7), 16)},${opacity})`
+    ? `rgba(${Number.parseInt(color.slice(1, 3), 16)},${Number.parseInt(color.slice(3, 5), 16)},${Number.parseInt(color.slice(5, 7), 16)},${opacity})`
     : color;
 const markerSymbol = (shape: string) =>
   (
@@ -317,43 +297,43 @@ export function createChartFigure(
   columns: ChartColumn[] = [],
   size: { width: number; height: number } = { width: 600, height: 400 },
 ): ChartFigure {
-  const projected = transposeChartRows(source, sourceModel),
-    model = projected.model,
-    rows = projected.rows,
-    options = model.options!,
-    type = model.chartType,
-    fields = model.series ?? [],
-    category = model.category ?? "__category__",
-    categoryColumn = columns.find(
-      (column) => (column.field ?? column.colId) === category,
-    ),
-    categoryIsDate = /date|time/i.test(
-      String(categoryColumn?.cellDataType ?? categoryColumn?.type ?? ""),
-    ),
-    labels = rows.map(
-      (row, index) => row[category] ?? (categoryIsDate ? undefined : index + 1),
-    ),
-    data: Record<string, any>[] = [];
+  const projected = transposeChartRows(source, sourceModel);
+  const model = projected.model;
+  const rows = projected.rows;
+  const options = model.options!;
+  const type = model.chartType;
+  const fields = model.series ?? [];
+  const category = model.category ?? "__category__";
+  const categoryColumn = columns.find(
+    (column) => (column.field ?? column.colId) === category,
+  );
+  const categoryIsDate = /date|time/i.test(
+    String(categoryColumn?.cellDataType ?? categoryColumn?.type ?? ""),
+  );
+  const labels = rows.map(
+    (row, index) => row[category] ?? (categoryIsDate ? undefined : index + 1),
+  );
+  const data: Record<string, any>[] = [];
   const groupedCategory =
-      model.groupedCategory === true && chartHasGroupedCategoryAxis(type),
-    categoryDomainLabels: unknown[] = [],
-    groupedIndices = new Map<string, number>(),
-    categoryCoordinates = labels.map((label, index) => {
-      if (!groupedCategory) {
-        categoryDomainLabels.push(label);
-        return String(index);
-      }
-      const grouped = label as { id?: number; value?: unknown[] },
-        key = JSON.stringify([grouped?.id, grouped?.value ?? label]);
-      if (!groupedIndices.has(key)) {
-        groupedIndices.set(key, categoryDomainLabels.length);
-        categoryDomainLabels.push(label);
-      }
-      return String(groupedIndices.get(key));
-    }),
-    categoryDomainCoordinates = categoryDomainLabels.map((_, index) =>
-      String(index),
-    );
+    model.groupedCategory === true && chartHasGroupedCategoryAxis(type);
+  const categoryDomainLabels: unknown[] = [];
+  const groupedIndices = new Map<string, number>();
+  const categoryCoordinates = labels.map((label, index) => {
+    if (!groupedCategory) {
+      categoryDomainLabels.push(label);
+      return String(index);
+    }
+    const grouped = label as { id?: number; value?: unknown[] };
+    const key = JSON.stringify([grouped?.id, grouped?.value ?? label]);
+    if (!groupedIndices.has(key)) {
+      groupedIndices.set(key, categoryDomainLabels.length);
+      categoryDomainLabels.push(label);
+    }
+    return String(groupedIndices.get(key));
+  });
+  const categoryDomainCoordinates = categoryDomainLabels.map((_, index) =>
+    String(index),
+  );
   const resolvedType = (index: number, field = fields[index]) =>
     model.seriesChartTypes?.find((item) => item.colId === field)?.chartType ??
     options.series[field]?.type ??
@@ -380,13 +360,12 @@ export function createChartFigure(
     index: number,
     axis = options.axes[options.direction === "horizontal" ? "y" : "x"],
   ) => {
-    const typed =
-        categoryIsDate && typeof value === "number" ? new Date(value) : value,
-      formatter = (
-        axis as typeof axis & {
-          formatter?: (params: Record<string, any>) => unknown;
-        }
-      ).formatter;
+    const typed = categoryIsDate && typeof value === "number" ? new Date(value) : value;
+    const formatter = (
+      axis as typeof axis & {
+        formatter?: (params: Record<string, any>) => unknown;
+      }
+    ).formatter;
     if (formatter) {
       const getColumn = (field: string) => {
         const column = columns.find(
@@ -409,11 +388,7 @@ export function createChartFigure(
     }
     if (typed instanceof Date)
       return categoryIsDate
-        ? typed
-            .toISOString()
-            .slice(0, 19)
-            .replace("T", " ")
-            .replace(" 00:00:00", "")
+        ? typed.toISOString().slice(0, 19).replace("T", " ").replace(" 00:00:00", "")
         : String(typed);
     const valueFormatter = categoryColumn?.valueFormatter;
     if (typeof valueFormatter === "function") {
@@ -427,41 +402,36 @@ export function createChartFigure(
     return categoryText(typed);
   };
 
-  const horizontal = options.direction === "horizontal",
-    normalized = options.grouping === "normalized",
-    stacked = options.grouping !== "grouped",
-    title = (field: string) =>
-      (fields.length === 1 ? model.seriesContext : undefined) ??
-      columnLabel(columns, field),
-    paint = (field: string, index: number) =>
-      options.series[field]?.fill ??
-      options.palette[index % options.palette.length],
-    stroke = (field: string, index: number) =>
-      options.series[field]?.stroke ??
-      options.strokes[index % options.strokes.length] ??
-      paint(field, index),
-    style = (field: string) => options.series[field],
-    value = (row: ChartRow, field: string) => finite(row[field]);
+  const horizontal = options.direction === "horizontal";
+  const normalized = options.grouping === "normalized";
+  const stacked = options.grouping !== "grouped";
+  const title = (field: string) =>
+    (fields.length === 1 ? model.seriesContext : undefined) ??
+    columnLabel(columns, field);
+  const paint = (field: string, index: number) =>
+    options.series[field]?.fill ?? options.palette[index % options.palette.length];
+  const stroke = (field: string, index: number) =>
+    options.series[field]?.stroke ??
+    options.strokes[index % options.strokes.length] ??
+    paint(field, index);
+  const style = (field: string) => options.series[field];
+  const value = (row: ChartRow, field: string) => finite(row[field]);
   const polar = [
-      "radarLine",
-      "radarArea",
-      "radialColumn",
-      "radialBar",
-      "nightingale",
-    ].includes(type),
-    hierarchy = ["treemap", "sunburst"].includes(type),
-    pie = ["pie", "donut"].includes(type),
-    xy = ["scatter", "bubble"].includes(type),
-    stage = ["funnel", "coneFunnel", "pyramid"].includes(type);
+    "radarLine",
+    "radarArea",
+    "radialColumn",
+    "radialBar",
+    "nightingale",
+  ].includes(type);
+  const hierarchy = ["treemap", "sunburst"].includes(type);
+  const pie = ["pie", "donut"].includes(type);
+  const xy = ["scatter", "bubble"].includes(type);
+  const stage = ["funnel", "coneFunnel", "pyramid"].includes(type);
   const layout: Record<string, any> = {
     width: Math.max(1, size.width),
     height: Math.max(1, size.height),
-    paper_bgcolor: options.backgroundVisible
-      ? options.background
-      : "rgba(0,0,0,0)",
-    plot_bgcolor: options.backgroundVisible
-      ? options.background
-      : "rgba(0,0,0,0)",
+    paper_bgcolor: options.backgroundVisible ? options.background : "rgba(0,0,0,0)",
+    plot_bgcolor: options.backgroundVisible ? options.background : "rgba(0,0,0,0)",
     font: font(options.axes.x.font),
     margin: {
       t:
@@ -478,11 +448,7 @@ export function createChartFigure(
     },
     showlegend: options.legend.enabled && (fields.length > 1 || pie),
     hovermode: options.tooltipMode === "shared" ? "x" : "closest",
-    dragmode: options.zoom.enabled
-      ? options.zoom.selecting
-        ? "zoom"
-        : "pan"
-      : false,
+    dragmode: options.zoom.enabled ? (options.zoom.selecting ? "zoom" : "pan") : false,
     hoverlabel: {
       bgcolor: String(options.themeParams.chromeBackgroundColor ?? "#252528"),
       bordercolor: String(options.themeParams.borderColor ?? "#48484a"),
@@ -584,10 +550,7 @@ export function createChartFigure(
     spikecolor: options.crosshair?.color ?? "#7a7a7b",
   });
   layout.xaxis = axis(options.axes.x, horizontal || xy || type === "histogram");
-  layout.yaxis = axis(
-    options.axes.y,
-    (!horizontal && type !== "heatmap") || xy,
-  );
+  layout.yaxis = axis(options.axes.y, (!horizontal && type !== "heatmap") || xy);
   const axisReservations = new Map<
     Record<string, any>,
     { side: string; space: number }
@@ -599,29 +562,22 @@ export function createChartFigure(
     target = layout[`${direction}axis`],
   ) => {
     if (groupedCategory && direction === (horizontal ? "y" : "x")) {
-      const side = settings.position ?? (direction === "x" ? "bottom" : "left"),
-        margin =
-          side === "top"
-            ? "t"
-            : side === "right"
-              ? "r"
-              : direction === "x"
-                ? "b"
-                : "l",
-        span =
-          direction === "x"
-            ? size.width - layout.margin.l - layout.margin.r
-            : size.height - layout.margin.t - layout.margin.b,
-        grouped = layoutGroupedCategoryAxis(
-          categoryDomainLabels,
-          settings,
-          span,
-          direction,
-        ),
-        title = settings.titleEnabled
-          ? Math.ceil(settings.titleFont.fontSize * 1.15) +
-            (settings.titleSpacing ?? 10)
-          : 0;
+      const side = settings.position ?? (direction === "x" ? "bottom" : "left");
+      const margin =
+        side === "top" ? "t" : side === "right" ? "r" : direction === "x" ? "b" : "l";
+      const span =
+        direction === "x"
+          ? size.width - layout.margin.l - layout.margin.r
+          : size.height - layout.margin.t - layout.margin.b;
+      const grouped = layoutGroupedCategoryAxis(
+        categoryDomainLabels,
+        settings,
+        span,
+        direction,
+      );
+      const title = settings.titleEnabled
+        ? Math.ceil(settings.titleFont.fontSize * 1.15) + (settings.titleSpacing ?? 10)
+        : 0;
       layout.margin[margin] += grouped.thickness + title;
       if (target.title) target.title.text = "";
       Object.assign(target, {
@@ -633,56 +589,47 @@ export function createChartFigure(
       });
       return;
     }
-    const side = settings.position ?? (direction === "x" ? "bottom" : "left"),
-      margin =
-        side === "top"
-          ? "t"
-          : side === "right"
-            ? "r"
-            : direction === "x"
-              ? "b"
-              : "l",
-      rotation =
-        direction === "x"
-          ? resolveChartAxisRotation(
-              settings,
-              texts,
-              size.width - layout.margin.l - layout.margin.r,
-              ordinaryCartesian &&
-                !horizontal &&
-                fields.every(
-                  (field, index) => !isBarType(resolvedType(index, field)),
-                ),
-            )
-          : settings.rotation,
-      automatic = rotation !== settings.rotation,
-      extent = settings.enabled
-        ? Math.ceil(
-            Math.max(
-              0,
-              ...texts.map(
-                (text) =>
-                  measureChartAxisLabel(
-                    text,
-                    settings.font,
-                    direction,
-                    rotation,
-                    side,
-                    automatic,
-                  )[direction === "x" ? "height" : "width"],
-              ),
-            ) +
-              settings.labelSpacing +
-              (settings.ticks ? settings.tickSize : 0),
+    const side = settings.position ?? (direction === "x" ? "bottom" : "left");
+    const margin =
+      side === "top" ? "t" : side === "right" ? "r" : direction === "x" ? "b" : "l";
+    const rotation =
+      direction === "x"
+        ? resolveChartAxisRotation(
+            settings,
+            texts,
+            size.width - layout.margin.l - layout.margin.r,
+            ordinaryCartesian &&
+              !horizontal &&
+              fields.every((field, index) => !isBarType(resolvedType(index, field))),
           )
-        : 0;
+        : settings.rotation;
+    const automatic = rotation !== settings.rotation;
+    const extent = settings.enabled
+      ? Math.ceil(
+          Math.max(
+            0,
+            ...texts.map(
+              (text) =>
+                measureChartAxisLabel(
+                  text,
+                  settings.font,
+                  direction,
+                  rotation,
+                  side,
+                  automatic,
+                )[direction === "x" ? "height" : "width"],
+            ),
+          ) +
+            settings.labelSpacing +
+            (settings.ticks ? settings.tickSize : 0),
+        )
+      : 0;
     const before = layout.margin[margin];
     target.tickangle = rotation;
     layout.margin[margin] += extent;
     if (settings.titleEnabled && target.title?.text)
       layout.margin[margin] +=
-        Math.ceil(settings.titleFont.fontSize * 1.15) +
-        (settings.titleSpacing ?? 10);
+        Math.ceil(settings.titleFont.fontSize * 1.15) + (settings.titleSpacing ?? 10);
     axisReservations.set(target, {
       side: margin,
       space: layout.margin[margin] - before,
@@ -710,23 +657,18 @@ export function createChartFigure(
     !pie &&
     !xy &&
     !stage &&
-    ![
-      "heatmap",
-      "histogram",
-      "rangeBar",
-      "rangeArea",
-      "boxPlot",
-      "waterfall",
-    ].includes(type);
+    !["heatmap", "histogram", "rangeBar", "rangeArea", "boxPlot", "waterfall"].includes(
+      type,
+    );
   const seriesAxis = new Map<string, string>();
   if (ordinaryCartesian && fields.length) {
-    const valueAxis = options.axes[horizontal ? "x" : "y"],
-      plotValueAxis = layout[horizontal ? "xaxis" : "yaxis"],
-      primaryFields = fields.filter((field) => !style(field)?.secondaryAxis),
-      secondaryFields = fields.filter((field) => style(field)?.secondaryAxis),
-      axisFields = primaryFields.length
-        ? primaryFields
-        : secondaryFields.slice(0, 1);
+    const valueAxis = options.axes[horizontal ? "x" : "y"];
+    const plotValueAxis = layout[horizontal ? "xaxis" : "yaxis"];
+    const primaryFields = fields.filter((field) => !style(field)?.secondaryAxis);
+    const secondaryFields = fields.filter((field) => style(field)?.secondaryAxis);
+    const axisFields = primaryFields.length
+      ? primaryFields
+      : secondaryFields.slice(0, 1);
     if (!primaryFields.length && !horizontal) plotValueAxis.side = "right";
     const stackedAreas = axisFields.filter((field) =>
       ["stackedArea", "normalizedArea"].includes(
@@ -739,16 +681,10 @@ export function createChartFigure(
           ? [
               axisFields
                 .filter((field) => style(field)?.visible !== false)
-                .reduce(
-                  (sum, field) => sum + Math.max(0, value(row, field) ?? 0),
-                  0,
-                ),
+                .reduce((sum, field) => sum + Math.max(0, value(row, field) ?? 0), 0),
               axisFields
                 .filter((field) => style(field)?.visible !== false)
-                .reduce(
-                  (sum, field) => sum + Math.min(0, value(row, field) ?? 0),
-                  0,
-                ),
+                .reduce((sum, field) => sum + Math.min(0, value(row, field) ?? 0), 0),
             ]
           : [
               ...axisFields
@@ -763,58 +699,51 @@ export function createChartFigure(
       )
       .filter((value) => value !== null) as number[];
     const lineOnly = fields.every((field, index) =>
-        resolvedType(index, field).toLowerCase().includes("line"),
-      ),
-      hasBars = fields.some((field, index) =>
-        isBarType(resolvedType(index, field)),
-      );
+      resolvedType(index, field).toLowerCase().includes("line"),
+    );
+    const hasBars = fields.some((field, index) =>
+      isBarType(resolvedType(index, field)),
+    );
     const scaleValues = normalized
       ? rows.flatMap((row) => {
-          const values = fields.map((field) => value(row, field) ?? 0),
-            total =
-              values.reduce((sum, value) => sum + Math.abs(value), 0) || 1;
+          const values = fields.map((field) => value(row, field) ?? 0);
+          const total = values.reduce((sum, value) => sum + Math.abs(value), 0) || 1;
           return [
-            (values.reduce((sum, value) => sum + Math.max(0, value), 0) /
-              total) *
-              100,
-            (values.reduce((sum, value) => sum + Math.min(0, value), 0) /
-              total) *
-              100,
+            (values.reduce((sum, value) => sum + Math.max(0, value), 0) / total) * 100,
+            (values.reduce((sum, value) => sum + Math.min(0, value), 0) / total) * 100,
           ];
         })
       : numbers;
-    const categorySettings = options.axes[horizontal ? "y" : "x"],
-      stockTickLimit =
-        model.profile === "stock" && !horizontal
-          ? Math.max(
-              2,
-              Math.floor(
-                ((horizontal
-                  ? size.width - layout.margin.l - layout.margin.r
-                  : size.height - layout.margin.t - layout.margin.b) -
-                  chartAxisSpace(
-                    categorySettings,
-                    categoryDomainLabels.map((value, index) =>
-                      categoryLabel(value, index, categorySettings),
-                    ),
-                    horizontal ? "y" : "x",
-                    horizontal ? size.height : size.width,
-                  ) -
-                  (!horizontal && options.navigator.enabled
-                    ? options.navigator.height +
-                      10 +
-                      (options.navigator.miniChart ? 17 : 0)
-                    : 0)) /
-                  50,
-              ) + 1,
-            )
-          : undefined;
+    const categorySettings = options.axes[horizontal ? "y" : "x"];
+    const stockTickLimit =
+      model.profile === "stock" && !horizontal
+        ? Math.max(
+            2,
+            Math.floor(
+              ((horizontal
+                ? size.width - layout.margin.l - layout.margin.r
+                : size.height - layout.margin.t - layout.margin.b) -
+                chartAxisSpace(
+                  categorySettings,
+                  categoryDomainLabels.map((value, index) =>
+                    categoryLabel(value, index, categorySettings),
+                  ),
+                  horizontal ? "y" : "x",
+                  horizontal ? size.height : size.width,
+                ) -
+                (!horizontal && options.navigator.enabled
+                  ? options.navigator.height +
+                    10 +
+                    (options.navigator.miniChart ? 17 : 0)
+                  : 0)) /
+                50,
+            ) + 1,
+          )
+        : undefined;
     const domain = niceNumericDomain(
       scaleValues,
       !axisFields.every((field) =>
-        resolvedType(fields.indexOf(field), field)
-          .toLowerCase()
-          .includes("line"),
+        resolvedType(fields.indexOf(field), field).toLowerCase().includes("line"),
       ),
       stockTickLimit ?? 5,
       valueAxis.min,
@@ -823,9 +752,7 @@ export function createChartFigure(
     );
     Object.assign(plotValueAxis, {
       autorange: false,
-      range: valueAxis.reverse
-        ? [domain.max, domain.min]
-        : [domain.min, domain.max],
+      range: valueAxis.reverse ? [domain.max, domain.min] : [domain.min, domain.max],
       tickmode: "array",
       tickvals: domain.ticks,
       ticktext: domain.ticks.map((value) => chartAxisText(value, valueAxis)),
@@ -843,26 +770,24 @@ export function createChartFigure(
     );
     if (categoryAxis.type !== "category") {
       const coordinates = labels
-          .map((value) =>
-            categoryStyle.type === "time"
-              ? +new Date(value as string | number | Date)
-              : Number(value),
-          )
-          .filter(Number.isFinite),
-        sorted = [...new Set(coordinates)].sort((a, b) => a - b),
-        interval =
-          sorted.length > 1
-            ? Math.min(
-                ...sorted.slice(1).map((value, index) => value - sorted[index]),
-              )
-            : 1,
-        bounds =
-          hasBars && !horizontal && categoryStyle.type !== "time"
-            ? [
-                Math.min(...coordinates) - interval / 2,
-                Math.max(...coordinates) + interval / 2,
-              ]
-            : coordinates;
+        .map((value) =>
+          categoryStyle.type === "time"
+            ? +new Date(value as string | number | Date)
+            : Number(value),
+        )
+        .filter(Number.isFinite);
+      const sorted = [...new Set(coordinates)].sort((a, b) => a - b);
+      const interval =
+        sorted.length > 1
+          ? Math.min(...sorted.slice(1).map((value, index) => value - sorted[index]))
+          : 1;
+      const bounds =
+        hasBars && !horizontal && categoryStyle.type !== "time"
+          ? [
+              Math.min(...coordinates) - interval / 2,
+              Math.max(...coordinates) + interval / 2,
+            ]
+          : coordinates;
       let categoryDomain = niceNumericDomain(
         bounds,
         false,
@@ -873,12 +798,7 @@ export function createChartFigure(
       for (const count of [5, 4, 3, 2]) {
         categoryDomain =
           categoryStyle.type === "time"
-            ? niceTimeDomain(
-                bounds,
-                count,
-                categoryStyle.min,
-                categoryStyle.max,
-              )
+            ? niceTimeDomain(bounds, count, categoryStyle.min, categoryStyle.max)
             : niceNumericDomain(
                 bounds,
                 false,
@@ -894,8 +814,7 @@ export function createChartFigure(
           categoryDomain.ticks.every(
             (value, index, ticks) =>
               index === 0 ||
-              ((value - ticks[index - 1]) /
-                (categoryDomain.max - categoryDomain.min)) *
+              ((value - ticks[index - 1]) / (categoryDomain.max - categoryDomain.min)) *
                 span >=
                 (measureChartAxisLabel(
                   categoryStyle.type === "time"
@@ -969,20 +888,20 @@ export function createChartFigure(
         : secondaryFields.slice(1)
       ).entries()) {
         const secondaryValues = rows
-            .map((row) => value(row, field))
-            .filter((value) => value !== null) as number[],
-          secondaryLineOnly = resolvedType(fields.indexOf(field), field)
-            .toLowerCase()
-            .includes("line"),
-          secondary = secondaryNumericDomain(
-            secondaryValues,
-            domain.ticks.length,
-            valueAxis,
-            !secondaryLineOnly,
-          );
-        const key = `yaxis${index + 2}`,
-          before = layout.margin.r,
-          offset = rightOffset ? rightOffset + 15 : 0;
+          .map((row) => value(row, field))
+          .filter((value) => value !== null) as number[];
+        const secondaryLineOnly = resolvedType(fields.indexOf(field), field)
+          .toLowerCase()
+          .includes("line");
+        const secondary = secondaryNumericDomain(
+          secondaryValues,
+          domain.ticks.length,
+          valueAxis,
+          !secondaryLineOnly,
+        );
+        const key = `yaxis${index + 2}`;
+        const before = layout.margin.r;
+        const offset = rightOffset ? rightOffset + 15 : 0;
         if (rightOffset) layout.margin.r += 15;
         layout[key] = {
           ...layout.yaxis,
@@ -999,9 +918,7 @@ export function createChartFigure(
             : [secondary.min, secondary.max],
           tickmode: "array",
           tickvals: secondary.ticks,
-          ticktext: secondary.ticks.map((value) =>
-            chartAxisText(value, valueAxis),
-          ),
+          ticktext: secondary.ticks.map((value) => chartAxisText(value, valueAxis)),
         };
         reserveAxis(
           "y",
@@ -1025,51 +942,45 @@ export function createChartFigure(
       categoryAxis.range = [...categoryAxis.range].reverse();
     if (options.axes[horizontal ? "y" : "x"].reverse)
       categoryAxis.range = [...categoryAxis.range].reverse();
-    if (
-      !groupedCategory &&
-      categoryIsDate &&
-      categoryAxis.type === "category"
-    ) {
+    if (!groupedCategory && categoryIsDate && categoryAxis.type === "category") {
       const span = horizontal
-          ? size.height - layout.margin.t - layout.margin.b
-          : size.width - layout.margin.l - layout.margin.r,
-        ticks = layoutCategoryAxisTicks(
-          categoryLabels,
-          categoryStyle,
-          span,
-          categoryAxis.range,
-          horizontal ? "y" : "x",
-        );
+        ? size.height - layout.margin.t - layout.margin.b
+        : size.width - layout.margin.l - layout.margin.r;
+      const ticks = layoutCategoryAxisTicks(
+        categoryLabels,
+        categoryStyle,
+        span,
+        categoryAxis.range,
+        horizontal ? "y" : "x",
+      );
       categoryAxis.tickvals = ticks.indices.map(
         (index) => categoryDomainCoordinates[index],
       );
-      categoryAxis.ticktext = ticks.indices.map(
-        (index) => categoryLabels[index],
-      );
+      categoryAxis.ticktext = ticks.indices.map((index) => categoryLabels[index]);
       if (!horizontal && categoryAxis.tickangle !== ticks.rotation) {
         const extent = (rotation: number) =>
-            categoryStyle.enabled
-              ? Math.ceil(
-                  Math.max(
-                    0,
-                    ...categoryLabels.map(
-                      (text) =>
-                        measureChartAxisLabel(
-                          text,
-                          categoryStyle.font,
-                          "x",
-                          rotation,
-                          categoryStyle.position,
-                          rotation !== categoryStyle.rotation,
-                        ).height,
-                    ),
-                  ) +
-                    categoryStyle.labelSpacing +
-                    (categoryStyle.ticks ? categoryStyle.tickSize : 0),
-                )
-              : 0,
-          difference = extent(ticks.rotation) - extent(categoryAxis.tickangle),
-          side = categoryStyle.position === "top" ? "t" : "b";
+          categoryStyle.enabled
+            ? Math.ceil(
+                Math.max(
+                  0,
+                  ...categoryLabels.map(
+                    (text) =>
+                      measureChartAxisLabel(
+                        text,
+                        categoryStyle.font,
+                        "x",
+                        rotation,
+                        categoryStyle.position,
+                        rotation !== categoryStyle.rotation,
+                      ).height,
+                  ),
+                ) +
+                  categoryStyle.labelSpacing +
+                  (categoryStyle.ticks ? categoryStyle.tickSize : 0),
+              )
+            : 0;
+        const difference = extent(ticks.rotation) - extent(categoryAxis.tickangle);
+        const side = categoryStyle.position === "top" ? "t" : "b";
         layout.margin[side] += difference;
         const reservation = axisReservations.get(categoryAxis);
         if (reservation) reservation.space += difference;
@@ -1080,34 +991,31 @@ export function createChartFigure(
     layout.bargroupgap = 0;
     if (hasBars) {
       const count = stacked
-          ? 1
-          : fields.filter(
-              (field, index) =>
-                style(field)?.visible !== false &&
-                isBarType(resolvedType(index, field)),
-            ).length,
-        plotSpan = horizontal
-          ? size.height - layout.margin.t - layout.margin.b
-          : size.width - layout.margin.l - layout.margin.r,
-        coordinateStep =
-          categoryAxis.type === "category" ? 1 : layout.meta.categoryInterval,
-        step =
-          categoryAxis.type === "category"
-            ? plotSpan / Math.max(1, categoryDomainLabels.length)
-            : (plotSpan * coordinateStep) /
-              (layout.meta.categoryDomain[1] -
-                layout.meta.categoryDomain[0] +
-                coordinateStep),
-        categoryWidth = step * (groupedCategory ? 0.6 : 0.7),
-        groupStep =
-          count === 1
-            ? Math.floor(categoryWidth)
-            : Math.floor(categoryWidth / (count - 0.1)),
-        groupWidth = count === 1 ? groupStep : Math.round(groupStep * 0.9),
-        groupStart =
-          count === 1
-            ? 0
-            : Math.round((categoryWidth - groupStep * (count - 0.1)) / 2);
+        ? 1
+        : fields.filter(
+            (field, index) =>
+              style(field)?.visible !== false && isBarType(resolvedType(index, field)),
+          ).length;
+      const plotSpan = horizontal
+        ? size.height - layout.margin.t - layout.margin.b
+        : size.width - layout.margin.l - layout.margin.r;
+      const coordinateStep =
+        categoryAxis.type === "category" ? 1 : layout.meta.categoryInterval;
+      const step =
+        categoryAxis.type === "category"
+          ? plotSpan / Math.max(1, categoryDomainLabels.length)
+          : (plotSpan * coordinateStep) /
+            (layout.meta.categoryDomain[1] -
+              layout.meta.categoryDomain[0] +
+              coordinateStep);
+      const categoryWidth = step * (groupedCategory ? 0.6 : 0.7);
+      const groupStep =
+        count === 1
+          ? Math.floor(categoryWidth)
+          : Math.floor(categoryWidth / (count - 0.1));
+      const groupWidth = count === 1 ? groupStep : Math.round(groupStep * 0.9);
+      const groupStart =
+        count === 1 ? 0 : Math.round((categoryWidth - groupStep * (count - 0.1)) / 2);
       layout.meta = {
         ...layout.meta,
         ...(categoryAxis.type === "category"
@@ -1120,40 +1028,31 @@ export function createChartFigure(
               continuousBarGroups: Math.max(1, count),
               barWidth:
                 (Math.floor(step / Math.max(1, count)) *
-                  (layout.meta.categoryDomain[1] -
-                    layout.meta.categoryDomain[0])) /
+                  (layout.meta.categoryDomain[1] - layout.meta.categoryDomain[0])) /
                 plotSpan,
               barOffset:
                 ((-Math.floor(step / Math.max(1, count)) / 2 +
                   Math.round(
                     (step -
-                      Math.floor(step / Math.max(1, count)) *
-                        Math.max(1, count)) /
+                      Math.floor(step / Math.max(1, count)) * Math.max(1, count)) /
                       2,
                   )) *
-                  (layout.meta.categoryDomain[1] -
-                    layout.meta.categoryDomain[0])) /
+                  (layout.meta.categoryDomain[1] - layout.meta.categoryDomain[0])) /
                 plotSpan,
               barStep:
                 (Math.floor(step / Math.max(1, count)) *
-                  (layout.meta.categoryDomain[1] -
-                    layout.meta.categoryDomain[0])) /
+                  (layout.meta.categoryDomain[1] - layout.meta.categoryDomain[0])) /
                 plotSpan,
             }),
       };
     }
   }
-  const legend = options.legend,
-    vertical = ["left", "right"].includes(legend.position);
+  const legend = options.legend;
+  const vertical = ["left", "right"].includes(legend.position);
   layout.legend = {
     orientation: vertical ? "v" : "h",
     x: legend.position === "left" ? 0 : legend.position === "right" ? 1 : 0.5,
-    y:
-      legend.position === "bottom"
-        ? -0.12
-        : legend.position === "top"
-          ? 1.1
-          : 1,
+    y: legend.position === "bottom" ? -0.12 : legend.position === "top" ? 1.1 : 1,
     xanchor:
       legend.position === "left"
         ? "right"
@@ -1261,39 +1160,33 @@ export function createChartFigure(
     };
   };
   const totals = rows.map((row) =>
-      fields.reduce(
-        (sum, field) => sum + Math.max(0, Number(row[field]) || 0),
-        0,
-      ),
-    ),
-    negativeTotals = rows.map((row) =>
-      fields.reduce(
-        (sum, field) => sum + Math.max(0, -(Number(row[field]) || 0)),
-        0,
-      ),
-    ),
-    normalizationTotals = rows.map((row, index) => {
-      if (!["normalizedLine", "normalizedArea"].includes(type))
-        return Math.max(totals[index], negativeTotals[index]) || 1;
-      let sum = 0;
-      return (
-        Math.max(
-          ...(type === "normalizedArea"
-            ? fields.map((field) => Math.abs(value(row, field) ?? 0))
-            : []),
-          ...fields.map((field) => Math.abs((sum += value(row, field) ?? 0))),
-        ) || 1
-      );
-    }),
-    numbers = (field: string) =>
-      rows.map((row, index) => {
-        const raw = value(row, field);
-        return raw === null
-          ? null
-          : normalized
-            ? (raw / normalizationTotals[index]) * 100
-            : raw;
-      });
+    fields.reduce((sum, field) => sum + Math.max(0, Number(row[field]) || 0), 0),
+  );
+  const negativeTotals = rows.map((row) =>
+    fields.reduce((sum, field) => sum + Math.max(0, -(Number(row[field]) || 0)), 0),
+  );
+  const normalizationTotals = rows.map((row, index) => {
+    if (!["normalizedLine", "normalizedArea"].includes(type))
+      return Math.max(totals[index], negativeTotals[index]) || 1;
+    let sum = 0;
+    return (
+      Math.max(
+        ...(type === "normalizedArea"
+          ? fields.map((field) => Math.abs(value(row, field) ?? 0))
+          : []),
+        ...fields.map((field) => Math.abs((sum += value(row, field) ?? 0))),
+      ) || 1
+    );
+  });
+  const numbers = (field: string) =>
+    rows.map((row, index) => {
+      const raw = value(row, field);
+      return raw === null
+        ? null
+        : normalized
+          ? (raw / normalizationTotals[index]) * 100
+          : raw;
+    });
   const labelText = (field: string, values: (number | null)[]) =>
     style(field)?.labels
       ? values.map((value) =>
@@ -1307,13 +1200,13 @@ export function createChartFigure(
       ? fields.slice(0, 1)
       : fields
     ).entries()) {
-      const s = style(field),
-        values = rows.map((row, index) =>
-          options.hiddenItems.includes(`${field}:${index}`)
-            ? 0
-            : Math.max(0, value(row, field) ?? 0),
-        ),
-        gap = fields.length > 1 ? fieldIndex / (fields.length * 2) : 0;
+      const s = style(field);
+      const values = rows.map((row, index) =>
+        options.hiddenItems.includes(`${field}:${index}`)
+          ? 0
+          : Math.max(0, value(row, field) ?? 0),
+      );
+      const gap = fields.length > 1 ? fieldIndex / (fields.length * 2) : 0;
       data.push({
         ...common(field, fieldIndex),
         type: "pie",
@@ -1332,11 +1225,7 @@ export function createChartFigure(
           ),
           line: { color: options.background, width: s?.sectorSpacing ?? 0 },
         },
-        textinfo: s?.sectorLabels
-          ? "value"
-          : s?.calloutLabels
-            ? "text"
-            : "none",
+        textinfo: s?.sectorLabels ? "value" : s?.calloutLabels ? "text" : "none",
         textposition: s?.sectorLabels ? "inside" : "outside",
         domain: { x: [gap, 1 - gap], y: [gap, 1 - gap] },
         showlegend: options.legend.enabled,
@@ -1346,9 +1235,9 @@ export function createChartFigure(
       });
     }
   } else if (xy) {
-    const paired = model.paired !== false,
-      stride = type === "bubble" ? 3 : 2,
-      definitions: { x: string; y: string; size?: string }[] = [];
+    const paired = model.paired !== false;
+    const stride = type === "bubble" ? 3 : 2;
+    const definitions: { x: string; y: string; size?: string }[] = [];
     if (paired) {
       for (
         let index = 0;
@@ -1373,11 +1262,11 @@ export function createChartFigure(
         });
     }
     for (const [index, definition] of definitions.entries()) {
-      const { x, y, size } = definition,
-        s = style(y),
-        sizes = size ? rows.map((row) => value(row, size) ?? 0) : undefined,
-        minSize = Math.min(...(sizes ?? [0])),
-        maxSize = Math.max(...(sizes ?? [1]));
+      const { x, y, size } = definition;
+      const s = style(y);
+      const sizes = size ? rows.map((row) => value(row, size) ?? 0) : undefined;
+      const minSize = Math.min(...(sizes ?? [0]));
+      const maxSize = Math.max(...(sizes ?? [1]));
       data.push({
         ...common(y, index),
         type: "scatter",
@@ -1408,26 +1297,24 @@ export function createChartFigure(
       });
     }
     for (const direction of ["x", "y"] as const) {
-      const settings = options.axes[direction],
-        target = layout[`${direction}axis`],
-        domain = niceNumericDomain(
-          definitions.flatMap(
-            (definition) =>
-              rows
-                .map((row) => value(row, definition[direction]))
-                .filter((item) => item !== null) as number[],
-          ),
-          false,
-          5,
-          settings.min,
-          settings.max,
-        );
+      const settings = options.axes[direction];
+      const target = layout[`${direction}axis`];
+      const domain = niceNumericDomain(
+        definitions.flatMap(
+          (definition) =>
+            rows
+              .map((row) => value(row, definition[direction]))
+              .filter((item) => item !== null) as number[],
+        ),
+        false,
+        5,
+        settings.min,
+        settings.max,
+      );
       Object.assign(target, {
         autorange: false,
         automargin: false,
-        range: settings.reverse
-          ? [domain.max, domain.min]
-          : [domain.min, domain.max],
+        range: settings.reverse ? [domain.max, domain.min] : [domain.min, domain.max],
         tickmode: "array",
         tickvals: domain.ticks,
         ticktext: domain.ticks.map((value) => chartAxisText(value, settings)),
@@ -1442,27 +1329,25 @@ export function createChartFigure(
   } else if (type === "histogram") {
     const field = fields[0];
     if (field) {
-      const bins = resolveHistogramBins(numbers(field), options.histogramBins),
-        occupied = bins.filter((bin) => bin.count);
+      const bins = resolveHistogramBins(numbers(field), options.histogramBins);
+      const occupied = bins.filter((bin) => bin.count);
       for (const direction of ["x", "y"] as const) {
-        const settings = options.axes[direction],
-          target = layout[`${direction}axis`],
-          domain = niceNumericDomain(
-            direction === "x"
-              ? bins.flatMap((bin) => [bin.min, bin.max])
-              : occupied.map((bin) => bin.count),
-            true,
-            5,
-            settings.min,
-            settings.max,
-          );
+        const settings = options.axes[direction];
+        const target = layout[`${direction}axis`];
+        const domain = niceNumericDomain(
+          direction === "x"
+            ? bins.flatMap((bin) => [bin.min, bin.max])
+            : occupied.map((bin) => bin.count),
+          true,
+          5,
+          settings.min,
+          settings.max,
+        );
         Object.assign(target, {
           type: "linear",
           autorange: false,
           automargin: false,
-          range: settings.reverse
-            ? [domain.max, domain.min]
-            : [domain.min, domain.max],
+          range: settings.reverse ? [domain.max, domain.min] : [domain.min, domain.max],
           tickmode: "array",
           tickvals: domain.ticks,
           ticktext: domain.ticks.map((value) => chartAxisText(value, settings)),
@@ -1542,10 +1427,7 @@ export function createChartFigure(
       const maximum = Math.max(
         1,
         ...rows.map((row) =>
-          fields.reduce(
-            (sum, field) => sum + Math.abs(value(row, field) ?? 0),
-            0,
-          ),
+          fields.reduce((sum, field) => sum + Math.abs(value(row, field) ?? 0), 0),
         ),
       );
       for (const [index, field] of fields.entries())
@@ -1553,32 +1435,30 @@ export function createChartFigure(
           const raw = value(row, field);
           if (raw === null) continue;
           const start = stacked
-              ? fields
-                  .slice(0, index)
-                  .reduce((sum, key) => sum + (value(row, key) ?? 0), 0)
-              : 0,
-            inner =
-              options.polarInnerRadius +
-              ((rowIndex + (stacked ? 0 : index / fields.length)) /
-                rows.length) *
-                (1 - options.polarInnerRadius),
-            outer =
-              inner +
-              ((1 - options.polarInnerRadius) / rows.length) *
-                (stacked ? 1 : 1 / fields.length) *
-                0.8,
-            angles = Array.from(
-              {
-                length: Math.max(3, Math.ceil((Math.abs(raw) / maximum) * 180)),
-              },
-              (_, point) =>
-                ((start +
-                  (raw * point) /
-                    (Math.max(3, Math.ceil((Math.abs(raw) / maximum) * 180)) -
-                      1)) /
-                  maximum) *
-                360,
-            );
+            ? fields
+                .slice(0, index)
+                .reduce((sum, key) => sum + (value(row, key) ?? 0), 0)
+            : 0;
+          const inner =
+            options.polarInnerRadius +
+            ((rowIndex + (stacked ? 0 : index / fields.length)) / rows.length) *
+              (1 - options.polarInnerRadius);
+          const outer =
+            inner +
+            ((1 - options.polarInnerRadius) / rows.length) *
+              (stacked ? 1 : 1 / fields.length) *
+              0.8;
+          const angles = Array.from(
+            {
+              length: Math.max(3, Math.ceil((Math.abs(raw) / maximum) * 180)),
+            },
+            (_, point) =>
+              ((start +
+                (raw * point) /
+                  (Math.max(3, Math.ceil((Math.abs(raw) / maximum) * 180)) - 1)) /
+                maximum) *
+              360,
+          );
           data.push({
             ...common(field, index),
             type: "scatterpolar",
@@ -1598,9 +1478,9 @@ export function createChartFigure(
         }
     } else
       for (const [index, field] of fields.entries()) {
-        const s = style(field),
-          radar = type === "radarLine" || type === "radarArea",
-          values = numbers(field);
+        const s = style(field);
+        const radar = type === "radarLine" || type === "radarArea";
+        const values = numbers(field);
         data.push({
           ...common(field, index),
           type: radar ? "scatterpolar" : "barpolar",
@@ -1629,15 +1509,11 @@ export function createChartFigure(
           text: s?.labels ? values : undefined,
         });
       }
-  } else if (
-    type === "rangeBar" ||
-    type === "rangeArea" ||
-    type === "boxPlot"
-  ) {
+  } else if (type === "rangeBar" || type === "rangeArea" || type === "boxPlot") {
     for (const [index, field] of fields.entries()) {
-      const groups = statistics(rows, category, field),
-        x = groups.map((group) => categoryValue(group.category)),
-        s = style(field);
+      const groups = statistics(rows, category, field);
+      const x = groups.map((group) => categoryValue(group.category));
+      const s = style(field);
       if (categoryAxis.type === "category")
         Object.assign(categoryAxis, {
           categoryarray: x,
@@ -1669,9 +1545,7 @@ export function createChartFigure(
           type: "bar",
           orientation: horizontal ? "h" : "v",
           [horizontal ? "y" : "x"]: x,
-          [horizontal ? "x" : "y"]: groups.map(
-            (group) => group.max - group.min,
-          ),
+          [horizontal ? "x" : "y"]: groups.map((group) => group.max - group.min),
           base: groups.map((group) => group.min),
           marker: {
             color: paint(field, index),
@@ -1730,20 +1604,20 @@ export function createChartFigure(
         showlegend: false,
       });
   } else if (hierarchy) {
-    const field = fields[0],
-      colorField = fields[1],
-      dims = model.categories ?? [category],
-      ids: string[] = [],
-      parents: string[] = [],
-      names: string[] = [],
-      values: number[] = [],
-      colors: (number | string)[] = [],
-      seen = new Map<string, number>();
+    const field = fields[0];
+    const colorField = fields[1];
+    const dims = model.categories ?? [category];
+    const ids: string[] = [];
+    const parents: string[] = [];
+    const names: string[] = [];
+    const values: number[] = [];
+    const colors: (number | string)[] = [];
+    const seen = new Map<string, number>();
     for (const row of rows) {
       let parent = "";
       for (const [depth, dimension] of dims.entries()) {
-        const name = categoryText(row[dimension]),
-          id = `${parent}/${encodeURIComponent(name)}`;
+        const name = categoryText(row[dimension]);
+        const id = `${parent}/${encodeURIComponent(name)}`;
         if (!seen.has(id)) {
           seen.set(id, ids.length);
           ids.push(id);
@@ -1787,8 +1661,8 @@ export function createChartFigure(
       hovertemplate: "%{label}<br>%{value}<extra></extra>",
     });
   } else if (type === "heatmap") {
-    const categories = categoryCoordinates,
-      z = rows.map((row) => fields.map((field) => value(row, field)));
+    const categories = categoryCoordinates;
+    const z = rows.map((row) => fields.map((field) => value(row, field)));
     data.push({
       type: "heatmap",
       x: fields.map(title),
@@ -1826,8 +1700,8 @@ export function createChartFigure(
   } else if (stage) {
     const field = fields[0];
     if (field) {
-      const s = style(field),
-        values = numbers(field);
+      const s = style(field);
+      const values = numbers(field);
       if (type === "funnel")
         data.push({
           ...common(field, 0),
@@ -1863,15 +1737,15 @@ export function createChartFigure(
           textfont: font(s?.labelFont ?? options.axes.x.font),
         });
       else {
-        const positive = values.map((value) => Math.max(0, value ?? 0)),
-          sum = positive.reduce((a, b) => a + b, 0) || 1;
+        const positive = values.map((value) => Math.max(0, value ?? 0));
+        const sum = positive.reduce((a, b) => a + b, 0) || 1;
         let offset = 0;
         for (const [index, row] of rows.entries()) {
-          const from = offset / sum,
-            to = (offset + positive[index]) / sum;
+          const from = offset / sum;
+          const to = (offset + positive[index]) / sum;
           offset += positive[index];
-          const left = 1 - to,
-            right = to;
+          const left = 1 - to;
+          const right = to;
           data.push({
             ...common(field, 0),
             type: "scatter",
@@ -1902,12 +1776,11 @@ export function createChartFigure(
     }
   } else {
     for (const [index, field] of fields.entries()) {
-      const s = style(field),
-        seriesType = resolvedType(index, field),
-        values = numbers(field),
-        bar =
-          seriesType === "bar" || seriesType.toLowerCase().includes("column"),
-        area = seriesType.toLowerCase().includes("area");
+      const s = style(field);
+      const seriesType = resolvedType(index, field);
+      const values = numbers(field);
+      const bar = seriesType === "bar" || seriesType.toLowerCase().includes("column");
+      const area = seriesType.toLowerCase().includes("area");
       const trace = {
         ...common(field, index),
         type: bar ? "bar" : "scatter",
@@ -1960,9 +1833,7 @@ export function createChartFigure(
                 : {}),
               line: {
                 ...common(field, index).line,
-                color:
-                  s?.stroke ??
-                  (area ? stroke(field, index) : paint(field, index)),
+                color: s?.stroke ?? (area ? stroke(field, index) : paint(field, index)),
               },
             }),
       };
@@ -1975,9 +1846,8 @@ export function createChartFigure(
               ? 0
               : fields
                   .slice(0, index)
-                  .filter((field, index) =>
-                    isBarType(resolvedType(index, field)),
-                  ).length) *
+                  .filter((field, index) => isBarType(resolvedType(index, field)))
+                  .length) *
               layout.meta.barStep,
         });
       data.push(trace);
@@ -2005,10 +1875,10 @@ export function createChartFigure(
       : {}),
     workspaceDomains: Object.fromEntries(
       ["xaxis", "yaxis"].flatMap((key) => {
-        const axis = layout[key],
-          domain = axis?.range?.map((value) =>
-            axis.type === "date" ? +new Date(value) : Number(value),
-          );
+        const axis = layout[key];
+        const domain = axis?.range?.map((value) =>
+          axis.type === "date" ? +new Date(value) : Number(value),
+        );
         return domain?.length === 2 && domain.every(Number.isFinite)
           ? [[key, [Math.min(...domain), Math.max(...domain)]]]
           : [];
@@ -2025,11 +1895,7 @@ export function createChartFigure(
             .map((row) => finite(row[fields[0]]))
             .filter((value) => value !== null) as number[])
         : [];
-      const minimum = categoryScale
-        ? -0.5
-        : values.length
-          ? Math.min(...values)
-          : 0;
+      const minimum = categoryScale ? -0.5 : values.length ? Math.min(...values) : 0;
       const maximum = categoryScale
         ? categoryDomainLabels.length - 0.5
         : values.length
@@ -2049,13 +1915,11 @@ export function createChartFigure(
     const axis = layout[key];
     if (!axis || !values || values.length !== 2) continue;
     const previousRange = axis.range?.map((value) =>
-        axis.type === "date" ? +new Date(value) : Number(value),
-      ),
-      reversed = previousRange?.[0] > previousRange?.[1];
+      axis.type === "date" ? +new Date(value) : Number(value),
+    );
+    const reversed = previousRange?.[0] > previousRange?.[1];
     axis.range = values.map((value) =>
-      axis.type === "date"
-        ? new Date(Number(value)).toISOString()
-        : Number(value),
+      axis.type === "date" ? new Date(Number(value)).toISOString() : Number(value),
     );
     if (reversed) axis.range.reverse();
     axis.autorange = false;
@@ -2066,29 +1930,24 @@ export function createChartFigure(
     options.zoom.enabled &&
     !options.zoom.rangeY
   ) {
-    const fullX = layout.meta.workspaceDomains.xaxis as
-        | [number, number]
-        | undefined,
-      view = layout.xaxis.range
-        ?.map((value) =>
-          layout.xaxis.type === "date" ? +new Date(value) : Number(value),
-        )
-        .sort((a, b) => a - b) as [number, number] | undefined;
+    const fullX = layout.meta.workspaceDomains.xaxis as [number, number] | undefined;
+    const view = layout.xaxis.range
+      ?.map((value) =>
+        layout.xaxis.type === "date" ? +new Date(value) : Number(value),
+      )
+      .sort((a, b) => a - b) as [number, number] | undefined;
     if (fullX && view) {
-      const byAxis = new Map<string, Map<number, number[]>>(),
-        stacks = new Map<string, number>();
+      const byAxis = new Map<string, Map<number, number[]>>();
+      const stacks = new Map<string, number>();
       let bandwidth = 0;
       for (const trace of data) {
-        if (
-          trace.visible === "legendonly" ||
-          !["bar", "scatter"].includes(trace.type)
-        )
+        if (trace.visible === "legendonly" || !["bar", "scatter"].includes(trace.type))
           continue;
-        const key = `yaxis${String(trace.yaxis ?? "y").slice(1)}`,
-          samples = byAxis.get(key) ?? new Map<number, number[]>();
+        const key = `yaxis${String(trace.yaxis ?? "y").slice(1)}`;
+        const samples = byAxis.get(key) ?? new Map<number, number[]>();
         byAxis.set(key, samples);
-        const bar = trace.type === "bar",
-          area = trace.fill && trace.fill !== "none";
+        const bar = trace.type === "bar";
+        const area = trace.fill && trace.fill !== "none";
         if (bar)
           bandwidth = Math.max(
             bandwidth,
@@ -2097,24 +1956,22 @@ export function createChartFigure(
               : (layout.meta.categoryInterval ??
                   Math.max(
                     0,
-                    ...(Array.isArray(trace.width)
-                      ? trace.width
-                      : [trace.width ?? 0]),
+                    ...(Array.isArray(trace.width) ? trace.width : [trace.width ?? 0]),
                   )),
           );
         for (const [index, raw] of (trace.y ?? []).entries()) {
-          const value = finite(raw),
-            x =
-              layout.xaxis.type === "date"
-                ? +new Date(trace.x[index])
-                : Number(trace.x[index]);
+          const value = finite(raw);
+          const x =
+            layout.xaxis.type === "date"
+              ? +new Date(trace.x[index])
+              : Number(trace.x[index]);
           if (value === null || !Number.isFinite(x)) continue;
           const values = samples.get(x) ?? [];
           samples.set(x, values);
           if (trace.stackgroup || (bar && layout.barmode === "relative")) {
-            const stack = `${key}:${trace.stackgroup ?? "bar"}:${index}:${bar ? Math.sign(value) : "signed"}`,
-              before = stacks.get(stack) ?? 0,
-              after = before + value;
+            const stack = `${key}:${trace.stackgroup ?? "bar"}:${index}:${bar ? Math.sign(value) : "signed"}`;
+            const before = stacks.get(stack) ?? 0;
+            const after = before + value;
             stacks.set(stack, after);
             values.push(after);
             if (bar || area) values.push(before);
@@ -2125,10 +1982,10 @@ export function createChartFigure(
         }
       }
       for (const [key, samples] of byAxis) {
-        const target = layout[key],
-          domain = target?.range?.map(Number).sort((a, b) => a - b) as
-            | [number, number]
-            | undefined;
+        const target = layout[key];
+        const domain = target?.range?.map(Number).sort((a, b) => a - b) as
+          | [number, number]
+          | undefined;
         if (!domain) continue;
         const viewport = automaticNumericViewport(
           [...samples.keys()],
@@ -2140,25 +1997,23 @@ export function createChartFigure(
         );
         if (!viewport) continue;
         const settings = {
-            ...options.axes.y,
-            position: target.side ?? options.axes.y.position,
-          },
-          ticks = niceNumericDomain(
-            viewport,
-            false,
-            5,
-            viewport[0],
-            viewport[1],
-            model.profile === "stock"
-              ? Math.max(
-                  2,
-                  Math.floor(
-                    (size.height - layout.margin.t - layout.margin.b) / 50,
-                  ) + 1,
-                )
-              : undefined,
-          ),
-          labels = ticks.ticks.map((value) => chartAxisText(value, settings));
+          ...options.axes.y,
+          position: target.side ?? options.axes.y.position,
+        };
+        const ticks = niceNumericDomain(
+          viewport,
+          false,
+          5,
+          viewport[0],
+          viewport[1],
+          model.profile === "stock"
+            ? Math.max(
+                2,
+                Math.floor((size.height - layout.margin.t - layout.margin.b) / 50) + 1,
+              )
+            : undefined,
+        );
+        const labels = ticks.ticks.map((value) => chartAxisText(value, settings));
         Object.assign(target, {
           range: settings.reverse ? [viewport[1], viewport[0]] : viewport,
           tickvals: ticks.ticks,
@@ -2200,8 +2055,8 @@ export function createChartFigure(
   };
 }
 function colorbar(model: ChartModel) {
-  const legend = model.options!.gradientLegend,
-    vertical = ["left", "right"].includes(legend.position);
+  const legend = model.options!.gradientLegend;
+  const vertical = ["left", "right"].includes(legend.position);
   return {
     orientation: vertical ? "v" : "h",
     thickness: legend.thickness,
@@ -2209,18 +2064,8 @@ function colorbar(model: ChartModel) {
     len: legend.length,
     tickfont: font(legend.font),
     outlinewidth: 0,
-    x:
-      legend.position === "left"
-        ? -0.1
-        : legend.position === "right"
-          ? 1.02
-          : 0.5,
-    y:
-      legend.position === "top"
-        ? 1.1
-        : legend.position === "bottom"
-          ? -0.15
-          : 0.5,
+    x: legend.position === "left" ? -0.1 : legend.position === "right" ? 1.02 : 0.5,
+    y: legend.position === "top" ? 1.1 : legend.position === "bottom" ? -0.15 : 0.5,
     xanchor: vertical ? "left" : "center",
     yanchor: vertical ? "middle" : "top",
     reversescale: legend.reverse,

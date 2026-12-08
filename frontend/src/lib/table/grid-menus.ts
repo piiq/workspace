@@ -5,7 +5,7 @@ import { columnAllowsGroup, columnAllowsValue } from "./grid-columns";
 import { gridIcon } from "./grid-icons";
 import type { Column } from "./model";
 import { inheritTableTheme } from "./theme";
-import { closeMenu, escape, icon, option, toast } from "./ui";
+import { closeMenu, escapeHtml, icon, option, toast } from "./ui";
 
 type MenuColumn = Column & {
   key?: string;
@@ -76,8 +76,8 @@ export function columnPopup(
   document
     .querySelectorAll<HTMLElement>(".grid-column-popup")
     .forEach((el) => el.dispatchEvent(new Event("grid-popup-close")));
-  const controller = new AbortController(),
-    previous = document.activeElement as HTMLElement | null;
+  const controller = new AbortController();
+  const previous = document.activeElement as HTMLElement | null;
   const el = document.createElement("div");
   el.className = "grid-column-popup openbb-context-menu obb-dropdown-container";
   el.setAttribute("role", "dialog");
@@ -130,7 +130,7 @@ export function columnPopup(
       if (item.checked) button.setAttribute("aria-checked", "true");
       button.setAttribute("aria-label", item.label);
       button.disabled = !!item.disabled;
-      button.innerHTML = `<span class="check">${item.checked ? icon("check") : item.icon ? gridIcon(item.icon) || icon(item.icon) : ""}</span><span class="menu-label">${escape(item.label)}</span><span class="submenu-arrow">${item.children ? icon("chevron-right") : ""}</span>`;
+      button.innerHTML = `<span class="check">${item.checked ? icon("check") : item.icon ? gridIcon(item.icon) || icon(item.icon) : ""}</span><span class="menu-label">${escapeHtml(item.label)}</span><span class="submenu-arrow">${item.children ? icon("chevron-right") : ""}</span>`;
       wrapper.append(button);
       if (item.children) {
         button.setAttribute("aria-haspopup", "menu");
@@ -148,8 +148,8 @@ export function columnPopup(
           if (sub.getBoundingClientRect().right > innerWidth - 4)
             sub.style.left = `${2 - sub.offsetWidth}px`;
         };
-        let openTimer: ReturnType<typeof setTimeout>,
-          closeTimer: ReturnType<typeof setTimeout>;
+        let openTimer: ReturnType<typeof setTimeout>;
+        let closeTimer: ReturnType<typeof setTimeout>;
         button.addEventListener("pointerenter", () => {
           clearTimeout(closeTimer);
           openTimer = setTimeout(reveal, 300);
@@ -212,10 +212,10 @@ export function columnPopup(
     };
   }
   function general() {
-    const state = host.state,
-      field = column.field,
-      pinKey = column.key ?? field,
-      hideKey = state.pivotMode ? `__pivot_hidden__:${column.key ?? field}` : field;
+    const state = host.state;
+    const field = column.field;
+    const pinKey = column.key ?? field;
+    const hideKey = state.pivotMode ? `__pivot_hidden__:${column.key ?? field}` : field;
     const modern = !!host.modernColumnMenu;
     const items: Item[] = modern
       ? [
@@ -373,14 +373,14 @@ export function columnPopup(
       auto ||
       ((state.advanced || column.enableRowGroup === true) && columnAllowsGroup(column))
     ) {
-      const level = column.groupLevel,
-        all = auto && level === undefined,
-        groupField = auto ? state.group[level ?? 0] : field,
-        groupLabel = auto
-          ? (host.engine.columns.find((column) => column.field === groupField)?.label ??
-            groupField)
-          : column.label,
-        grouped = all || state.group.includes(groupField);
+      const level = column.groupLevel;
+      const all = auto && level === undefined;
+      const groupField = auto ? state.group[level ?? 0] : field;
+      const groupLabel = auto
+        ? (host.engine.columns.find((column) => column.field === groupField)?.label ??
+          groupField)
+        : column.label;
+      const grouped = all || state.group.includes(groupField);
       items.push(
         {
           label: all
@@ -465,9 +465,9 @@ export function columnPopup(
     const errors = document.createElement("div");
     errors.className = "grid-filter-error";
     errors.setAttribute("role", "alert");
-    const date = type === "date",
-      numeric = type === "number",
-      boolean = type === "boolean";
+    const date = type === "date";
+    const numeric = type === "number";
+    const boolean = type === "boolean";
     let join: "and" | "or" = current[0]?.join ?? "and";
     const operatorOptions = boolean
       ? [
@@ -511,8 +511,8 @@ export function columnPopup(
     const getConditions = (): Condition[] =>
       [...content.querySelectorAll<HTMLElement>(".grid-filter-condition")].flatMap(
         (row) => {
-          const select = row.querySelector<HTMLSelectElement>("select")!,
-            inputs = row.querySelectorAll<HTMLInputElement>("input");
+          const select = row.querySelector<HTMLSelectElement>("select")!;
+          const inputs = row.querySelectorAll<HTMLInputElement>("input");
           if (boolean)
             return select.value === "true" || select.value === "false"
               ? [
@@ -524,8 +524,8 @@ export function columnPopup(
                   },
                 ]
               : [];
-          const value = inputs[0].value,
-            value2 = inputs[1].value;
+          const value = inputs[0].value;
+          const value2 = inputs[1].value;
           return /null/.test(select.value) ||
             (value !== "" && (select.value !== "between" || value2 !== ""))
             ? [
@@ -569,9 +569,9 @@ export function columnPopup(
         : condition?.operator === "not contain"
           ? "not contains"
           : (condition?.operator ?? defaultOperator);
-      row.innerHTML = `<select aria-label="Filtering operator">${operatorOptions.map(([value, label]) => option(value, label, value === operation)).join("")}</select><div class="grid-filter-values"><div class="grid-filter-input">${!date ? icon("search") : ""}<input aria-label="Filter Value" type="${date ? "date" : numeric ? "number" : "text"}" ${numeric ? 'step="any"' : ""} placeholder="${date ? "yyyy-mm-dd" : "Filter..."}" value="${escape(condition?.value ?? "")}"></div><div class="grid-filter-input"><input aria-label="Filter to Value" type="${date ? "date" : numeric ? "number" : "text"}" ${numeric ? 'step="any"' : ""} placeholder="To" value="${escape(condition?.value2 ?? "")}"></div></div>`;
-      const select = row.querySelector("select")!,
-        inputs = row.querySelectorAll<HTMLInputElement>("input");
+      row.innerHTML = `<select aria-label="Filtering operator">${operatorOptions.map(([value, label]) => option(value, label, value === operation)).join("")}</select><div class="grid-filter-values"><div class="grid-filter-input">${!date ? icon("search") : ""}<input aria-label="Filter Value" type="${date ? "date" : numeric ? "number" : "text"}" ${numeric ? 'step="any"' : ""} placeholder="${date ? "yyyy-mm-dd" : "Filter..."}" value="${escapeHtml(condition?.value ?? "")}"></div><div class="grid-filter-input"><input aria-label="Filter to Value" type="${date ? "date" : numeric ? "number" : "text"}" ${numeric ? 'step="any"' : ""} placeholder="To" value="${escapeHtml(condition?.value2 ?? "")}"></div></div>`;
+      const select = row.querySelector("select")!;
+      const inputs = row.querySelectorAll<HTMLInputElement>("input");
       const update = () => {
         row.querySelector<HTMLElement>(".grid-filter-values")!.hidden =
           boolean || /null/.test(select.value);
@@ -611,16 +611,16 @@ export function columnPopup(
           };
           list.append(item);
         }
-        const rect = select.getBoundingClientRect(),
-          parent = el.getBoundingClientRect();
+        const rect = select.getBoundingClientRect();
+        const parent = el.getBoundingClientRect();
         list.style.left = `${rect.left - parent.left}px`;
         list.style.top = `${rect.top - parent.top}px`;
         list.style.width = `${rect.width}px`;
         el.append(list);
         list.querySelector<HTMLButtonElement>('[aria-selected="true"]')?.focus();
         list.onkeydown = (event) => {
-          const buttons = [...list.querySelectorAll<HTMLButtonElement>("button")],
-            current = buttons.indexOf(document.activeElement as HTMLButtonElement);
+          const buttons = [...list.querySelectorAll<HTMLButtonElement>("button")];
+          const current = buttons.indexOf(document.activeElement as HTMLButtonElement);
           if (event.key === "ArrowDown" || event.key === "ArrowUp") {
             event.preventDefault();
             buttons[
@@ -656,18 +656,18 @@ export function columnPopup(
     let setValues: (string | number | boolean | null)[] = [];
     if (type === "set") {
       content.classList.add("grid-set-filter");
-      const active = current.find((condition) => condition.operator === "in"),
-        selected = active?.values ?? active?.value.split("\n");
+      const active = current.find((condition) => condition.operator === "in");
+      const selected = active?.values ?? active?.value.split("\n");
       const normalized = host.engine.rows.flatMap((row) => {
-        const raw = row[column.field],
-          value =
-            raw instanceof Date
-              ? raw.getTime()
-              : raw !== null && typeof raw === "object"
-                ? (raw as Record<string, unknown>)[
-                    column.renderFnParams?.hoverCard?.cellField ?? "value"
-                  ]
-                : raw;
+        const raw = row[column.field];
+        const value =
+          raw instanceof Date
+            ? raw.getTime()
+            : raw !== null && typeof raw === "object"
+              ? (raw as Record<string, unknown>)[
+                  column.renderFnParams?.hoverCard?.cellField ?? "value"
+                ]
+              : raw;
         return (Array.isArray(value) ? value : [value]).map((item) =>
           item == null || item === ""
             ? null
@@ -687,18 +687,18 @@ export function columnPopup(
       );
       const selectedKey = (value: unknown) =>
         value === null ? "null" : String(value).toLowerCase();
-      content.innerHTML = `<div class="grid-set-mini">${gridIcon("search")}<input type="search" aria-label="Search filter values" placeholder="Search..."></div><div class="grid-set-list" role="listbox" aria-label="Filter values"><label class="grid-set-all"><input type="checkbox">(Select All)</label><div class="grid-set-values">${setValues.map((value, index) => `<label role="option"><input type="checkbox" value="${index}" ${!selected || selected.some((item) => selectedKey(item) === selectedKey(value)) ? "checked" : ""}>${value == null ? "(Blanks)" : escape(value)}</label>`).join("")}</div><div class="grid-set-no-matches" hidden>No matches.</div>`;
-      const all = content.querySelector<HTMLInputElement>(".grid-set-all input")!,
-        checkboxes = [
-          ...content.querySelectorAll<HTMLInputElement>(".grid-set-values input"),
-        ],
-        searchInput = content.querySelector<HTMLInputElement>('[type="search"]')!;
-      const visible = () => checkboxes.filter((input) => !input.parentElement!.hidden),
-        updateAll = () => {
-          const inputs = visible();
-          all.checked = !!inputs.length && inputs.every((input) => input.checked);
-          all.indeterminate = !all.checked && inputs.some((input) => input.checked);
-        };
+      content.innerHTML = `<div class="grid-set-mini">${gridIcon("search")}<input type="search" aria-label="Search filter values" placeholder="Search..."></div><div class="grid-set-list" role="listbox" aria-label="Filter values"><label class="grid-set-all"><input type="checkbox">(Select All)</label><div class="grid-set-values">${setValues.map((value, index) => `<label role="option"><input type="checkbox" value="${index}" ${!selected || selected.some((item) => selectedKey(item) === selectedKey(value)) ? "checked" : ""}>${value == null ? "(Blanks)" : escapeHtml(value)}</label>`).join("")}</div><div class="grid-set-no-matches" hidden>No matches.</div>`;
+      const all = content.querySelector<HTMLInputElement>(".grid-set-all input")!;
+      const checkboxes = [
+        ...content.querySelectorAll<HTMLInputElement>(".grid-set-values input"),
+      ];
+      const searchInput = content.querySelector<HTMLInputElement>('[type="search"]')!;
+      const visible = () => checkboxes.filter((input) => !input.parentElement!.hidden);
+      const updateAll = () => {
+        const inputs = visible();
+        all.checked = !!inputs.length && inputs.every((input) => input.checked);
+        all.indeterminate = !all.checked && inputs.some((input) => input.checked);
+      };
       updateAll();
       checkboxes.forEach((input) => (input.onchange = updateAll));
       all.onchange = () => {
@@ -875,8 +875,8 @@ export function columnPopup(
   tabs.onkeydown = (event) => {
     if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
     event.preventDefault();
-    const buttons = [...tabs.querySelectorAll<HTMLButtonElement>("button")],
-      index = buttons.indexOf(document.activeElement as HTMLButtonElement);
+    const buttons = [...tabs.querySelectorAll<HTMLButtonElement>("button")];
+    const index = buttons.indexOf(document.activeElement as HTMLButtonElement);
     const next = buttons[(index + (event.key === "ArrowRight" ? 1 : 2)) % 3];
     next.click();
     next.focus();

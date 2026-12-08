@@ -127,10 +127,12 @@ function useWsTableData() {
     };
   }, [endpoint, params]);
 
-  const { data, isLoading, error, dataUpdatedAt, isFetching, refetch } =
-    useJsonData(options, {
+  const { data, isLoading, error, dataUpdatedAt, isFetching, refetch } = useJsonData(
+    options,
+    {
       refetchOnWindowFocus: false,
-    });
+    },
+  );
 
   const prepareData = useCallback(
     (data: unknown) => {
@@ -147,10 +149,7 @@ function useWsTableData() {
     [columnDefsFromJSON, showAll],
   );
 
-  const { rowData, columnDefs } = useMemo(
-    () => prepareData(data),
-    [data, prepareData],
-  );
+  const { rowData, columnDefs } = useMemo(() => prepareData(data), [data, prepareData]);
 
   return {
     rowData,
@@ -205,8 +204,7 @@ export default function AgWebSockets() {
     [startFeed],
   );
 
-  const { renderRow0Params, renderBelowNavbarRows } =
-    useWidgetParamsPositions();
+  const { renderRow0Params, renderBelowNavbarRows } = useWidgetParamsPositions();
 
   return (
     <DraggableCard

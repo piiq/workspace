@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import type { Row } from "./model";
+
 export type { Row };
 export type BaseCellDataType =
   | "text"
@@ -9,13 +10,7 @@ export type BaseCellDataType =
   | "dateString"
   | "object";
 export type FormulaToken = {
-  type:
-    | "column"
-    | "number"
-    | "operator"
-    | "function"
-    | "parenthesis"
-    | "separator";
+  type: "column" | "number" | "operator" | "function" | "parenthesis" | "separator";
   headerName?: string;
   value: string;
 };
@@ -54,9 +49,7 @@ export interface ColumnDefinition<T = any, V = any> {
   suppressHeaderMenuButton?: boolean;
   suppressHeaderFilterButton?: boolean;
   cellRenderer?: ComponentType<any> | string | Function;
-  cellRendererParams?:
-    | Record<string, any>
-    | ((params: any) => Record<string, any>);
+  cellRendererParams?: Record<string, any> | ((params: any) => Record<string, any>);
   cellClass?: string | string[] | ((params: any) => string | string[]);
   valueGetter?: string | ((params: ValueParams<T, V>) => any);
   valueFormatter?: string | ((params: ValueParams<T, V>) => string);

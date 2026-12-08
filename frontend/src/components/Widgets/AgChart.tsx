@@ -9,36 +9,27 @@ import { useWidgetContext } from "../Widget.context";
 
 export default function AgChart() {
   const { widget } = useWidgetContext();
-  const [settingsOpen, setSettingsOpen] = useState(false),
-    chartRef = useRef<ChartRef>(),
-    listened = useRef<HTMLElement>(),
-    onSettings = useCallback(
-      (event: Event) =>
-        setSettingsOpen((event as CustomEvent<{ open: boolean }>).detail.open),
-      [],
-    ),
-    onReady = useCallback(
-      (chart: ChartRef) => {
-        chartRef.current = chart;
-        if (listened.current === chart.chartElement) return;
-        listened.current?.removeEventListener(
-          "workspace-chart-settings",
-          onSettings,
-        );
-        listened.current = chart.chartElement;
-        chart.chartElement.addEventListener(
-          "workspace-chart-settings",
-          onSettings,
-        );
-      },
-      [onSettings],
-    );
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const chartRef = useRef<ChartRef>();
+  const listened = useRef<HTMLElement>();
+  const onSettings = useCallback(
+    (event: Event) =>
+      setSettingsOpen((event as CustomEvent<{ open: boolean }>).detail.open),
+    [],
+  );
+  const onReady = useCallback(
+    (chart: ChartRef) => {
+      chartRef.current = chart;
+      if (listened.current === chart.chartElement) return;
+      listened.current?.removeEventListener("workspace-chart-settings", onSettings);
+      listened.current = chart.chartElement;
+      chart.chartElement.addEventListener("workspace-chart-settings", onSettings);
+    },
+    [onSettings],
+  );
   useEffect(
     () => () =>
-      listened.current?.removeEventListener(
-        "workspace-chart-settings",
-        onSettings,
-      ),
+      listened.current?.removeEventListener("workspace-chart-settings", onSettings),
     [onSettings],
   );
   const { theme } = useShallowThemeStore((state) => ({

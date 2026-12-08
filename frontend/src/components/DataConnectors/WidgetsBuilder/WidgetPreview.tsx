@@ -10,10 +10,7 @@ import { uuidv4 } from "~/lib/utils";
 import RenderIfVisible from "../../RenderIfVisible";
 import { WidgetProvider } from "../../Widget.context";
 import type { WidgetConfiguration } from "./types";
-import {
-  useWidgetConfigContext,
-  useWidgetConfigStore,
-} from "./WidgetConfigContext";
+import { useWidgetConfigContext, useWidgetConfigStore } from "./WidgetConfigContext";
 
 function createWidget(
   config: WidgetConfiguration,
@@ -51,11 +48,7 @@ function createWidget(
       params:
         config.params?.reduce(
           (acc, param) => {
-            if (
-              param.paramName &&
-              param.value !== undefined &&
-              param.value !== null
-            ) {
+            if (param.paramName && param.value !== undefined && param.value !== null) {
               acc[param.paramName] = param.value;
             }
             return acc;
@@ -129,11 +122,7 @@ export default function WidgetPreview() {
           prev.endpoint !== next.endpoint ||
           !isEqual(prev.widgetConfig, next.widgetConfig)
         ) {
-          const newWidget = createWidget(
-            next.widgetConfig,
-            next.endpoint,
-            widgetUuid,
-          );
+          const newWidget = createWidget(next.widgetConfig, next.endpoint, widgetUuid);
           setWidget((prevWidget) => {
             const chartViewEnabled = prevWidget?.storage?.chartView?.enabled;
             if (chartViewEnabled === undefined) return newWidget;

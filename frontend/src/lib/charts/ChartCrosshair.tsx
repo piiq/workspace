@@ -26,8 +26,8 @@ export function paintChartCrosshair(
   ctx: CanvasRenderingContext2D,
   { plot: p, point, settings: s, labels }: ChartCrosshairInput,
 ) {
-  const x = p.x + Math.floor(point.x - p.x),
-    y = p.y + Math.floor(point.y - p.y);
+  const x = p.x + Math.floor(point.x - p.x);
+  const y = p.y + Math.floor(point.y - p.y);
   ctx.save();
   ctx.beginPath();
   ctx.rect(p.x, p.y, p.width, p.height);
@@ -54,21 +54,17 @@ export function paintChartCrosshair(
     [s.y, labels[1], "y"],
   ] as const) {
     if (!enabled) continue;
-    const width = ctx.measureText(text).width + 16,
-      left = Math.floor(
-        axis === "x"
-          ? x - width / 2
-          : s.yPosition === "right"
-            ? p.x + p.width + 2
-            : p.x - width - 2,
-      ),
-      top = Math.floor(
-        axis === "x"
-          ? s.xPosition === "top"
-            ? p.y - 27
-            : p.y + p.height + 7
-          : y - 10,
-      );
+    const width = ctx.measureText(text).width + 16;
+    const left = Math.floor(
+      axis === "x"
+        ? x - width / 2
+        : s.yPosition === "right"
+          ? p.x + p.width + 2
+          : p.x - width - 2,
+    );
+    const top = Math.floor(
+      axis === "x" ? (s.xPosition === "top" ? p.y - 27 : p.y + p.height + 7) : y - 10,
+    );
     ctx.fillStyle =
       s.labelBackground ??
       `color-mix(in srgb, ${s.background} 35%, ${s.foreground} 65%)`;
@@ -93,8 +89,8 @@ export function ChartCrosshair({
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => {
-    const el = canvas.current!,
-      ratio = devicePixelRatio || 1;
+    const el = canvas.current!;
+    const ratio = devicePixelRatio || 1;
     el.width = Math.round(width * ratio);
     el.height = Math.round(height * ratio);
     const ctx = el.getContext("2d")!;
@@ -106,6 +102,7 @@ export function ChartCrosshair({
       ref={canvas}
       className="workspace-chart-crosshair"
       aria-hidden="true"
+      tabIndex={-1}
       style={{
         position: "absolute",
         left: 0,

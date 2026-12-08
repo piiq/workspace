@@ -6,9 +6,7 @@ import { widgetRegistry } from "~/lib/plugins/registry";
 const AgChartFC = lazy(() => import("./AgChart"));
 const AgWebSocketsFC = lazy(() => import("../General/Table/AgWebSockets"));
 const MarkdownFC = lazy(() => import("./custom/Markdown"));
-const AgChartFromTableFC = lazy(
-  () => import("../General/Table/AgChartFromTable"),
-);
+const AgChartFromTableFC = lazy(() => import("../General/Table/AgChartFromTable"));
 const AgGridFileFC = lazy(() => import("../General/Table/AgGridFile"));
 const AgGridSQLFC = lazy(() => import("../General/Table/AgGridSQL"));
 const AgGridTableFC = lazy(() => import("../General/Table/AgGridTable"));
@@ -103,8 +101,7 @@ export const Widgets = {
 export default Widgets;
 
 export type WidgetComponentName = keyof typeof Widgets;
-export type WidgetComponent<T extends WidgetComponentName> =
-  (typeof Widgets)[T];
+export type WidgetComponent<T extends WidgetComponentName> = (typeof Widgets)[T];
 
 export const WidgetComponentMap = {
   ...TableComponents,
@@ -115,8 +112,7 @@ registerBuiltinRenderers(
   Object.entries(WidgetComponentMap).map(([id, componentName]) => ({
     id,
     title:
-      builtinWidgets[id]?.name ??
-      componentName.replace(/([a-z])([A-Z])/g, "$1 $2"),
+      builtinWidgets[id]?.name ?? componentName.replace(/([a-z])([A-Z])/g, "$1 $2"),
     description: builtinWidgets[id]?.description,
     widget: builtinWidgets[id],
     Component: Widgets[componentName],

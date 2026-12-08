@@ -25,14 +25,9 @@ const TableSettings = memo(
     enableSettings?: EnableSettings;
     setEnableSettings?: (props: EnableSettings) => void;
   }) => {
-    const tablePagination = useShallowThemeStore(
-      (state) => state.tablePagination,
-    );
-    const {
-      decimalDigitsSettings,
-      setDecimalDigitsSettings,
-      setEnableSettings,
-    } = props;
+    const tablePagination = useShallowThemeStore((state) => state.tablePagination);
+    const { decimalDigitsSettings, setDecimalDigitsSettings, setEnableSettings } =
+      props;
 
     const isPivotMode = useWidgetContext(true)?.widget?.storage?.isPivotMode;
 
@@ -58,9 +53,7 @@ const TableSettings = memo(
                   <Checkbox
                     id="enable-pagination"
                     label="Pagination"
-                    checked={
-                      props.enableSettings?.enablePagination ?? tablePagination
-                    }
+                    checked={props.enableSettings?.enablePagination ?? tablePagination}
                     onCheckedChange={(enablePagination: boolean) =>
                       setEnableSettings?.({ enablePagination })
                     }
@@ -116,8 +109,7 @@ function TableColumnSettings() {
 
   const [state, dispatch] = useStateReducer({
     search: "",
-    isLoading:
-      !ensureAgGrid(gridRef.current) || columnDefsRef.current?.length === 0,
+    isLoading: !ensureAgGrid(gridRef.current) || columnDefsRef.current?.length === 0,
     errorMessage: "",
   });
   const [debouncedSearch] = useDebounceValue(state.search, 300);
@@ -156,9 +148,7 @@ function TableColumnSettings() {
 
   const sortedColumnDefs = useMemo(() => {
     // Filter out the "Index" column and sort the rest by year in descending order
-    const indexCol = columnDefsRef?.current?.find(
-      (col) => col.field === "Index",
-    );
+    const indexCol = columnDefsRef?.current?.find((col) => col.field === "Index");
     const yearCols = columnDefsRef?.current
       ?.filter((col) => col.field !== "Index" && !col.rowGroup)
       .sort((a, b) => {
@@ -250,9 +240,7 @@ function TableColumnSettings() {
         ) : state.isLoading ? (
           <div className="flex h-full w-full flex-col items-center justify-center gap-2">
             <BrandedLogo />
-            <p className="text-light-400 dark:text-dark-400 body-xs">
-              Loading...
-            </p>
+            <p className="text-light-400 dark:text-dark-400 body-xs">Loading...</p>
           </div>
         ) : (
           filteredColumnDefs?.map((col) => (
@@ -260,10 +248,7 @@ function TableColumnSettings() {
               key={col.field}
               className="flex items-center justify-between gap-2 dark:bg-dark-800 rounded-sm p-2.5 bg-light-50"
             >
-              <div
-                className="line-clamp-1 break-words flex-1"
-                title={col.headerName}
-              >
+              <div className="line-clamp-1 break-words flex-1" title={col.headerName}>
                 {col.headerName}
               </div>
               <Checkbox

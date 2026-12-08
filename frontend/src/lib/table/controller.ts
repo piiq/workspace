@@ -2,16 +2,12 @@ import { createTableChart } from "~/lib/charts/createChart";
 import type { ChartRef } from "~/lib/charts/types";
 import { mountColumnsPanel } from "./columns-panel";
 import { getTableDefaults } from "./defaults";
-import { DataEngine, initialState, type Condition, type State } from "./engine";
-import {
-  prepareTableExport,
-  tableExportCsv,
-  writeTableWorksheet,
-} from "./export";
+import { type Condition, DataEngine, initialState, type State } from "./engine";
+import { prepareTableExport, tableExportCsv, writeTableWorksheet } from "./export";
 import { WorkspaceGrid } from "./grid";
 import { formatCell, sourceRow } from "./grid-cells";
 import { mountPagination } from "./grid-pagination";
-import { inferColumns, type Column, type Row } from "./model";
+import { type Column, inferColumns, type Row } from "./model";
 import { RemoteDataEngine } from "./remote";
 import { mountRowGroupPanel } from "./row-group-panel";
 import type {
@@ -25,7 +21,7 @@ import type {
   WorkspaceColumn,
   WorkspaceTableApi,
 } from "./types";
-import { download, menu, type MenuItem } from "./ui";
+import { download, type MenuItem, menu } from "./ui";
 export const flattenDefinitions = (
   definitions: ColumnDefinition[],
   parents: string[] = [],
@@ -52,23 +48,23 @@ export function resolveColumns(
           headerName: column.label,
         })),
   ).map((definition) => {
-    const def = { ...defaults, ...definition },
-      field = def.colId ?? def.field!,
-      base = inferred.find((column) => column.field === def.field),
-      metadata =
-        def.workspaceColumn ??
-        (typeof def.cellRendererParams === "object"
-          ? def.cellRendererParams?.widgetColDefs?.[field]
-          : undefined),
-      cellType = def.cellDataType || base?.cellDataType,
-      type =
-        cellType === "number"
-          ? "float"
-          : cellType === "boolean"
-            ? "boolean"
-            : cellType === "date" || cellType === "dateString"
-              ? "date"
-              : (base?.type ?? "string");
+    const def = { ...defaults, ...definition };
+    const field = def.colId ?? def.field!;
+    const base = inferred.find((column) => column.field === def.field);
+    const metadata =
+      def.workspaceColumn ??
+      (typeof def.cellRendererParams === "object"
+        ? def.cellRendererParams?.widgetColDefs?.[field]
+        : undefined);
+    const cellType = def.cellDataType || base?.cellDataType;
+    const type =
+      cellType === "number"
+        ? "float"
+        : cellType === "boolean"
+          ? "boolean"
+          : cellType === "date" || cellType === "dateString"
+            ? "date"
+            : (base?.type ?? "string");
     return {
       ...base,
       ...metadata,
@@ -103,9 +99,7 @@ export function resolveColumns(
 const filterToConditions = (model: Record<string, any>): Condition[] =>
   Object.entries(model ?? {}).flatMap(([column, filter]) => {
     if (filter.filterType === "set")
-      return [
-        { column, operator: "in", value: "", values: filter.values ?? [] },
-      ];
+      return [{ column, operator: "in", value: "", values: filter.values ?? [] }];
     const conditions =
       filter.conditions ??
       (filter.condition1
@@ -178,11 +172,7 @@ export class WorkspaceTableController implements WorkspaceTableApi {
     groups: "",
     pagination: "",
   };
-  private onPortalPanel?: (
-    component: any,
-    props: any,
-    host: HTMLElement,
-  ) => void;
+  private onPortalPanel?: (component: any, props: any, host: HTMLElement) => void;
   constructor(
     readonly element: HTMLElement,
     options: TableOptions,
@@ -231,8 +221,7 @@ export class WorkspaceTableController implements WorkspaceTableApi {
       .map((column) => [column.field, column.sort]);
     this.grid = new WorkspaceGrid(this.engine, this.state, {
       change: () => this.change(),
-      context: (rows, cols, x, y, cell) =>
-        this.contextMenu(rows, cols, x, y, cell),
+      context: (rows, cols, x, y, cell) => this.contextMenu(rows, cols, x, y, cell),
       cell: (row, col, params) =>
         this.emit("cellClicked", {
           data: row,
@@ -245,8 +234,8 @@ export class WorkspaceTableController implements WorkspaceTableApi {
         this.emit("cellSelectionChanged", { started: false, finished: true });
       },
       isEditable: (row, column) => {
-        const definition = this.getColumnDef(column.field),
-          editable = definition?.editable;
+        const definition = this.getColumnDef(column.field);
+        const editable = definition?.editable;
         return typeof editable === "function"
           ? !!editable({
               value: row[column.field],
@@ -272,23 +261,19 @@ export class WorkspaceTableController implements WorkspaceTableApi {
       formatCell: (value, column, row) =>
         formatCell(value, column, this.state.decimals, row),
       formatExport: (value, column, row) =>
-        this.getColumnDef(column.key ?? column.field)
-          ?.useValueFormatterForExport === false
+        this.getColumnDef(column.key ?? column.field)?.useValueFormatterForExport ===
+        false
           ? String(value ?? "")
           : this.format(value, column.key ?? column.field, row),
       capabilities: {
         inheritTheme: true,
         editable:
           !!options.defaultColDef?.editable ||
-          flattenDefinitions(this.definitions).some(
-            (column) => !!column.editable,
-          ),
+          flattenDefinitions(this.definitions).some((column) => !!column.editable),
         suppressContextMenu: options.suppressContextMenu,
         suppressCellSelection: !options.cellSelection,
-        suppressHeaderMenuButton:
-          !!options.defaultColDef?.suppressHeaderMenuButton,
-        suppressHeaderFilterButton:
-          !!options.defaultColDef?.suppressHeaderFilterButton,
+        suppressHeaderMenuButton: !!options.defaultColDef?.suppressHeaderMenuButton,
+        suppressHeaderFilterButton: !!options.defaultColDef?.suppressHeaderFilterButton,
         suppressAutoSize: !!options.defaultColDef?.suppressAutoSize,
         columnMenuMode: options.columnMenu ?? "legacy",
       },
@@ -356,8 +341,7 @@ export class WorkspaceTableController implements WorkspaceTableApi {
     this.state.formulas = flattenDefinitions(this.definitions)
       .filter(
         (definition) =>
-          String(definition.field).startsWith("formula_") &&
-          definition.valueGetter,
+          String(definition.field).startsWith("formula_") && definition.valueGetter,
       )
       .map((definition) => ({
         id: definition.field!.slice(8),
@@ -380,17 +364,15 @@ export class WorkspaceTableController implements WorkspaceTableApi {
   }
   private groupPath(id: string) {
     if (id.startsWith("[")) return id;
-    let remaining = id.replace(/^row-group-/, ""),
-      path: unknown[] = [];
+    let remaining = id.replace(/^row-group-/, "");
+    const path: unknown[] = [];
     for (const [index, field] of this.state.group.entries()) {
       if (!remaining.startsWith(`${field}-`)) break;
       remaining = remaining.slice(field.length + 1);
-      const next = this.state.group[index + 1],
-        boundary = next ? remaining.indexOf(`-${next}-`) : -1,
-        key = boundary < 0 ? remaining : remaining.slice(0, boundary),
-        type = this.engine.columns.find(
-          (column) => column.field === field,
-        )?.type;
+      const next = this.state.group[index + 1];
+      const boundary = next ? remaining.indexOf(`-${next}-`) : -1;
+      const key = boundary < 0 ? remaining : remaining.slice(0, boundary);
+      const type = this.engine.columns.find((column) => column.field === field)?.type;
       path.push(
         key === "null"
           ? type === "string"
@@ -415,18 +397,13 @@ export class WorkspaceTableController implements WorkspaceTableApi {
     if (field.startsWith("__pivot_hidden__:"))
       field = field.slice("__pivot_hidden__:".length);
     if (field.startsWith("__ROW_PATH__"))
-      return this.options.groupDisplayType === "multipleColumns" ||
-        this.engine.server
+      return this.options.groupDisplayType === "multipleColumns" || this.engine.server
         ? `ag-Grid-AutoColumn-${field.split("|")[1] ?? this.state.group[0]}`
         : "ag-Grid-AutoColumn";
     if (this.state.pivotMode) {
       const column = this.grid.display.find((column) => column.key === field);
       if (column?.pivotPath?.length)
-        return this.engine.chartFieldId(
-          this.state,
-          column.field,
-          column.pivotPath,
-        );
+        return this.engine.chartFieldId(this.state, column.field, column.pivotPath);
     }
     return this.engine.sourceKey(field);
   }
@@ -435,9 +412,8 @@ export class WorkspaceTableController implements WorkspaceTableApi {
     if (field.startsWith("ag-Grid-AutoColumn-"))
       return `__ROW_PATH__|${field.slice("ag-Grid-AutoColumn-".length)}`;
     return (
-      this.grid.display.find(
-        (column) => this.publicColumnId(column.key) === field,
-      )?.key ?? this.engine.displayKey(field)
+      this.grid.display.find((column) => this.publicColumnId(column.key) === field)
+        ?.key ?? this.engine.displayKey(field)
     );
   }
   private refreshColumns() {
@@ -447,46 +423,41 @@ export class WorkspaceTableController implements WorkspaceTableApi {
     ]) {
       const field = column.field;
       if (this.columns.has(field)) continue;
-      const listeners = new Map<string, Set<(event: any) => void>>(),
-        api = this;
+      const listeners = new Map<string, Set<(event: any) => void>>();
       this.columns.set(field, {
         colId: this.publicColumnId(field),
         getColId: () => this.publicColumnId(field),
-        getColDef: () => api.getColumnDef(field) ?? { field },
+        getColDef: () => this.getColumnDef(field) ?? { field },
         getActualWidth: () =>
-          api.state.widths[field] ??
-          api.state.widths[api.publicColumnId(field)] ??
-          api.grid.display.find((column) => column.key === field)?.width ??
-          api.engine.columns.find((column) => column.field === field)?.width ??
+          this.state.widths[field] ??
+          this.state.widths[this.publicColumnId(field)] ??
+          this.grid.display.find((column) => column.key === field)?.width ??
+          this.engine.columns.find((column) => column.field === field)?.width ??
           200,
         isVisible: () =>
-          ![field, api.publicColumnId(field), `__pivot_hidden__:${field}`].some(
-            (key) => api.state.hidden.includes(key),
+          ![field, this.publicColumnId(field), `__pivot_hidden__:${field}`].some(
+            (key) => this.state.hidden.includes(key),
           ),
         getPinned: () =>
-          api.state.pinned[field] ??
-          api.state.pinned[api.publicColumnId(field)] ??
+          this.state.pinned[field] ??
+          this.state.pinned[this.publicColumnId(field)] ??
           null,
-        getSort: () =>
-          api.state.sort.find(([key]) => key === field)?.[1] ?? null,
+        getSort: () => this.state.sort.find(([key]) => key === field)?.[1] ?? null,
         isSortAscending: () =>
-          api.state.sort.some(([key, sort]) => key === field && sort === "asc"),
+          this.state.sort.some(([key, sort]) => key === field && sort === "asc"),
         isSortDescending: () =>
-          api.state.sort.some(
-            ([key, sort]) => key === field && sort === "desc",
-          ),
+          this.state.sort.some(([key, sort]) => key === field && sort === "desc"),
         isFilterActive: () =>
-          api.state.filters.some((filter) => filter.column === field),
-        isRowGroupActive: () => api.state.group.includes(field),
-        isPivotActive: () => api.state.pivot.includes(field),
-        getAggFunc: () => api.state.aggregates[field],
+          this.state.filters.some((filter) => filter.column === field),
+        isRowGroupActive: () => this.state.group.includes(field),
+        isPivotActive: () => this.state.pivot.includes(field),
+        getAggFunc: () => this.state.aggregates[field],
         addEventListener: (type, listener) => {
           const set = listeners.get(type) ?? new Set();
           set.add(listener);
           listeners.set(type, set);
         },
-        removeEventListener: (type, listener) =>
-          listeners.get(type)?.delete(listener),
+        removeEventListener: (type, listener) => listeners.get(type)?.delete(listener),
         __listeners: listeners,
       });
     }
@@ -552,16 +523,15 @@ export class WorkspaceTableController implements WorkspaceTableApi {
         if (!node.group) sourcePositions.set(node.data, node.rowIndex);
     if (this.state.group.length || this.state.pivotMode) {
       const hierarchy = await this.engine.chartSelectionNodes(
-          this.state,
-          this.options.rowModelType === "serverSide",
-        ),
-        displayed = new Map<number, RowNode>();
+        this.state,
+        this.options.rowModelType === "serverSide",
+      );
+      const displayed = new Map<number, RowNode>();
       if (this.destroyed) return;
       for (const source of hierarchy) {
-        const base =
-            source.rowIndex == null ? undefined : this.nodes[source.rowIndex],
-          node = source as unknown as RowNode,
-          path = source.path ?? [];
+        const base = source.rowIndex == null ? undefined : this.nodes[source.rowIndex];
+        const node = source as unknown as RowNode;
+        const path = source.path ?? [];
         node.id =
           base?.id ??
           (source.group
@@ -581,16 +551,14 @@ export class WorkspaceTableController implements WorkspaceTableApi {
         if (source.rowIndex != null) displayed.set(source.rowIndex, node);
       }
       this.allNodes = hierarchy as unknown as RowNode[];
-      this.nodes = this.nodes.map(
-        (node, index) => displayed.get(index) ?? node,
-      );
+      this.nodes = this.nodes.map((node, index) => displayed.get(index) ?? node);
     } else this.allNodes = this.nodes;
 
     this.sourceNodes.clear();
     if (!(this.engine instanceof RemoteDataEngine)) {
       for (const [index, row] of this.engine.rows.entries()) {
-        const position = sourcePositions.get(row),
-          node = position == null ? this.node(row, index) : this.nodes[position];
+        const position = sourcePositions.get(row);
+        const node = position == null ? this.node(row, index) : this.nodes[position];
         if (position == null) {
           node.rowIndex = null;
           node.displayed = false;
@@ -606,11 +574,11 @@ export class WorkspaceTableController implements WorkspaceTableApi {
       this.showNoRowsOverlay();
     else this.emptyOverlay.hidden = true;
     if (this.options.loading) this.grid.loading();
-    const state = this.getState(),
-      signature = JSON.stringify(state),
-      previous = this.lastState
-        ? (JSON.parse(this.lastState) as TableState)
-        : undefined;
+    const state = this.getState();
+    const signature = JSON.stringify(state);
+    const previous = this.lastState
+      ? (JSON.parse(this.lastState) as TableState)
+      : undefined;
     this.lastState = signature;
     const sources: string[] = [];
     const mappings: [keyof TableState, string][] = [
@@ -636,12 +604,10 @@ export class WorkspaceTableController implements WorkspaceTableApi {
                   ...(state.rowGroupExpansion?.expandedRowGroupIds ?? []),
                 ].find(
                   (id) =>
-                    (
-                      previous.rowGroupExpansion?.expandedRowGroupIds ?? []
-                    ).includes(id) !==
-                    (
-                      state.rowGroupExpansion?.expandedRowGroupIds ?? []
-                    ).includes(id),
+                    (previous.rowGroupExpansion?.expandedRowGroupIds ?? []).includes(
+                      id,
+                    ) !==
+                    (state.rowGroupExpansion?.expandedRowGroupIds ?? []).includes(id),
                 )
               : undefined;
           this.emit(event, {
@@ -686,8 +652,8 @@ export class WorkspaceTableController implements WorkspaceTableApi {
     return value || fallback;
   }
   private renderChrome() {
-    const sidebar = this.options.sideBar,
-      panels = Array.isArray(sidebar) ? sidebar : (sidebar?.toolPanels ?? []);
+    const sidebar = this.options.sideBar;
+    const panels = Array.isArray(sidebar) ? sidebar : (sidebar?.toolPanels ?? []);
     const toolsSignature = JSON.stringify(
       panels.map((panel: any) =>
         typeof panel === "string"
@@ -700,8 +666,8 @@ export class WorkspaceTableController implements WorkspaceTableApi {
       this.tools.replaceChildren();
       for (const item of panels) {
         const panel =
-            typeof item === "string" ? { id: item, labelDefault: item } : item,
-          button = document.createElement("button");
+          typeof item === "string" ? { id: item, labelDefault: item } : item;
+        const button = document.createElement("button");
         button.dataset.panel = panel.id;
         button.textContent = panel.labelDefault ?? panel.id;
         button.setAttribute("aria-label", button.textContent);
@@ -713,18 +679,12 @@ export class WorkspaceTableController implements WorkspaceTableApi {
         this.tools.append(button);
       }
     }
-    for (const button of this.tools.querySelectorAll<HTMLButtonElement>(
-      "button",
-    ))
-      button.classList.toggle(
-        "active",
-        button.dataset.panel === this.state.panel,
-      );
+    for (const button of this.tools.querySelectorAll<HTMLButtonElement>("button"))
+      button.classList.toggle("active", button.dataset.panel === this.state.panel);
     this.panel.hidden = !this.state.panel;
     this.tools.hidden = !panels.length;
     this.columnPanel.hidden = this.state.panel !== "columns";
-    this.customPanel.hidden =
-      !this.state.panel || this.state.panel === "columns";
+    this.customPanel.hidden = !this.state.panel || this.state.panel === "columns";
     const columnsSignature = JSON.stringify([
       this.engine.columns,
       this.state.order,
@@ -745,9 +705,7 @@ export class WorkspaceTableController implements WorkspaceTableApi {
         changed: () => this.change(),
       });
     } else if (this.state.panel && this.state.panel !== "columns") {
-      const definition = panels.find(
-        (panel: any) => panel.id === this.state.panel,
-      );
+      const definition = panels.find((panel: any) => panel.id === this.state.panel);
       if (definition?.toolPanel && this.onPortalPanel)
         this.onPortalPanel(
           definition.toolPanel,
@@ -758,18 +716,14 @@ export class WorkspaceTableController implements WorkspaceTableApi {
     this.groupPanel.hidden =
       this.options.rowGroupPanelShow !== "always" &&
       !(
-        this.options.rowGroupPanelShow === "onlyWhenGrouping" &&
-        this.state.group.length
+        this.options.rowGroupPanelShow === "onlyWhenGrouping" && this.state.group.length
       );
     const groupSignature = JSON.stringify([
       this.state.group,
       this.state.sort,
       this.engine.columns.map((column) => [column.field, column.label]),
     ]);
-    if (
-      !this.groupPanel.hidden &&
-      this.chromeSignatures.groups !== groupSignature
-    ) {
+    if (!this.groupPanel.hidden && this.chromeSignatures.groups !== groupSignature) {
       this.chromeSignatures.groups = groupSignature;
       mountRowGroupPanel(this.groupPanel, this.engine, this.state, {
         changed: () => this.change(),
@@ -848,8 +802,8 @@ export class WorkspaceTableController implements WorkspaceTableApi {
     );
   }
   private node(row: Row, index: number): RowNode {
-    const path = row.__ROW_PATH__ as unknown[] | undefined,
-      group = !!path && path.length <= this.state.group.length;
+    const path = row.__ROW_PATH__ as unknown[] | undefined;
+    const group = !!path && path.length <= this.state.group.length;
     return {
       id:
         this.engine instanceof RemoteDataEngine
@@ -891,8 +845,7 @@ export class WorkspaceTableController implements WorkspaceTableApi {
       group,
       key: group ? path!.at(-1) : undefined,
       field: group ? this.state.group[path!.length - 1] : undefined,
-      expanded:
-        group && this.state.expandedGroups.includes(JSON.stringify(path)),
+      expanded: group && this.state.expandedGroups.includes(JSON.stringify(path)),
       setExpanded: (expanded) => {
         void this.engine
           .toggleGroup(this.state, index, expanded)
@@ -901,8 +854,8 @@ export class WorkspaceTableController implements WorkspaceTableApi {
     };
   }
   private format(value: unknown, field: string, row?: Row) {
-    const def = this.getColumnDef(field),
-      formatter = def?.valueFormatter;
+    const def = this.getColumnDef(field);
+    const formatter = def?.valueFormatter;
     if (typeof formatter === "function")
       return String(
         formatter({
@@ -919,12 +872,10 @@ export class WorkspaceTableController implements WorkspaceTableApi {
     return this.definitions;
   }
   getColumnDef(key: string | WorkspaceColumn): ColumnDefinition | undefined {
-    const field = this.internalColumnId(
-        typeof key === "string" ? key : key.getColId(),
-      ),
-      definition = flattenDefinitions(this.definitions).find(
-        (definition) => (definition.colId ?? definition.field) === field,
-      );
+    const field = this.internalColumnId(typeof key === "string" ? key : key.getColId());
+    const definition = flattenDefinitions(this.definitions).find(
+      (definition) => (definition.colId ?? definition.field) === field,
+    );
     if (definition) return { ...this.options.defaultColDef, ...definition };
     const column = this.grid.display.find((column) => column.key === field);
     return column
@@ -968,9 +919,7 @@ export class WorkspaceTableController implements WorkspaceTableApi {
     return this.state.group.map((field) => this.getColumn(field)!);
   }
   getValueColumns() {
-    return Object.keys(this.state.aggregates).map(
-      (field) => this.getColumn(field)!,
-    );
+    return Object.keys(this.state.aggregates).map((field) => this.getColumn(field)!);
   }
   getPivotColumns() {
     return this.state.pivot.map((field) => this.getColumn(field)!);
@@ -1000,28 +949,26 @@ export class WorkspaceTableController implements WorkspaceTableApi {
       this.engine.cachedNodes(this.state).forEach(callback);
     } else this.allNodes.forEach(callback);
   }
-  forEachNodeAfterFilterAndSort(
-    callback: (node: RowNode, index: number) => void,
-  ) {
+  forEachNodeAfterFilterAndSort(callback: (node: RowNode, index: number) => void) {
     if (this.engine instanceof RemoteDataEngine) {
       this.engine.cachedNodes(this.state).forEach(callback);
     } else this.allNodes.forEach(callback);
   }
   getCellValue({ rowNode, colKey, useFormatter = false }: any) {
     const key = this.internalColumnId(
-        typeof colKey === "string" ? colKey : colKey.getColId(),
-      ),
-      row =
-        (this.engine instanceof RemoteDataEngine
-          ? this.engine.rowAt(rowNode.rowIndex, this.state)
-          : this.rows[rowNode.rowIndex]) ?? rowNode.data,
-      value = key.startsWith("__ROW_PATH__")
-        ? (row?.__ROW_PATH__ as unknown[])?.[
-            key.includes("|")
-              ? this.state.group.indexOf(key.split("|")[1])
-              : (row?.__ROW_PATH__ as unknown[])?.length - 1
-          ]
-        : row?.[key];
+      typeof colKey === "string" ? colKey : colKey.getColId(),
+    );
+    const row =
+      (this.engine instanceof RemoteDataEngine
+        ? this.engine.rowAt(rowNode.rowIndex, this.state)
+        : this.rows[rowNode.rowIndex]) ?? rowNode.data;
+    const value = key.startsWith("__ROW_PATH__")
+      ? (row?.__ROW_PATH__ as unknown[])?.[
+          key.includes("|")
+            ? this.state.group.indexOf(key.split("|")[1])
+            : (row?.__ROW_PATH__ as unknown[])?.length - 1
+        ]
+      : row?.[key];
     return useFormatter ? this.format(value, key, rowNode.data) : value;
   }
   getGridOption(key: string) {
@@ -1036,40 +983,34 @@ export class WorkspaceTableController implements WorkspaceTableApi {
     next: ColumnDefinition[],
   ) {
     const old = new Map(
-        flattenDefinitions(previous).map((column) => [
-          column.colId ?? column.field,
-          column,
-        ]),
-      ),
-      definitions = flattenDefinitions(next),
-      valid = new Set(
-        definitions.map((column) => column.colId ?? column.field),
-      ),
-      pivot = [...this.state.pivot];
+      flattenDefinitions(previous).map((column) => [
+        column.colId ?? column.field,
+        column,
+      ]),
+    );
+    const definitions = flattenDefinitions(next);
+    const valid = new Set(definitions.map((column) => column.colId ?? column.field));
+    const pivot = [...this.state.pivot];
     this.state.group = this.state.group.filter((field) => valid.has(field));
     this.state.pivot = this.state.pivot.filter((field) => valid.has(field));
     this.state.filters = this.state.filters.filter((filter) =>
       valid.has(filter.column),
     );
     this.state.aggregates = Object.fromEntries(
-      Object.entries(this.state.aggregates).filter(([field]) =>
-        valid.has(field),
-      ),
+      Object.entries(this.state.aggregates).filter(([field]) => valid.has(field)),
     );
     for (const definition of definitions) {
-      const field = definition.colId ?? definition.field!,
-        before = old.get(field),
-        changed = (key: string) =>
-          definition[key] !== undefined &&
-          JSON.stringify(definition[key]) !== JSON.stringify(before?.[key]);
+      const field = definition.colId ?? definition.field!;
+      const before = old.get(field);
+      const changed = (key: string) =>
+        definition[key] !== undefined &&
+        JSON.stringify(definition[key]) !== JSON.stringify(before?.[key]);
       for (const [attribute, role] of [
         ["rowGroup", "group"],
         ["pivot", "pivot"],
       ] as const)
         if (changed(attribute) || changed(`${attribute}Index`)) {
-          this.state[role] = this.state[role].filter(
-            (value) => value !== field,
-          );
+          this.state[role] = this.state[role].filter((value) => value !== field);
           if (definition[attribute] || definition[`${attribute}Index`] >= 0) {
             const index = definition[`${attribute}Index`];
             this.state[role].splice(
@@ -1081,16 +1022,11 @@ export class WorkspaceTableController implements WorkspaceTableApi {
         }
       if (changed("aggFunc")) {
         delete this.state.aggregates[field];
-        if (
-          typeof definition.aggFunc === "string" &&
-          definition.aggFunc !== "none"
-        )
+        if (typeof definition.aggFunc === "string" && definition.aggFunc !== "none")
           this.state.aggregates[field] = definition.aggFunc;
       }
       if (changed("hide")) {
-        this.state.hidden = this.state.hidden.filter(
-          (value) => value !== field,
-        );
+        this.state.hidden = this.state.hidden.filter((value) => value !== field);
         if (definition.hide) this.state.hidden.push(field);
       }
       if (changed("pinned")) {
@@ -1144,22 +1080,14 @@ export class WorkspaceTableController implements WorkspaceTableApi {
       }
       this.grid.actions.capabilities!.editable =
         !!this.options.defaultColDef?.editable ||
-        flattenDefinitions(this.definitions).some(
-          (column) => !!column.editable,
-        );
+        flattenDefinitions(this.definitions).some((column) => !!column.editable);
       if (options.rowData && !(this.engine instanceof RemoteDataEngine))
         await this.engine.replace(options.rowData, this.engine.columns);
-      if (
-        options.serverSideDatasource &&
-        this.engine instanceof RemoteDataEngine
-      )
+      if (options.serverSideDatasource && this.engine instanceof RemoteDataEngine)
         this.engine.setDatasource(options.serverSideDatasource);
-      if (options.pivotMode !== undefined)
-        this.state.pivotMode = options.pivotMode;
-      if (options.pagination !== undefined)
-        this.state.pagination = options.pagination;
-      if (options.paginationPageSize)
-        this.state.pageSize = options.paginationPageSize;
+      if (options.pivotMode !== undefined) this.state.pivotMode = options.pivotMode;
+      if (options.pagination !== undefined) this.state.pagination = options.pagination;
+      if (options.paginationPageSize) this.state.pageSize = options.paginationPageSize;
       if (options.cacheBlockSize && this.engine instanceof RemoteDataEngine)
         this.engine.blockSize = options.cacheBlockSize;
       if (options.initialState) this.applyState(options.initialState);
@@ -1204,9 +1132,8 @@ export class WorkspaceTableController implements WorkspaceTableApi {
         .map((item: any) => ({ field: item.colId })),
     ]) {
       const saved =
-          state.find((item: any) => item.colId === column.field) ??
-          defaultState,
-        field = column.field;
+        state.find((item: any) => item.colId === column.field) ?? defaultState;
+      const field = column.field;
       if (saved.width != null) this.state.widths[field] = saved.width;
       if (saved.hide !== undefined)
         this.state.hidden = saved.hide
@@ -1228,8 +1155,7 @@ export class WorkspaceTableController implements WorkspaceTableApi {
     ] as const)
       if (
         state.some(
-          (saved: any) =>
-            saved[key] !== undefined || saved[index] !== undefined,
+          (saved: any) => saved[key] !== undefined || saved[index] !== undefined,
         ) ||
         defaultState[key] !== undefined
       )
@@ -1260,8 +1186,7 @@ export class WorkspaceTableController implements WorkspaceTableApi {
       this.state.order = saved.columnOrder.orderedColIds.map((id) =>
         this.internalColumnId(id),
       );
-    if (saved.columnVisibility)
-      this.state.hidden = saved.columnVisibility.hiddenColIds;
+    if (saved.columnVisibility) this.state.hidden = saved.columnVisibility.hiddenColIds;
     if (saved.columnSizing)
       for (const item of saved.columnSizing.columnSizingModel)
         if (item.width)
@@ -1284,15 +1209,12 @@ export class WorkspaceTableController implements WorkspaceTableApi {
     if (saved.rowGroup) this.state.group = saved.rowGroup.groupColIds;
     if (saved.rowGroupExpansion) {
       if (this.engine instanceof RemoteDataEngine) {
-        this.engine.restoreExpansionIds(
-          saved.rowGroupExpansion.expandedRowGroupIds,
-        );
+        this.engine.restoreExpansionIds(saved.rowGroupExpansion.expandedRowGroupIds);
         this.state.expandedGroups = [];
       } else
-        this.state.expandedGroups =
-          saved.rowGroupExpansion.expandedRowGroupIds.map((id) =>
-            this.groupPath(id),
-          );
+        this.state.expandedGroups = saved.rowGroupExpansion.expandedRowGroupIds.map(
+          (id) => this.groupPath(id),
+        );
     }
     if (saved.aggregation)
       this.state.aggregates = Object.fromEntries(
@@ -1305,12 +1227,8 @@ export class WorkspaceTableController implements WorkspaceTableApi {
       this.state.pivot = saved.pivot.pivotColIds;
     }
     if (saved.sort)
-      this.state.sort = saved.sort.sortModel.map((item) => [
-        item.colId,
-        item.sort,
-      ]);
-    if (saved.filter)
-      this.state.filters = filterToConditions(saved.filter.filterModel);
+      this.state.sort = saved.sort.sortModel.map((item) => [item.colId, item.sort]);
+    if (saved.filter) this.state.filters = filterToConditions(saved.filter.filterModel);
     if (saved.pagination) {
       this.state.pageSize = saved.pagination.pageSize;
       this.grid.page = saved.pagination.page ?? 0;
@@ -1345,9 +1263,7 @@ export class WorkspaceTableController implements WorkspaceTableApi {
         expandedRowGroupIds:
           this.engine instanceof RemoteDataEngine
             ? this.engine.expandedNodeIds(this.state)
-            : this.state.expandedGroups.map((path) =>
-                this.groupId(JSON.parse(path)),
-              ),
+            : this.state.expandedGroups.map((path) => this.groupId(JSON.parse(path))),
       },
       aggregation: {
         aggregationModel: Object.entries(this.state.aggregates).map(
@@ -1374,11 +1290,8 @@ export class WorkspaceTableController implements WorkspaceTableApi {
     void this.change();
   }
   async setColumnFilterModel(field: string, model: any) {
-    this.state.filters = this.state.filters.filter(
-      (filter) => filter.column !== field,
-    );
-    if (model)
-      this.state.filters.push(...filterToConditions({ [field]: model }));
+    this.state.filters = this.state.filters.filter((filter) => filter.column !== field);
+    if (model) this.state.filters.push(...filterToConditions({ [field]: model }));
   }
   onFilterChanged() {
     void this.change();
@@ -1399,9 +1312,7 @@ export class WorkspaceTableController implements WorkspaceTableApi {
         ? `__pivot_hidden__:${key}`
         : key;
     });
-    this.state.hidden = this.state.hidden.filter(
-      (field) => !fields.includes(field),
-    );
+    this.state.hidden = this.state.hidden.filter((field) => !fields.includes(field));
     if (!visible) this.state.hidden.push(...fields);
     void this.change();
   }
@@ -1440,18 +1351,16 @@ export class WorkspaceTableController implements WorkspaceTableApi {
     void this.change();
   }
   autoSizeColumns(fields: string[]) {
-    for (const field of fields)
-      this.grid.autosize(this.internalColumnId(field));
+    for (const field of fields) this.grid.autosize(this.internalColumnId(field));
     void this.change();
   }
   sizeColumnsToFit() {
-    const columns = this.grid.display,
-      total = columns.reduce(
-        (total, column) =>
-          total + (this.state.widths[column.key] ?? column.width),
-        0,
-      ),
-      available = this.grid.el.clientWidth;
+    const columns = this.grid.display;
+    const total = columns.reduce(
+      (total, column) => total + (this.state.widths[column.key] ?? column.width),
+      0,
+    );
+    const available = this.grid.el.clientWidth;
     for (const column of columns)
       this.state.widths[column.key] = Math.max(
         column.minWidth ?? 50,
@@ -1514,9 +1423,7 @@ export class WorkspaceTableController implements WorkspaceTableApi {
         this.grid.display.findIndex(
           (column) =>
             column.key ===
-            this.internalColumnId(
-              typeof field === "string" ? field : field.getColId(),
-            ),
+            this.internalColumnId(typeof field === "string" ? field : field.getColId()),
         ),
       )
       .filter((index: number) => index >= 0);
@@ -1545,10 +1452,10 @@ export class WorkspaceTableController implements WorkspaceTableApi {
         : this.engine.export(this.state);
   }
   async getSelectionSnapshot() {
-    const selection = await this.grid.selectedData(),
-      raw = await this.grid.selectedSourceData(
-        this.options.rowModelType === "serverSide",
-      );
+    const selection = await this.grid.selectedData();
+    const raw = await this.grid.selectedSourceData(
+      this.options.rowModelType === "serverSide",
+    );
     return {
       rows: selection.rows,
       rawRows: raw.rows as Row[],
@@ -1564,36 +1471,35 @@ export class WorkspaceTableController implements WorkspaceTableApi {
   async getChartProjection(range?: any, model?: any) {
     await this.whenReady();
     const rangeColumns = [
-        ...new Set<string>(
-          (range?.columns ?? []).map((field: any) =>
-            typeof field === "string" ? field : field.getColId(),
-          ),
+      ...new Set<string>(
+        (range?.columns ?? []).map((field: any) =>
+          typeof field === "string" ? field : field.getColId(),
         ),
-      ],
-      selected = rangeColumns.map((field: string) => ({
-        field,
-        definition: this.getColumnDef(field),
-      })),
-      category =
-        selected.find(({ field }: any) =>
-          field.startsWith("ag-Grid-AutoColumn"),
-        )?.field ??
-        selected.find(
-          ({ field, definition }: any) =>
-            definition?.chartDataType === "category" ||
-            definition?.chartDataType === "time" ||
-            definition?.cellDataType === "text" ||
-            definition?.cellDataType === "date" ||
-            definition?.cellDataType === "dateString",
-        )?.field,
-      series = selected
-        .filter(
-          ({ definition }: any) =>
-            definition?.chartDataType === "series" ||
-            (definition?.cellDataType === "number" &&
-              definition?.chartDataType !== "category"),
-        )
-        .map(({ field }: any) => field);
+      ),
+    ];
+    const selected = rangeColumns.map((field: string) => ({
+      field,
+      definition: this.getColumnDef(field),
+    }));
+    const category =
+      selected.find(({ field }: any) => field.startsWith("ag-Grid-AutoColumn"))
+        ?.field ??
+      selected.find(
+        ({ field, definition }: any) =>
+          definition?.chartDataType === "category" ||
+          definition?.chartDataType === "time" ||
+          definition?.cellDataType === "text" ||
+          definition?.cellDataType === "date" ||
+          definition?.cellDataType === "dateString",
+      )?.field;
+    const series = selected
+      .filter(
+        ({ definition }: any) =>
+          definition?.chartDataType === "series" ||
+          (definition?.cellDataType === "number" &&
+            definition?.chartDataType !== "category"),
+      )
+      .map(({ field }: any) => field);
     const state = {
       ...this.state,
       aggregates: { ...this.state.aggregates },
@@ -1606,8 +1512,7 @@ export class WorkspaceTableController implements WorkspaceTableApi {
       chartCategories: model?.categories ?? this.state.chartCategories,
       chartSeries: [
         ...new Set<string>(
-          model?.series ??
-            (rangeColumns.length ? series : this.state.chartSeries),
+          model?.series ?? (rangeColumns.length ? series : this.state.chartSeries),
         ),
       ],
       chartCategoryExplicit: !!(
@@ -1623,8 +1528,7 @@ export class WorkspaceTableController implements WorkspaceTableApi {
       },
     };
     if (model?.aggFunc && model.aggFunc !== "none")
-      for (const field of state.chartSeries)
-        state.aggregates[field] = model.aggFunc;
+      for (const field of state.chartSeries) state.aggregates[field] = model.aggFunc;
     const bounds = range
       ? {
           startRow:
@@ -1650,9 +1554,7 @@ export class WorkspaceTableController implements WorkspaceTableApi {
       ...(projection ?? {
         data: await this.engine.chartData(
           state,
-          bounds
-            ? this.rows.slice(bounds.startRow, bounds.endRow + 1)
-            : undefined,
+          bounds ? this.rows.slice(bounds.startRow, bounds.endRow + 1) : undefined,
         ),
         category: state.chartCategory,
         series: state.chartSeries,
@@ -1663,9 +1565,8 @@ export class WorkspaceTableController implements WorkspaceTableApi {
   }
   applyTransactionAsync(transaction: any, callback?: Function) {
     void this.enqueue(async () => {
-      const rows = [...this.engine.rows],
-        id = (row: Row) =>
-          this.options.getRowId?.({ data: row }) ?? row.id ?? row;
+      const rows = [...this.engine.rows];
+      const id = (row: Row) => this.options.getRowId?.({ data: row }) ?? row.id ?? row;
       for (const row of transaction.remove ?? []) {
         const index = rows.findIndex((candidate) => id(candidate) === id(row));
         if (index >= 0) rows.splice(index, 1);
@@ -1674,11 +1575,7 @@ export class WorkspaceTableController implements WorkspaceTableApi {
         const index = rows.findIndex((candidate) => id(candidate) === id(row));
         if (index >= 0) rows[index] = row;
       }
-      rows.splice(
-        transaction.addIndex ?? rows.length,
-        0,
-        ...(transaction.add ?? []),
-      );
+      rows.splice(transaction.addIndex ?? rows.length, 0, ...(transaction.add ?? []));
       if (transaction.add?.length || transaction.remove?.length)
         await this.engine.replace(rows, this.engine.columns);
       else await this.engine.update(rows);
@@ -1769,9 +1666,7 @@ export class WorkspaceTableController implements WorkspaceTableApi {
   }
   private async exportRows() {
     await this.whenReady();
-    const rows = await this.grid.projectRows(
-      await this.engine.export(this.state),
-    );
+    const rows = await this.grid.projectRows(await this.engine.export(this.state));
     return prepareTableExport({
       rows,
       display: this.grid.display,
@@ -1802,10 +1697,10 @@ export class WorkspaceTableController implements WorkspaceTableApi {
     );
   }
   async exportDataAsExcel(options: any = {}) {
-    const { default: ExcelJS } = await import("exceljs"),
-      book = new ExcelJS.Workbook(),
-      sheet = book.addWorksheet(options.sheetName ?? "Sheet1"),
-      data = await this.exportRows();
+    const { default: ExcelJS } = await import("exceljs");
+    const book = new ExcelJS.Workbook();
+    const sheet = book.addWorksheet(options.sheetName ?? "Sheet1");
+    const data = await this.exportRows();
     writeTableWorksheet(sheet, data);
     const bytes = await book.xlsx.writeBuffer();
     download(
@@ -1824,41 +1719,29 @@ export class WorkspaceTableController implements WorkspaceTableApi {
         ? {
             row: rowNode.rowIndex,
             col: this.grid.display.findIndex(
-              (col) =>
-                col.key === this.internalColumnId(column?.getColId() ?? ""),
+              (col) => col.key === this.internalColumnId(column?.getColId() ?? ""),
             ),
           }
         : undefined,
     );
   }
   private contextMenu(
-    rows: Row[],
+    _rows: Row[],
     fields: string[],
     x: number,
     y: number,
     cell?: { row: number; col: number },
   ) {
-    const node = cell ? this.getDisplayedRowAtIndex(cell.row) : undefined,
-      column = cell
-        ? this.getColumn(this.grid.display[cell.col]?.key)
-        : undefined,
-      params = {
-        api: this,
-        node,
-        column,
-        value: cell
-          ? this.getCellValue({ rowNode: node, colKey: column })
-          : undefined,
-        defaultItems: [
-          "copy",
-          "copyWithHeaders",
-          "separator",
-          "chartRange",
-          "export",
-        ],
-      };
-    const entries =
-      this.options.getContextMenuItems?.(params) ?? params.defaultItems;
+    const node = cell ? this.getDisplayedRowAtIndex(cell.row) : undefined;
+    const column = cell ? this.getColumn(this.grid.display[cell.col]?.key) : undefined;
+    const params = {
+      api: this,
+      node,
+      column,
+      value: cell ? this.getCellValue({ rowNode: node, colKey: column }) : undefined,
+      defaultItems: ["copy", "copyWithHeaders", "separator", "chartRange", "export"],
+    };
+    const entries = this.options.getContextMenuItems?.(params) ?? params.defaultItems;
     const convert = (entry: any): MenuItem => {
       if (entry === "separator") return "separator";
       if (typeof entry === "object")
@@ -1879,15 +1762,10 @@ export class WorkspaceTableController implements WorkspaceTableApi {
       if (entry === "expandAll" || entry === "contractAll")
         return {
           label:
-            entry === "expandAll"
-              ? "Expand All Row Groups"
-              : "Collapse All Row Groups",
+            entry === "expandAll" ? "Expand All Row Groups" : "Collapse All Row Groups",
           action: () =>
             this.engine
-              .setDepth(
-                this.state,
-                entry === "expandAll" ? this.state.group.length : 0,
-              )
+              .setDepth(this.state, entry === "expandAll" ? this.state.group.length : 0)
               .then(() => this.change()),
         };
       if (

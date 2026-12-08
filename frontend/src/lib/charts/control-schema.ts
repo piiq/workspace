@@ -3699,14 +3699,7 @@ export const chartControlSchemas: Record<ChartType, ChartControlSchema> = {
   },
   sunburst: {
     groups: groups12,
-    fields: [
-      ...fields64,
-      ...fields1,
-      ...fields2,
-      ...fields3,
-      ...fields65,
-      ...fields28,
-    ],
+    fields: [...fields64, ...fields1, ...fields2, ...fields3, ...fields65, ...fields28],
   },
   heatmap: {
     groups: groups13,

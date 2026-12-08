@@ -1,4 +1,4 @@
-import { sectorPath, type ChartScene, type Primitive } from "./scene";
+import { type ChartScene, type Primitive, sectorPath } from "./scene";
 import { radialColumnPath } from "./scene-polar";
 import type { ChartModel, ChartRow } from "./types";
 
@@ -29,47 +29,43 @@ export function attachSceneMotion(
   model: ChartModel,
   rows: ChartRow[],
 ) {
-  const options = model.options!,
-    type = model.chartType;
+  const options = model.options!;
+  const type = model.chartType;
   scene.animation = { ...options.animation, type, rows };
   if (
     !options.animation.enabled ||
     ["treemap", "heatmap", "pie", "donut"].includes(type)
   )
     return;
-  const p = scene.plot,
-    horizontal = options.direction === "horizontal",
-    polar = scene.domains?.polar as
-      | {
-          cx: number;
-          cy: number;
-          radius: number;
-          innerRadius: number;
-          angularDomain: [number, number];
-        }
-      | undefined,
-    domain = scene.domains?.[horizontal ? "x" : "y"] as
-      | [number, number]
-      | undefined,
-    manual = horizontal ? options.zoom.rangeX : options.zoom.rangeY,
-    bounds = manual?.map(Number) ?? domain,
-    axis = horizontal ? options.axes.x : options.axes.y,
-    numeric = (value: number) => {
-      const ratio =
-        (value - (bounds?.[0] ?? 0)) /
-        ((bounds?.[1] ?? 1) - (bounds?.[0] ?? 0) || 1);
-      return horizontal
-        ? p.x + (axis.reverse ? 1 - ratio : ratio) * p.width
-        : p.y + (axis.reverse ? ratio : 1 - ratio) * p.height;
-    };
+  const p = scene.plot;
+  const horizontal = options.direction === "horizontal";
+  const polar = scene.domains?.polar as
+    | {
+        cx: number;
+        cy: number;
+        radius: number;
+        innerRadius: number;
+        angularDomain: [number, number];
+      }
+    | undefined;
+  const domain = scene.domains?.[horizontal ? "x" : "y"] as
+    | [number, number]
+    | undefined;
+  const manual = horizontal ? options.zoom.rangeX : options.zoom.rangeY;
+  const bounds = manual?.map(Number) ?? domain;
+  const axis = horizontal ? options.axes.x : options.axes.y;
+  const numeric = (value: number) => {
+    const ratio =
+      (value - (bounds?.[0] ?? 0)) / ((bounds?.[1] ?? 1) - (bounds?.[0] ?? 0) || 1);
+    return horizontal
+      ? p.x + (axis.reverse ? 1 - ratio : ratio) * p.width
+      : p.y + (axis.reverse ? ratio : 1 - ratio) * p.height;
+  };
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.style.cssText = "position:fixed;left:-10000px;top:0;visibility:hidden";
   document.body.append(svg);
   const boxOf = (node: Extract<Primitive, { kind: "path" }>) => {
-    const path = document.createElementNS(
-      svg.namespaceURI,
-      "path",
-    ) as SVGPathElement;
+    const path = document.createElementNS(svg.namespaceURI, "path") as SVGPathElement;
     path.setAttribute("d", node.d);
     svg.append(path);
     return path.getBBox();
@@ -94,9 +90,9 @@ export function attachSceneMotion(
       if (node.kind !== "path") continue;
       const mark = node.mark === undefined ? undefined : scene.marks[node.mark];
       if (["funnel", "coneFunnel", "pyramid"].includes(type)) {
-        const box = boxOf(node),
-          cx = box.x + box.width / 2,
-          cy = box.y + box.height / 2;
+        const box = boxOf(node);
+        const cx = box.x + box.width / 2;
+        const cy = box.y + box.height / 2;
         node.motion = (time) =>
           scaled(
             node,
@@ -106,8 +102,8 @@ export function attachSceneMotion(
             horizontal ? ease(time / (type === "pyramid" ? 0.5 : 1)) : 1,
           );
       } else if (type === "rangeBar" && mark) {
-        const box = boxOf(node),
-          origin = horizontal ? box.x + box.width / 2 : box.y + box.height / 2;
+        const box = boxOf(node);
+        const origin = horizontal ? box.x + box.width / 2 : box.y + box.height / 2;
         node.motion = (time) =>
           scaled(
             node,
@@ -133,13 +129,12 @@ export function attachSceneMotion(
             node.paint.stroke ===
               (options.series[model.series![0]].connectorColor ?? "#a1a1a1")))
       ) {
-        const origin = numeric(0),
-          box = boxOf(node),
-          ratio =
-            mark?.detail?.rawWidth === undefined
-              ? 1
-              : Number(mark.detail.rawWidth) /
-                (horizontal ? box.height : box.width);
+        const origin = numeric(0);
+        const box = boxOf(node);
+        const ratio =
+          mark?.detail?.rawWidth === undefined
+            ? 1
+            : Number(mark.detail.rawWidth) / (horizontal ? box.height : box.width);
         node.motion = (time) =>
           scaled(
             node,
@@ -158,18 +153,12 @@ export function attachSceneMotion(
           const path = document.createElementNS(svg.namespaceURI, "path");
           path.setAttribute("d", node.d);
           svg.append(path);
-          const box = (path as SVGPathElement).getBBox(),
-            x = box.x + box.width / 2,
-            y = box.y + box.height / 2,
-            delay = Math.asin(clamp((x - p.x) / p.width)) / (Math.PI / 2);
+          const box = (path as SVGPathElement).getBBox();
+          const x = box.x + box.width / 2;
+          const y = box.y + box.height / 2;
+          const delay = Math.asin(clamp((x - p.x) / p.width)) / (Math.PI / 2);
           node.motion = (time) =>
-            scaled(
-              node,
-              x,
-              y,
-              ease((time - delay) / 0.2),
-              ease((time - delay) / 0.2),
-            );
+            scaled(node, x, y, ease((time - delay) / 0.2), ease((time - delay) / 0.2));
         }
       } else if (["radarLine", "radarArea"].includes(type) && polar) {
         if (mark)
@@ -177,10 +166,8 @@ export function attachSceneMotion(
             ...node,
             paint: {
               ...node.paint,
-              fillOpacity:
-                (node.paint.fillOpacity ?? 1) * ease((time - 1) / 0.25),
-              strokeOpacity:
-                (node.paint.strokeOpacity ?? 1) * ease((time - 1) / 0.25),
+              fillOpacity: (node.paint.fillOpacity ?? 1) * ease((time - 1) / 0.25),
+              strokeOpacity: (node.paint.strokeOpacity ?? 1) * ease((time - 1) / 0.25),
             },
           });
         else if (
@@ -195,23 +182,21 @@ export function attachSceneMotion(
             return {
               ...node,
               d: node.d.replace(/-?\d*\.?\d+(?:e[-+]?\d+)?/gi, () => {
-                const i = index++,
-                  a = values[i - (i % 2)] - polar.cx,
-                  b = values[i - (i % 2) + 1] - polar.cy,
-                  angle = Math.atan2(b, a),
-                  origin =
-                    i % 2
-                      ? polar.cy + polar.innerRadius * Math.sin(angle)
-                      : polar.cx + polar.innerRadius * Math.cos(angle);
+                const i = index++;
+                const a = values[i - (i % 2)] - polar.cx;
+                const b = values[i - (i % 2) + 1] - polar.cy;
+                const angle = Math.atan2(b, a);
+                const origin =
+                  i % 2
+                    ? polar.cy + polar.innerRadius * Math.sin(angle)
+                    : polar.cx + polar.innerRadius * Math.cos(angle);
                 return String(origin + (values[i] - origin) * clamp(time));
               }),
             };
           };
         }
       } else if (type === "radialColumn" && mark?.detail?.column) {
-        const column = mark.detail.column as Parameters<
-          typeof radialColumnPath
-        >;
+        const column = mark.detail.column as Parameters<typeof radialColumnPath>;
         node.motion = (time) => {
           const values = [...column] as typeof column;
           values[2] = column[6] + (column[2] - column[6]) * ease(time);
@@ -232,13 +217,13 @@ export function attachSceneMotion(
           end: number;
         };
         node.motion = (time) => {
-          const v = ease(time),
-            origin =
-              1.5 * Math.PI +
-              ((0 - polar.angularDomain[0]) /
-                (polar.angularDomain[1] - polar.angularDomain[0])) *
-                Math.PI *
-                2;
+          const v = ease(time);
+          const origin =
+            1.5 * Math.PI +
+            ((0 - polar.angularDomain[0]) /
+              (polar.angularDomain[1] - polar.angularDomain[0])) *
+              Math.PI *
+              2;
           return {
             ...node,
             d: sectorPath(

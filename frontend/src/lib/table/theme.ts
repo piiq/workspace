@@ -1,10 +1,7 @@
 import "./theme.css";
 
 export type TableThemeMode = "light" | "dark";
-export type TableIconSet =
-  | "iconSetAlpine"
-  | "iconSetQuartz"
-  | "iconSetMaterial";
+export type TableIconSet = "iconSetAlpine" | "iconSetQuartz" | "iconSetMaterial";
 export type TableThemeValue =
   | string
   | number
@@ -58,10 +55,7 @@ export type TableTheme = {
   params: TableThemeParams;
 };
 
-const parameterDefaults: Record<
-  TableThemeMode,
-  Record<string, TableThemeValue>
-> = {
+const parameterDefaults: Record<TableThemeMode, Record<string, TableThemeValue>> = {
   dark: {
     backgroundColor: "hsl(217, 0%, 17%)",
     foregroundColor: "#FFF",
@@ -1502,8 +1496,7 @@ function cssValue(
   >;
   if (entry.calc)
     return `calc(${entry.calc.replace(/\b[a-zA-Z][\w]*\b/g, (part) => (Object.hasOwn(params, part) ? variable(part) : part))})`;
-  if (entry.svg)
-    return `url("data:image/svg+xml,${encodeURIComponent(entry.svg)}")`;
+  if (entry.svg) return `url("data:image/svg+xml,${encodeURIComponent(entry.svg)}")`;
   if (entry.ref) {
     const referenced = variable(entry.ref);
     return entry.mix == null
@@ -1517,10 +1510,7 @@ function cssValue(
   throw new Error(`Unsupported table theme value for ${key}.`);
 }
 const themes = new WeakMap<HTMLElement, TableTheme>();
-const savedThemes = new Map<
-  TableThemeMode,
-  { saved: unknown; theme: TableTheme }
->();
+const savedThemes = new Map<TableThemeMode, { saved: unknown; theme: TableTheme }>();
 type SavedThemeStore = {
   getState: () => Partial<
     Record<
@@ -1555,8 +1545,8 @@ const currentMode = (): TableThemeMode =>
       ? "dark"
       : "light";
 export function savedTableTheme(mode: TableThemeMode): TableTheme {
-  const saved = requireSavedThemeStore().getState()[mode]?.tableTheme,
-    previous = savedThemes.get(mode);
+  const saved = requireSavedThemeStore().getState()[mode]?.tableTheme;
+  const previous = savedThemes.get(mode);
   if (previous && previous.saved === saved) return previous.theme;
   const result: TableTheme = {
     mode,
@@ -1566,20 +1556,17 @@ export function savedTableTheme(mode: TableThemeMode): TableTheme {
   savedThemes.set(mode, { saved, theme: result });
   return result;
 }
-export function applyTableTheme(
-  element: HTMLElement,
-  theme: TableTheme,
-): () => void {
-  const mode = theme.mode ?? currentMode(),
-    params = {
-      ...parameterDefaults[mode],
-      ...workspaceDefaults[mode],
-      ...theme.params,
-    },
-    previous = new Map<string, string>(),
-    wasThemed = element.classList.contains("workspace-table-theme"),
-    previousMode = element.dataset.tableTheme,
-    previousIcons = element.dataset.tableIconSet;
+export function applyTableTheme(element: HTMLElement, theme: TableTheme): () => void {
+  const mode = theme.mode ?? currentMode();
+  const params = {
+    ...parameterDefaults[mode],
+    ...workspaceDefaults[mode],
+    ...theme.params,
+  };
+  const previous = new Map<string, string>();
+  const wasThemed = element.classList.contains("workspace-table-theme");
+  const previousMode = element.dataset.tableTheme;
+  const previousIcons = element.dataset.tableIconSet;
   for (const [key, value] of Object.entries(params)) {
     const property = `--table-${kebab(key)}`;
     previous.set(property, element.style.getPropertyValue(property));
@@ -1616,8 +1603,8 @@ export function inheritTableTheme(
   return applyTableTheme(element, tableThemeForElement(source));
 }
 export function observeSavedTableTheme(element: HTMLElement): () => void {
-  let remove = () => {},
-    previous: TableTheme | undefined;
+  let remove = () => {};
+  let previous: TableTheme | undefined;
   const update = () => {
     const theme = savedTableTheme(currentMode());
     if (theme === previous) return;
@@ -1626,8 +1613,8 @@ export function observeSavedTableTheme(element: HTMLElement): () => void {
     previous = theme;
   };
   update();
-  const unsubscribe = requireSavedThemeStore().subscribe(update),
-    observer = new MutationObserver(update);
+  const unsubscribe = requireSavedThemeStore().subscribe(update);
+  const observer = new MutationObserver(update);
   observer.observe(document.documentElement, {
     attributes: true,
     attributeFilter: ["class", "data-theme"],

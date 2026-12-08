@@ -265,65 +265,53 @@ export function normalizeModel(
   data: ChartRow[] = [],
   theme: "dark" | "light" | ChartTheme = "dark",
 ): ChartModel {
-  const dark = input.profile === "stock" ? false : themeIsDark(theme),
-    options = merge(defaultOptions(dark), input.options ?? {}),
-    type = normalizeChartType(input.chartType),
-    dims = columns.filter(
+  const dark = input.profile === "stock" ? false : themeIsDark(theme);
+  const options = merge(defaultOptions(dark), input.options ?? {});
+  const type = normalizeChartType(input.chartType);
+  const dims = columns.filter(
+    (column) => column.chartDataType === "category" || column.chartDataType === "time",
+  );
+  const numeric = columns
+    .filter(
       (column) =>
-        column.chartDataType === "category" || column.chartDataType === "time",
-    ),
-    numeric = columns
-      .filter(
-        (column) =>
-          column.chartDataType === "series" ||
-          (column.chartDataType !== "excluded" &&
-            column.chartDataType !== "category" &&
-            column.chartDataType !== "time" &&
-            (column.cellDataType === "number" ||
-              ["float", "integer"].includes(String(column.type)) ||
-              data.some(
-                (row) => typeof row[columnField(column)] === "number",
-              ))),
-      )
-      .map(columnField);
+        column.chartDataType === "series" ||
+        (column.chartDataType !== "excluded" &&
+          column.chartDataType !== "category" &&
+          column.chartDataType !== "time" &&
+          (column.cellDataType === "number" ||
+            ["float", "integer"].includes(String(column.type)) ||
+            data.some((row) => typeof row[columnField(column)] === "number"))),
+    )
+    .map(columnField);
   const selected = input.cellRange?.columns.map((column) =>
     typeof column === "string" ? column : column.getColId(),
   );
   const category =
-      input.category ??
-      dims
-        .map(columnField)
-        .find((field) => !selected || selected.includes(field)) ??
-      columns
-        .map(columnField)
-        .find(
-          (field) =>
-            (!selected || selected.includes(field)) && !numeric.includes(field),
-        ) ??
-      "__category__",
-    series = (
-      input.series ??
-      numeric.filter(
-        (field) =>
-          field !== category && (!selected || selected.includes(field)),
-      )
-    ).slice(
-      0,
-      input.switchCategorySeries
-        ? undefined
-        : [
-              "pie",
-              "histogram",
-              "waterfall",
-              "funnel",
-              "coneFunnel",
-              "pyramid",
-            ].includes(type)
-          ? 1
-          : ["treemap", "sunburst"].includes(type)
-            ? 2
-            : undefined,
-    );
+    input.category ??
+    dims.map(columnField).find((field) => !selected || selected.includes(field)) ??
+    columns
+      .map(columnField)
+      .find(
+        (field) => (!selected || selected.includes(field)) && !numeric.includes(field),
+      ) ??
+    "__category__";
+  const series = (
+    input.series ??
+    numeric.filter(
+      (field) => field !== category && (!selected || selected.includes(field)),
+    )
+  ).slice(
+    0,
+    input.switchCategorySeries
+      ? undefined
+      : ["pie", "histogram", "waterfall", "funnel", "coneFunnel", "pyramid"].includes(
+            type,
+          )
+        ? 1
+        : ["treemap", "sunburst"].includes(type)
+          ? 2
+          : undefined,
+  );
   options.legend.enabledExplicit =
     input.options?.legend?.enabledExplicit ??
     input.options?.legend?.enabled !== undefined;
@@ -397,13 +385,9 @@ export function normalizeModel(
       ? "polygon"
       : "circle";
   if (
-    [
-      "radarLine",
-      "radarArea",
-      "radialColumn",
-      "radialBar",
-      "nightingale",
-    ].includes(type) &&
+    ["radarLine", "radarArea", "radialColumn", "radialBar", "nightingale"].includes(
+      type,
+    ) &&
     !input.options
   ) {
     options.axes.x.labelSpacing = type === "radialBar" ? 5 : 10;
@@ -418,8 +402,8 @@ export function normalizeModel(
     options.axes.x.type === "category" &&
     options.axes.y.type === "number"
   ) {
-    const categoryAxis = options.axes.x,
-      numberAxis = options.axes.y;
+    const categoryAxis = options.axes.x;
+    const numberAxis = options.axes.y;
     options.axes.x = { ...numberAxis, position: "bottom" };
     options.axes.y = { ...categoryAxis, position: "left" };
   }
@@ -429,15 +413,14 @@ export function normalizeModel(
     options.axes.y.type === "category" &&
     !["scatter", "bubble", "heatmap", "histogram"].includes(type)
   ) {
-    const categoryAxis = options.axes.y,
-      numberAxis = options.axes.x;
+    const categoryAxis = options.axes.y;
+    const numberAxis = options.axes.x;
     options.axes.x = { ...categoryAxis, position: "bottom" };
     options.axes.y = { ...numberAxis, position: "left" };
   }
   if (["scatter", "bubble"].includes(type) && !input.options) {
     options.axes.x.type = "number";
-    options.axes.x.titleEnabled = options.axes.y.titleEnabled =
-      type === "scatter";
+    options.axes.x.titleEnabled = options.axes.y.titleEnabled = type === "scatter";
     if (type === "scatter")
       for (const axis of Object.values(options.axes)) {
         axis.title = "";
@@ -456,8 +439,8 @@ export function normalizeModel(
     options.axes.y.line = true;
   }
   if (chartHasGroupedCategoryAxis(type)) {
-    const axis = options.axes[options.direction === "horizontal" ? "y" : "x"],
-      grouped = input.groupedCategory === true;
+    const axis = options.axes[options.direction === "horizontal" ? "y" : "x"];
+    const grouped = input.groupedCategory === true;
     if (grouped !== Boolean(axis.groupedCategory)) {
       Object.assign(axis, {
         type: "category",
@@ -467,9 +450,7 @@ export function normalizeModel(
         grid: grouped,
         autoRotate: !grouped,
         rotation:
-          grouped &&
-          input.profile === "stock" &&
-          options.direction !== "horizontal"
+          grouped && input.profile === "stock" && options.direction !== "horizontal"
             ? -90
             : 0,
       });
@@ -530,13 +511,9 @@ export function normalizeModel(
           : seriesType === "rangeArea"
             ? 0.7
             : 1,
-        ...([
-          "nightingale",
-          "rangeArea",
-          "scatter",
-          "bubble",
-          "histogram",
-        ].includes(seriesType)
+        ...(["nightingale", "rangeArea", "scatter", "bubble", "histogram"].includes(
+          seriesType,
+        )
           ? { strokeWidth: 1 }
           : {}),
         ...([
@@ -585,9 +562,7 @@ export function normalizeModel(
               fillOpacity: 0.7,
             }
           : {}),
-        ...(["funnel", "coneFunnel", "pyramid", "treemap", "sunburst"].includes(
-          type,
-        )
+        ...(["funnel", "coneFunnel", "pyramid", "treemap", "sunburst"].includes(type)
           ? { labels: true }
           : {}),
         ...(seriesType === "radialBar" ||
@@ -600,9 +575,7 @@ export function normalizeModel(
       options.series[field] ?? {},
       options.seriesDefaults?.[controlStyleFamily(seriesType)] ?? {},
     );
-    const specification = input.seriesChartTypes?.find(
-      (item) => item.colId === field,
-    );
+    const specification = input.seriesChartTypes?.find((item) => item.colId === field);
     if (specification?.secondaryAxis !== undefined)
       options.series[field].secondaryAxis = specification.secondaryAxis;
     if (input.profile === "stock" && !input.options?.series?.[field]) {
@@ -638,14 +611,12 @@ export function normalizeModel(
       if (["#fff", "#ffffff", "#181d1f", "#151518"].includes(node.color))
         node.color = dark ? "#fff" : "#181d1f";
     for (const field of series) {
-      const style = options.series[field],
-        explicit =
-          options.seriesDefaults?.[controlStyleFamily(type)]?.labelFont?.color;
+      const style = options.series[field];
+      const explicit =
+        options.seriesDefaults?.[controlStyleFamily(type)]?.labelFont?.color;
       if (
         explicit === undefined &&
-        ["#fff", "#ffffff", "#181d1f", "#151518"].includes(
-          style.labelFont.color,
-        )
+        ["#fff", "#ffffff", "#181d1f", "#151518"].includes(style.labelFont.color)
       )
         style.labelFont.color = [
           "pie",
@@ -724,38 +695,30 @@ export function normalizeModel(
         node.color = params.textColor;
     }
     if (typeof params.fontSize === "number") {
-      const oldSize = Number(previousParams.fontSize ?? 12),
-        size = params.fontSize,
-        resize = (node: ChartFont, factor = 1) => {
-          if (node.fontSize === Math.round(oldSize * factor))
-            node.fontSize = Math.round(size * factor);
-        };
+      const oldSize = Number(previousParams.fontSize ?? 12);
+      const size = params.fontSize;
+      const resize = (node: ChartFont, factor = 1) => {
+        if (node.fontSize === Math.round(oldSize * factor))
+          node.fontSize = Math.round(size * factor);
+      };
       resize(options.subtitle.font, 1.1);
       resize(options.axes.x.titleFont, 1.1);
       resize(options.axes.y.titleFont, 1.1);
       resize(options.gradientLegend.font);
       if (options.polarTitle) resize(options.polarTitle.font, 1.1);
       if (
-        [
-          "radarLine",
-          "radarArea",
-          "radialColumn",
-          "radialBar",
-          "nightingale",
-        ].includes(type)
+        ["radarLine", "radarArea", "radialColumn", "radialBar", "nightingale"].includes(
+          type,
+        )
       )
         resize(options.axes[type === "radialBar" ? "x" : "y"].font);
       for (const field of series) {
         const style = options.series[field];
-        for (const node of [
-          style.calloutFont,
-          style.sectorFont,
-          style.stageFont,
-        ])
+        for (const node of [style.calloutFont, style.sectorFont, style.stageFont])
           if (node) resize(node);
-        const family = controlStyleFamily(type),
-          override = options.seriesDefaults?.[family]?.labelFont,
-          factor = type === "treemap" ? 1.5 : type === "sunburst" ? 7 / 6 : 1;
+        const family = controlStyleFamily(type);
+        const override = options.seriesDefaults?.[family]?.labelFont;
+        const factor = type === "treemap" ? 1.5 : type === "sunburst" ? 7 / 6 : 1;
         if (
           override?.fontSize === undefined &&
           !(
@@ -783,51 +746,40 @@ export function normalizeModel(
     applyLegacyChartOptions(options, type, theme.overrides, series);
   if (input.profile === "stock" && type === "waterfall")
     for (const field of series) {
-      const style = options.series[field],
-        before =
-          (
-            input.options?.themeParams.neutral as
-              | { stroke?: string }
-              | undefined
-          )?.stroke ?? "#575757",
-        next =
-          (options.themeParams.neutral as { stroke?: string } | undefined)
-            ?.stroke ?? "#575757";
+      const style = options.series[field];
+      const before =
+        (input.options?.themeParams.neutral as { stroke?: string } | undefined)
+          ?.stroke ?? "#575757";
+      const next =
+        (options.themeParams.neutral as { stroke?: string } | undefined)?.stroke ??
+        "#575757";
       if (
         options.seriesDefaults?.waterfall?.connectorColor === undefined &&
         (style.connectorColor === undefined || style.connectorColor === before)
       )
         style.connectorColor = next;
     }
-  if (
-    input.pivotChart &&
-    ["line", "stackedLine", "normalizedLine"].includes(type)
-  )
+  if (input.pivotChart && ["line", "stackedLine", "normalizedLine"].includes(type))
     for (const field of series) {
-      const style = options.series[field],
-        present = data.map((row) => {
-          const value = row[field];
-          return (
-            value !== null &&
-            value !== undefined &&
-            value !== "" &&
-            Number.isFinite(Number(value))
-          );
-        });
+      const style = options.series[field];
+      const present = data.map((row) => {
+        const value = row[field];
+        return (
+          value !== null &&
+          value !== undefined &&
+          value !== "" &&
+          Number.isFinite(Number(value))
+        );
+      });
       if (
         !style.markersExplicit &&
         present.some(
-          (visible, index) =>
-            visible && !present[index - 1] && !present[index + 1],
+          (visible, index) => visible && !present[index - 1] && !present[index + 1],
         )
       )
         style.markers = true;
     }
-  if (
-    input.seriesContext &&
-    series.length === 1 &&
-    !options.legend.enabledExplicit
-  )
+  if (input.seriesContext && series.length === 1 && !options.legend.enabledExplicit)
     options.legend.enabled = true;
   return {
     ...input,
@@ -839,8 +791,7 @@ export function normalizeModel(
     chartType: type,
     category,
     categories:
-      ["treemap", "sunburst"].includes(type) &&
-      input.categories?.includes(category)
+      ["treemap", "sunburst"].includes(type) && input.categories?.includes(category)
         ? input.categories
         : [category],
     series,
@@ -851,31 +802,27 @@ export function normalizeModel(
 export function modelFromRenderOptions(
   render: ChartRenderOptions,
 ): Partial<ChartModel> {
-  const first = render.series?.[0] ?? {},
-    type = normalizeChartType(String(first.type ?? "bar")),
-    series = [
-      ...new Set(
-        (render.series ?? [])
-          .flatMap((item) =>
-            ["scatter", "bubble"].includes(String(item.type))
-              ? [
-                  item.xKey,
-                  item.yKey,
-                  ...(item.type === "bubble" ? [item.sizeKey] : []),
-                ]
-              : [
-                  item.yKey ??
-                    item.angleKey ??
-                    item.sizeKey ??
-                    item.yHighKey ??
-                    item.colorKey,
-                ],
-          )
-          .filter(Boolean)
-          .map(String),
-      ),
-    ],
-    options = defaultOptions(themeIsDark(render.theme));
+  const first = render.series?.[0] ?? {};
+  const type = normalizeChartType(String(first.type ?? "bar"));
+  const series = [
+    ...new Set(
+      (render.series ?? [])
+        .flatMap((item) =>
+          ["scatter", "bubble"].includes(String(item.type))
+            ? [item.xKey, item.yKey, ...(item.type === "bubble" ? [item.sizeKey] : [])]
+            : [
+                item.yKey ??
+                  item.angleKey ??
+                  item.sizeKey ??
+                  item.yHighKey ??
+                  item.colorKey,
+              ],
+        )
+        .filter(Boolean)
+        .map(String),
+    ),
+  ];
+  const options = defaultOptions(themeIsDark(render.theme));
   options.showToolbar = false;
   if (
     ["single", "shared", "compact"].includes(
@@ -884,8 +831,7 @@ export function modelFromRenderOptions(
   )
     options.tooltipMode = (render.tooltip?.mode ??
       first.tooltip?.mode) as ChartOptions["tooltipMode"];
-  if (render.tooltip?.enabled !== undefined)
-    options.tooltip = render.tooltip.enabled;
+  if (render.tooltip?.enabled !== undefined) options.tooltip = render.tooltip.enabled;
   options.backgroundVisible = render.background?.visible !== false;
   options.background = render.background?.fill ?? options.background;
   Object.assign(options.padding, render.padding);
@@ -921,14 +867,14 @@ export function modelFromRenderOptions(
     };
   for (const item of render.series ?? []) {
     const field = String(
-        item.yKey ??
-          item.angleKey ??
-          item.sizeKey ??
-          item.yHighKey ??
-          item.colorKey ??
-          "",
-      ),
-      style = defaultSeries(true);
+      item.yKey ??
+        item.angleKey ??
+        item.sizeKey ??
+        item.yHighKey ??
+        item.colorKey ??
+        "",
+    );
+    const style = defaultSeries(true);
     Object.assign(style, {
       type: item.type,
       fill: item.fill,
@@ -950,11 +896,9 @@ export function modelFromRenderOptions(
       tooltip: item.tooltip?.enabled ?? true,
     });
     if (item.title || item.yName)
-      (style as SeriesOptions & { name?: string }).name =
-        item.title ?? item.yName;
+      (style as SeriesOptions & { name?: string }).name = item.title ?? item.yName;
     if (item.label) Object.assign(style.labelFont, item.label);
-    if (item.label?.formatter)
-      (style as any).labelFormatter = item.label.formatter;
+    if (item.label?.formatter) (style as any).labelFormatter = item.label.formatter;
     if (item.item)
       style.items = Object.fromEntries(
         Object.entries(item.item).map(([key, value]) => [
@@ -962,15 +906,12 @@ export function modelFromRenderOptions(
           waterfallItemOptions(value as Record<string, any>, style.labelFont),
         ]),
       );
-    if (item.tooltip?.renderer)
-      (style as any).tooltipRenderer = item.tooltip.renderer;
+    if (item.tooltip?.renderer) (style as any).tooltipRenderer = item.tooltip.renderer;
     options.series[field] = style;
   }
   for (const axis of render.axes ?? []) {
     const target =
-      options.axes[
-        ["bottom", "top"].includes(String(axis.position)) ? "x" : "y"
-      ];
+      options.axes[["bottom", "top"].includes(String(axis.position)) ? "x" : "y"];
     Object.assign(target, {
       type: axis.type ?? target.type,
       position: axis.position ?? target.position,
@@ -986,16 +927,14 @@ export function modelFromRenderOptions(
       lineColor: axis.line?.stroke ?? target.lineColor,
       gridColor: axis.gridLine?.style?.[0]?.stroke ?? target.gridColor,
       gridWidth: axis.gridLine?.style?.[0]?.strokeWidth ?? target.gridWidth,
-      gridDashLength:
-        axis.gridLine?.style?.[0]?.lineDash?.[0] ?? target.gridDashLength,
+      gridDashLength: axis.gridLine?.style?.[0]?.lineDash?.[0] ?? target.gridDashLength,
       ticks: axis.tick?.enabled ?? target.ticks,
       tickSize: axis.tick?.size ?? target.tickSize,
       tickWidth: axis.tick?.width ?? target.tickWidth,
       tickColor: axis.tick?.stroke ?? target.tickColor,
       labelSpacing: axis.label?.spacing ?? target.labelSpacing,
       labelMinSpacing: axis.label?.minSpacing ?? target.labelMinSpacing,
-      labelAvoidCollisions:
-        axis.label?.avoidCollisions ?? target.labelAvoidCollisions,
+      labelAvoidCollisions: axis.label?.avoidCollisions ?? target.labelAvoidCollisions,
       format: axis.label?.format ?? target.format,
       titleSpacing: axis.title?.spacing ?? target.titleSpacing,
       crosshair: axis.crosshair?.enabled ?? target.crosshair,
@@ -1082,20 +1021,16 @@ export function applyLegacyChartOptions(
   if (settings.background)
     Object.assign(options, {
       background: settings.background.fill ?? options.background,
-      backgroundVisible:
-        settings.background.visible ?? options.backgroundVisible,
+      backgroundVisible: settings.background.visible ?? options.backgroundVisible,
     });
   if (settings.legend) {
     const value = settings.legend;
     for (const key of ["enabled", "position", "spacing", "maxHeight"] as const)
       if (value[key] !== undefined) (options.legend as any)[key] = value[key];
     if (value.item) {
-      options.legend.itemPaddingX =
-        value.item.paddingX ?? options.legend.itemPaddingX;
-      options.legend.itemPaddingY =
-        value.item.paddingY ?? options.legend.itemPaddingY;
-      options.legend.markerSize =
-        value.item.marker?.size ?? options.legend.markerSize;
+      options.legend.itemPaddingX = value.item.paddingX ?? options.legend.itemPaddingX;
+      options.legend.itemPaddingY = value.item.paddingY ?? options.legend.itemPaddingY;
+      options.legend.markerSize = value.item.marker?.size ?? options.legend.markerSize;
       options.legend.markerPadding =
         value.item.marker?.padding ?? options.legend.markerPadding;
       Object.assign(options.legend.font, value.item.label ?? {});
@@ -1113,35 +1048,32 @@ export function applyLegacyChartOptions(
     Object.assign(options.zoom, {
       enabled: settings.zoom.enabled ?? options.zoom.enabled,
       step: settings.zoom.scrollingStep ?? options.zoom.step,
-      minVisibleItems:
-        settings.zoom.minVisibleItems ?? options.zoom.minVisibleItems,
+      minVisibleItems: settings.zoom.minVisibleItems ?? options.zoom.minVisibleItems,
     });
   if (settings.animation) Object.assign(options.animation, settings.animation);
   for (const key of ["x", "y"] as const) {
-    const axis = options.axes[key],
-      polar = [
-        "radarLine",
-        "radarArea",
-        "radialColumn",
-        "radialBar",
-        "nightingale",
-      ].includes(type),
-      axisType = polar
-        ? key === "x"
-          ? type === "radialBar"
-            ? "angle-number"
-            : "angle-category"
-          : type === "radialBar"
-            ? "radius-category"
-            : "radius-number"
-        : axis.groupedCategory
-          ? "grouped-category"
-          : axis.type,
-      legacy =
-        settings.axes?.[axisType] ??
-        (!polar
-          ? settings.axes?.[key === "x" ? "category" : "number"]
-          : undefined);
+    const axis = options.axes[key];
+    const polar = [
+      "radarLine",
+      "radarArea",
+      "radialColumn",
+      "radialBar",
+      "nightingale",
+    ].includes(type);
+    const axisType = polar
+      ? key === "x"
+        ? type === "radialBar"
+          ? "angle-number"
+          : "angle-category"
+        : type === "radialBar"
+          ? "radius-category"
+          : "radius-number"
+      : axis.groupedCategory
+        ? "grouped-category"
+        : axis.type;
+    const legacy =
+      settings.axes?.[axisType] ??
+      (!polar ? settings.axes?.[key === "x" ? "category" : "number"] : undefined);
     if (!legacy) continue;
     Object.assign(axis, {
       min: legacy.min ?? axis.min,
@@ -1153,8 +1085,7 @@ export function applyLegacyChartOptions(
       lineColor: legacy.line?.stroke ?? axis.lineColor,
       gridColor: legacy.gridLine?.style?.[0]?.stroke ?? axis.gridColor,
       gridWidth: legacy.gridLine?.style?.[0]?.strokeWidth ?? axis.gridWidth,
-      gridDashLength:
-        legacy.gridLine?.style?.[0]?.lineDash?.[0] ?? axis.gridDashLength,
+      gridDashLength: legacy.gridLine?.style?.[0]?.lineDash?.[0] ?? axis.gridDashLength,
       ticks: legacy.tick?.enabled ?? axis.ticks,
       tickSize: legacy.tick?.size ?? axis.tickSize,
       tickWidth: legacy.tick?.width ?? axis.tickWidth,
@@ -1170,20 +1101,18 @@ export function applyLegacyChartOptions(
       autoRotate: legacy.label?.autoRotate ?? axis.autoRotate,
       labelSpacing: legacy.label?.spacing ?? axis.labelSpacing,
       labelMinSpacing: legacy.label?.minSpacing ?? axis.labelMinSpacing,
-      labelAvoidCollisions:
-        legacy.label?.avoidCollisions ?? axis.labelAvoidCollisions,
+      labelAvoidCollisions: legacy.label?.avoidCollisions ?? axis.labelAvoidCollisions,
       format: legacy.label?.format ?? axis.format,
     });
     if (legacy.label) Object.assign(axis.font, legacy.label);
     if (legacy.title) Object.assign(axis.titleFont, legacy.title);
-    if (legacy.label?.formatter)
-      (axis as any).formatter = legacy.label.formatter;
+    if (legacy.label?.formatter) (axis as any).formatter = legacy.label.formatter;
     if (legacy.crosshair?.label?.renderer)
       (axis as any).crosshairLabelRenderer = legacy.crosshair.label.renderer;
   }
   for (const field of fields) {
-    const series = options.series[field],
-      value = settings.series;
+    const series = options.series[field];
+    const value = settings.series;
     if (!series || !value) continue;
     for (const key of [
       "fill",
@@ -1213,8 +1142,7 @@ export function applyLegacyChartOptions(
     series.tooltip = value.tooltip?.enabled ?? series.tooltip;
     if (value.tooltip?.renderer)
       (series as any).tooltipRenderer = value.tooltip.renderer;
-    if (value.label?.formatter)
-      (series as any).labelFormatter = value.label.formatter;
+    if (value.label?.formatter) (series as any).labelFormatter = value.label.formatter;
     if (value.item)
       series.items = Object.fromEntries(
         Object.entries(value.item).map(([key, item]) => [
@@ -1245,9 +1173,7 @@ function waterfallItemOptions(
           },
         }
       : {}),
-    ...(label?.placement !== undefined
-      ? { labelPlacement: label.placement }
-      : {}),
+    ...(label?.placement !== undefined ? { labelPlacement: label.placement } : {}),
     ...(label?.padding !== undefined ? { labelPadding: label.padding } : {}),
     ...(label?.formatter ? { labelFormatter: label.formatter } : {}),
   };
@@ -1256,8 +1182,7 @@ function waterfallItemOptions(
 export function transitionChartType(
   previous: ChartModel,
   next: ChartModel,
-  theme: "dark" | "light" | ChartTheme = previous.options?.background ===
-  "#ffffff"
+  theme: "dark" | "light" | ChartTheme = previous.options?.background === "#ffffff"
     ? "light"
     : "dark",
   overrides?: Partial<ChartOptions>,
@@ -1265,28 +1190,27 @@ export function transitionChartType(
   next = { ...next, options: merge({}, previous.options, next.options ?? {}) };
   if (previous.chartType === next.chartType) return next;
   const cartesian =
-      chartHasCartesianAxes(previous.chartType) &&
-      chartHasCartesianAxes(next.chartType),
-    fresh = normalizeModel(
-      {
-        ...next,
-        options: undefined,
-        controlValues: undefined,
-        seriesChartTypes:
-          next.chartType === "customCombo" ? next.seriesChartTypes : undefined,
-        familyOptions: undefined,
-        ...(next.chartThemeOverrides
-          ? { chartOptions: undefined, chartThemeOverrides: undefined }
-          : {}),
-      },
-      [],
-      [],
-      theme,
-    ),
-    retained: Partial<ChartOptions> = {
-      animation: next.options!.animation,
-      showToolbar: next.options!.showToolbar,
-    };
+    chartHasCartesianAxes(previous.chartType) && chartHasCartesianAxes(next.chartType);
+  const fresh = normalizeModel(
+    {
+      ...next,
+      options: undefined,
+      controlValues: undefined,
+      seriesChartTypes:
+        next.chartType === "customCombo" ? next.seriesChartTypes : undefined,
+      familyOptions: undefined,
+      ...(next.chartThemeOverrides
+        ? { chartOptions: undefined, chartThemeOverrides: undefined }
+        : {}),
+    },
+    [],
+    [],
+    theme,
+  );
+  const retained: Partial<ChartOptions> = {
+    animation: next.options!.animation,
+    showToolbar: next.options!.showToolbar,
+  };
   if (cartesian) {
     retained.navigator = next.options!.navigator;
     retained.zoom = next.options!.zoom;

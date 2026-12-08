@@ -1,8 +1,8 @@
-import type { GridApi } from "~/lib/table/types";
 import { useCallback, useEffect, useState } from "react";
 import { Tag } from "~/components/ds/atoms/Tag";
 import Icon from "~/components/Icon";
 import Tooltip from "~/components/Tooltip";
+import type { GridApi } from "~/lib/table/types";
 import { cn } from "~/lib/utils";
 import { useAgGridContext } from "../hooks";
 import { ensureAgGrid } from "../utils";

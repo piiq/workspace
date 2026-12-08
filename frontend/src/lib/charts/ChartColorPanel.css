@@ -12,10 +12,7 @@
   padding: 0;
   border: var(--table-dialog-border);
   border-radius: var(--table-border-radius);
-  background: var(
-    --table-panel-background-color,
-    var(--table-background-color)
-  );
+  background: var(--table-panel-background-color, var(--table-background-color));
   box-shadow: var(--table-dialog-shadow);
   outline: none;
 }
@@ -90,11 +87,8 @@
 }
 .chart-color-track .chart-color-pointer {
   top: calc(
-    (
-        var(--table-color-picker-track-size) -
-          var(--table-color-picker-thumb-size)
-      ) /
-      2
+    (var(--table-color-picker-track-size) - var(--table-color-picker-thumb-size)) /
+    2
   );
 }
 .chart-color-hue {
@@ -113,7 +107,7 @@
   background:
     linear-gradient(to right, var(--chart-alpha-from), var(--chart-alpha-to)),
     url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"><rect x="0" y="0" width="4" height="4" fill="%23fff"/><path d="M0 0H2V4H4V2H0Z" fill="%23b2b2b2"/></svg>')
-      0 0 / 4px 4px;
+    0 0 / 4px 4px;
 }
 .chart-color-input {
   position: relative;

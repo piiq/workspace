@@ -17,89 +17,87 @@ type Props = {
   change: (model: ChartModel) => void;
 };
 export function ChartSetup({ model, rows, columns, change }: Props) {
-  const type = model.chartType,
-    xy = ["scatter", "bubble"].includes(type),
-    hierarchy = ["treemap", "sunburst"].includes(type),
-    fields = columns.map(columnField).filter(Boolean),
-    numberFields = columns
-      .filter(
-        (column) =>
-          column.chartDataType === "series" ||
-          (column.chartDataType !== "excluded" &&
-            column.chartDataType !== "category" &&
-            (column.cellDataType === "number" ||
-              ["integer", "float"].includes(String(column.type)) ||
-              rows.some(
-                (row) => typeof row[columnField(column)] === "number",
-              ))),
-      )
-      .map(columnField),
-    dimensions = columns
-      .filter(
-        (column) =>
-          column.chartDataType === "category" ||
-          column.chartDataType === "time" ||
-          !numberFields.includes(columnField(column)),
-      )
-      .map(columnField),
-    selected = model.series ?? [],
-    category = model.category ?? "__category__",
-    categories = model.categories ?? [category],
-    lastAggregation = useRef<ChartModel["aggFunc"]>(
-      model.aggFunc !== "none" ? model.aggFunc : "sum",
-    );
+  const type = model.chartType;
+  const xy = ["scatter", "bubble"].includes(type);
+  const hierarchy = ["treemap", "sunburst"].includes(type);
+  const fields = columns.map(columnField).filter(Boolean);
+  const numberFields = columns
+    .filter(
+      (column) =>
+        column.chartDataType === "series" ||
+        (column.chartDataType !== "excluded" &&
+          column.chartDataType !== "category" &&
+          (column.cellDataType === "number" ||
+            ["integer", "float"].includes(String(column.type)) ||
+            rows.some((row) => typeof row[columnField(column)] === "number"))),
+    )
+    .map(columnField);
+  const dimensions = columns
+    .filter(
+      (column) =>
+        column.chartDataType === "category" ||
+        column.chartDataType === "time" ||
+        !numberFields.includes(columnField(column)),
+    )
+    .map(columnField);
+  const selected = model.series ?? [];
+  const category = model.category ?? "__category__";
+  const categories = model.categories ?? [category];
+  const lastAggregation = useRef<ChartModel["aggFunc"]>(
+    model.aggFunc !== "none" ? model.aggFunc : "sum",
+  );
   const maxSeries = [
+    "pie",
+    "histogram",
+    "waterfall",
+    "funnel",
+    "coneFunnel",
+    "pyramid",
+  ].includes(type)
+    ? 1
+    : hierarchy
+      ? 2
+      : Number.POSITIVE_INFINITY;
+  const showSwitch =
+    !model.groupedCategory &&
+    ![
       "pie",
       "histogram",
+      "scatter",
+      "bubble",
+      "rangeBar",
+      "rangeArea",
+      "boxPlot",
+      "treemap",
+      "sunburst",
+      "heatmap",
       "waterfall",
       "funnel",
       "coneFunnel",
       "pyramid",
-    ].includes(type)
-      ? 1
-      : hierarchy
-        ? 2
-        : Infinity,
-    showSwitch =
-      !model.groupedCategory &&
-      ![
-        "pie",
-        "histogram",
-        "scatter",
-        "bubble",
-        "rangeBar",
-        "rangeArea",
-        "boxPlot",
-        "treemap",
-        "sunburst",
-        "heatmap",
-        "waterfall",
-        "funnel",
-        "coneFunnel",
-        "pyramid",
-        "columnLineCombo",
-        "areaColumnCombo",
-        "customCombo",
-      ].includes(type),
-    label = (field: string) => columnLabel(columns, field),
-    hasCategory = (hierarchy ? categories : [category]).some(
-      (field) => !["__category__", "AG-GRID-DEFAULT-CATEGORY"].includes(field),
-    );
+      "columnLineCombo",
+      "areaColumnCombo",
+      "customCombo",
+    ].includes(type);
+  const label = (field: string) => columnLabel(columns, field);
+  const hasCategory = (hierarchy ? categories : [category]).some(
+    (field) => !["__category__", "AG-GRID-DEFAULT-CATEGORY"].includes(field),
+  );
   const setSeries = (series: string[]) => change({ ...model, series });
   const remove = (field: string) =>
     setSeries(selected.filter((value) => value !== field));
   const roleLabel = (field: string, index: number) =>
     `${label(field)}${xy ? ` (${model.paired !== false ? ["X", "Y", "size"][index % (type === "bubble" ? 3 : 2)] : index === 0 ? "X" : type === "bubble" && index % 2 === 0 ? "size" : "Y"})` : ""}`;
   const pill = (field: string, index: number, categoryPill = false) => {
-    const values = categoryPill ? categories : selected,
-      set = (values: string[]) =>
-        categoryPill
-          ? change({
-              ...model,
-              categories: values,
-              category: values[0] ?? "__category__",
-            })
-          : setSeries(values);
+    const values = categoryPill ? categories : selected;
+    const set = (values: string[]) =>
+      categoryPill
+        ? change({
+            ...model,
+            categories: values,
+            category: values[0] ?? "__category__",
+          })
+        : setSeries(values);
     return (
       <div
         role="option"
@@ -215,9 +213,7 @@ export function ChartSetup({ model, rows, columns, change }: Props) {
                   ...model,
                   category: value,
                   categories: [value],
-                  ...(["__category__", "AG-GRID-DEFAULT-CATEGORY"].includes(
-                    value,
-                  )
+                  ...(["__category__", "AG-GRID-DEFAULT-CATEGORY"].includes(value)
                     ? { aggFunc: "none" as const }
                     : {}),
                 })
@@ -241,21 +237,15 @@ export function ChartSetup({ model, rows, columns, change }: Props) {
                   label="Aggregation"
                   pickerGap={0}
                   hideLabel
-                  choices={[
-                    "sum",
-                    "first",
-                    "last",
-                    "min",
-                    "max",
-                    "count",
-                    "avg",
-                  ].map((value) => ({
-                    value,
-                    label:
-                      value === "avg"
-                        ? "Average"
-                        : value[0].toUpperCase() + value.slice(1),
-                  }))}
+                  choices={["sum", "first", "last", "min", "max", "count", "avg"].map(
+                    (value) => ({
+                      value,
+                      label:
+                        value === "avg"
+                          ? "Average"
+                          : value[0].toUpperCase() + value.slice(1),
+                    }),
+                  )}
                   value={model.aggFunc}
                   onChange={(value) => {
                     lastAggregation.current = value as ChartModel["aggFunc"];
@@ -351,26 +341,24 @@ export function ChartSetup({ model, rows, columns, change }: Props) {
           <div className="workspace-chart-setup-fields">
             {selected.map((field, index) => {
               const chartType =
-                  model.seriesChartTypes?.find((item) => item.colId === field)
-                    ?.chartType ??
-                  (type === "columnLineCombo"
+                model.seriesChartTypes?.find((item) => item.colId === field)
+                  ?.chartType ??
+                (type === "columnLineCombo"
+                  ? index < Math.ceil(selected.length / 2)
+                    ? "groupedColumn"
+                    : "line"
+                  : type === "areaColumnCombo"
                     ? index < Math.ceil(selected.length / 2)
-                      ? "groupedColumn"
-                      : "line"
-                    : type === "areaColumnCombo"
-                      ? index < Math.ceil(selected.length / 2)
-                        ? "stackedArea"
-                        : "groupedColumn"
-                      : "line"),
-                secondaryAxis =
-                  model.options!.series[field]?.secondaryAxis ?? false;
+                      ? "stackedArea"
+                      : "groupedColumn"
+                    : "line");
+              const secondaryAxis =
+                model.options!.series[field]?.secondaryAxis ?? false;
               const set = (chartType: string, secondaryAxis: boolean) => {
                 const seriesChartTypes = selected.map((colId, index) =>
                   colId === field
                     ? { colId, chartType, secondaryAxis }
-                    : (model.seriesChartTypes?.find(
-                        (item) => item.colId === colId,
-                      ) ?? {
+                    : (model.seriesChartTypes?.find((item) => item.colId === colId) ?? {
                         colId,
                         chartType:
                           type === "columnLineCombo"
@@ -487,9 +475,10 @@ export function ChartSetup({ model, rows, columns, change }: Props) {
                   options: {
                     ...model.options!,
                     series: Object.fromEntries(
-                      Object.entries(model.options!.series).map(
-                        ([field, style]) => [field, { ...style, reverse }],
-                      ),
+                      Object.entries(model.options!.series).map(([field, style]) => [
+                        field,
+                        { ...style, reverse },
+                      ]),
                     ),
                   },
                 })
@@ -508,10 +497,7 @@ export function ChartSetup({ model, rows, columns, change }: Props) {
               onChange={(grouping) =>
                 change({
                   ...model,
-                  seriesGroupType: grouping as
-                    | "grouped"
-                    | "stacked"
-                    | "normalized",
+                  seriesGroupType: grouping as "grouped" | "stacked" | "normalized",
                   options: {
                     ...model.options!,
                     grouping: grouping as "grouped" | "stacked" | "normalized",

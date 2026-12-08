@@ -153,16 +153,12 @@ export function initialState(cols: Column[], advanced = false): State {
     hidden: cols.filter((column) => column.hide).map((column) => column.field),
     widths: {},
     pinned: Object.fromEntries(
-      cols.flatMap((column) =>
-        column.pinned ? [[column.field, column.pinned]] : [],
-      ),
+      cols.flatMap((column) => (column.pinned ? [[column.field, column.pinned]] : [])),
     ),
     sort: [],
     filters: [],
     filterOp: "and",
-    group: cols
-      .filter((column) => column.rowGroup)
-      .map((column) => column.field),
+    group: cols.filter((column) => column.rowGroup).map((column) => column.field),
     pivot: cols.filter((column) => column.pivot).map((column) => column.field),
     pivotMode: false,
     pivotExpandedGroups: [],
@@ -209,8 +205,7 @@ export function translateFormula(
   columns: Column[],
   formulas: Formula[] = [],
   active = new Set<string>(),
-  reference: (column: Column) => string = (column) =>
-    JSON.stringify(column.field),
+  reference: (column: Column) => string = (column) => JSON.stringify(column.field),
   divide: (left: string, right: string) => string = (left, right) =>
     `(${left} / ${right})`,
   persistedTokens?: Formula["tokens"],
@@ -236,9 +231,7 @@ export function translateFormula(
       : undefined;
     const token = label
       ? `[${label}]`
-      : remaining.match(
-          /^\[[^\]]+\]|^\d*\.?\d+(?:e[+-]?\d+)?|^[A-Za-z_]+|^\S/i,
-        )?.[0];
+      : remaining.match(/^\[[^\]]+\]|^\d*\.?\d+(?:e[+-]?\d+)?|^[A-Za-z_]+|^\S/i)?.[0];
     if (!token) throw new Error("Invalid formula.");
     tokens.push(token);
     remaining = remaining.slice(token.length);
@@ -251,8 +244,7 @@ export function translateFormula(
     if (token === "-") left = `(-${parse(3)})`;
     else if (token === "(") {
       left = parse();
-      if (tokens[position++] !== ")")
-        throw new Error("Missing closing parenthesis.");
+      if (tokens[position++] !== ")") throw new Error("Missing closing parenthesis.");
     } else if (token.startsWith("[")) {
       const label = token.slice(1, -1);
       const col = columns.find(
@@ -261,42 +253,36 @@ export function translateFormula(
       const formula = formulas.find(
         (formula) =>
           `formula_${formula.id}` === label ||
-          (!persistedTokens &&
-            (formula.name === label || formula.id === label)),
+          (!persistedTokens && (formula.name === label || formula.id === label)),
       );
       if (formula) {
         if (active.has(formula.name))
           throw new Error(`Circular formula reference: ${formula.name}`);
         left = `(${translateFormula(formula.expression, columns, formulas, new Set([...active, formula.name]), reference, divide, formula.tokens, missingReference)})`;
       } else {
-        if (!col && !persistedTokens)
-          throw new Error(`Unknown column: ${label}`);
+        if (!col && !persistedTokens) throw new Error(`Unknown column: ${label}`);
         left = col ? reference(col) : missingReference;
       }
     } else if (/^(SUM|AVG)$/i.test(token)) {
       const fn = token.toUpperCase();
-      if (tokens[position++] !== "(")
-        throw new Error(`${fn} requires parentheses.`);
+      if (tokens[position++] !== "(") throw new Error(`${fn} requires parentheses.`);
       const args: string[] = [parse()];
       while (tokens[position] === ",") {
         position++;
         args.push(parse());
       }
-      if (tokens[position++] !== ")")
-        throw new Error("Missing closing parenthesis.");
+      if (tokens[position++] !== ")") throw new Error("Missing closing parenthesis.");
       left = `(${args.join(" + ")})${fn === "AVG" ? ` / ${args.length}` : ""}`;
     } else if (/^\d*\.?\d+(?:e[+-]?\d+)?$/i.test(token)) left = token;
     else throw new Error(`Unexpected token: ${token}`);
     while (position < tokens.length) {
       token = tokens[position];
       const precedence =
-        ({ "+": 1, "-": 1, "*": 2, "/": 2 } as Record<string, number>)[token] ??
-        -1;
+        ({ "+": 1, "-": 1, "*": 2, "/": 2 } as Record<string, number>)[token] ?? -1;
       if (precedence < minPrecedence) break;
       position++;
       const right = parse(precedence + 1);
-      left =
-        token === "/" ? divide(left, right) : `(${left} ${token} ${right})`;
+      left = token === "/" ? divide(left, right) : `(${left} ${token} ${right})`;
     }
     return left;
   }
@@ -325,9 +311,7 @@ export function evaluateFormula(
   );
   let evaluator = formulaEvaluators.get(expression);
   if (!evaluator) {
-    evaluator = new Function("row", `return ${expression};`) as (
-      row: Row,
-    ) => unknown;
+    evaluator = new Function("row", `return ${expression};`) as (row: Row) => unknown;
     formulaEvaluators.set(expression, evaluator);
   }
   return evaluator(row);
@@ -429,13 +413,8 @@ export class DataEngine {
                     ? value
                     : value === 1 || value === "1" || value === "true",
                 ];
-              if (
-                value &&
-                typeof value === "object" &&
-                !(value instanceof Date)
-              ) {
-                const field =
-                  column.renderFnParams?.hoverCard?.cellField ?? "value";
+              if (value && typeof value === "object" && !(value instanceof Date)) {
+                const field = column.renderFnParams?.hoverCard?.cellField ?? "value";
                 return [
                   column.field,
                   !Array.isArray(value) && field in value
@@ -484,9 +463,7 @@ export class DataEngine {
         )
         .map((c) => [c.field, c.type]),
     );
-    this.table = await (
-      await getPerspectiveWorker()
-    ).table(
+    this.table = await (await getPerspectiveWorker()).table(
       {
         __psp_id__: "integer",
         ...schema,
@@ -519,8 +496,7 @@ export class DataEngine {
                 !Array.isArray(value) &&
                 !(value instanceof Date)
               ) {
-                const field =
-                  column.renderFnParams?.hoverCard?.cellField ?? "value";
+                const field = column.renderFnParams?.hoverCard?.cellField ?? "value";
                 return [
                   column.field,
                   field in value
@@ -528,8 +504,7 @@ export class DataEngine {
                     : JSON.stringify(value),
                 ];
               }
-              if (Array.isArray(value))
-                return [column.field, JSON.stringify(value)];
+              if (Array.isArray(value)) return [column.field, JSON.stringify(value)];
               return [column.field, value ?? null];
             }),
           ),
@@ -573,16 +548,16 @@ export class DataEngine {
     const roleField = (field: string) => {
       const column = this.columns.find((column) => column.field === field);
       if (column?.type !== "string" && column?.type !== "date") return field;
-      const name = `__psp_group_${field}`,
-        ref = JSON.stringify(field);
+      const name = `__psp_group_${field}`;
+      const ref = JSON.stringify(field);
       expressions[name] =
         column.type === "date"
           ? `(is_null(${ref}) ? '-' : string(${ref}))`
           : `((is_null(${ref}) or length(${ref}) == 0) ? substring('a', 0, 0) : ${ref})`;
       return name;
     };
-    const groupFields = state.group.map(roleField),
-      pivotFields = state.pivot.map(roleField);
+    const groupFields = state.group.map(roleField);
+    const pivotFields = state.pivot.map(roleField);
     const allColumns = [
       ...new Set([
         ...this.columns.map((c) => c.field),
@@ -593,8 +568,7 @@ export class DataEngine {
       (c) => allColumns.includes(c) && !state.hidden.includes(c),
     );
     for (const f of state.pivotMode ? [] : state.formulas)
-      if (!cols.includes(f.name) && !state.hidden.includes(f.name))
-        cols.push(f.name);
+      if (!cols.includes(f.name) && !state.hidden.includes(f.name)) cols.push(f.name);
     const groups = new Map<string, Condition[]>();
     for (const condition of state.filters)
       groups.set(condition.column, [
@@ -612,8 +586,7 @@ export class DataEngine {
       const needsExpression =
         definition?.type === "string" ||
         definition?.cellDataType === "text" ||
-        (definition?.chartDataType === "category" &&
-          !definition?.cellDataType) ||
+        (definition?.chartDataType === "category" && !definition?.cellDataType) ||
         conditions.some((condition) =>
           [
             "contains",
@@ -656,9 +629,7 @@ export class DataEngine {
         return [
           [
             condition.column,
-            condition.operator === "not contain"
-              ? "not contains"
-              : condition.operator,
+            condition.operator === "not contain" ? "not contains" : condition.operator,
             value,
           ],
         ] as Filter[];
@@ -667,21 +638,17 @@ export class DataEngine {
     const aggregates = Object.fromEntries(
       allColumns.map((field) => {
         const numeric =
-          this.columns
-            .find((c) => c.field === field)
-            ?.type.match(/float|integer/) || expressions[field];
+          this.columns.find((c) => c.field === field)?.type.match(/float|integer/) ||
+          expressions[field];
         return [
           field,
-          (state.aggregates[field] === "none"
-            ? undefined
-            : state.aggregates[field]) ??
+          (state.aggregates[field] === "none" ? undefined : state.aggregates[field]) ??
             (numeric ? (field === "price" ? "avg" : "sum") : "last"),
         ];
       }),
     );
     aggregates.__psp_id__ = "min";
-    if (state.pivotMode && !state.group.length)
-      expressions.__pivot_root = "'total'";
+    if (state.pivotMode && !state.group.length) expressions.__pivot_root = "'total'";
     const selected = state.pivotMode ? this.pivotValueFields(state) : cols;
     return {
       columns: [
@@ -693,9 +660,7 @@ export class DataEngine {
         !state.group.length &&
         state.sort.some(
           ([field]) =>
-            !state.pivotMode ||
-            selected.includes(field) ||
-            state.group.includes(field),
+            !state.pivotMode || selected.includes(field) || state.group.includes(field),
         )
           ? state.sort.filter(
               ([field]) =>
@@ -725,21 +690,16 @@ export class DataEngine {
       column?.type === "string" ||
       column?.cellDataType === "text" ||
       (column?.chartDataType === "category" && !column?.cellDataType) ||
-      [
-        "contains",
-        "not contains",
-        "not contain",
-        "begins with",
-        "ends with",
-      ].includes(condition.operator);
+      ["contains", "not contains", "not contain", "begins with", "ends with"].includes(
+        condition.operator,
+      );
     const quote = (value: string) =>
       `'${value.replaceAll("\\", "\\\\").replaceAll("'", "\\'").replaceAll("\n", "\\n")}'`;
     const operand = (value: string) => {
       if (text) return quote(value.toLowerCase());
       if (column?.type === "float" || column?.type === "integer")
         return String(Number(value));
-      if (column?.type === "boolean")
-        return value === "true" ? "true" : "false";
+      if (column?.type === "boolean") return value === "true" ? "true" : "false";
       if (column?.type === "date") {
         const [year, month, day] = value.slice(0, 10).split("-").map(Number);
         return `date(${year}, ${month}, ${day})`;
@@ -763,11 +723,8 @@ export class DataEngine {
         condition.values ??
         condition.value
           .split("\n")
-          .map((item) =>
-            item === "(Blanks)" || item === "null" ? null : item,
-          );
-      if (!items.length)
-        return condition.operator === "not in" ? "true" : "false";
+          .map((item) => (item === "(Blanks)" || item === "null" ? null : item));
+      if (!items.length) return condition.operator === "not in" ? "true" : "false";
       const parts = items.map((item) =>
         item === null
           ? column?.type === "string"
@@ -782,17 +739,10 @@ export class DataEngine {
     }
     if (condition.operator === "between")
       return `${subject} >= ${value} and ${subject} <= ${operand(condition.value2 ?? "")}`;
-    if (condition.operator === "contains")
-      return `contains(${subject}, ${value})`;
-    if (
-      condition.operator === "not contains" ||
-      condition.operator === "not contain"
-    )
+    if (condition.operator === "contains") return `contains(${subject}, ${value})`;
+    if (condition.operator === "not contains" || condition.operator === "not contain")
       return `is_not_null(${ref}) and not contains(${subject}, ${value})`;
-    if (
-      condition.operator === "begins with" ||
-      condition.operator === "ends with"
-    ) {
+    if (condition.operator === "begins with" || condition.operator === "ends with") {
       const regex = condition.value
         .toLowerCase()
         .replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -825,9 +775,7 @@ export class DataEngine {
     if (state.pivotMode && this.pivotValueFields(state).length)
       await this.ensurePivotMembers(state);
     this.total =
-      state.pivotMode &&
-      !this.pivotValueFields(state).length &&
-      !state.group.length
+      state.pivotMode && !this.pivotValueFields(state).length && !state.group.length
         ? 0
         : Math.max(
             0,
@@ -853,14 +801,12 @@ export class DataEngine {
       const rows = await view.to_json();
       state.expandedGroups = rows
         .filter(
-          (row) =>
-            row.__ROW_PATH__?.length > 0 && row.__ROW_PATH__.length <= depth,
+          (row) => row.__ROW_PATH__?.length > 0 && row.__ROW_PATH__.length <= depth,
         )
         .map((row) => JSON.stringify(row.__ROW_PATH__));
       this.total = Math.max(
         0,
-        (await view.num_rows()) -
-          (state.group.length || state.pivotMode ? 1 : 0),
+        (await view.num_rows()) - (state.group.length || state.pivotMode ? 1 : 0),
       );
     });
   }
@@ -868,8 +814,8 @@ export class DataEngine {
   async toggleGroup(state: State, row: number, expand: boolean) {
     return this.exclusive(async () => {
       const view = await this.configureView(state);
-      const position = row + (state.group.length || state.pivotMode ? 1 : 0),
-        ordered = await this.pivotSortedRows(state, view);
+      const position = row + (state.group.length || state.pivotMode ? 1 : 0);
+      const ordered = await this.pivotSortedRows(state, view);
       const index = ordered ? ordered[position].index : position;
       const [record] = await view.to_json({
         start_row: index,
@@ -881,14 +827,11 @@ export class DataEngine {
         state.expandedGroups.push(key);
       } else {
         await view.collapse(index);
-        state.expandedGroups = state.expandedGroups.filter(
-          (path) => path !== key,
-        );
+        state.expandedGroups = state.expandedGroups.filter((path) => path !== key);
       }
       this.total = Math.max(
         0,
-        (await view.num_rows()) -
-          (state.group.length || state.pivotMode ? 1 : 0),
+        (await view.num_rows()) - (state.group.length || state.pivotMode ? 1 : 0),
       );
     });
   }
@@ -918,13 +861,13 @@ export class DataEngine {
       ]);
     const filterModel = Object.fromEntries(
       [...groups].map(([field, conditions]) => {
-        const column = this.columns.find((column) => column.field === field),
-          filterType =
-            column?.type === "date" || column?.type === "datetime"
-              ? "date"
-              : column && /float|integer/.test(column.type)
-                ? "number"
-                : "text";
+        const column = this.columns.find((column) => column.field === field);
+        const filterType =
+          column?.type === "date" || column?.type === "datetime"
+            ? "date"
+            : column && /float|integer/.test(column.type)
+              ? "number"
+              : "text";
         const models = conditions.map((condition) =>
           column?.type === "boolean" && condition.operator === "=="
             ? {
@@ -996,21 +939,20 @@ export class DataEngine {
 
   private pivotPrefixRows(state: State, depth: number): Promise<Row[]> {
     return (async () => {
-      if (!state.pivotMode || depth < 1 || depth >= state.pivot.length)
-        return [];
+      if (!state.pivotMode || depth < 1 || depth >= state.pivot.length) return [];
       await this.ensurePivotMembers(state);
       const config = {
-          ...this.config(state),
-          split_by: (this.config(state).split_by ?? []).slice(0, depth),
-        },
-        key = JSON.stringify([this.revision, config]);
+        ...this.config(state),
+        split_by: (this.config(state).split_by ?? []).slice(0, depth),
+      };
+      const key = JSON.stringify([this.revision, config]);
       const cached = this.pivotTotalCache.get(key);
       if (cached) return cached;
-      const view = await this.table.view(config),
-        rows = this.sourceRecords(
-          (await view.to_json({ index: true })) as Row[],
-          state,
-        );
+      const view = await this.table.view(config);
+      const rows = this.sourceRecords(
+        (await view.to_json({ index: true })) as Row[],
+        state,
+      );
       await view.delete();
       this.pivotTotalCache.set(key, rows);
       return rows;
@@ -1027,14 +969,13 @@ export class DataEngine {
     view: View,
   ): Promise<{ row: Row; index: number }[] | undefined> {
     const secondary =
-        state.pivotMode && state.sort.some(([field]) => field.includes("|")),
-      aggregateSort = state.group.length > 0 && state.sort.length > 0,
-      blankOrder = state.group.some(
-        (field) =>
-          this.columns.find((column) => column.field === field)?.type ===
-            "string" &&
-          this.rows.some((row) => row[field] == null || row[field] === ""),
-      );
+      state.pivotMode && state.sort.some(([field]) => field.includes("|"));
+    const aggregateSort = state.group.length > 0 && state.sort.length > 0;
+    const blankOrder = state.group.some(
+      (field) =>
+        this.columns.find((column) => column.field === field)?.type === "string" &&
+        this.rows.some((row) => row[field] == null || row[field] === ""),
+    );
     if (!secondary && !aggregateSort && !blankOrder) return;
     const key = JSON.stringify([
       this.revision,
@@ -1044,18 +985,16 @@ export class DataEngine {
       await view.num_rows(),
     ]);
     if (this.pivotSortCache?.key === key) return this.pivotSortCache.rows;
-    const rows = ((await view.to_json({ index: true })) as Row[]).map(
-        (row, index) => {
-          this.restoreSourceAggregates(row, state);
-          return { row, index };
-        },
-      ),
-      prefixes = new Map<string, Map<string, Row>>();
+    const rows = ((await view.to_json({ index: true })) as Row[]).map((row, index) => {
+      this.restoreSourceAggregates(row, state);
+      return { row, index };
+    });
+    const prefixes = new Map<string, Map<string, Row>>();
     for (const [field] of state.sort) {
       const match = field.match(/^__pivot_total_(.+)\|(.+)$/);
       if (!match) continue;
-      const prefix = JSON.parse(match[1]) as string[],
-        depth = prefix.length;
+      const prefix = JSON.parse(match[1]) as string[];
+      const depth = prefix.length;
       if (!prefixes.has(String(depth)))
         prefixes.set(
           String(depth),
@@ -1070,9 +1009,7 @@ export class DataEngine {
     let totals: Map<string, Row> | undefined;
     if (
       state.pivotMode &&
-      state.sort.some(
-        ([field]) => !field.includes("|") && !state.group.includes(field),
-      )
+      state.sort.some(([field]) => !field.includes("|") && !state.group.includes(field))
     ) {
       const totalView = await this.table.view({
         ...this.config(state),
@@ -1087,8 +1024,8 @@ export class DataEngine {
       await totalView.delete();
     }
     const value = (row: Row, field: string) => {
-      const path = row.__ROW_PATH__ as unknown[],
-        match = field.match(/^__pivot_total_(.+)\|(.+)$/);
+      const path = row.__ROW_PATH__ as unknown[];
+      const match = field.match(/^__pivot_total_(.+)\|(.+)$/);
       if (match) {
         const prefix = JSON.parse(match[1]) as string[];
         return prefixes.get(String(prefix.length))?.get(JSON.stringify(path))?.[
@@ -1104,12 +1041,10 @@ export class DataEngine {
       )
         return undefined;
       if (path.length > state.group.length) {
-        const ids = this.aggregateIds(row, state),
-          source = ids?.length === 1 ? this.sourceRows.get(ids[0]) : undefined;
+        const ids = this.aggregateIds(row, state);
+        const source = ids?.length === 1 ? this.sourceRows.get(ids[0]) : undefined;
         if (source) {
-          const formula = state.formulas.find(
-            (formula) => formula.name === field,
-          );
+          const formula = state.formulas.find((formula) => formula.name === field);
           return formula
             ? evaluateFormula(formula, source, this.columns, state.formulas)
             : source[field];
@@ -1121,8 +1056,8 @@ export class DataEngine {
     };
     const compare = (a: (typeof rows)[number], b: (typeof rows)[number]) => {
       if (blankOrder) {
-        const ap = a.row.__ROW_PATH__ as unknown[],
-          bp = b.row.__ROW_PATH__ as unknown[];
+        const ap = a.row.__ROW_PATH__ as unknown[];
+        const bp = b.row.__ROW_PATH__ as unknown[];
         if (
           ap.length <= state.group.length &&
           !state.sort.some(
@@ -1132,14 +1067,14 @@ export class DataEngine {
               (state.pivotMode && field.includes("|")),
           )
         ) {
-          const ab = ap.at(-1) == null || ap.at(-1) === "",
-            bb = bp.at(-1) == null || bp.at(-1) === "";
+          const ab = ap.at(-1) == null || ap.at(-1) === "";
+          const bb = bp.at(-1) == null || bp.at(-1) === "";
           if (ab !== bb) return ab ? 1 : -1;
         }
       }
       for (const [field, direction] of state.sort) {
-        const av = value(a.row, field),
-          bv = value(b.row, field);
+        const av = value(a.row, field);
+        const bv = value(b.row, field);
         const delta =
           av == null
             ? bv == null
@@ -1169,43 +1104,43 @@ export class DataEngine {
       list.push(item);
       children.set(parent, list);
     }
-    const ordered: typeof rows = root ? [root] : [],
-      append = (parent: unknown[]) => {
-        const siblings = children.get(JSON.stringify(parent)) ?? [];
-        siblings.sort(compare);
-        for (const item of siblings) {
-          ordered.push(item);
-          append(item.row.__ROW_PATH__ as unknown[]);
-        }
-      };
+    const ordered: typeof rows = root ? [root] : [];
+    const append = (parent: unknown[]) => {
+      const siblings = children.get(JSON.stringify(parent)) ?? [];
+      siblings.sort(compare);
+      for (const item of siblings) {
+        ordered.push(item);
+        append(item.row.__ROW_PATH__ as unknown[]);
+      }
+    };
     append([]);
     this.pivotSortCache = { key, rows: ordered };
     return ordered;
   }
 
   private async ensurePivotMembers(state: State) {
-    const config = this.config(state),
-      fields = (config.group_by ?? []).slice(0, state.group.length),
-      key = JSON.stringify([
-        this.revision,
-        fields,
-        state.pivot,
-        config.expressions,
-        config.filter,
-        config.filter_op,
-      ]);
+    const config = this.config(state);
+    const fields = (config.group_by ?? []).slice(0, state.group.length);
+    const key = JSON.stringify([
+      this.revision,
+      fields,
+      state.pivot,
+      config.expressions,
+      config.filter,
+      config.filter_op,
+    ]);
     if (this.pivotMembers?.key === key) return;
     const view = await this.table.view({
-        ...config,
-        columns: ["__psp_id__", ...fields],
-        group_by: [],
-        split_by: [],
-        sort: [["__psp_id__", "asc"]],
-      }),
-      records = (await view.to_json()) as Row[];
+      ...config,
+      columns: ["__psp_id__", ...fields],
+      group_by: [],
+      split_by: [],
+      sort: [["__psp_id__", "asc"]],
+    });
+    const records = (await view.to_json()) as Row[];
     await view.delete();
-    const paths = new Map<string, unknown[]>(),
-      pivotKeys = new Map<string, string[]>();
+    const paths = new Map<string, unknown[]>();
+    const pivotKeys = new Map<string, string[]>();
     for (const row of records) {
       const pivot = state.pivot.map((field) =>
         this.sourceGroupKey(this.sourceRows.get(row.__psp_id__) ?? {}, field),
@@ -1214,8 +1149,8 @@ export class DataEngine {
       const path: unknown[] = [];
       for (const field of [undefined, ...fields]) {
         if (field) path.push(row[field]);
-        const token = JSON.stringify(path),
-          ids = paths.get(token) ?? [];
+        const token = JSON.stringify(path);
+        const ids = paths.get(token) ?? [];
         ids.push(row.__psp_id__);
         paths.set(token, ids);
       }
@@ -1260,36 +1195,27 @@ export class DataEngine {
     return String(value ?? null);
   }
 
-  private restoreSourceAggregates(
-    row: Row,
-    state: State,
-    pivotFields = state.pivot,
-  ) {
-    const ids = this.aggregateIds(row, state),
-      path = row.__ROW_PATH__ as unknown[] | undefined;
-    if (
-      !ids?.length ||
-      !path ||
-      (!state.pivotMode && path.length > state.group.length)
-    )
+  private restoreSourceAggregates(row: Row, state: State, pivotFields = state.pivot) {
+    const ids = this.aggregateIds(row, state);
+    const path = row.__ROW_PATH__ as unknown[] | undefined;
+    if (!ids?.length || !path || (!state.pivotMode && path.length > state.group.length))
       return;
-    const ordered = [...ids].sort((a, b) => Number(a) - Number(b)),
-      depth = Math.min(path.length, state.group.length);
+    const ordered = [...ids].sort((a, b) => Number(a) - Number(b));
+    const depth = Math.min(path.length, state.group.length);
     for (const key of Object.keys(row)) {
-      const parts = state.pivotMode ? key.split("|") : [key],
-        field = parts.at(-1)!,
-        kind = state.aggregates[field];
+      const parts = state.pivotMode ? key.split("|") : [key];
+      const field = parts.at(-1)!;
+      const kind = state.aggregates[field];
       if (!kind) continue;
-      const prefix = parts.slice(0, -1),
-        selected = prefix.length
-          ? ordered.filter((id) => {
-              const source = this.sourceRows.get(id) ?? {};
-              return prefix.every(
-                (part, index) =>
-                  this.sourceGroupKey(source, pivotFields[index]) === part,
-              );
-            })
-          : ordered;
+      const prefix = parts.slice(0, -1);
+      const selected = prefix.length
+        ? ordered.filter((id) => {
+            const source = this.sourceRows.get(id) ?? {};
+            return prefix.every(
+              (part, index) => this.sourceGroupKey(source, pivotFields[index]) === part,
+            );
+          })
+        : ordered;
       const cacheKey = JSON.stringify([
         this.revision,
         kind,
@@ -1324,25 +1250,23 @@ export class DataEngine {
         const children = new Map<string, unknown[]>();
         for (const id of allMembers) {
           const group = this.sourceGroupKey(
-              this.sourceRows.get(id) ?? {},
-              state.group[level],
-            ),
-            groupIds = children.get(group) ?? [];
+            this.sourceRows.get(id) ?? {},
+            state.group[level],
+          );
+          const groupIds = children.get(group) ?? [];
           groupIds.push(id);
           children.set(group, groupIds);
         }
-        const selectedIds = new Set(members),
-          values = [...children]
-            .sort(([a], [b]) =>
-              a === "" ? (b === "" ? 0 : 1) : b === "" ? -1 : 0,
-            )
-            .map(([, ids]) =>
-              fold(
-                ids.filter((id) => selectedIds.has(id)),
-                level + 1,
-                ids,
-              ),
-            );
+        const selectedIds = new Set(members);
+        const values = [...children]
+          .sort(([a], [b]) => (a === "" ? (b === "" ? 0 : 1) : b === "" ? -1 : 0))
+          .map(([, ids]) =>
+            fold(
+              ids.filter((id) => selectedIds.has(id)),
+              level + 1,
+              ids,
+            ),
+          );
         return aggregateLikeWorkspace(kind, values);
       };
       const totals =
@@ -1352,29 +1276,28 @@ export class DataEngine {
             )
           : undefined;
       const aggregate = totals
-          ? aggregateLikeWorkspace(
-              kind,
-              totals.map((keys) =>
-                fold(
-                  ordered.filter((id) => {
-                    const source = this.sourceRows.get(id) ?? {};
-                    return keys.every(
-                      (part, index) =>
-                        this.sourceGroupKey(source, state.pivot[index]) ===
-                        part,
-                    );
-                  }),
-                  depth,
-                ),
+        ? aggregateLikeWorkspace(
+            kind,
+            totals.map((keys) =>
+              fold(
+                ordered.filter((id) => {
+                  const source = this.sourceRows.get(id) ?? {};
+                  return keys.every(
+                    (part, index) =>
+                      this.sourceGroupKey(source, state.pivot[index]) === part,
+                  );
+                }),
+                depth,
               ),
-            )
-          : fold(selected, depth),
-        value =
-          (kind === "avg" || kind === "count") &&
-          aggregate &&
-          typeof aggregate === "object"
-            ? (aggregate as { value: unknown }).value
-            : aggregate;
+            ),
+          )
+        : fold(selected, depth);
+      const value =
+        (kind === "avg" || kind === "count") &&
+        aggregate &&
+        typeof aggregate === "object"
+          ? (aggregate as { value: unknown }).value
+          : aggregate;
       row[key] = value;
       this.sourceAggregateCache.set(cacheKey, value);
     }
@@ -1382,8 +1305,8 @@ export class DataEngine {
 
   private sourceRecords(records: Row[], state: State): Row[] {
     for (const row of records) {
-      const ids = this.aggregateIds(row, state),
-        path = row.__ROW_PATH__ as unknown[] | undefined;
+      const ids = this.aggregateIds(row, state);
+      const path = row.__ROW_PATH__ as unknown[] | undefined;
       const source =
         ids?.length === 1 &&
         !state.pivotMode &&
@@ -1490,8 +1413,8 @@ export class DataEngine {
         !state.group.length
       )
         return [];
-      const offset = state.group.length || state.pivotMode ? 1 : 0,
-        ordered = await this.pivotSortedRows(state, view);
+      const offset = state.group.length || state.pivotMode ? 1 : 0;
+      const ordered = await this.pivotSortedRows(state, view);
       return this.sourceRecords(
         ordered
           ? structuredClone(ordered.slice(offset).map((item) => item.row))
@@ -1519,8 +1442,7 @@ export class DataEngine {
       const rows = data.map((row) => {
         const ids = row.__INDEX__ as unknown[] | undefined;
         delete row.__INDEX__;
-        const source =
-          ids?.length === 1 ? this.sourceRows.get(ids[0]) : undefined;
+        const source = ids?.length === 1 ? this.sourceRows.get(ids[0]) : undefined;
         return source
           ? {
               ...row,
@@ -1528,12 +1450,7 @@ export class DataEngine {
               ...Object.fromEntries(
                 state.formulas.map((formula) => [
                   formula.name,
-                  evaluateFormula(
-                    formula,
-                    source,
-                    this.columns,
-                    state.formulas,
-                  ),
+                  evaluateFormula(formula, source, this.columns, state.formulas),
                 ]),
               ),
             }
@@ -1550,9 +1467,7 @@ export class DataEngine {
     range?: { startRow: number; endRow: number },
   ): Promise<ChartViewProjection | undefined> {
     if (!state.group.length && !state.pivotMode) return;
-    return this.exclusive(() =>
-      this.materializedChartView(state, displayed, range),
-    );
+    return this.exclusive(() => this.materializedChartView(state, displayed, range));
   }
 
   displayKey(field: string) {
@@ -1562,8 +1477,8 @@ export class DataEngine {
     return field;
   }
   chartFieldId(state: State, field: string, pivotPath: string[] = []) {
-    const formula = state.formulas.find((item) => item.name === field),
-      base = formula?.id ? `formula_${formula.id}` : field;
+    const formula = state.formulas.find((item) => item.name === field);
+    const base = formula?.id ? `formula_${formula.id}` : field;
     return state.pivotMode && state.pivot.length
       ? `pivot_${state.pivot.join("-")}_${pivotPath.join("-")}_${base}`
       : base;
@@ -1574,9 +1489,9 @@ export class DataEngine {
     isServerSide = this.server,
   ): Promise<ChartSelectionNode[]> {
     return this.exclusive(async () => {
-      const current = await this.configureView(state),
-        currentOrder = await this.pivotSortedRows(state, current),
-        offset = state.group.length || state.pivotMode ? 1 : 0;
+      const current = await this.configureView(state);
+      const currentOrder = await this.pivotSortedRows(state, current);
+      const offset = state.group.length || state.pivotMode ? 1 : 0;
       const shown = currentOrder
         ? currentOrder.slice(offset).map((item) => item.row)
         : ((await current.to_json({
@@ -1587,70 +1502,68 @@ export class DataEngine {
         state.group.length || state.pivotMode
           ? JSON.stringify(row.__ROW_PATH__)
           : JSON.stringify(row.__INDEX__);
-      const positions = new Map(shown.map((row, index) => [token(row), index])),
-        config = this.config(state),
-        view = await this.table.view({
-          ...config,
-          columns: state.pivotMode
-            ? config.columns
-            : [
-                ...new Set([
-                  ...this.columns.map((column) => column.field),
-                  ...state.formulas.map((formula) => formula.name),
-                  "__psp_id__",
-                ]),
-              ],
-        });
+      const positions = new Map(shown.map((row, index) => [token(row), index]));
+      const config = this.config(state);
+      const view = await this.table.view({
+        ...config,
+        columns: state.pivotMode
+          ? config.columns
+          : [
+              ...new Set([
+                ...this.columns.map((column) => column.field),
+                ...state.formulas.map((formula) => formula.name),
+                "__psp_id__",
+              ]),
+            ],
+      });
       if (state.group.length || state.pivotMode)
         await view.set_depth(state.group.length + 1);
-      const fullOrder = await this.pivotSortedRows(state, view),
-        source = fullOrder
-          ? structuredClone(fullOrder.slice(offset).map((item) => item.row))
-          : ((await view.to_json({ start_row: offset, index: true })) as Row[]);
+      const fullOrder = await this.pivotSortedRows(state, view);
+      const source = fullOrder
+        ? structuredClone(fullOrder.slice(offset).map((item) => item.row))
+        : ((await view.to_json({ start_row: offset, index: true })) as Row[]);
       await view.delete();
-      const tokens = source.map(token),
-        records = this.sourceRecords(source, state),
-        root: ChartSelectionNode = {
-          group: true,
-          displayed: false,
-          expanded: true,
-          rowIndex: null,
-          level: -1,
-          childrenAfterFilter: [],
-          ...(isServerSide ? {} : { childrenAfterSort: [] }),
-        },
-        nodes: ChartSelectionNode[] = [],
-        byPath = new Map<string, ChartSelectionNode>([["[]", root]]);
+      const tokens = source.map(token);
+      const records = this.sourceRecords(source, state);
+      const root: ChartSelectionNode = {
+        group: true,
+        displayed: false,
+        expanded: true,
+        rowIndex: null,
+        level: -1,
+        childrenAfterFilter: [],
+        ...(isServerSide ? {} : { childrenAfterSort: [] }),
+      };
+      const nodes: ChartSelectionNode[] = [];
+      const byPath = new Map<string, ChartSelectionNode>([["[]", root]]);
       for (const [index, row] of records.entries()) {
-        const path = (row.__ROW_PATH__ as unknown[] | undefined) ?? [],
-          group =
-            !!(state.group.length || state.pivotMode) &&
-            path.length <= Math.max(1, state.group.length),
-          level = path.length ? path.length - 1 : 0,
-          field = group ? state.group[level] : undefined,
-          key =
-            group && !isServerSide && path.at(-1) != null
-              ? String(path.at(-1))
-              : path.at(-1),
-          rowIndex = positions.get(tokens[index]) ?? null;
+        const path = (row.__ROW_PATH__ as unknown[] | undefined) ?? [];
+        const group =
+          !!(state.group.length || state.pivotMode) &&
+          path.length <= Math.max(1, state.group.length);
+        const level = path.length ? path.length - 1 : 0;
+        const field = group ? state.group[level] : undefined;
+        const key =
+          group && !isServerSide && path.at(-1) != null
+            ? String(path.at(-1))
+            : path.at(-1);
+        const rowIndex = positions.get(tokens[index]) ?? null;
         const aggData: Row = {};
         if (group)
           for (const [entry, value] of Object.entries(row)) {
-            const parts = state.pivotMode ? entry.split("|") : [entry],
-              measure = parts.at(-1)!;
+            const parts = state.pivotMode ? entry.split("|") : [entry];
+            const measure = parts.at(-1)!;
             if (!state.aggregates[measure]) continue;
             aggData[this.chartFieldId(state, measure, parts.slice(0, -1))] =
-              !isServerSide &&
-              ["avg", "count"].includes(state.aggregates[measure])
+              !isServerSide && ["avg", "count"].includes(state.aggregates[measure])
                 ? { value }
                 : value;
           }
         const groupData =
           group && field
             ? {
-                [isServerSide
-                  ? `ag-Grid-AutoColumn-${field}`
-                  : "ag-Grid-AutoColumn"]: key,
+                [isServerSide ? `ag-Grid-AutoColumn-${field}` : "ag-Grid-AutoColumn"]:
+                  key,
               }
             : undefined;
         const data = group
@@ -1681,8 +1594,7 @@ export class DataEngine {
           groupData,
           group,
           displayed: rowIndex !== null,
-          expanded:
-            group && state.expandedGroups.includes(JSON.stringify(path)),
+          expanded: group && state.expandedGroups.includes(JSON.stringify(path)),
           rowIndex,
           level,
           key,
@@ -1709,18 +1621,18 @@ export class DataEngine {
     displayed?: ChartDisplayColumn[],
     range?: { startRow: number; endRow: number },
   ): Promise<ChartViewProjection> {
-    const view = await this.configureView(state),
-      paths = await columnPaths(view),
-      ordered = await this.pivotSortedRows(state, view);
+    const view = await this.configureView(state);
+    const paths = await columnPaths(view);
+    const ordered = await this.pivotSortedRows(state, view);
     const allRecords = ordered
-        ? structuredClone(ordered.slice(1).map((item) => item.row))
-        : ((await view.to_json({ start_row: 1, index: true })) as Row[]),
-      rawRecords = range
-        ? allRecords.slice(
-            Math.min(range.startRow, range.endRow),
-            Math.max(range.startRow, range.endRow) + 1,
-          )
-        : allRecords;
+      ? structuredClone(ordered.slice(1).map((item) => item.row))
+      : ((await view.to_json({ start_row: 1, index: true })) as Row[]);
+    const rawRecords = range
+      ? allRecords.slice(
+          Math.min(range.startRow, range.endRow),
+          Math.max(range.startRow, range.endRow) + 1,
+        )
+      : allRecords;
     if (!state.pivotMode)
       for (const row of rawRecords)
         for (const field of [
@@ -1728,37 +1640,33 @@ export class DataEngine {
           ...state.formulas.map((formula) => formula.name),
         ])
           if (!Object.hasOwn(row, field)) row[field] = undefined;
-    const records = this.sourceRecords(rawRecords, state),
-      defaultCategory = state.group.length
-        ? this.server
-          ? `ag-Grid-AutoColumn-${state.group[0]}`
-          : "ag-Grid-AutoColumn"
-        : "AG-GRID-DEFAULT-CATEGORY";
+    const records = this.sourceRecords(rawRecords, state);
+    const defaultCategory = state.group.length
+      ? this.server
+        ? `ag-Grid-AutoColumn-${state.group[0]}`
+        : "ag-Grid-AutoColumn"
+      : "AG-GRID-DEFAULT-CATEGORY";
     const category = state.chartCategoryExplicit
-        ? state.chartCategory
-        : defaultCategory,
-      categories =
-        ["treemap", "sunburst"].includes(state.chartType) &&
-        state.chartCategories !== undefined
-          ? state.chartCategories
-          : [category],
-      groupedCategory =
-        !!state.group.length &&
-        categories.some((field) => field.startsWith("ag-Grid-AutoColumn")),
-      virtualCategory =
-        categories.length === 1 && category === "AG-GRID-DEFAULT-CATEGORY";
+      ? state.chartCategory
+      : defaultCategory;
+    const categories =
+      ["treemap", "sunburst"].includes(state.chartType) &&
+      state.chartCategories !== undefined
+        ? state.chartCategories
+        : [category];
+    const groupedCategory =
+      !!state.group.length &&
+      categories.some((field) => field.startsWith("ag-Grid-AutoColumn"));
+    const virtualCategory =
+      categories.length === 1 && category === "AG-GRID-DEFAULT-CATEGORY";
     const definition = (field: string): Column =>
       this.columns.find((column) => column.field === field) ?? {
         field,
-        label:
-          state.formulas.find((formula) => formula.name === field)?.name ??
-          field,
+        label: state.formulas.find((formula) => formula.name === field)?.name ?? field,
         type: "float",
         width: 150,
       };
-    let columns = displayed?.filter(
-      (column) => !column.key.startsWith("__ROW_PATH__"),
-    );
+    let columns = displayed?.filter((column) => !column.key.startsWith("__ROW_PATH__"));
     if (!columns) {
       columns = paths
         .filter(
@@ -1769,9 +1677,9 @@ export class DataEngine {
               : !state.hidden.includes(key)),
         )
         .map((key) => {
-          const parts = key.split("|"),
-            field = parts.at(-1)!,
-            pivotPath = state.pivotMode ? parts.slice(0, -1) : undefined;
+          const parts = key.split("|");
+          const field = parts.at(-1)!;
+          const pivotPath = state.pivotMode ? parts.slice(0, -1) : undefined;
           return {
             key,
             field,
@@ -1781,8 +1689,8 @@ export class DataEngine {
           };
         });
       if (state.pivotMode) {
-        const projected: ChartDisplayColumn[] = [],
-          seen = new Set<string>();
+        const projected: ChartDisplayColumn[] = [];
+        const seen = new Set<string>();
         for (const column of columns) {
           const path = column.pivotPath ?? [];
           let depth = 0;
@@ -1800,8 +1708,8 @@ export class DataEngine {
             projected.push(column);
             continue;
           }
-          const prefix = path.slice(0, depth),
-            key = `__pivot_total_${JSON.stringify(prefix)}|${column.field}`;
+          const prefix = path.slice(0, depth);
+          const key = `__pivot_total_${JSON.stringify(prefix)}|${column.field}`;
           if (seen.has(key)) continue;
           seen.add(key);
           projected.push({
@@ -1823,12 +1731,12 @@ export class DataEngine {
           return fields.indexOf(a.field) - fields.indexOf(b.field);
         });
       }
-      const order = state.pivotMode ? state.secondaryOrder : state.order,
-        positions = new Map(order?.map((field, index) => [field, index]));
+      const order = state.pivotMode ? state.secondaryOrder : state.order;
+      const positions = new Map(order?.map((field, index) => [field, index]));
       columns.sort(
         (a, b) =>
-          (positions.get(a.key) ?? Infinity) -
-          (positions.get(b.key) ?? Infinity),
+          (positions.get(a.key) ?? Number.POSITIVE_INFINITY) -
+          (positions.get(b.key) ?? Number.POSITIVE_INFINITY),
       );
       columns = [
         ...columns.filter((column) => state.pinned[column.key] === "left"),
@@ -1844,8 +1752,8 @@ export class DataEngine {
           ...paths
             .filter((key) => key !== "__ROW_PATH__")
             .map((key) => {
-              const parts = key.split("|"),
-                field = parts.at(-1)!;
+              const parts = key.split("|");
+              const field = parts.at(-1)!;
               return {
                 key,
                 field,
@@ -1872,27 +1780,24 @@ export class DataEngine {
             label: definition(field).label,
           }));
     const available = allColumns.filter(
-        (column, index, list) =>
-          list.findIndex(
-            (other) => nativeField(other) === nativeField(column),
-          ) === index,
-      ),
-      hasProjectedSelection =
-        state.chartSeriesExplicit ||
-        state.chartSeries.some((field) =>
-          available.some(
-            (column) =>
-              nativeField(column) === field &&
-              nativeField(column) !== column.field,
-          ),
-        );
+      (column, index, list) =>
+        list.findIndex((other) => nativeField(other) === nativeField(column)) === index,
+    );
+    const hasProjectedSelection =
+      state.chartSeriesExplicit ||
+      state.chartSeries.some((field) =>
+        available.some(
+          (column) =>
+            nativeField(column) === field && nativeField(column) !== column.field,
+        ),
+      );
     const selected = (state.chartSeriesExplicit ? available : columns).filter(
       (column) => {
-        const meta = definition(column.field),
-          numeric = meta.chartDataType
-            ? meta.chartDataType === "series"
-            : /float|integer|number/.test(meta.type) ||
-              state.formulas.some((formula) => formula.name === column.field);
+        const meta = definition(column.field);
+        const numeric = meta.chartDataType
+          ? meta.chartDataType === "series"
+          : /float|integer|number/.test(meta.type) ||
+            state.formulas.some((formula) => formula.name === column.field);
         return (
           numeric &&
           (state.pivotMode
@@ -1918,9 +1823,10 @@ export class DataEngine {
         totals.set(
           column.totalDepth,
           new Map(
-            (await this.pivotPrefixRows(state, column.totalDepth)).map(
-              (row) => [JSON.stringify(row.__ROW_PATH__), row],
-            ),
+            (await this.pivotPrefixRows(state, column.totalDepth)).map((row) => [
+              JSON.stringify(row.__ROW_PATH__),
+              row,
+            ]),
           ),
         );
     const ancestors = new Set<string>();
@@ -1930,51 +1836,47 @@ export class DataEngine {
         if (depth && depth <= state.group.length)
           ancestors.add(JSON.stringify(path.slice(0, depth)));
     }
-    const groupingCache = new Map<string, { value: string[]; id: number }>(),
-      groupedValues = new Map<Row, Row>();
+    const groupingCache = new Map<string, { value: string[]; id: number }>();
+    const groupedValues = new Map<Row, Row>();
     let groupId = 0;
     for (const row of records) {
-      const path = (row.__ROW_PATH__ as unknown[]) ?? [],
-        leaf = path.length > state.group.length;
+      const path = (row.__ROW_PATH__ as unknown[]) ?? [];
+      const leaf = path.length > state.group.length;
       if (groupedCategory) {
         const values: Row = {};
         for (const dimension of categories) {
           if (dimension === "AG-GRID-DEFAULT-CATEGORY") continue;
-          const auto = dimension.startsWith("ag-Grid-AutoColumn"),
-            level = this.server
-              ? Math.max(
-                  0,
-                  state.group.findIndex(
-                    (field) => dimension === `ag-Grid-AutoColumn-${field}`,
-                  ),
-                )
-              : 0,
-            raw = auto
-              ? this.server
-                ? leaf
-                  ? ((row as Row & { __source?: Row }).__source?.[
-                      state.group[level]
-                    ] ?? path[level])
-                  : path.length === level + 1
-                    ? path[level]
-                    : " "
-                : leaf
-                  ? " "
-                  : path.at(-1)
-              : !leaf && !state.aggregates[dimension]
-                ? undefined
-                : row[dimension],
-            value = [
-              ...(!this.server
-                ? path.slice(
-                    0,
-                    leaf ? state.group.length : Math.max(0, path.length - 1),
-                  )
-                : []),
-              raw,
-            ].map((item) => (item == null || item === "" ? " " : String(item))),
-            key = value.filter(Boolean).join(" - "),
-            id = groupId++;
+          const auto = dimension.startsWith("ag-Grid-AutoColumn");
+          const level = this.server
+            ? Math.max(
+                0,
+                state.group.findIndex(
+                  (field) => dimension === `ag-Grid-AutoColumn-${field}`,
+                ),
+              )
+            : 0;
+          const raw = auto
+            ? this.server
+              ? leaf
+                ? ((row as Row & { __source?: Row }).__source?.[state.group[level]] ??
+                  path[level])
+                : path.length === level + 1
+                  ? path[level]
+                  : " "
+              : leaf
+                ? " "
+                : path.at(-1)
+            : !leaf && !state.aggregates[dimension]
+              ? undefined
+              : row[dimension];
+          const value = [
+            ...(!this.server
+              ? path.slice(0, leaf ? state.group.length : Math.max(0, path.length - 1))
+              : []),
+            raw,
+          ].map((item) => (item == null || item === "" ? " " : String(item)));
+          const key = value.filter(Boolean).join(" - ");
+          const id = groupId++;
           let grouped = groupingCache.get(key);
           if (!grouped) {
             grouped = { value, id };
@@ -1991,12 +1893,10 @@ export class DataEngine {
     const visible =
       this.server || !groupedCategory
         ? records
-        : records.filter(
-            (row) => !ancestors.has(JSON.stringify(row.__ROW_PATH__)),
-          );
+        : records.filter((row) => !ancestors.has(JSON.stringify(row.__ROW_PATH__)));
     let data = visible.map((row, index) => {
-      const path = (row.__ROW_PATH__ as unknown[]) ?? [],
-        leaf = path.length > state.group.length;
+      const path = (row.__ROW_PATH__ as unknown[]) ?? [];
+      const leaf = path.length > state.group.length;
       const dimensions = Object.fromEntries(
         categories.map((field) => [
           field,
@@ -2040,40 +1940,33 @@ export class DataEngine {
       categories.length &&
       data.length
     ) {
-      const fields = selected.map(nativeField),
-        chartTable = await (
-          await getPerspectiveWorker()
-        ).table({
-          ...Object.fromEntries(categories.map((field) => [field, "string"])),
-          ...Object.fromEntries(fields.map((field) => [field, "float"])),
-          __chart_order__: "integer",
-        });
+      const fields = selected.map(nativeField);
+      const chartTable = await (await getPerspectiveWorker()).table({
+        ...Object.fromEntries(categories.map((field) => [field, "string"])),
+        ...Object.fromEntries(fields.map((field) => [field, "float"])),
+        __chart_order__: "integer",
+      });
       await chartTable.update(
         data.map((row, index) => ({
           ...row,
-          ...Object.fromEntries(
-            categories.map((field) => [field, String(row[field])]),
-          ),
+          ...Object.fromEntries(categories.map((field) => [field, String(row[field])])),
           __chart_order__: index,
         })),
       );
       const grouped = await chartTable.view({
-          columns: fields,
-          group_by: categories,
-          sort: [["__chart_order__", "asc"]],
-          aggregates: {
-            ...Object.fromEntries(fields.map((field) => [field, aggregation])),
-            __chart_order__: "min",
-          },
-        }),
-        groups = (await grouped.to_json({ index: true })) as Row[];
+        columns: fields,
+        group_by: categories,
+        sort: [["__chart_order__", "asc"]],
+        aggregates: {
+          ...Object.fromEntries(fields.map((field) => [field, aggregation])),
+          __chart_order__: "min",
+        },
+      });
+      const groups = (await grouped.to_json({ index: true })) as Row[];
       await grouped.delete();
       await chartTable.delete();
       data = groups
-        .filter(
-          (row) =>
-            (row.__ROW_PATH__ as unknown[])?.length === categories.length,
-        )
+        .filter((row) => (row.__ROW_PATH__ as unknown[])?.length === categories.length)
         .map((row) => {
           const members = [...(row.__INDEX__ as number[])]
             .sort((a, b) => a - b)
@@ -2090,9 +1983,7 @@ export class DataEngine {
                 );
                 return [
                   field,
-                  aggregate &&
-                  typeof aggregate === "object" &&
-                  "value" in aggregate
+                  aggregate && typeof aggregate === "object" && "value" in aggregate
                     ? (aggregate as { value: unknown }).value
                     : aggregate,
                 ];
@@ -2131,13 +2022,12 @@ export class DataEngine {
       columns: [
         ...autoGroups,
         ...available.map((column) => {
-          const base = definition(column.field),
-            label = column.totalDepth
-              ? base.label
-              : [
-                  ...(column.headerPath ?? column.pivotPath ?? []),
-                  base.label,
-                ].join(" - ");
+          const base = definition(column.field);
+          const label = column.totalDepth
+            ? base.label
+            : [...(column.headerPath ?? column.pivotPath ?? []), base.label].join(
+                " - ",
+              );
           return {
             ...base,
             field: nativeField(column),
@@ -2156,17 +2046,17 @@ export class DataEngine {
     return this.exclusive(async () => {
       if (!rows && (state.group.length || state.pivotMode))
         return (await this.materializedChartView(state)).data;
-      const flattened = { ...state, group: [], pivot: [], pivotMode: false },
-        config = this.config(flattened),
-        categories =
-          ["treemap", "sunburst"].includes(state.chartType) &&
-          state.chartCategories !== undefined
-            ? state.chartCategories
-            : state.chartCategory
-              ? [state.chartCategory]
-              : [];
-      const fields = [...new Set([...categories, ...state.chartSeries])],
-        aggregation = state.chartOptions?.aggregation ?? "none";
+      const flattened = { ...state, group: [], pivot: [], pivotMode: false };
+      const config = this.config(flattened);
+      const categories =
+        ["treemap", "sunburst"].includes(state.chartType) &&
+        state.chartCategories !== undefined
+          ? state.chartCategories
+          : state.chartCategory
+            ? [state.chartCategory]
+            : [];
+      const fields = [...new Set([...categories, ...state.chartSeries])];
+      const aggregation = state.chartOptions?.aggregation ?? "none";
       const virtualCategories = categories.filter(
         (field) =>
           !this.columns.some((column) => column.field === field) &&
@@ -2188,29 +2078,25 @@ export class DataEngine {
         records = this.sourceRecords(
           (await source.to_json({ index: true })) as Row[],
           flattened,
-        ).map((row) =>
-          Object.fromEntries(fields.map((field) => [field, row[field]])),
-        );
+        ).map((row) => Object.fromEntries(fields.map((field) => [field, row[field]])));
         await source.delete();
       }
       if (virtualCategories.length)
         records = records.map((row, index) => ({
           ...row,
-          ...Object.fromEntries(
-            virtualCategories.map((field) => [field, index + 1]),
-          ),
+          ...Object.fromEntries(virtualCategories.map((field) => [field, index + 1])),
         }));
       if (aggregation === "none" || !categories.length) return records;
       const schema = Object.fromEntries(
         fields.map((field) => [
           field,
-          this.columns.find((column) => column.field === field)?.type ??
-            "float",
+          this.columns.find((column) => column.field === field)?.type ?? "float",
         ]),
       );
-      const chartTable = await (
-        await getPerspectiveWorker()
-      ).table({ ...schema, __chart_order__: "integer" });
+      const chartTable = await (await getPerspectiveWorker()).table({
+        ...schema,
+        __chart_order__: "integer",
+      });
       if (records.length)
         await chartTable.update(
           records.map((row, index) => ({ ...row, __chart_order__: index })),
@@ -2220,9 +2106,7 @@ export class DataEngine {
         group_by: categories,
         sort: [["__chart_order__", "asc"]],
         aggregates: {
-          ...Object.fromEntries(
-            state.chartSeries.map((field) => [field, aggregation]),
-          ),
+          ...Object.fromEntries(state.chartSeries.map((field) => [field, aggregation])),
           __chart_order__: "min",
         },
       });
@@ -2230,10 +2114,7 @@ export class DataEngine {
       await view.delete();
       await chartTable.delete();
       return data
-        .filter(
-          (row) =>
-            (row.__ROW_PATH__ as unknown[])?.length === categories.length,
-        )
+        .filter((row) => (row.__ROW_PATH__ as unknown[])?.length === categories.length)
         .map((row) => {
           const members = [...(row.__INDEX__ as number[])]
             .sort((a, b) => a - b)

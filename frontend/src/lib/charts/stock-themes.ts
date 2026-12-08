@@ -36,5 +36,4 @@ export const stockThemes: Record<string, ChartTheme> = Object.fromEntries(
     },
   ]),
 );
-for (const name of stockThemeNames)
-  stockThemes[`ag-${name}`] = stockThemes[name];
+for (const name of stockThemeNames) stockThemes[`ag-${name}`] = stockThemes[name];

@@ -1,10 +1,4 @@
-import type {
-  GridReadyEvent,
-  IServerSideGetRowsParams,
-  IServerSideGetRowsRequest,
-} from "~/lib/table/types";
 import isEqual from "lodash.isequal";
-
 import { type Dispatch, useCallback, useEffect, useMemo } from "react";
 import { type DBType, getDatabaseRows } from "~/api/dataConnectors";
 import { useWidgetContext } from "~/components/Widget.context";
@@ -13,6 +7,11 @@ import { type DispatchAction, useStateReducer } from "~/hooks/useStateReducer";
 import type { Widget } from "~/lib/state/app";
 import { useShallowCopilotDataStore } from "~/lib/state/copilotData";
 import { useShallowThemeStore } from "~/lib/state/theme";
+import type {
+  GridReadyEvent,
+  IServerSideGetRowsParams,
+  IServerSideGetRowsRequest,
+} from "~/lib/table/types";
 import { handleWidgetMetadata } from "~/utils/dataConnectorsHelpers";
 import { TOTAL_CELL_LIMIT } from "../../AgGrid";
 import { getColumnDefs } from "../../AgGridUtils";

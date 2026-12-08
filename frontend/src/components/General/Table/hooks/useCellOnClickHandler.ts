@@ -1,4 +1,3 @@
-import type { CellClickedEvent } from "~/lib/table/types";
 import { useCallback, useMemo } from "react";
 import { dispatchCopilotCommand } from "~/components/AI/hooks/utils";
 import type { CellOnClickedProps } from "~/components/General/Table/hooks/types";
@@ -6,6 +5,7 @@ import { useWidgetContext } from "~/components/Widget.context";
 import { getGroupParamName } from "~/components/Widgets/Helpers/useParamGroupBindings";
 import { useShallowAppStore } from "~/lib/state/app";
 import { useShallowCopilotStore } from "~/lib/state/copilot";
+import type { CellClickedEvent } from "~/lib/table/types";
 import {
   getEndpointParams,
   getTickerParamName,

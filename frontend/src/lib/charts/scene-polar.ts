@@ -2,6 +2,7 @@ import { seriesValueLabel } from "./data";
 import { chartAxisText, niceNumericDomain } from "./layout";
 import {
   arcPath,
+  type ChartScene,
   markerPath,
   paintFor,
   point,
@@ -10,22 +11,21 @@ import {
   sceneMark,
   sceneText,
   sectorPath,
-  type ChartScene,
 } from "./scene";
 import type { ChartColumn, ChartFont, ChartModel, ChartRow } from "./types";
 
 const tau = Math.PI * 2;
 function numericDomain(values: number[], count = 5, maximumIntervals = 6) {
   const domain = niceNumericDomain(values, true, count);
-  const rawMin = Math.min(0, ...values),
-    rawMax = Math.max(0, ...values);
-  let step = domain.ticks[1] - domain.ticks[0] || 1,
-    min = domain.min,
-    max = domain.max;
+  const rawMin = Math.min(0, ...values);
+  const rawMax = Math.max(0, ...values);
+  let step = domain.ticks[1] - domain.ticks[0] || 1;
+  let min = domain.min;
+  let max = domain.max;
   for (const _ of [0, 1, 2, 3]) {
     if ((max - min) / step <= Math.max(2, maximumIntervals)) break;
-    const power = 10 ** Math.floor(Math.log10(step)),
-      ratio = step / power;
+    const power = 10 ** Math.floor(Math.log10(step));
+    const ratio = step / power;
     step = (ratio < 2 ? 2 : ratio < 5 ? 5 : 10) * power;
     min = Math.floor(rawMin / step) * step;
     max = Math.ceil(rawMax / step) * step;
@@ -40,8 +40,8 @@ function numericDomain(values: number[], count = 5, maximumIntervals = 6) {
   };
 }
 export function circlePath(cx: number, cy: number, radius: number) {
-  const r = Math.max(0, radius),
-    k = r * 0.5522847498307936;
+  const r = Math.max(0, radius);
+  const k = r * 0.5522847498307936;
   return `M${cx + r},${cy}C${cx + r},${cy + k} ${cx + k},${cy + r} ${cx},${cy + r}C${cx - k},${cy + r} ${cx - r},${cy + k} ${cx - r},${cy}C${cx - r},${cy - k} ${cx - k},${cy - r} ${cx},${cy - r}C${cx + k},${cy - r} ${cx + r},${cy - k} ${cx + r},${cy}Z`;
 }
 function polarLabel(
@@ -54,11 +54,11 @@ function polarLabel(
   font: ChartFont,
   orientation = "fixed",
 ) {
-  const [x, y] = point(Math.floor(cx), Math.floor(cy), radius, angle),
-    cos = Math.cos(angle),
-    sin = Math.sin(angle),
-    align = Math.abs(cos) < 0.001 ? "center" : cos > 0 ? "left" : "right",
-    baseline = Math.abs(sin) < 0.001 ? "middle" : sin > 0 ? "top" : "bottom";
+  const [x, y] = point(Math.floor(cx), Math.floor(cy), radius, angle);
+  const cos = Math.cos(angle);
+  const sin = Math.sin(angle);
+  const align = Math.abs(cos) < 0.001 ? "center" : cos > 0 ? "left" : "right";
+  const baseline = Math.abs(sin) < 0.001 ? "middle" : sin > 0 ? "top" : "bottom";
   sceneText(
     scene,
     text,
@@ -83,15 +83,15 @@ export function radialColumnPath(
   axisOuter: number,
   beveled: boolean,
 ) {
-  const half = width / 2,
-    u = [Math.cos(angle), Math.sin(angle)],
-    v = [-u[1], u[0]],
-    at = (radius: number, side: number) => [
-      cx + u[0] * radius + v[0] * side,
-      cy + u[1] * radius + v[1] * side,
-    ],
-    from = Math.min(inner, outer),
-    to = Math.max(inner, outer);
+  const half = width / 2;
+  const u = [Math.cos(angle), Math.sin(angle)];
+  const v = [-u[1], u[0]];
+  const at = (radius: number, side: number) => [
+    cx + u[0] * radius + v[0] * side,
+    cy + u[1] * radius + v[1] * side,
+  ];
+  const from = Math.min(inner, outer);
+  const to = Math.max(inner, outer);
   if (!beveled)
     return polygonPath([
       at(inner, -half),
@@ -99,10 +99,10 @@ export function radialColumnPath(
       at(outer, half),
       at(inner, half),
     ]);
-  const low = Math.max(from, axisInner),
-    high = Math.min(to, axisOuter),
-    clippedOuter = high >= axisOuter - 1e-10,
-    clippedInner = low <= axisInner + 1e-10 && axisInner > 0;
+  const low = Math.max(from, axisInner);
+  const high = Math.min(to, axisOuter);
+  const clippedOuter = high >= axisOuter - 1e-10;
+  const clippedInner = low <= axisInner + 1e-10 && axisInner > 0;
   if (!clippedOuter && !clippedInner)
     return polygonPath([
       at(inner, -half),
@@ -111,32 +111,32 @@ export function radialColumnPath(
       at(inner, half),
     ]);
   const innerX = clippedInner
-      ? Math.sqrt(Math.max(0, axisInner ** 2 - half ** 2))
-      : low,
-    outerX = clippedOuter
-      ? Math.sqrt(Math.max(0, axisOuter ** 2 - half ** 2))
-      : high,
-    a = at(innerX, -half),
-    b = at(outerX, -half),
-    c = at(outerX, half),
-    d = at(innerX, half);
+    ? Math.sqrt(Math.max(0, axisInner ** 2 - half ** 2))
+    : low;
+  const outerX = clippedOuter
+    ? Math.sqrt(Math.max(0, axisOuter ** 2 - half ** 2))
+    : high;
+  const a = at(innerX, -half);
+  const b = at(outerX, -half);
+  const c = at(outerX, half);
+  const d = at(innerX, half);
   let path = `M${a.join(",")}L${b.join(",")}`;
   if (clippedOuter) {
-    const start = Math.atan2(b[1] - cy, b[0] - cx),
-      end = start + 2 * Math.asin(Math.min(1, half / axisOuter));
+    const start = Math.atan2(b[1] - cy, b[0] - cx);
+    const end = start + 2 * Math.asin(Math.min(1, half / axisOuter));
     path +=
       arcPath(cx, cy, axisOuter, start, (start + end) / 2, false) +
       arcPath(cx, cy, axisOuter, (start + end) / 2, end, false);
   } else path += `L${c.join(",")}`;
   path += `L${d.join(",")}`;
   if (clippedInner) {
-    const start = Math.atan2(d[1] - cy, d[0] - cx),
-      end = start - 2 * Math.asin(Math.min(1, half / axisInner));
+    const start = Math.atan2(d[1] - cy, d[0] - cx);
+    const end = start - 2 * Math.asin(Math.min(1, half / axisInner));
     path +=
       arcPath(cx, cy, axisInner, start, (start + end) / 2, false) +
       arcPath(cx, cy, axisInner, (start + end) / 2, end, false);
   }
-  return path + "Z";
+  return `${path}Z`;
 }
 export function drawPolarScene(
   scene: ChartScene,
@@ -144,111 +144,99 @@ export function drawPolarScene(
   model: ChartModel,
   columns: ChartColumn[] = [],
 ) {
-  const options = model.options!,
-    type = model.chartType,
-    series = (model.series ?? []).filter(
-      (field) => options.series[field]?.visible !== false,
-    ),
-    radar = type === "radarLine" || type === "radarArea",
-    bar = type === "radialBar",
-    column = type === "radialColumn",
-    stacked = !radar && options.grouping !== "grouped",
-    normalized = options.grouping === "normalized",
-    angleFont = { ...options.axes.x.font, ...options.polarAxis?.font },
-    numberFont = {
-      ...(bar ? options.axes.x.font : options.axes.y.font),
-      ...options.polarAxis?.font,
-    },
-    categoryFont = {
-      ...(bar ? options.axes.y.font : options.axes.x.font),
-      ...options.polarAxis?.font,
-    },
-    labelSpace = 6 + options.axes.x.labelSpacing,
-    p = scene.plot,
-    cx = p.x + p.width / 2,
-    cy = p.y + p.height / 2,
-    radius = Math.max(
-      1,
-      Math.min(p.width, p.height) / 2 -
-        labelSpace -
-        Math.ceil(angleFont.fontSize * 1.15),
-    ),
-    innerRatio = options.polarInnerRadius,
-    axisInner = radius * innerRatio,
-    angleStep = tau / Math.max(1, rows.length);
+  const options = model.options!;
+  const type = model.chartType;
+  const series = (model.series ?? []).filter(
+    (field) => options.series[field]?.visible !== false,
+  );
+  const radar = type === "radarLine" || type === "radarArea";
+  const bar = type === "radialBar";
+  const column = type === "radialColumn";
+  const stacked = !radar && options.grouping !== "grouped";
+  const normalized = options.grouping === "normalized";
+  const angleFont = { ...options.axes.x.font, ...options.polarAxis?.font };
+  const numberFont = {
+    ...(bar ? options.axes.x.font : options.axes.y.font),
+    ...options.polarAxis?.font,
+  };
+  const categoryFont = {
+    ...(bar ? options.axes.y.font : options.axes.x.font),
+    ...options.polarAxis?.font,
+  };
+  const labelSpace = 6 + options.axes.x.labelSpacing;
+  const p = scene.plot;
+  const cx = p.x + p.width / 2;
+  const cy = p.y + p.height / 2;
+  const radius = Math.max(
+    1,
+    Math.min(p.width, p.height) / 2 - labelSpace - Math.ceil(angleFont.fontSize * 1.15),
+  );
+  const innerRatio = options.polarInnerRadius;
+  const axisInner = radius * innerRatio;
+  const angleStep = tau / Math.max(1, rows.length);
   const transformed = rows.map((row) => ({
     ...row,
     ...Object.fromEntries(
       series.map((field) => {
         if (row[field] == null || !Number.isFinite(Number(row[field])))
           return [field, null];
-        const value = Number(row[field]),
-          total =
-            series.reduce(
-              (sum, key) =>
-                sum + Math.max(0, Number(row[key]) * (value < 0 ? -1 : 1) || 0),
-              0,
-            ) || 1;
+        const value = Number(row[field]);
+        const total =
+          series.reduce(
+            (sum, key) =>
+              sum + Math.max(0, Number(row[key]) * (value < 0 ? -1 : 1) || 0),
+            0,
+          ) || 1;
         return [field, normalized ? (value / total) * 100 : value];
       }),
     ),
   }));
   const all = transformed.flatMap((row) =>
-      series.map((field) => Number(row[field]) || 0),
-    ),
-    bounds = stacked
-      ? transformed.flatMap((row) => [
-          series.reduce(
-            (sum, field) => sum + Math.max(0, Number(row[field]) || 0),
-            0,
-          ),
-          series.reduce(
-            (sum, field) => sum + Math.min(0, Number(row[field]) || 0),
-            0,
-          ),
-        ])
-      : all,
-    effective = radius * (1 - innerRatio),
-    tickCount = column
-      ? Math.max(1, Math.min(5, Math.floor(effective / 20)))
-      : 5,
-    domain = numericDomain(
-      bounds,
-      model.profile === "stock" ? 5 : tickCount,
-      column
-        ? Math.max(1, Math.floor(effective / 20))
-        : model.profile === "stock" && !bar
-          ? 5
-          : 6,
-    ),
-    map = (value: number) =>
-      axisInner +
-      (options.axes.y.reverse
-        ? 1 - (value - domain.min) / (domain.max - domain.min || 1)
-        : (value - domain.min) / (domain.max - domain.min || 1)) *
-        (radius - axisInner),
-    step = domain.ticks[1] - domain.ticks[0] || 1,
-    angleMax = bar
-      ? domain.min +
-        2 **
-          Math.ceil(Math.log2(Math.max(1, (domain.max - domain.min) / step))) *
-          step
-      : domain.max,
-    angleAt = (value: number) =>
-      Math.PI * 1.5 +
-      (options.axes.x.reverse
-        ? 1 - (value - domain.min) / (angleMax - domain.min || 1)
-        : (value - domain.min) / (angleMax - domain.min || 1)) *
-        tau;
+    series.map((field) => Number(row[field]) || 0),
+  );
+  const bounds = stacked
+    ? transformed.flatMap((row) => [
+        series.reduce((sum, field) => sum + Math.max(0, Number(row[field]) || 0), 0),
+        series.reduce((sum, field) => sum + Math.min(0, Number(row[field]) || 0), 0),
+      ])
+    : all;
+  const effective = radius * (1 - innerRatio);
+  const tickCount = column ? Math.max(1, Math.min(5, Math.floor(effective / 20))) : 5;
+  const domain = numericDomain(
+    bounds,
+    model.profile === "stock" ? 5 : tickCount,
+    column
+      ? Math.max(1, Math.floor(effective / 20))
+      : model.profile === "stock" && !bar
+        ? 5
+        : 6,
+  );
+  const map = (value: number) =>
+    axisInner +
+    (options.axes.y.reverse
+      ? 1 - (value - domain.min) / (domain.max - domain.min || 1)
+      : (value - domain.min) / (domain.max - domain.min || 1)) *
+      (radius - axisInner);
+  const step = domain.ticks[1] - domain.ticks[0] || 1;
+  const angleMax = bar
+    ? domain.min +
+      2 ** Math.ceil(Math.log2(Math.max(1, (domain.max - domain.min) / step))) * step
+    : domain.max;
+  const angleAt = (value: number) =>
+    Math.PI * 1.5 +
+    (options.axes.x.reverse
+      ? 1 - (value - domain.min) / (angleMax - domain.min || 1)
+      : (value - domain.min) / (angleMax - domain.min || 1)) *
+      tau;
   const grid = String(
-      options.themeParams.gridLineColor ??
-        (options.background === "#ffffff" ? "#e6e6e6" : "#515153"),
-    ),
-    axisColor = String(
-      options.polarAxis?.lineColor ??
-        options.themeParams.axisColor ??
-        (options.background === "#ffffff" ? "#bfbfbf" : "#c1c1c2"),
-    );
+    options.themeParams.gridLineColor ??
+      (options.background === "#ffffff" ? "#e6e6e6" : "#515153"),
+  );
+  const axisColor = String(
+    options.polarAxis?.lineColor ??
+      options.themeParams.axisColor ??
+      (options.background === "#ffffff" ? "#bfbfbf" : "#c1c1c2"),
+  );
   if (bar) {
     const angular = Array.from(
       { length: 8 },
@@ -264,10 +252,7 @@ export function drawPolarScene(
         angleAt(value),
         numberFont,
       );
-    for (const index of Array.from(
-      { length: rows.length + 1 },
-      (_, index) => index,
-    ))
+    for (const index of Array.from({ length: rows.length + 1 }, (_, index) => index))
       scene.nodes.push({
         kind: "path",
         d: circlePath(
@@ -277,14 +262,13 @@ export function drawPolarScene(
         ),
         paint: {
           stroke: index === rows.length ? axisColor : grid,
-          strokeWidth:
-            index === rows.length ? (options.polarAxis?.lineWidth ?? 1) : 1,
+          strokeWidth: index === rows.length ? (options.polarAxis?.lineWidth ?? 1) : 1,
         },
       });
   } else
     for (const value of domain.ticks) {
-      const at = map(value),
-        outer = value === domain.max;
+      const at = map(value);
+      const outer = value === domain.max;
       if ((outer && options.axes.x.line) || (!outer && options.axes.y.grid))
         scene.nodes.push({
           kind: "path",
@@ -316,8 +300,8 @@ export function drawPolarScene(
             strokeWidth: outer ? (options.polarAxis?.lineWidth ?? 1) : 1,
           },
         });
-      const origin = cy - radius * (1 + innerRatio),
-        tick = Math.floor(radius * (1 + innerRatio) - at);
+      const origin = cy - radius * (1 + innerRatio);
+      const tick = Math.floor(radius * (1 + innerRatio) - at);
       sceneText(
         scene,
         chartAxisText(value, options.axes.y),
@@ -329,11 +313,10 @@ export function drawPolarScene(
       );
     }
   for (const [index, field] of series.entries()) {
-    const style = options.series[field],
-      paint = paintFor(model, field, index);
+    const style = options.series[field];
+    const paint = paintFor(model, field, index);
     if (type === "radarLine") paint.stroke = style.stroke ?? paint.fill;
-    if (type === "nightingale")
-      paint.stroke = style.stroke ?? options.background;
+    if (type === "nightingale") paint.stroke = style.stroke ?? options.background;
     const baseline = (row: ChartRow, value: number) =>
       !stacked
         ? 0
@@ -342,27 +325,20 @@ export function drawPolarScene(
             .reduce(
               (sum, key) =>
                 sum +
-                ((Number(row[key]) || 0) * value >= 0
-                  ? Number(row[key]) || 0
-                  : 0),
+                ((Number(row[key]) || 0) * value >= 0 ? Number(row[key]) || 0 : 0),
               0,
             );
     if (radar) {
       const points = transformed.map((row, index) =>
-          row[field] == null
-            ? undefined
-            : point(
-                cx,
-                cy,
-                map(Number(row[field])),
-                Math.PI * 1.5 + index * angleStep,
-              ),
-        ),
-        missing = points.findIndex((point) => !point),
-        ordered =
-          missing < 0
-            ? points
-            : [...points.slice(missing + 1), ...points.slice(0, missing + 1)];
+        row[field] == null
+          ? undefined
+          : point(cx, cy, map(Number(row[field])), Math.PI * 1.5 + index * angleStep),
+      );
+      const missing = points.findIndex((point) => !point);
+      const ordered =
+        missing < 0
+          ? points
+          : [...points.slice(missing + 1), ...points.slice(0, missing + 1)];
       let prior = false;
       const d =
         ordered
@@ -387,23 +363,18 @@ export function drawPolarScene(
     }
     for (const [rowIndex, row] of transformed.entries()) {
       if (row[field] == null) continue;
-      const value = Number(row[field]),
-        from = baseline(row, value),
-        to = from + value,
-        mark = sceneMark(
-          scene,
-          rows[rowIndex],
-          field,
-          Number(rows[rowIndex][field]),
-        ),
-        groupCount = stacked ? 1 : series.length;
+      const value = Number(row[field]);
+      const from = baseline(row, value);
+      const to = from + value;
+      const mark = sceneMark(
+        scene,
+        rows[rowIndex],
+        field,
+        Number(rows[rowIndex][field]),
+      );
+      const groupCount = stacked ? 1 : series.length;
       if (radar) {
-        const [x, y] = point(
-          cx,
-          cy,
-          map(value),
-          Math.PI * 1.5 + rowIndex * angleStep,
-        );
+        const [x, y] = point(cx, cy, map(value), Math.PI * 1.5 + rowIndex * angleStep);
         scene.nodes.push({
           kind: "path",
           d: markerPath(x, y, style.markerSize, style.markerShape),
@@ -417,19 +388,19 @@ export function drawPolarScene(
           mark,
         });
       } else if (bar) {
-        const band = (radius - axisInner) / Math.max(1, rows.length),
-          categoryPadding = options.polarAxis?.groupPadding ?? 0.2,
-          seriesPadding = options.polarAxis?.seriesPadding ?? 0.2,
-          categoryInner = axisInner + (rowIndex + categoryPadding / 2) * band,
-          categoryWidth = band * (1 - categoryPadding),
-          groupStep =
-            categoryWidth /
-            (Math.max(1, groupCount) - (groupCount > 1 ? seriesPadding : 0)),
-          size = groupStep * (groupCount > 1 ? 1 - seriesPadding : 1),
-          inner = categoryInner + (stacked ? 0 : index) * groupStep,
-          outer = inner + size,
-          start = angleAt(Math.min(from, to)),
-          end = angleAt(Math.max(from, to));
+        const band = (radius - axisInner) / Math.max(1, rows.length);
+        const categoryPadding = options.polarAxis?.groupPadding ?? 0.2;
+        const seriesPadding = options.polarAxis?.seriesPadding ?? 0.2;
+        const categoryInner = axisInner + (rowIndex + categoryPadding / 2) * band;
+        const categoryWidth = band * (1 - categoryPadding);
+        const groupStep =
+          categoryWidth /
+          (Math.max(1, groupCount) - (groupCount > 1 ? seriesPadding : 0));
+        const size = groupStep * (groupCount > 1 ? 1 - seriesPadding : 1);
+        const inner = categoryInner + (stacked ? 0 : index) * groupStep;
+        const outer = inner + size;
+        const start = angleAt(Math.min(from, to));
+        const end = angleAt(Math.max(from, to));
         scene.nodes.push({
           kind: "path",
           d: sectorPath(cx, cy, inner, outer, start, end),
@@ -440,33 +411,31 @@ export function drawPolarScene(
           detail: { sector: { cx, cy, inner, outer, start, end } },
         });
       } else {
-        const band = angleStep,
-          categoryPadding = options.polarAxis?.groupPadding ?? 0,
-          seriesPadding = options.polarAxis?.seriesPadding ?? 0,
-          categorySpan = band * (1 - categoryPadding),
-          groupStep =
-            categorySpan / (groupCount - (groupCount > 1 ? seriesPadding : 0)),
-          groupBand = groupStep * (groupCount > 1 ? 1 - seriesPadding : 1),
-          start =
-            Math.PI * 1.5 +
-            rowIndex * angleStep -
-            band / 2 +
-            (band * categoryPadding) / 2 +
-            (stacked ? 0 : index) * groupStep,
-          end = start + groupBand,
-          inner = map(from),
-          outer = map(to);
+        const band = angleStep;
+        const categoryPadding = options.polarAxis?.groupPadding ?? 0;
+        const seriesPadding = options.polarAxis?.seriesPadding ?? 0;
+        const categorySpan = band * (1 - categoryPadding);
+        const groupStep =
+          categorySpan / (groupCount - (groupCount > 1 ? seriesPadding : 0));
+        const groupBand = groupStep * (groupCount > 1 ? 1 - seriesPadding : 1);
+        const start =
+          Math.PI * 1.5 +
+          rowIndex * angleStep -
+          band / 2 +
+          (band * categoryPadding) / 2 +
+          (stacked ? 0 : index) * groupStep;
+        const end = start + groupBand;
+        const inner = map(from);
+        const outer = map(to);
         if (column) {
-          const mid = (start + end) / 2,
-            width = Math.max(
-              1,
-              Math.min(
-                radius,
-                Math.floor(
-                  2 * radius * Math.sin(Math.min(Math.PI * 2, end - start) / 4),
-                ),
-              ),
-            );
+          const mid = (start + end) / 2;
+          const width = Math.max(
+            1,
+            Math.min(
+              radius,
+              Math.floor(2 * radius * Math.sin(Math.min(Math.PI * 2, end - start) / 4)),
+            ),
+          );
           scene.marks[mark].detail = {
             column: [
               cx,
@@ -523,7 +492,8 @@ export function drawPolarScene(
         }
       }
       if (style.labels) {
-        let x: number, y: number;
+        let x: number;
+        let y: number;
         if (radar)
           [x, y] = point(
             cx,
@@ -563,16 +533,16 @@ export function drawPolarScene(
     }
   }
   if (bar) {
-    const band = (radius - axisInner) / Math.max(1, rows.length),
-      origin = cy - radius * (1 + innerRatio),
-      stride = Math.max(
-        1,
-        Math.ceil(
-          (Math.ceil(categoryFont.fontSize * 1.15) +
-            (model.profile === "stock" ? 10 : 5)) /
-            band,
-        ),
-      );
+    const band = (radius - axisInner) / Math.max(1, rows.length);
+    const origin = cy - radius * (1 + innerRatio);
+    const stride = Math.max(
+      1,
+      Math.ceil(
+        (Math.ceil(categoryFont.fontSize * 1.15) +
+          (model.profile === "stock" ? 10 : 5)) /
+          band,
+      ),
+    );
     for (const [index, row] of rows.entries())
       if (index % stride === 0)
         sceneText(

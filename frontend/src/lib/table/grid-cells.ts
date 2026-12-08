@@ -1,10 +1,7 @@
 import type { Column, Row } from "./model";
-import { escape } from "./ui";
+import { escapeHtml } from "./ui";
 
-export function transposeIndexLabel(
-  value: unknown,
-  columns: Column[] = [],
-): string {
+export function transposeIndexLabel(value: unknown, columns: Column[] = []): string {
   const key = String(value ?? "");
   return (
     columns.find((column) => column.field === key)?.label ??
@@ -24,9 +21,9 @@ const colors: Record<string, string> = {
 
 function sourceFixedString(value: number, decimals: number) {
   if (value % 1 === 0) return String(value);
-  const places = Math.abs(value) < 1 ? Math.max(decimals, 2) : decimals,
-    total = String(value).split(".")[1]?.length ?? 0,
-    rounded = value.toFixed(Math.min(places, total));
+  const places = Math.abs(value) < 1 ? Math.max(decimals, 2) : decimals;
+  const total = String(value).split(".")[1]?.length ?? 0;
+  const rounded = value.toFixed(Math.min(places, total));
   return rounded.padEnd(places + rounded.indexOf(".") + 1, "0");
 }
 function fixed(value: number, decimals: number) {
@@ -36,15 +33,14 @@ function fixed(value: number, decimals: number) {
   if (Math.abs(value) <= 1000) return result;
   const [integer, fraction] = result.split(".");
   return (
-    integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",") +
-    (fraction ? `.${fraction}` : "")
+    integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",") + (fraction ? `.${fraction}` : "")
   );
 }
 function decimalRound(value: number, places: number) {
   if (!places || !Number.isFinite(value)) return Math.round(value);
-  const [first, exponent = "0"] = `${value}e`.split("e"),
-    shifted = Math.round(Number(`${first}e${Number(exponent) + places}`)),
-    [rounded, roundedExponent = "0"] = `${shifted}e`.split("e");
+  const [first, exponent = "0"] = `${value}e`.split("e");
+  const shifted = Math.round(Number(`${first}e${Number(exponent) + places}`));
+  const [rounded, roundedExponent = "0"] = `${shifted}e`.split("e");
   return Number(`${rounded}e${Number(roundedExponent) - places}`);
 }
 function magnitude(value: number, decimals: number) {
@@ -53,19 +49,17 @@ function magnitude(value: number, decimals: number) {
   value = Number(sourceFixedString(value, decimals) || 0);
   if (Math.abs(value) <= 1e6)
     return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-  const power = Math.min(4, Math.floor(Math.log10(Math.abs(value)) / 3)),
-    places = Math.min(decimals, 3),
-    rounded = String(decimalRound(value / 10 ** (power * 3), places)),
-    [integer, fraction = ""] = rounded.split("."),
-    number = `${integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",")}.${fraction}`,
-    padded = number.padEnd(places + number.indexOf(".") + 1, "0");
+  const power = Math.min(4, Math.floor(Math.log10(Math.abs(value)) / 3));
+  const places = Math.min(decimals, 3);
+  const rounded = String(decimalRound(value / 10 ** (power * 3), places));
+  const [integer, fraction = ""] = rounded.split(".");
+  const number = `${integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",")}.${fraction}`;
+  const padded = number.padEnd(places + number.indexOf(".") + 1, "0");
   return `${padded.split(".")[1] ? padded : padded.split(".")[0]} ${["", "", "M", "B", "T"][power]}`;
 }
 
 export function sourceRow(row: Row): Row {
-  return (
-    row.__source && typeof row.__source === "object" ? row.__source : row
-  ) as Row;
+  return (row.__source && typeof row.__source === "object" ? row.__source : row) as Row;
 }
 export function sourceValue(value: unknown, column: Partial<Column>) {
   if (
@@ -88,8 +82,8 @@ export function formatCell(
   decimals: number,
   row?: Row,
 ) {
-  const value = sourceValue(raw, column),
-    digits = column.decimalPlaces ?? decimals;
+  const value = sourceValue(raw, column);
+  const digits = column.decimalPlaces ?? decimals;
   if (value == null) return "-";
   if (
     column.formatterFn === "dateToYear" &&
@@ -102,9 +96,9 @@ export function formatCell(
     const date = new Date(value as string | number | Date);
     if (Number.isNaN(date.valueOf())) return String(value);
     if (row?.period) {
-      const today = new Date(),
-        quarter = Number(String(row.period).replace("Q", "")),
-        year = Number(row.calendar_year) || date.getFullYear();
+      const today = new Date();
+      const quarter = Number(String(row.period).replace("Q", ""));
+      const year = Number(row.calendar_year) || date.getFullYear();
       today.setFullYear(year);
       today.setMonth((quarter - 1) * 3 + (today.getMonth() % 3));
       return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
@@ -127,10 +121,7 @@ export function formatCell(
         ? String(value)
         : date.toISOString().slice(0, 10);
     }
-    if (
-      typeof value === "string" &&
-      /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}/.test(value)
-    )
+    if (typeof value === "string" && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}/.test(value))
       return value.includes("00:00:00") ? value.slice(0, 10) : value;
     if (
       typeof value === "string" &&
@@ -215,23 +206,23 @@ export function cellTitle(
   decimals: number,
   row: Row,
 ): string {
-  const value = sourceValue(raw, column),
-    dateField =
-      (String(row.Index ?? column.field).includes("date") ||
-        column.cellDataType === "date") &&
-      column.chartDataType !== "series";
+  const value = sourceValue(raw, column);
+  const dateField =
+    (String(row.Index ?? column.field).includes("date") ||
+      column.cellDataType === "date") &&
+    column.chartDataType !== "series";
   if (
     typeof value === "number" &&
     column.cellDataType !== "text" &&
     (!dateField || !!column.formatterFn || !!column.renderFn?.length)
   ) {
     // The source formatter groups the integer part and preserves every decimal digit.
-    const parts = String(value).split("."),
-      grouped =
-        Math.abs(value) > 1000
-          ? parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",") +
-            (parts[1] ? `.${parts[1]}` : "")
-          : String(value);
+    const parts = String(value).split(".");
+    const grouped =
+      Math.abs(value) > 1000
+        ? parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",") +
+          (parts[1] ? `.${parts[1]}` : "")
+        : String(value);
     return `${column.prefix ?? ""}${column.formatterFn === "none" ? value.toLocaleString() : grouped}${column.suffix ?? ""}`;
   }
   return formatCell(raw, column, decimals, row);
@@ -264,11 +255,7 @@ export function formatExportCell(
         /(^|_)(year|date|day)/i.test(column.field ?? "")))
   )
     return String(value);
-  if (
-    typeof value === "number" &&
-    column.type !== "date" &&
-    column.type !== "datetime"
-  )
+  if (typeof value === "number" && column.type !== "date" && column.type !== "datetime")
     return formatCell(
       value,
       { type: "float", decimalPlaces: column.decimalPlaces },
@@ -306,10 +293,10 @@ export function cellColor(
   ];
   let result: Partial<CSSStyleDeclaration> = {};
   for (const rule of rules) {
-    const target = rule.value,
-      numeric = typeof value === "number" && typeof target === "number";
-    const string = String(value ?? "").toLowerCase(),
-      trigger = String(target ?? "").toLowerCase();
+    const target = rule.value;
+    const numeric = typeof value === "number" && typeof target === "number";
+    const string = String(value ?? "").toLowerCase();
+    const trigger = String(target ?? "").toLowerCase();
     const matches =
       rule.condition === "eq"
         ? value === target
@@ -321,8 +308,8 @@ export function cellColor(
               ? !string.includes(trigger)
               : rule.condition === "between"
                 ? typeof value === "number" &&
-                  value >= (rule.range?.min ?? -Infinity) &&
-                  value <= (rule.range?.max ?? Infinity)
+                  value >= (rule.range?.min ?? Number.NEGATIVE_INFINITY) &&
+                  value <= (rule.range?.max ?? Number.POSITIVE_INFINITY)
                 : numeric &&
                   (rule.condition === "gt"
                     ? value > target
@@ -336,11 +323,11 @@ export function cellColor(
     if (!matches) continue;
     const color = colors[rule.color] ?? rule.color;
     if (rule.fill) {
-      const hex = color.replace("#", ""),
-        full = hex.length === 3 ? [...hex].map((v) => v + v).join("") : hex;
-      const red = parseInt(full.slice(0, 2), 16),
-        green = parseInt(full.slice(2, 4), 16),
-        blue = parseInt(full.slice(4, 6), 16);
+      const hex = color.replace("#", "");
+      const full = hex.length === 3 ? [...hex].map((v) => v + v).join("") : hex;
+      const red = Number.parseInt(full.slice(0, 2), 16);
+      const green = Number.parseInt(full.slice(2, 4), 16);
+      const blue = Number.parseInt(full.slice(4, 6), 16);
       result = {
         backgroundColor: color,
         color:
@@ -370,15 +357,13 @@ export function sparklineMarkup(
     }
   }
   if (!Array.isArray(values) || !values.length) return "";
-  const options = config?.options ?? {},
-    type = config?.type ?? "line";
+  const options = config?.options ?? {};
+  const type = config?.type ?? "line";
   const data = values
     .map((value, index) => ({
       x:
         typeof value === "object" && value !== null && !Array.isArray(value)
-          ? Number(
-              (value as Record<string, unknown>)[options.xKey ?? "x"] ?? index,
-            )
+          ? Number((value as Record<string, unknown>)[options.xKey ?? "x"] ?? index)
           : Array.isArray(value)
             ? Number(value[0])
             : index,
@@ -392,16 +377,16 @@ export function sparklineMarkup(
     .filter((point) => Number.isFinite(point.y));
   if (!data.length) return "";
   const min =
-      options.min ??
-      Math.min(...data.map((p) => p.y), type === "bar" ? 0 : Infinity),
-    max =
-      options.max ??
-      Math.max(...data.map((p) => p.y), type === "bar" ? 0 : -Infinity),
-    span = max - min || 1;
-  const left = 3,
-    right = Math.max(left, dimensions.width - 3),
-    top = 3,
-    bottom = Math.max(top, dimensions.height - 3);
+    options.min ??
+    Math.min(...data.map((p) => p.y), type === "bar" ? 0 : Number.POSITIVE_INFINITY);
+  const max =
+    options.max ??
+    Math.max(...data.map((p) => p.y), type === "bar" ? 0 : Number.NEGATIVE_INFINITY);
+  const span = max - min || 1;
+  const left = 3;
+  const right = Math.max(left, dimensions.width - 3);
+  const top = 3;
+  const bottom = Math.max(top, dimensions.height - 3);
   const points: Point[] = data.map((point, index) => ({
     x:
       data.length === 1
@@ -410,12 +395,12 @@ export function sparklineMarkup(
     y: bottom - ((point.y - min) / span) * (bottom - top),
     value: point.y,
   }));
-  const stroke = options.stroke ?? (change >= 0 ? "#22c55e" : "#ef4444"),
-    fill = options.fill ?? stroke;
+  const stroke = options.stroke ?? (change >= 0 ? "#22c55e" : "#ef4444");
+  const fill = options.fill ?? stroke;
   const baseline =
     bottom - ((Math.max(min, Math.min(max, 0)) - min) / span) * (bottom - top);
   let output = options.axis?.stroke
-    ? `<line x1="${left}" x2="${right}" y1="${baseline}" y2="${baseline}" stroke="${escape(options.axis.stroke)}" stroke-width="${options.axis.strokeWidth ?? 1}"/>`
+    ? `<line x1="${left}" x2="${right}" y1="${baseline}" y2="${baseline}" stroke="${escapeHtml(options.axis.stroke)}" stroke-width="${options.axis.strokeWidth ?? 1}"/>`
     : "";
   const formatter =
     typeof options.customFormatter === "function"
@@ -432,47 +417,47 @@ export function sparklineMarkup(
           })
         : undefined;
   if (type === "area")
-    output += `<polygon points="${left},${baseline} ${points.map((p) => `${p.x},${p.y}`).join(" ")} ${right},${baseline}" fill="${escape(fill)}" opacity="${options.fillOpacity ?? 0.3}"/>`;
+    output += `<polygon points="${left},${baseline} ${points.map((p) => `${p.x},${p.y}`).join(" ")} ${right},${baseline}" fill="${escapeHtml(fill)}" opacity="${options.fillOpacity ?? 0.3}"/>`;
   if (type !== "bar")
-    output += `<polyline points="${points.map((p) => `${p.x},${p.y}`).join(" ")}" fill="none" stroke="${escape(stroke)}" stroke-width="${options.strokeWidth ?? 1.3}"/>`;
+    output += `<polyline points="${points.map((p) => `${p.x},${p.y}`).join(" ")}" fill="none" stroke="${escapeHtml(stroke)}" stroke-width="${options.strokeWidth ?? 1.3}"/>`;
   for (const [index, point] of points.entries()) {
-    const poi = options.pointsOfInterest,
-      style = {
-        ...options.markers,
-        ...(point.value === min ? poi?.minimum : {}),
-        ...(point.value === max ? poi?.maximum : {}),
-        ...(index === 0 || index === points.length - 1 ? poi?.firstLast : {}),
-        ...(point.value >= 0
-          ? poi?.positiveNegative?.positive
-          : poi?.positiveNegative?.negative),
-        ...formatter?.({
-          yValue: point.value,
-          datum: values[index],
-          first: index === 0,
-          last: index === points.length - 1,
-          min: point.value === min,
-          max: point.value === max,
-          highlighted: false,
-        }),
-      };
+    const poi = options.pointsOfInterest;
+    const style = {
+      ...options.markers,
+      ...(point.value === min ? poi?.minimum : {}),
+      ...(point.value === max ? poi?.maximum : {}),
+      ...(index === 0 || index === points.length - 1 ? poi?.firstLast : {}),
+      ...(point.value >= 0
+        ? poi?.positiveNegative?.positive
+        : poi?.positiveNegative?.negative),
+      ...formatter?.({
+        yValue: point.value,
+        datum: values[index],
+        first: index === 0,
+        last: index === points.length - 1,
+        min: point.value === min,
+        max: point.value === max,
+        highlighted: false,
+      }),
+    };
     const tooltip =
       options.tooltip?.enabled === false
         ? ""
-        : `<title>${escape(point.value)}</title>`;
+        : `<title>${escapeHtml(point.value)}</title>`;
     if (type === "bar") {
-      const vertical = options.direction !== "horizontal",
-        band = (vertical ? right - left : bottom - top) / points.length,
-        padding = options.axis?.paddingInner ?? 0.2;
+      const vertical = options.direction !== "horizontal";
+      const band = (vertical ? right - left : bottom - top) / points.length;
+      const padding = options.axis?.paddingInner ?? 0.2;
       const attrs = vertical
         ? `x="${left + index * band + (band * padding) / 2}" y="${Math.min(point.y, baseline)}" width="${Math.max(0.5, band * (1 - padding))}" height="${Math.abs(point.y - baseline)}"`
         : `x="${left}" y="${top + index * band + (band * padding) / 2}" width="${((point.value - min) / span) * (right - left)}" height="${Math.max(0.5, band * (1 - padding))}"`;
-      output += `<rect ${attrs} fill="${escape(style.fill ?? fill)}" stroke="${escape(style.stroke ?? stroke)}" stroke-width="${style.strokeWidth ?? 0}" data-spark-value="${point.value}">${tooltip}</rect>`;
+      output += `<rect ${attrs} fill="${escapeHtml(style.fill ?? fill)}" stroke="${escapeHtml(style.stroke ?? stroke)}" stroke-width="${style.strokeWidth ?? 0}" data-spark-value="${point.value}">${tooltip}</rect>`;
       if (options.label?.enabled)
-        output += `<text x="${point.x}" y="${Math.max(top + 8, point.y - 2)}" text-anchor="middle" fill="${escape(options.label.color ?? "currentColor")}" font-size="${options.label.fontSize ?? 8}" font-family="${escape(options.label.fontFamily ?? "Inter")}" font-weight="${escape(options.label.fontWeight ?? "normal")}">${point.value}</text>`;
+        output += `<text x="${point.x}" y="${Math.max(top + 8, point.y - 2)}" text-anchor="middle" fill="${escapeHtml(options.label.color ?? "currentColor")}" font-size="${options.label.fontSize ?? 8}" font-family="${escapeHtml(options.label.fontFamily ?? "Inter")}" font-weight="${escapeHtml(options.label.fontWeight ?? "normal")}">${point.value}</text>`;
     } else {
-      const size = style.size ?? 3,
-        radius = options.markers?.enabled ? size / 2 : 0;
-      const attrs = `fill="${escape(style.fill ?? fill)}" stroke="${escape(style.stroke ?? stroke)}" stroke-width="${style.strokeWidth ?? 0}"`;
+      const size = style.size ?? 3;
+      const radius = options.markers?.enabled ? size / 2 : 0;
+      const attrs = `fill="${escapeHtml(style.fill ?? fill)}" stroke="${escapeHtml(style.stroke ?? stroke)}" stroke-width="${style.strokeWidth ?? 0}"`;
       if (radius && options.markers?.shape === "square")
         output += `<rect x="${point.x - radius}" y="${point.y - radius}" width="${size}" height="${size}" ${attrs}>${tooltip}</rect>`;
       else if (radius && options.markers?.shape === "diamond")
@@ -481,10 +466,9 @@ export function sparklineMarkup(
         output += `<path d="M${point.x},${point.y - radius}l${radius},${size}h-${size}Z" ${attrs}>${tooltip}</path>`;
       else if (
         radius &&
-        (options.markers?.shape === "plus" ||
-          options.markers?.shape === "cross")
+        (options.markers?.shape === "plus" || options.markers?.shape === "cross")
       )
-        output += `<path d="M${point.x - radius},${point.y}h${size}M${point.x},${point.y - radius}v${size}" transform="rotate(${options.markers.shape === "cross" ? 45 : 0} ${point.x} ${point.y})" fill="none" stroke="${escape(style.stroke ?? style.fill ?? stroke)}" stroke-width="${style.strokeWidth ?? 1}">${tooltip}</path>`;
+        output += `<path d="M${point.x - radius},${point.y}h${size}M${point.x},${point.y - radius}v${size}" transform="rotate(${options.markers.shape === "cross" ? 45 : 0} ${point.x} ${point.y})" fill="none" stroke="${escapeHtml(style.stroke ?? style.fill ?? stroke)}" stroke-width="${style.strokeWidth ?? 1}">${tooltip}</path>`;
       else
         output += `<circle cx="${point.x}" cy="${point.y}" r="${radius}" ${attrs}>${tooltip}</circle>`;
       if (options.tooltip?.enabled !== false)

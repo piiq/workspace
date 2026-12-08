@@ -1,9 +1,9 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import "./ChartLegend.css";
 import { transposeChartRows } from "./data";
-import { legendGridLayout, type LegendPage } from "./legend-layout";
+import { type LegendPage, legendGridLayout } from "./legend-layout";
 import { columnLabel } from "./model";
-import { markerPath, rectPath, type ChartScene } from "./scene";
+import { type ChartScene, markerPath, rectPath } from "./scene";
 import type { ChartColumn, ChartModel, ChartOptions, ChartRow } from "./types";
 
 export type ChartLegendItem = {
@@ -48,14 +48,12 @@ function colorMix(fill: string, background: string, ratio: number) {
   const parse = (value: string) => {
     const color = /^#([\da-f]{6})$/i.exec(value)?.[1];
     return color
-      ? [0, 2, 4].map((index) =>
-          Number.parseInt(color.slice(index, index + 2), 16),
-        )
+      ? [0, 2, 4].map((index) => Number.parseInt(color.slice(index, index + 2), 16))
       : undefined;
   };
-  const a = parse(fill),
-    b = parse(background),
-    backgroundRatio = 1 - ratio;
+  const a = parse(fill);
+  const b = parse(background);
+  const backgroundRatio = 1 - ratio;
   return a && b
     ? `#${a
         .map((value, index) =>
@@ -81,14 +79,13 @@ export function deriveChartLegendItems(
     model = { ...projected.model, switchCategorySeries: false };
     data = projected.rows;
   }
-  const type = model.chartType,
-    options = model.options!,
-    fields = model.series ?? [];
+  const type = model.chartType;
+  const options = model.options!;
+  const fields = model.series ?? [];
   if (
     !data.length ||
     !fields.length ||
-    (noLegend.has(type) &&
-      !(type === "histogram" && options.legend.enabledExplicit))
+    (noLegend.has(type) && !(type === "histogram" && options.legend.enabledExplicit))
   )
     return [];
   const item = (
@@ -99,23 +96,18 @@ export function deriveChartLegendItems(
       columnLabel(columns, field),
     seriesType: string = type,
   ): ChartLegendItem => {
-    const style = options.series[field],
-      fill = style?.fill ?? options.palette[index % options.palette.length],
-      stroke =
-        style?.stroke ??
-        options.strokes[index % options.strokes.length] ??
-        fill,
-      lineEnabled = lineTypes.has(seriesType),
-      area = ["area", "stackedArea", "normalizedArea"].includes(seriesType),
-      markerEnabled =
-        area || seriesType === "rangeArea" || !lineEnabled || !!style?.markers;
+    const style = options.series[field];
+    const fill = style?.fill ?? options.palette[index % options.palette.length];
+    const stroke =
+      style?.stroke ?? options.strokes[index % options.strokes.length] ?? fill;
+    const lineEnabled = lineTypes.has(seriesType);
+    const area = ["area", "stackedArea", "normalizedArea"].includes(seriesType);
+    const markerEnabled =
+      area || seriesType === "rangeArea" || !lineEnabled || !!style?.markers;
     return {
       field,
       label,
-      fill:
-        seriesType === "boxPlot"
-          ? colorMix(fill, options.background, 0.3)
-          : fill,
+      fill: seriesType === "boxPlot" ? colorMix(fill, options.background, 0.3) : fill,
       stroke: seriesType === "nightingale" ? options.background : stroke,
       fillOpacity: ["rangeArea", "radarLine", "radarArea"].includes(seriesType)
         ? 1
@@ -129,12 +121,9 @@ export function deriveChartLegendItems(
             : seriesType === "nightingale"
               ? (style?.strokeWidth ?? 1)
               : 0,
-      lineStroke: [
-        "line",
-        "stackedLine",
-        "normalizedLine",
-        "radarLine",
-      ].includes(seriesType)
+      lineStroke: ["line", "stackedLine", "normalizedLine", "radarLine"].includes(
+        seriesType,
+      )
         ? (style?.stroke ?? fill)
         : stroke,
       lineWidth: Math.min(2, style?.strokeWidth ?? (area ? 0 : 2)),
@@ -180,15 +169,15 @@ export function deriveChartLegendItems(
       })),
     );
   if (type === "scatter" || type === "bubble") {
-    const result: ChartLegendItem[] = [],
-      stride = type === "bubble" ? 3 : 2;
+    const result: ChartLegendItem[] = [];
+    const stride = type === "bubble" ? 3 : 2;
     let offset = model.paired === false ? 1 : 0;
     while (
       offset + (type === "bubble" ? 1 : model.paired === false ? 0 : 1) <
       fields.length
     ) {
-      const x = fields[model.paired === false ? 0 : offset],
-        y = fields[model.paired === false ? offset : offset + 1];
+      const x = fields[model.paired === false ? 0 : offset];
+      const y = fields[model.paired === false ? offset : offset + 1];
       result.push(
         item(
           y,
@@ -202,8 +191,7 @@ export function deriveChartLegendItems(
   }
   return fields.map((field, index) => {
     const seriesType =
-      model.seriesChartTypes?.find((value) => value.colId === field)
-        ?.chartType ??
+      model.seriesChartTypes?.find((value) => value.colId === field)?.chartType ??
       (type === "columnLineCombo"
         ? index < Math.ceil(fields.length / 2)
           ? "groupedColumn"
@@ -243,69 +231,61 @@ export function layoutChartLegend(
   currentPage = 0,
   themeParams: Record<string, unknown> = {},
 ): ChartLegendLayout {
-  const ctx = document.createElement("canvas").getContext("2d")!,
-    font = options.font,
-    vertical = options.position === "left" || options.position === "right",
-    availableWidth = Math.max(1, width - padding.left - padding.right),
-    availableHeight = Math.max(1, height - padding.top - padding.bottom),
-    aspect = availableWidth / availableHeight,
-    maxWidth = vertical
-      ? Math.round(
-          availableWidth * (aspect > 1 ? Math.min(0.5, 0.25 * aspect) : 0.25),
-        )
-      : availableWidth,
-    maxHeight = options.maxHeight
-      ? Math.min(options.maxHeight, availableHeight)
-      : vertical
-        ? availableHeight
-        : Math.round(
-            availableHeight * (aspect < 1 ? Math.min(0.5, 0.2 / aspect) : 0.2),
-          ),
-    symbolWidth = Math.max(
-      ...items.map((item) =>
-        item.lineEnabled ? 25 : item.markerEnabled ? options.markerSize : 0,
-      ),
-      0,
-    );
+  const ctx = document.createElement("canvas").getContext("2d")!;
+  const font = options.font;
+  const vertical = options.position === "left" || options.position === "right";
+  const availableWidth = Math.max(1, width - padding.left - padding.right);
+  const availableHeight = Math.max(1, height - padding.top - padding.bottom);
+  const aspect = availableWidth / availableHeight;
+  const maxWidth = vertical
+    ? Math.round(availableWidth * (aspect > 1 ? Math.min(0.5, 0.25 * aspect) : 0.25))
+    : availableWidth;
+  const maxHeight = options.maxHeight
+    ? Math.min(options.maxHeight, availableHeight)
+    : vertical
+      ? availableHeight
+      : Math.round(availableHeight * (aspect < 1 ? Math.min(0.5, 0.2 / aspect) : 0.2));
+  const symbolWidth = Math.max(
+    ...items.map((item) =>
+      item.lineEnabled ? 25 : item.markerEnabled ? options.markerSize : 0,
+    ),
+    0,
+  );
   ctx.font = `${font.fontStyle ?? "normal"} ${font.fontWeight ?? 400} ${font.fontSize}px ${font.fontFamily}`;
   ctx.textBaseline = "middle";
-  const measure = (value: string) => ctx.measureText(value),
-    labels = items.map((item) => {
-      let text = item.label.replace(/\r?\n/g, " ");
-      const max =
-        maxWidth * 0.8 -
-        options.itemPaddingX -
-        symbolWidth -
-        options.markerPadding;
-      if (measure(text).width > max) {
-        while (text && measure(`${text}…`).width > max)
-          text = text.slice(0, -1);
-        text += "…";
-      }
-      return text;
-    }),
-    measures = labels.map(measure),
-    boxes = measures.map((m, index) => ({
-      width: symbolWidth + options.markerPadding + m.width,
-      height:
-        Math.max(
-          items[index].markerEnabled ? options.markerSize / 2 : 0,
-          m.actualBoundingBoxAscent - 1,
-        ) +
-        Math.max(
-          items[index].markerEnabled ? options.markerSize / 2 : 0,
-          m.actualBoundingBoxDescent + 1,
-        ),
-    }));
+  const measure = (value: string) => ctx.measureText(value);
+  const labels = items.map((item) => {
+    let text = item.label.replace(/\r?\n/g, " ");
+    const max =
+      maxWidth * 0.8 - options.itemPaddingX - symbolWidth - options.markerPadding;
+    if (measure(text).width > max) {
+      while (text && measure(`${text}…`).width > max) text = text.slice(0, -1);
+      text += "…";
+    }
+    return text;
+  });
+  const measures = labels.map(measure);
+  const boxes = measures.map((m, index) => ({
+    width: symbolWidth + options.markerPadding + m.width,
+    height:
+      Math.max(
+        items[index].markerEnabled ? options.markerSize / 2 : 0,
+        m.actualBoundingBoxAscent - 1,
+      ) +
+      Math.max(
+        items[index].markerEnabled ? options.markerSize / 2 : 0,
+        m.actualBoundingBoxDescent + 1,
+      ),
+  }));
   let grid = legendGridLayout({
-      orientation: vertical ? "vertical" : "horizontal",
-      bboxes: boxes,
-      maxWidth,
-      maxHeight,
-      itemPaddingX: options.itemPaddingX,
-      itemPaddingY: options.itemPaddingY,
-    }),
-    pagerWidth = 0;
+    orientation: vertical ? "vertical" : "horizontal",
+    bboxes: boxes,
+    maxWidth,
+    maxHeight,
+    itemPaddingX: options.itemPaddingX,
+    itemPaddingY: options.itemPaddingY,
+  });
+  let pagerWidth = 0;
   if (grid.pages.length > 1) {
     for (const _ of [0, 1, 2]) {
       ctx.font = `12px ${font.fontFamily}`;
@@ -323,86 +303,81 @@ export function layoutChartLegend(
       });
     }
   }
-  const page = Math.max(0, Math.min(currentPage, grid.pages.length - 1)),
-    selected = grid.pages[page],
-    local: Placement[] = [];
+  const page = Math.max(0, Math.min(currentPage, grid.pages.length - 1));
+  const selected = grid.pages[page];
+  const local: Placement[] = [];
   if (selected) {
-    const rowCount = selected.columns[0].indices.length,
-      columnCount = selected.columns.length,
-      rowWidths: number[] = [];
+    const rowCount = selected.columns[0].indices.length;
+    const columnCount = selected.columns.length;
+    const rowWidths: number[] = [];
     for (const index of Array.from(
       { length: selected.endIndex - selected.startIndex + 1 },
       (_, index) => selected.startIndex + index,
     )) {
-      const at = index - selected.startIndex,
-        col = vertical ? Math.floor(at / rowCount) : at % columnCount,
-        row = vertical ? at % rowCount : Math.floor(at / columnCount);
+      const at = index - selected.startIndex;
+      const col = vertical ? Math.floor(at / rowCount) : at % columnCount;
+      const row = vertical ? at % rowCount : Math.floor(at / columnCount);
       if (!selected.columns[col]) continue;
       local.push({
         index,
         text: labels[index],
         x: Math.floor(rowWidths[row] ?? 0),
-        y: Math.floor(
-          (boxes[selected.startIndex].height + options.itemPaddingY) * row,
-        ),
+        y: Math.floor((boxes[selected.startIndex].height + options.itemPaddingY) * row),
         width: boxes[index].width,
         height: boxes[index].height,
       });
-      rowWidths[row] =
-        (rowWidths[row] ?? 0) + selected.columns[col].columnWidth;
+      rowWidths[row] = (rowWidths[row] ?? 0) + selected.columns[col].columnWidth;
     }
   }
-  const fontHeight = Math.ceil(font.fontSize * 1.15),
-    markerHeight = Math.max(
-      0,
-      ...items.map((item) => (item.markerEnabled ? options.markerSize : 0)),
-    ),
-    minY = Math.min(1 - fontHeight / 2, -markerHeight / 2),
-    maxY = Math.max(1 + fontHeight / 2, markerHeight / 2),
-    contentWidth = Math.max(
-      0,
-      ...local.map((item) => item.x + item.width),
-      grid.pages.length > 1 ? grid.maxPageWidth - options.itemPaddingX : 0,
-    ),
-    contentHeight = Math.max(
-      0,
-      ...local.map((item) => item.y + maxY - minY),
-      grid.pages.length > 1 ? grid.maxPageHeight - options.itemPaddingY : 0,
-    ),
-    totalWidth =
-      contentWidth + (grid.pages.length > 1 && !vertical ? pagerWidth + 8 : 0),
-    totalHeight =
-      contentHeight + (grid.pages.length > 1 && vertical ? 16.5 : 0),
-    reservation = (vertical ? totalWidth : totalHeight) + options.spacing,
-    sceneWidth = vertical ? reservation : width,
-    sceneHeight = vertical ? height : reservation,
-    originX = vertical
-      ? options.position === "left"
-        ? padding.left
-        : options.spacing - padding.right
-      : Math.floor(padding.left + (availableWidth - totalWidth) / 2),
-    originY = vertical
-      ? Math.floor(padding.top + (availableHeight - totalHeight) / 2 - minY)
-      : Math.floor(
-          (options.position === "top"
-            ? padding.top
-            : options.spacing - padding.bottom) - minY,
-        ),
-    placements = local.map((item) => ({
-      ...item,
-      x: item.x + originX,
-      y: item.y + originY,
-    })),
-    scene: ChartScene = {
-      width: sceneWidth,
-      height: sceneHeight,
-      plot: { x: 0, y: 0, width: sceneWidth, height: sceneHeight },
-      nodes: [],
-      marks: [],
-    };
+  const fontHeight = Math.ceil(font.fontSize * 1.15);
+  const markerHeight = Math.max(
+    0,
+    ...items.map((item) => (item.markerEnabled ? options.markerSize : 0)),
+  );
+  const minY = Math.min(1 - fontHeight / 2, -markerHeight / 2);
+  const maxY = Math.max(1 + fontHeight / 2, markerHeight / 2);
+  const contentWidth = Math.max(
+    0,
+    ...local.map((item) => item.x + item.width),
+    grid.pages.length > 1 ? grid.maxPageWidth - options.itemPaddingX : 0,
+  );
+  const contentHeight = Math.max(
+    0,
+    ...local.map((item) => item.y + maxY - minY),
+    grid.pages.length > 1 ? grid.maxPageHeight - options.itemPaddingY : 0,
+  );
+  const totalWidth =
+    contentWidth + (grid.pages.length > 1 && !vertical ? pagerWidth + 8 : 0);
+  const totalHeight = contentHeight + (grid.pages.length > 1 && vertical ? 16.5 : 0);
+  const reservation = (vertical ? totalWidth : totalHeight) + options.spacing;
+  const sceneWidth = vertical ? reservation : width;
+  const sceneHeight = vertical ? height : reservation;
+  const originX = vertical
+    ? options.position === "left"
+      ? padding.left
+      : options.spacing - padding.right
+    : Math.floor(padding.left + (availableWidth - totalWidth) / 2);
+  const originY = vertical
+    ? Math.floor(padding.top + (availableHeight - totalHeight) / 2 - minY)
+    : Math.floor(
+        (options.position === "top" ? padding.top : options.spacing - padding.bottom) -
+          minY,
+      );
+  const placements = local.map((item) => ({
+    ...item,
+    x: item.x + originX,
+    y: item.y + originY,
+  }));
+  const scene: ChartScene = {
+    width: sceneWidth,
+    height: sceneHeight,
+    plot: { x: 0, y: 0, width: sceneWidth, height: sceneHeight },
+    nodes: [],
+    marks: [],
+  };
   for (const p of placements) {
-    const item = items[p.index],
-      opacity = item.visible ? 1 : 0.5;
+    const item = items[p.index];
+    const opacity = item.visible ? 1 : 0.5;
     if (item.lineEnabled)
       scene.nodes.push({
         kind: "path",
@@ -467,14 +442,13 @@ export function layoutChartLegend(
   if (pagination) {
     const { x, y } = pagination;
     const active = String(
-        themeParams.foregroundColor ??
-          themeParams.textColor ??
-          (font.color === "#181d1f" ? "#181d1f" : "#fff"),
-      ),
-      inactive = String(
-        themeParams.subtleTextColor ??
-          (active === "#181d1f" ? "#707374" : "#7a7a7b"),
-      );
+      themeParams.foregroundColor ??
+        themeParams.textColor ??
+        (font.color === "#181d1f" ? "#181d1f" : "#fff"),
+    );
+    const inactive = String(
+      themeParams.subtleTextColor ?? (active === "#181d1f" ? "#707374" : "#7a7a7b"),
+    );
     for (const [direction, enabled, cx] of [
       [-1, page > 0, x + 6],
       [1, page + 1 < grid.pages.length, x + pagerWidth - 6],
@@ -525,20 +499,19 @@ export function ChartLegend({
   background?: string;
   themeParams?: Record<string, unknown>;
 }) {
-  const root = useRef<HTMLDivElement>(null),
-    canvas = useRef<HTMLCanvasElement>(null),
-    sceneCallback = useRef(onScene),
-    [size, setSize] = useState({ width: 0, height: 0 }),
-    [page, setPage] = useState(0),
-    [focusedItem, setFocusedItem] = useState(0);
+  const root = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const sceneCallback = useRef(onScene);
+  const [size, setSize] = useState({ width: 0, height: 0 });
+  const [page, setPage] = useState(0);
+  const [focusedItem, setFocusedItem] = useState(0);
   sceneCallback.current = onScene;
   useLayoutEffect(() => {
     const parent = root.current?.parentElement;
     if (!parent) return;
     const observer = new ResizeObserver(() =>
       setSize((previous) =>
-        parent.clientWidth === previous.width &&
-        parent.clientHeight === previous.height
+        parent.clientWidth === previous.width && parent.clientHeight === previous.height
           ? previous
           : { width: parent.clientWidth, height: parent.clientHeight },
       ),
@@ -561,9 +534,9 @@ export function ChartLegend({
       : undefined;
   useLayoutEffect(() => {
     if (!layout || !canvas.current) return;
-    const { scene } = layout,
-      element = canvas.current,
-      ratio = devicePixelRatio || 1;
+    const { scene } = layout;
+    const element = canvas.current;
+    const ratio = devicePixelRatio || 1;
     element.width = Math.round(scene.width * ratio);
     element.height = Math.round(scene.height * ratio);
     const ctx = element.getContext("2d")!;
@@ -582,9 +555,7 @@ export function ChartLegend({
         ctx.globalAlpha = node.opacity ?? 1;
         const origin = layout.items.find(
           (item) =>
-            node.y === item.y + 1 &&
-            node.x > item.x &&
-            node.x <= item.x + item.width,
+            node.y === item.y + 1 && node.x > item.x && node.x <= item.x + item.width,
         );
         if (origin) {
           ctx.save();
@@ -594,15 +565,15 @@ export function ChartLegend({
         } else ctx.fillText(node.text, node.x, node.y);
         ctx.globalAlpha = 1;
       } else {
-        const p = node.paint,
-          path = new Path2D(node.d),
-          layer = document.createElement("canvas");
+        const p = node.paint;
+        const path = new Path2D(node.d);
+        const layer = document.createElement("canvas");
         layer.width = element.width;
         layer.height = element.height;
         const isPagination =
-            layout.pagination &&
-            (node === scene.nodes.at(-3) || node === scene.nodes.at(-2)),
-          paint = isPagination ? ctx : layer.getContext("2d")!;
+          layout.pagination &&
+          (node === scene.nodes.at(-3) || node === scene.nodes.at(-2));
+        const paint = isPagination ? ctx : layer.getContext("2d")!;
         if (!isPagination) paint.scale(ratio, ratio);
         if (p.fill) {
           paint.globalAlpha = p.fillOpacity ?? 1;
@@ -616,8 +587,7 @@ export function ChartLegend({
           paint.setLineDash(p.dash ?? []);
           paint.stroke(path);
         }
-        if (!isPagination)
-          ctx.drawImage(layer, 0, 0, scene.width, scene.height);
+        if (!isPagination) ctx.drawImage(layer, 0, 0, scene.width, scene.height);
         ctx.globalAlpha = 1;
       }
     }
@@ -629,16 +599,16 @@ export function ChartLegend({
     <div
       ref={root}
       className={`workspace-chart-native-legend position-${options.position}`}
+      role="group"
       aria-label="Chart legend"
       style={
-        layout
-          ? { width: layout.scene.width, height: layout.scene.height }
-          : undefined
+        layout ? { width: layout.scene.width, height: layout.scene.height } : undefined
       }
     >
       <canvas
         ref={canvas}
         aria-hidden="true"
+        tabIndex={-1}
         style={
           layout
             ? { width: layout.scene.width, height: layout.scene.height }
@@ -667,14 +637,9 @@ export function ChartLegend({
             data-legend-item={p.index}
             style={{
               left: p.x,
-              top:
-                p.y -
-                Math.max(options.markerSize / 2, options.font.fontSize / 2),
+              top: p.y - Math.max(options.markerSize / 2, options.font.fontSize / 2),
               width: p.width,
-              height: Math.max(
-                options.markerSize,
-                options.font.fontSize * 1.15,
-              ),
+              height: Math.max(options.markerSize, options.font.fontSize * 1.15),
               cursor: item.toggleable ? "pointer" : "default",
             }}
             onClick={() => item.toggleable && onToggle(item, false)}
@@ -697,24 +662,19 @@ export function ChartLegend({
               if (!direction && !["Home", "End"].includes(event.key)) return;
               event.preventDefault();
               const next =
-                  event.key === "Home"
-                    ? 0
-                    : event.key === "End"
-                      ? items.length - 1
-                      : Math.max(
-                          0,
-                          Math.min(items.length - 1, p.index + direction),
-                        ),
-                targetPage = layout.pages.findIndex(
-                  (page) => page.startIndex <= next && page.endIndex >= next,
-                );
+                event.key === "Home"
+                  ? 0
+                  : event.key === "End"
+                    ? items.length - 1
+                    : Math.max(0, Math.min(items.length - 1, p.index + direction));
+              const targetPage = layout.pages.findIndex(
+                (page) => page.startIndex <= next && page.endIndex >= next,
+              );
               setFocusedItem(next);
               if (targetPage >= 0) setPage(targetPage);
               requestAnimationFrame(() =>
                 root.current
-                  ?.querySelector<HTMLButtonElement>(
-                    `[data-legend-item="${next}"]`,
-                  )
+                  ?.querySelector<HTMLButtonElement>(`[data-legend-item="${next}"]`)
                   ?.focus(),
               );
             }}
@@ -731,9 +691,7 @@ export function ChartLegend({
             type="button"
             aria-label={`${direction < 0 ? "Previous" : "Next"} legend page`}
             aria-disabled={
-              direction < 0
-                ? layout.page === 0
-                : layout.page + 1 >= layout.pages.length
+              direction < 0 ? layout.page === 0 : layout.page + 1 >= layout.pages.length
             }
             style={{
               left:

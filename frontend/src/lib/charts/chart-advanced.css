@@ -101,9 +101,7 @@
   background: var(--table-background-color);
   padding: 0 0 0 var(--table-input-padding-start, 8px);
 }
-.workspace-chart-advanced
-  .chart-control-slider-row
-  > input[type="number"]:focus {
+.workspace-chart-advanced .chart-control-slider-row > input[type="number"]:focus {
   border: var(--table-input-focus-border);
   background: var(--table-input-focus-background-color);
 }

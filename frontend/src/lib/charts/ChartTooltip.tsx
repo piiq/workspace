@@ -3,14 +3,10 @@ import { Fragment } from "react";
 import { markerPath } from "./scene";
 import type { ChartTooltip } from "./tooltip";
 
-function TooltipSymbol({
-  symbol,
-}: {
-  symbol: NonNullable<ChartTooltip["symbol"]>;
-}) {
-  const marker = symbol.marker,
-    line = symbol.line,
-    shape = marker?.shape ?? "square";
+function TooltipSymbol({ symbol }: { symbol: NonNullable<ChartTooltip["symbol"]> }) {
+  const marker = symbol.marker;
+  const line = symbol.line;
+  const shape = marker?.shape ?? "square";
   return (
     <span className="workspace-chart-tooltip-symbol">
       <svg width="12" height="12" viewBox="0 0 12 12" overflow="visible">
@@ -63,12 +59,8 @@ export function ChartTooltipContent({
               <span className="workspace-chart-tooltip-label">{row.value}</span>
             ) : (
               <>
-                <span className="workspace-chart-tooltip-label">
-                  {row.label}
-                </span>{" "}
-                <span className="workspace-chart-tooltip-value">
-                  {row.value}
-                </span>
+                <span className="workspace-chart-tooltip-label">{row.label}</span>{" "}
+                <span className="workspace-chart-tooltip-value">{row.value}</span>
               </>
             )}
           </div>
@@ -79,16 +71,12 @@ export function ChartTooltipContent({
   return (
     <div className="workspace-chart-tooltip-content">
       {tooltip.heading != null && (
-        <span className="workspace-chart-tooltip-heading">
-          {tooltip.heading}
-        </span>
+        <span className="workspace-chart-tooltip-heading">{tooltip.heading}</span>
       )}
       {(tooltip.items ?? [tooltip]).map((item, index) => (
         <Fragment key={index}>
           {tooltip.items && item.heading != null && (
-            <span className="workspace-chart-tooltip-heading">
-              {item.heading}
-            </span>
+            <span className="workspace-chart-tooltip-heading">{item.heading}</span>
           )}
           {item.symbol && <TooltipSymbol symbol={item.symbol} />}
           {item.title != null && (
@@ -108,13 +96,9 @@ export function ChartTooltipContent({
                 className={`workspace-chart-tooltip-row ${item.title == null && item.data?.length === 1 && i === 0 && item.symbol ? "workspace-chart-tooltip-row-inline" : ""}`}
               >
                 {row.label != null && (
-                  <span className="workspace-chart-tooltip-label">
-                    {row.label}
-                  </span>
+                  <span className="workspace-chart-tooltip-label">{row.label}</span>
                 )}
-                <span className="workspace-chart-tooltip-value">
-                  {row.value}
-                </span>
+                <span className="workspace-chart-tooltip-value">{row.value}</span>
               </div>
             ))
           )}

@@ -1,4 +1,4 @@
-import { useEffect, useRef, type RefObject } from "react";
+import { type RefObject, useEffect, useRef } from "react";
 import { chartHasCartesianAxes } from "./model";
 import { ChartPanMotion } from "./pan-motion";
 import type { ChartScene } from "./scene";
@@ -12,54 +12,52 @@ export function useSceneGestures(
   onStart: () => void,
   enabled: boolean,
 ) {
-  const changeRef = useRef(change),
-    started = useRef(onStart);
+  const changeRef = useRef(change);
+  const started = useRef(onStart);
   changeRef.current = change;
   started.current = onStart;
   useEffect(() => {
     const element = host.current;
     if (!element || !enabled) return;
-    const controller = new AbortController(),
-      signal = controller.signal;
+    const controller = new AbortController();
+    const signal = controller.signal;
     let drag:
-        | {
-            x: number;
-            y: number;
-            selecting: boolean;
-            moved: boolean;
-            axis?: "x" | "y";
-            box?: { x: number; y: number };
-            origin?: { x: number; y: number };
-            values?: number[];
-            geometry?: ChartScene;
-          }
-        | undefined,
-      selection: HTMLDivElement | undefined,
-      suppressClick = false;
+      | {
+          x: number;
+          y: number;
+          selecting: boolean;
+          moved: boolean;
+          axis?: "x" | "y";
+          box?: { x: number; y: number };
+          origin?: { x: number; y: number };
+          values?: number[];
+          geometry?: ChartScene;
+        }
+      | undefined;
+    let selection: HTMLDivElement | undefined;
+    let suppressClick = false;
     const range = (axis: "x" | "y") => {
-      const current = model.current!,
-        options = current.options!,
-        domain = scene.current?.domains?.[axis] as [number, number] | undefined;
+      const current = model.current!;
+      const options = current.options!;
+      const domain = scene.current?.domains?.[axis] as [number, number] | undefined;
       if (!domain || !domain.every(Number.isFinite)) return;
-      const full = domain[1] - domain[0],
-        values =
-          options.zoom[axis === "x" ? "rangeX" : "rangeY"]?.map(Number) ??
-          (axis === "x"
-            ? [
-                domain[0] +
-                  (options.navigator.enabled ? options.navigator.min : 0) *
-                    full,
-                domain[0] +
-                  (options.navigator.enabled ? options.navigator.max : 1) *
-                    full,
-              ]
-            : domain);
+      const full = domain[1] - domain[0];
+      const values =
+        options.zoom[axis === "x" ? "rangeX" : "rangeY"]?.map(Number) ??
+        (axis === "x"
+          ? [
+              domain[0] +
+                (options.navigator.enabled ? options.navigator.min : 0) * full,
+              domain[0] +
+                (options.navigator.enabled ? options.navigator.max : 1) * full,
+            ]
+          : domain);
       return { domain, values, span: values[1] - values[0], full };
     };
     const pan = new ChartPanMotion((dx, dy) => {
-      const current = model.current!,
-        options = current.options!,
-        s = scene.current;
+      const current = model.current!;
+      const options = current.options!;
+      const s = scene.current;
       if (!s) return;
       const zoom = { ...options.zoom };
       let changed = false;
@@ -70,36 +68,33 @@ export function useSceneGestures(
         if (axis === "y" && !options.zoom.rangeY) continue;
         const r = range(axis);
         if (!r) continue;
-        const pixels = axis === "x" ? s.plot.width : s.plot.height,
-          axisOptions = options.axes[axis],
-          sign = axis === "y" && axisOptions.type !== "category" ? -1 : 1,
-          min = Math.max(
-            r.domain[0],
-            Math.min(
-              r.domain[1] - r.span,
-              r.values[0] +
-                (delta / pixels) *
-                  r.span *
-                  sign *
-                  (axisOptions.reverse ? -1 : 1),
-            ),
-          );
+        const pixels = axis === "x" ? s.plot.width : s.plot.height;
+        const axisOptions = options.axes[axis];
+        const sign = axis === "y" && axisOptions.type !== "category" ? -1 : 1;
+        const min = Math.max(
+          r.domain[0],
+          Math.min(
+            r.domain[1] - r.span,
+            r.values[0] +
+              (delta / pixels) * r.span * sign * (axisOptions.reverse ? -1 : 1),
+          ),
+        );
         if (min !== r.values[0]) {
           zoom[axis === "x" ? "rangeX" : "rangeY"] = [min, min + r.span];
           changed = true;
         }
       }
       if (changed) {
-        const x = range("x"),
-          values = zoom.rangeX?.map(Number),
-          navigator =
-            x && values && x.full > 0
-              ? {
-                  ...options.navigator,
-                  min: (values[0] - x.domain[0]) / x.full,
-                  max: (values[1] - x.domain[0]) / x.full,
-                }
-              : options.navigator;
+        const x = range("x");
+        const values = zoom.rangeX?.map(Number);
+        const navigator =
+          x && values && x.full > 0
+            ? {
+                ...options.navigator,
+                min: (values[0] - x.domain[0]) / x.full,
+                max: (values[1] - x.domain[0]) / x.full,
+              }
+            : options.navigator;
         changeRef.current({
           ...current,
           options: { ...options, zoom, navigator },
@@ -107,9 +102,9 @@ export function useSceneGestures(
       }
     });
     const down = (event: PointerEvent) => {
-      const s = scene.current,
-        current = model.current!,
-        options = current.options!;
+      const s = scene.current;
+      const current = model.current!;
+      const options = current.options!;
       if (
         event.button !== 0 ||
         !s ||
@@ -117,23 +112,21 @@ export function useSceneGestures(
         !chartHasCartesianAxes(current.chartType)
       )
         return;
-      const box = element.getBoundingClientRect(),
-        x = event.clientX - box.left,
-        y = event.clientY - box.top,
-        p = s.plot;
+      const box = element.getBoundingClientRect();
+      const x = event.clientX - box.left;
+      const y = event.clientY - box.top;
+      const p = s.plot;
       const axis = (["x", "y"] as const).find((axis) => {
         const b = s.axisBounds?.[axis];
-        return (
-          b && x >= b.x && x <= b.x + b.width && y >= b.y && y <= b.y + b.height
-        );
+        return b && x >= b.x && x <= b.x + b.width && y >= b.y && y <= b.y + b.height;
       });
       if (axis) {
         event.preventDefault();
         if (axis !== (options.direction === "horizontal" ? "y" : "x")) return;
         event.preventDefault();
         pan.cancel();
-        const b = s.axisBounds![axis]!,
-          r = range(axis);
+        const b = s.axisBounds![axis]!;
+        const r = range(axis);
         if (!r) return;
         drag = {
           x: event.clientX,
@@ -163,9 +156,7 @@ export function useSceneGestures(
         ".workspace-chart-scene-highlight",
       );
       if (highlight)
-        highlight
-          .getContext("2d")
-          ?.clearRect(0, 0, highlight.width, highlight.height);
+        highlight.getContext("2d")?.clearRect(0, 0, highlight.width, highlight.height);
       if (drag.selecting) {
         selection = document.createElement("div");
         selection.className = "workspace-chart-zoom-selection";
@@ -179,60 +170,58 @@ export function useSceneGestures(
       if (Math.hypot(event.clientX - drag.x, event.clientY - drag.y) > 3)
         drag.moved = true;
       if (drag.axis) {
-        const s = drag.geometry ?? scene.current!,
-          axis = drag.axis,
-          p = s.plot,
-          current = model.current!,
-          options = current.options!,
-          r = range(axis);
+        const s = drag.geometry ?? scene.current!;
+        const axis = drag.axis;
+        const p = s.plot;
+        const current = model.current!;
+        const options = current.options!;
+        const r = range(axis);
         if (!r) return;
         drag.origin ??= {
           x: Math.round(event.clientX - drag.box!.x),
           y: Math.round(event.clientY - drag.box!.y),
         };
-        const origin = axis === "x" ? drag.origin.x : drag.origin.y,
-          target = Math.round(
+        const origin = axis === "x" ? drag.origin.x : drag.origin.y;
+        const target = Math.round(
+          axis === "x" ? event.clientX - drag.box!.x : event.clientY - drag.box!.y,
+        );
+        const pixels = axis === "x" ? p.width : p.height;
+        const old = drag.values!;
+        const oldSpan = old[1] - old[0];
+        const span = Math.min(
+          r.full,
+          Math.max(0, oldSpan + ((target - origin) / pixels) * oldSpan),
+        );
+        const point = Math.max(
+          0,
+          Math.min(
+            1,
             axis === "x"
-              ? event.clientX - drag.box!.x
-              : event.clientY - drag.box!.y,
+              ? (drag.origin.x - p.x) / p.width
+              : 1 - (drag.origin.y - p.y) / p.height,
           ),
-          pixels = axis === "x" ? p.width : p.height,
-          old = drag.values!,
-          oldSpan = old[1] - old[0],
-          span = Math.min(
-            r.full,
-            Math.max(0, oldSpan + ((target - origin) / pixels) * oldSpan),
+        );
+        const min = Math.max(
+          r.domain[0],
+          Math.min(
+            r.domain[1] - span,
+            model.current!.profile === "stock"
+              ? old[1] - span
+              : old[0] + point * (oldSpan - span),
           ),
-          point = Math.max(
-            0,
-            Math.min(
-              1,
-              axis === "x"
-                ? (drag.origin.x - p.x) / p.width
-                : 1 - (drag.origin.y - p.y) / p.height,
-            ),
-          ),
-          min = Math.max(
-            r.domain[0],
-            Math.min(
-              r.domain[1] - span,
-              model.current!.profile === "stock"
-                ? old[1] - span
-                : old[0] + point * (oldSpan - span),
-            ),
-          ),
-          zoom = {
-            ...options.zoom,
-            [axis === "x" ? "rangeX" : "rangeY"]: [min, min + span],
-          },
-          navigator =
-            axis === "x"
-              ? {
-                  ...options.navigator,
-                  min: (min - r.domain[0]) / r.full,
-                  max: (min + span - r.domain[0]) / r.full,
-                }
-              : options.navigator;
+        );
+        const zoom = {
+          ...options.zoom,
+          [axis === "x" ? "rangeX" : "rangeY"]: [min, min + span],
+        };
+        const navigator =
+          axis === "x"
+            ? {
+                ...options.navigator,
+                min: (min - r.domain[0]) / r.full,
+                max: (min + span - r.domain[0]) / r.full,
+              }
+            : options.navigator;
         const geometry = changeRef.current({
           ...current,
           options: { ...options, zoom, navigator },
@@ -244,10 +233,10 @@ export function useSceneGestures(
         pan.update(event.clientX, event.clientY);
         return;
       }
-      const p = scene.current!.plot,
-        box = element.getBoundingClientRect(),
-        a = Math.max(p.x, Math.min(p.x + p.width, drag.x - box.left)),
-        b = Math.max(p.x, Math.min(p.x + p.width, event.clientX - box.left));
+      const p = scene.current!.plot;
+      const box = element.getBoundingClientRect();
+      const a = Math.max(p.x, Math.min(p.x + p.width, drag.x - box.left));
+      const b = Math.max(p.x, Math.min(p.x + p.width, event.clientX - box.left));
       selection!.style.left = `${Math.min(a, b)}px`;
       selection!.style.width = `${Math.abs(b - a)}px`;
     };
@@ -265,20 +254,17 @@ export function useSceneGestures(
       selection?.remove();
       selection = undefined;
       if (!start.moved) return;
-      const s = scene.current!,
-        p = s.plot,
-        box = element.getBoundingClientRect(),
-        a = Math.max(0, Math.min(1, (start.x - box.left - p.x) / p.width)),
-        b = Math.max(
-          0,
-          Math.min(1, (event.clientX - box.left - p.x) / p.width),
-        ),
-        r = range("x");
+      const s = scene.current!;
+      const p = s.plot;
+      const box = element.getBoundingClientRect();
+      const a = Math.max(0, Math.min(1, (start.x - box.left - p.x) / p.width));
+      const b = Math.max(0, Math.min(1, (event.clientX - box.left - p.x) / p.width));
+      const r = range("x");
       if (!r || a === b) return;
-      const current = model.current!,
-        options = current.options!,
-        min = r.values[0] + Math.min(a, b) * r.span,
-        max = r.values[0] + Math.max(a, b) * r.span;
+      const current = model.current!;
+      const options = current.options!;
+      const min = r.values[0] + Math.min(a, b) * r.span;
+      const max = r.values[0] + Math.max(a, b) * r.span;
       changeRef.current({
         ...current,
         options: {
@@ -298,23 +284,16 @@ export function useSceneGestures(
         if (drag) return;
         const s = scene.current;
         if (!s) return;
-        const b = element.getBoundingClientRect(),
-          x = event.clientX - b.left,
-          y = event.clientY - b.top,
-          axis = (["x", "y"] as const).find((axis) => {
-            const r = s.axisBounds?.[axis];
-            return (
-              r &&
-              x >= r.x &&
-              x <= r.x + r.width &&
-              y >= r.y &&
-              y <= r.y + r.height
-            );
-          });
+        const b = element.getBoundingClientRect();
+        const x = event.clientX - b.left;
+        const y = event.clientY - b.top;
+        const axis = (["x", "y"] as const).find((axis) => {
+          const r = s.axisBounds?.[axis];
+          return r && x >= r.x && x <= r.x + r.width && y >= r.y && y <= r.y + r.height;
+        });
         element.style.cursor =
           axis &&
-          axis ===
-            (model.current!.options!.direction === "horizontal" ? "y" : "x")
+          axis === (model.current!.options!.direction === "horizontal" ? "y" : "x")
             ? axis === "x"
               ? "ew-resize"
               : "ns-resize"
@@ -325,28 +304,19 @@ export function useSceneGestures(
     element.addEventListener(
       "dblclick",
       (event) => {
-        const current = model.current!,
-          options = current.options!,
-          s = scene.current;
+        const current = model.current!;
+        const options = current.options!;
+        const s = scene.current;
         if (!s || !options.zoom.enabled) return;
-        const b = element.getBoundingClientRect(),
-          x = event.clientX - b.left,
-          y = event.clientY - b.top,
-          axis = (["x", "y"] as const).find((axis) => {
-            const r = s.axisBounds?.[axis];
-            return (
-              r &&
-              x >= r.x &&
-              x <= r.x + r.width &&
-              y >= r.y &&
-              y <= r.y + r.height
-            );
-          }),
-          p = s.plot;
-        if (
-          !axis &&
-          (x < p.x || x > p.x + p.width || y < p.y || y > p.y + p.height)
-        )
+        const b = element.getBoundingClientRect();
+        const x = event.clientX - b.left;
+        const y = event.clientY - b.top;
+        const axis = (["x", "y"] as const).find((axis) => {
+          const r = s.axisBounds?.[axis];
+          return r && x >= r.x && x <= r.x + r.width && y >= r.y && y <= r.y + r.height;
+        });
+        const p = s.plot;
+        if (!axis && (x < p.x || x > p.x + p.width || y < p.y || y > p.y + p.height))
           return;
         event.preventDefault();
         event.stopImmediatePropagation();
