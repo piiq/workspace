@@ -1,0 +1,534 @@
+{
+  "groupedColumn": {
+    "groups": [
+      {
+        "label": "Categories",
+        "expanded": "true"
+      },
+      {
+        "label": "Series",
+        "expanded": "true"
+      },
+      {
+        "label": "Grouped Column",
+        "expanded": "true"
+      }
+    ],
+    "fields": [
+      {
+        "label": "",
+        "value": "Sector",
+        "ref": null
+      },
+      {
+        "label": "Aggregate",
+        "value": false,
+        "disabled": false,
+        "ref": null
+      },
+      {
+        "label": "Switch Category / Series",
+        "value": false,
+        "disabled": false,
+        "ref": null
+      }
+    ]
+  },
+  "pie": {
+    "groups": [
+      {
+        "label": "Categories",
+        "expanded": "true"
+      },
+      {
+        "label": "Series",
+        "expanded": "true"
+      },
+      {
+        "label": "Pie",
+        "expanded": "true"
+      }
+    ],
+    "fields": [
+      {
+        "label": "",
+        "value": "Sector",
+        "ref": null
+      },
+      {
+        "label": "Aggregate",
+        "value": false,
+        "disabled": false,
+        "ref": null
+      },
+      {
+        "label": "",
+        "value": "Price",
+        "ref": null
+      }
+    ]
+  },
+  "scatter": {
+    "groups": [
+      {
+        "label": "Labels",
+        "expanded": "true"
+      },
+      {
+        "label": "X Y Values",
+        "expanded": "true"
+      },
+      {
+        "label": "Scatter",
+        "expanded": "true"
+      }
+    ],
+    "fields": [
+      {
+        "label": "",
+        "value": "Sector",
+        "ref": null
+      },
+      {
+        "label": "Aggregate",
+        "value": false,
+        "disabled": false,
+        "ref": null
+      },
+      {
+        "label": "Paired Mode",
+        "value": true,
+        "disabled": false,
+        "ref": null
+      }
+    ]
+  },
+  "radialColumn": {
+    "groups": [
+      {
+        "label": "Categories",
+        "expanded": "true"
+      },
+      {
+        "label": "Series",
+        "expanded": "true"
+      },
+      {
+        "label": "Radial Column",
+        "expanded": "true"
+      }
+    ],
+    "fields": [
+      {
+        "label": "",
+        "value": "Sector",
+        "ref": null
+      },
+      {
+        "label": "Aggregate",
+        "value": false,
+        "disabled": false,
+        "ref": null
+      },
+      {
+        "label": "Switch Category / Series",
+        "value": false,
+        "disabled": false,
+        "ref": null
+      },
+      {
+        "label": "Group Type",
+        "value": "Grouped",
+        "ref": null
+      }
+    ]
+  },
+  "radialBar": {
+    "groups": [
+      {
+        "label": "Categories",
+        "expanded": "true"
+      },
+      {
+        "label": "Series",
+        "expanded": "true"
+      },
+      {
+        "label": "Radial Bar",
+        "expanded": "true"
+      }
+    ],
+    "fields": [
+      {
+        "label": "",
+        "value": "Sector",
+        "ref": null
+      },
+      {
+        "label": "Aggregate",
+        "value": false,
+        "disabled": false,
+        "ref": null
+      },
+      {
+        "label": "Switch Category / Series",
+        "value": false,
+        "disabled": false,
+        "ref": null
+      },
+      {
+        "label": "Group Type",
+        "value": "Grouped",
+        "ref": null
+      }
+    ]
+  },
+  "nightingale": {
+    "groups": [
+      {
+        "label": "Categories",
+        "expanded": "true"
+      },
+      {
+        "label": "Series",
+        "expanded": "true"
+      },
+      {
+        "label": "Nightingale",
+        "expanded": "true"
+      }
+    ],
+    "fields": [
+      {
+        "label": "",
+        "value": "Sector",
+        "ref": null
+      },
+      {
+        "label": "Aggregate",
+        "value": false,
+        "disabled": false,
+        "ref": null
+      },
+      {
+        "label": "Switch Category / Series",
+        "value": false,
+        "disabled": false,
+        "ref": null
+      },
+      {
+        "label": "Group Type",
+        "value": "Stacked",
+        "ref": null
+      }
+    ]
+  },
+  "rangeBar": {
+    "groups": [
+      {
+        "label": "Categories",
+        "expanded": "true"
+      },
+      {
+        "label": "Series",
+        "expanded": "true"
+      },
+      {
+        "label": "Range Bar",
+        "expanded": "true"
+      }
+    ],
+    "fields": [
+      {
+        "label": "",
+        "value": "Sector",
+        "ref": null
+      },
+      {
+        "label": "Aggregate",
+        "value": false,
+        "disabled": false,
+        "ref": null
+      },
+      {
+        "label": "Direction",
+        "value": "Vertical",
+        "ref": null
+      }
+    ]
+  },
+  "boxPlot": {
+    "groups": [
+      {
+        "label": "Categories",
+        "expanded": "true"
+      },
+      {
+        "label": "Series",
+        "expanded": "true"
+      },
+      {
+        "label": "Box Plot",
+        "expanded": "true"
+      }
+    ],
+    "fields": [
+      {
+        "label": "",
+        "value": "Sector",
+        "ref": null
+      },
+      {
+        "label": "Aggregate",
+        "value": false,
+        "disabled": false,
+        "ref": null
+      },
+      {
+        "label": "Direction",
+        "value": "Vertical",
+        "ref": null
+      }
+    ]
+  },
+  "waterfall": {
+    "groups": [
+      {
+        "label": "Categories",
+        "expanded": "true"
+      },
+      {
+        "label": "Series",
+        "expanded": "true"
+      },
+      {
+        "label": "Waterfall",
+        "expanded": "true"
+      }
+    ],
+    "fields": [
+      {
+        "label": "",
+        "value": "Sector",
+        "ref": null
+      },
+      {
+        "label": "Aggregate",
+        "value": false,
+        "disabled": false,
+        "ref": null
+      },
+      {
+        "label": "",
+        "value": "Price",
+        "ref": null
+      },
+      {
+        "label": "Direction",
+        "value": "Vertical",
+        "ref": null
+      }
+    ]
+  },
+  "funnel": {
+    "groups": [
+      {
+        "label": "Categories",
+        "expanded": "true"
+      },
+      {
+        "label": "Series",
+        "expanded": "true"
+      },
+      {
+        "label": "Funnel",
+        "expanded": "true"
+      }
+    ],
+    "fields": [
+      {
+        "label": "",
+        "value": "Sector",
+        "ref": null
+      },
+      {
+        "label": "Aggregate",
+        "value": false,
+        "disabled": false,
+        "ref": null
+      },
+      {
+        "label": "",
+        "value": "Price",
+        "ref": null
+      },
+      {
+        "label": "Direction",
+        "value": "Vertical",
+        "ref": null
+      }
+    ]
+  },
+  "coneFunnel": {
+    "groups": [
+      {
+        "label": "Categories",
+        "expanded": "true"
+      },
+      {
+        "label": "Series",
+        "expanded": "true"
+      },
+      {
+        "label": "Cone Funnel",
+        "expanded": "true"
+      }
+    ],
+    "fields": [
+      {
+        "label": "",
+        "value": "Sector",
+        "ref": null
+      },
+      {
+        "label": "Aggregate",
+        "value": false,
+        "disabled": false,
+        "ref": null
+      },
+      {
+        "label": "",
+        "value": "Price",
+        "ref": null
+      },
+      {
+        "label": "Direction",
+        "value": "Vertical",
+        "ref": null
+      }
+    ]
+  },
+  "pyramid": {
+    "groups": [
+      {
+        "label": "Categories",
+        "expanded": "true"
+      },
+      {
+        "label": "Series",
+        "expanded": "true"
+      },
+      {
+        "label": "Pyramid",
+        "expanded": "true"
+      }
+    ],
+    "fields": [
+      {
+        "label": "",
+        "value": "Sector",
+        "ref": null
+      },
+      {
+        "label": "Aggregate",
+        "value": false,
+        "disabled": false,
+        "ref": null
+      },
+      {
+        "label": "",
+        "value": "Price",
+        "ref": null
+      },
+      {
+        "label": "Direction",
+        "value": "Vertical",
+        "ref": null
+      },
+      {
+        "label": "Reverse",
+        "value": false,
+        "disabled": false,
+        "ref": null
+      }
+    ]
+  },
+  "columnLineCombo": {
+    "groups": [
+      {
+        "label": "Categories",
+        "expanded": "true"
+      },
+      {
+        "label": "Series",
+        "expanded": "true"
+      },
+      {
+        "label": "Series Chart Type",
+        "expanded": "true"
+      },
+      {
+        "label": "Price",
+        "expanded": null
+      },
+      {
+        "label": "Volume",
+        "expanded": null
+      },
+      {
+        "label": "Change",
+        "expanded": null
+      },
+      {
+        "label": "Column & Line",
+        "expanded": "true"
+      }
+    ],
+    "fields": [
+      {
+        "label": "",
+        "value": "Sector",
+        "ref": null
+      },
+      {
+        "label": "Aggregate",
+        "value": false,
+        "disabled": false,
+        "ref": null
+      },
+      {
+        "label": "Secondary Axis",
+        "value": false,
+        "disabled": true,
+        "ref": null
+      },
+      {
+        "label": "",
+        "value": "Grouped Column",
+        "ref": null
+      },
+      {
+        "label": "Secondary Axis",
+        "value": false,
+        "disabled": true,
+        "ref": null
+      },
+      {
+        "label": "",
+        "value": "Grouped Column",
+        "ref": null
+      },
+      {
+        "label": "Secondary Axis",
+        "value": false,
+        "disabled": false,
+        "ref": null
+      },
+      {
+        "label": "",
+        "value": "Line",
+        "ref": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,632 @@
+{
+  "radarLine": {
+    "20": {
+      "plot": {
+        "x": 20,
+        "y": 53,
+        "width": 560,
+        "height": 327
+      },
+      "series": [
+        {
+          "radius": 134.5,
+          "centerX": 280,
+          "centerY": 163.5
+        },
+        {
+          "radius": 134.5,
+          "centerX": 280,
+          "centerY": 163.5
+        },
+        {
+          "radius": 134.5,
+          "centerX": 280,
+          "centerY": 163.5
+        }
+      ],
+      "axes": [
+        {
+          "type": "angle-category",
+          "title": {
+            "enabled": false,
+            "fontSize": 10,
+            "fontFamily": "sans-serif",
+            "spacing": 10
+          }
+        },
+        {
+          "type": "radius-number",
+          "title": {
+            "enabled": true,
+            "text": "Polar witness",
+            "fontSize": 20,
+            "fontFamily": "Verdana, sans-serif",
+            "spacing": 25
+          }
+        }
+      ],
+      "labels": [
+        {
+          "text": "Polar witness",
+          "x": 310,
+          "y": 149,
+          "rotation": 90,
+          "font": {
+            "fontFamily": "Verdana, sans-serif",
+            "fontSize": 20,
+            "fontWeight": "400",
+            "color": "#fff"
+          },
+          "anchor": "middle",
+          "baseline": null
+        }
+      ]
+    },
+    "default": {
+      "plot": {
+        "x": 20,
+        "y": 53,
+        "width": 560,
+        "height": 327
+      },
+      "series": [
+        {
+          "radius": 134.5,
+          "centerX": 280,
+          "centerY": 163.5
+        },
+        {
+          "radius": 134.5,
+          "centerX": 280,
+          "centerY": 163.5
+        },
+        {
+          "radius": 134.5,
+          "centerX": 280,
+          "centerY": 163.5
+        }
+      ],
+      "axes": [
+        {
+          "type": "angle-category",
+          "title": {
+            "enabled": false,
+            "fontSize": 10,
+            "fontFamily": "sans-serif",
+            "spacing": 10
+          }
+        },
+        {
+          "type": "radius-number",
+          "title": {
+            "enabled": true,
+            "text": "Polar witness",
+            "fontSize": 13,
+            "fontFamily": "Verdana, sans-serif",
+            "spacing": 25
+          }
+        }
+      ],
+      "labels": [
+        {
+          "text": "Polar witness",
+          "x": 310,
+          "y": 149,
+          "rotation": 90,
+          "font": {
+            "fontFamily": "Verdana, sans-serif",
+            "fontSize": 13,
+            "fontWeight": "400",
+            "color": "#fff"
+          },
+          "anchor": "middle",
+          "baseline": null
+        }
+      ]
+    }
+  },
+  "radarArea": {
+    "20": {
+      "plot": {
+        "x": 20,
+        "y": 53,
+        "width": 560,
+        "height": 327
+      },
+      "series": [
+        {
+          "radius": 134.5,
+          "centerX": 280,
+          "centerY": 163.5
+        },
+        {
+          "radius": 134.5,
+          "centerX": 280,
+          "centerY": 163.5
+        },
+        {
+          "radius": 134.5,
+          "centerX": 280,
+          "centerY": 163.5
+        }
+      ],
+      "axes": [
+        {
+          "type": "angle-category",
+          "title": {
+            "enabled": false,
+            "fontSize": 10,
+            "fontFamily": "sans-serif",
+            "spacing": 10
+          }
+        },
+        {
+          "type": "radius-number",
+          "title": {
+            "enabled": true,
+            "text": "Polar witness",
+            "fontSize": 20,
+            "fontFamily": "Verdana, sans-serif",
+            "spacing": 25
+          }
+        }
+      ],
+      "labels": [
+        {
+          "text": "Polar witness",
+          "x": 310,
+          "y": 149,
+          "rotation": 90,
+          "font": {
+            "fontFamily": "Verdana, sans-serif",
+            "fontSize": 20,
+            "fontWeight": "400",
+            "color": "#fff"
+          },
+          "anchor": "middle",
+          "baseline": null
+        }
+      ]
+    },
+    "default": {
+      "plot": {
+        "x": 20,
+        "y": 53,
+        "width": 560,
+        "height": 327
+      },
+      "series": [
+        {
+          "radius": 134.5,
+          "centerX": 280,
+          "centerY": 163.5
+        },
+        {
+          "radius": 134.5,
+          "centerX": 280,
+          "centerY": 163.5
+        },
+        {
+          "radius": 134.5,
+          "centerX": 280,
+          "centerY": 163.5
+        }
+      ],
+      "axes": [
+        {
+          "type": "angle-category",
+          "title": {
+            "enabled": false,
+            "fontSize": 10,
+            "fontFamily": "sans-serif",
+            "spacing": 10
+          }
+        },
+        {
+          "type": "radius-number",
+          "title": {
+            "enabled": true,
+            "text": "Polar witness",
+            "fontSize": 13,
+            "fontFamily": "Verdana, sans-serif",
+            "spacing": 25
+          }
+        }
+      ],
+      "labels": [
+        {
+          "text": "Polar witness",
+          "x": 310,
+          "y": 149,
+          "rotation": 90,
+          "font": {
+            "fontFamily": "Verdana, sans-serif",
+            "fontSize": 13,
+            "fontWeight": "400",
+            "color": "#fff"
+          },
+          "anchor": "middle",
+          "baseline": null
+        }
+      ]
+    }
+  },
+  "radialColumn": {
+    "20": {
+      "plot": {
+        "x": 20,
+        "y": 53,
+        "width": 560,
+        "height": 327
+      },
+      "series": [
+        {
+          "radius": 134.5,
+          "centerX": 280,
+          "centerY": 163.5
+        },
+        {
+          "radius": 134.5,
+          "centerX": 280,
+          "centerY": 163.5
+        },
+        {
+          "radius": 134.5,
+          "centerX": 280,
+          "centerY": 163.5
+        }
+      ],
+      "axes": [
+        {
+          "type": "angle-category",
+          "title": {
+            "enabled": false,
+            "fontSize": 10,
+            "fontFamily": "sans-serif",
+            "spacing": 10
+          }
+        },
+        {
+          "type": "radius-number",
+          "title": {
+            "enabled": true,
+            "text": "Polar witness",
+            "fontSize": 20,
+            "fontFamily": "Verdana, sans-serif",
+            "spacing": 25
+          }
+        }
+      ],
+      "labels": [
+        {
+          "text": "Polar witness",
+          "x": 310,
+          "y": 114.75,
+          "rotation": 90,
+          "font": {
+            "fontFamily": "Verdana, sans-serif",
+            "fontSize": 20,
+            "fontWeight": "400",
+            "color": "#fff"
+          },
+          "anchor": "middle",
+          "baseline": null
+        }
+      ]
+    },
+    "default": {
+      "plot": {
+        "x": 20,
+        "y": 53,
+        "width": 560,
+        "height": 327
+      },
+      "series": [
+        {
+          "radius": 134.5,
+          "centerX": 280,
+          "centerY": 163.5
+        },
+        {
+          "radius": 134.5,
+          "centerX": 280,
+          "centerY": 163.5
+        },
+        {
+          "radius": 134.5,
+          "centerX": 280,
+          "centerY": 163.5
+        }
+      ],
+      "axes": [
+        {
+          "type": "angle-category",
+          "title": {
+            "enabled": false,
+            "fontSize": 10,
+            "fontFamily": "sans-serif",
+            "spacing": 10
+          }
+        },
+        {
+          "type": "radius-number",
+          "title": {
+            "enabled": true,
+            "text": "Polar witness",
+            "fontSize": 13,
+            "fontFamily": "Verdana, sans-serif",
+            "spacing": 25
+          }
+        }
+      ],
+      "labels": [
+        {
+          "text": "Polar witness",
+          "x": 310,
+          "y": 114.75,
+          "rotation": 90,
+          "font": {
+            "fontFamily": "Verdana, sans-serif",
+            "fontSize": 13,
+            "fontWeight": "400",
+            "color": "#fff"
+          },
+          "anchor": "middle",
+          "baseline": null
+        }
+      ]
+    }
+  },
+  "radialBar": {
+    "20": {
+      "plot": {
+        "x": 20,
+        "y": 53,
+        "width": 560,
+        "height": 327
+      },
+      "series": [
+        {
+          "radius": 138.5,
+          "centerX": 280,
+          "centerY": 163.5
+        },
+        {
+          "radius": 138.5,
+          "centerX": 280,
+          "centerY": 163.5
+        },
+        {
+          "radius": 138.5,
+          "centerX": 280,
+          "centerY": 163.5
+        }
+      ],
+      "axes": [
+        {
+          "type": "angle-number",
+          "title": {
+            "enabled": false,
+            "fontSize": 10,
+            "fontFamily": "sans-serif",
+            "spacing": 10
+          }
+        },
+        {
+          "type": "radius-category",
+          "title": {
+            "enabled": true,
+            "text": "Polar witness",
+            "fontSize": 20,
+            "fontFamily": "Verdana, sans-serif",
+            "spacing": 25
+          }
+        }
+      ],
+      "labels": [
+        {
+          "text": "Polar witness",
+          "x": 310,
+          "y": 133.29999923706055,
+          "rotation": 90,
+          "font": {
+            "fontFamily": "Verdana, sans-serif",
+            "fontSize": 20,
+            "fontWeight": "400",
+            "color": "#fff"
+          },
+          "anchor": "middle",
+          "baseline": null
+        }
+      ]
+    },
+    "default": {
+      "plot": {
+        "x": 20,
+        "y": 53,
+        "width": 560,
+        "height": 327
+      },
+      "series": [
+        {
+          "radius": 138.5,
+          "centerX": 280,
+          "centerY": 163.5
+        },
+        {
+          "radius": 138.5,
+          "centerX": 280,
+          "centerY": 163.5
+        },
+        {
+          "radius": 138.5,
+          "centerX": 280,
+          "centerY": 163.5
+        }
+      ],
+      "axes": [
+        {
+          "type": "angle-number",
+          "title": {
+            "enabled": false,
+            "fontSize": 10,
+            "fontFamily": "sans-serif",
+            "spacing": 10
+          }
+        },
+        {
+          "type": "radius-category",
+          "title": {
+            "enabled": true,
+            "text": "Polar witness",
+            "fontSize": 13,
+            "fontFamily": "Verdana, sans-serif",
+            "spacing": 25
+          }
+        }
+      ],
+      "labels": [
+        {
+          "text": "Polar witness",
+          "x": 310,
+          "y": 133.29999923706055,
+          "rotation": 90,
+          "font": {
+            "fontFamily": "Verdana, sans-serif",
+            "fontSize": 13,
+            "fontWeight": "400",
+            "color": "#fff"
+          },
+          "anchor": "middle",
+          "baseline": null
+        }
+      ]
+    }
+  },
+  "nightingale": {
+    "20": {
+      "plot": {
+        "x": 20,
+        "y": 53,
+        "width": 560,
+        "height": 327
+      },
+      "series": [
+        {
+          "radius": 134.5,
+          "centerX": 280,
+          "centerY": 163.5
+        },
+        {
+          "radius": 134.5,
+          "centerX": 280,
+          "centerY": 163.5
+        },
+        {
+          "radius": 134.5,
+          "centerX": 280,
+          "centerY": 163.5
+        }
+      ],
+      "axes": [
+        {
+          "type": "angle-category",
+          "title": {
+            "enabled": false,
+            "fontSize": 10,
+            "fontFamily": "sans-serif",
+            "spacing": 10
+          }
+        },
+        {
+          "type": "radius-number",
+          "title": {
+            "enabled": true,
+            "text": "Polar witness",
+            "fontSize": 20,
+            "fontFamily": "Verdana, sans-serif",
+            "spacing": 25
+          }
+        }
+      ],
+      "labels": [
+        {
+          "text": "Polar witness",
+          "x": 310,
+          "y": 149,
+          "rotation": 90,
+          "font": {
+            "fontFamily": "Verdana, sans-serif",
+            "fontSize": 20,
+            "fontWeight": "400",
+            "color": "#fff"
+          },
+          "anchor": "middle",
+          "baseline": null
+        }
+      ]
+    },
+    "default": {
+      "plot": {
+        "x": 20,
+        "y": 53,
+        "width": 560,
+        "height": 327
+      },
+      "series": [
+        {
+          "radius": 134.5,
+          "centerX": 280,
+          "centerY": 163.5
+        },
+        {
+          "radius": 134.5,
+          "centerX": 280,
+          "centerY": 163.5
+        },
+        {
+          "radius": 134.5,
+          "centerX": 280,
+          "centerY": 163.5
+        }
+      ],
+      "axes": [
+        {
+          "type": "angle-category",
+          "title": {
+            "enabled": false,
+            "fontSize": 10,
+            "fontFamily": "sans-serif",
+            "spacing": 10
+          }
+        },
+        {
+          "type": "radius-number",
+          "title": {
+            "enabled": true,
+            "text": "Polar witness",
+            "fontSize": 13,
+            "fontFamily": "Verdana, sans-serif",
+            "spacing": 25
+          }
+        }
+      ],
+      "labels": [
+        {
+          "text": "Polar witness",
+          "x": 310,
+          "y": 149,
+          "rotation": 90,
+          "font": {
+            "fontFamily": "Verdana, sans-serif",
+            "fontSize": 13,
+            "fontWeight": "400",
+            "color": "#fff"
+          },
+          "anchor": "middle",
+          "baseline": null
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "span": 536,
+  "categories": [
+    {
+      "value": [
+        "australia",
+        ""
+      ]
+    },
+    {
+      "value": [
+        "denmark",
+        " "
+      ]
+    }
+  ],
+  "font": {
+    "fontFamily": "Verdana, sans-serif",
+    "fontSize": 12,
+    "fontWeight": 400,
+    "color": "#fff"
+  },
+  "spacing": 10,
+  "rotation": -90,
+  "labels": [
+    {
+      "text": "australia",
+      "x": 134,
+      "y": 27,
+      "rotation": 0
+    },
+    {
+      "text": "",
+      "x": 134,
+      "y": 10,
+      "rotation": -90
+    },
+    {
+      "text": "denmark",
+      "x": 402,
+      "y": 27,
+      "rotation": 0
+    },
+    {
+      "text": " ",
+      "x": 402,
+      "y": 10,
+      "rotation": -90
+    }
+  ],
+  "ticks": [
+    {
+      "position": 0,
+      "size": 34
+    },
+    {
+      "position": 268,
+      "size": 34
+    },
+    {
+      "position": 536,
+      "size": 34
+    }
+  ],
+  "thickness": 34,
+  "savedTheme": {
+    "font": {
+      "fontFamily": "Verdana, sans-serif",
+      "fontSize": 11,
+      "fontWeight": 400,
+      "color": "#fff"
+    },
+    "spacing": 10,
+    "rotation": 0,
+    "labels": [
+      {
+        "text": "australia",
+        "x": 134,
+        "y": 39.5,
+        "rotation": 0
+      },
+      {
+        "text": "",
+        "x": 134,
+        "y": 16.5,
+        "rotation": 0
+      },
+      {
+        "text": "denmark",
+        "x": 402,
+        "y": 39.5,
+        "rotation": 0
+      },
+      {
+        "text": " ",
+        "x": 402,
+        "y": 16.5,
+        "rotation": 0
+      }
+    ],
+    "ticks": [
+      {
+        "position": 0,
+        "size": 46
+      },
+      {
+        "position": 268,
+        "size": 46
+      },
+      {
+        "position": 536,
+        "size": 46
+      }
+    ],
+    "thickness": 46
+  },
+  "horizontal": {
+    "span": 340,
+    "font": {
+      "fontFamily": "Verdana, sans-serif",
+      "fontSize": 11,
+      "fontWeight": 400,
+      "color": "#fff"
+    },
+    "spacing": 10,
+    "rotation": 0,
+    "labels": [
+      {
+        "text": "australia",
+        "x": -25,
+        "y": 85,
+        "rotation": -90
+      },
+      {
+        "text": "",
+        "x": -10,
+        "y": 85,
+        "rotation": 0
+      },
+      {
+        "text": "denmark",
+        "x": -25,
+        "y": 255,
+        "rotation": -90
+      },
+      {
+        "text": " ",
+        "x": -10,
+        "y": 255,
+        "rotation": 0
+      }
+    ],
+    "ticks": [
+      {
+        "position": 0,
+        "size": 33
+      },
+      {
+        "position": 170,
+        "size": 33
+      },
+      {
+        "position": 340,
+        "size": 33
+      }
+    ],
+    "thickness": 31.5
+  },
+  "horizontalReverse": {
+    "span": 340,
+    "font": {
+      "fontFamily": "Verdana, sans-serif",
+      "fontSize": 11,
+      "fontWeight": 400,
+      "color": "#fff"
+    },
+    "spacing": 10,
+    "rotation": 0,
+    "labels": [
+      {
+        "text": "denmark",
+        "x": -25,
+        "y": 85,
+        "rotation": -90
+      },
+      {
+        "text": " ",
+        "x": -10,
+        "y": 85,
+        "rotation": 0
+      },
+      {
+        "text": "australia",
+        "x": -25,
+        "y": 255,
+        "rotation": -90
+      },
+      {
+        "text": "",
+        "x": -10,
+        "y": 255,
+        "rotation": 0
+      }
+    ],
+    "ticks": [
+      {
+        "position": 0,
+        "size": 33
+      },
+      {
+        "position": 170,
+        "size": 33
+      },
+      {
+        "position": 340,
+        "size": 33
+      }
+    ],
+    "thickness": 31.5,
+    "reverse": true
+  }
+}

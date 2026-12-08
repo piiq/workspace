@@ -56,13 +56,9 @@ export async function createDashboard(page: Page, prefix: string) {
 }
 
 export async function saveDashboard(page: Page) {
-  const response = page.waitForResponse(
-    (response) =>
-      response.url().endsWith("/pro/dash/sync") &&
-      response.request().method() === "POST",
-  );
+  // Saving an unchanged dashboard acknowledges completion without a sync request.
   await page.keyboard.press("Control+Shift+S");
-  expect((await response).ok()).toBeTruthy();
+  await expect(page.getByText("Dashboards saved", { exact: true })).toBeVisible();
 }
 
 export async function onboardUser(page: Page) {

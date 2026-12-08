@@ -1,0 +1,388 @@
+{
+  "groupedColumn": {
+    "type": "structured",
+    "heading": "Alpha",
+    "symbol": {
+      "marker": {
+        "fill": "#5090dc",
+        "stroke": "#2b5c95",
+        "fillOpacity": 1,
+        "strokeOpacity": 1,
+        "strokeWidth": 0,
+        "lineDash": [
+          0
+        ],
+        "lineDashOffset": 0
+      }
+    },
+    "data": [
+      {
+        "label": "Price",
+        "fallbackLabel": "price",
+        "value": "12345.679"
+      }
+    ]
+  },
+  "normalizedColumn": {
+    "type": "structured",
+    "heading": "Alpha",
+    "symbol": {
+      "marker": {
+        "fill": "#5090dc",
+        "stroke": "#2b5c95",
+        "fillOpacity": 1,
+        "strokeOpacity": 1,
+        "strokeWidth": 0,
+        "lineDash": [
+          0
+        ],
+        "lineDashOffset": 0
+      }
+    },
+    "data": [
+      {
+        "label": "Price",
+        "fallbackLabel": "price",
+        "value": "12346%"
+      }
+    ]
+  },
+  "rangeBar": {
+    "type": "structured",
+    "heading": "Alpha",
+    "symbol": {
+      "marker": {
+        "fill": "#5090dc",
+        "stroke": "#2b5c95",
+        "fillOpacity": 1,
+        "strokeOpacity": 1,
+        "strokeWidth": 0,
+        "lineDash": [
+          0
+        ],
+        "lineDashOffset": 0
+      }
+    },
+    "data": [
+      {
+        "label": "Price",
+        "fallbackLabel": "Min - Max",
+        "value": "12345.679 - 12345.679"
+      }
+    ]
+  },
+  "boxPlot": {
+    "type": "structured",
+    "heading": "Alpha",
+    "title": "Price",
+    "symbol": {
+      "marker": {
+        "fill": "#cbdef4",
+        "fillOpacity": 1,
+        "stroke": "#2b5c95",
+        "strokeOpacity": 1,
+        "strokeWidth": 2,
+        "lineDash": [
+          0
+        ],
+        "lineDashOffset": 0
+      }
+    },
+    "data": [
+      {
+        "label": "Min",
+        "fallbackLabel": "min:0",
+        "value": "12345.679"
+      },
+      {
+        "label": "Q1",
+        "fallbackLabel": "q1:0",
+        "value": "12345.679"
+      },
+      {
+        "label": "Median",
+        "fallbackLabel": "median:0",
+        "value": "12345.679"
+      },
+      {
+        "label": "Q3",
+        "fallbackLabel": "q3:0",
+        "value": "12345.679"
+      },
+      {
+        "label": "Max",
+        "fallbackLabel": "max:0",
+        "value": "12345.679"
+      }
+    ]
+  },
+  "heatmap": {
+    "type": "structured",
+    "title": "",
+    "symbol": {
+      "marker": {
+        "shape": "square",
+        "fill": "rgb(188, 195, 37)",
+        "fillOpacity": 1,
+        "strokeWidth": 0,
+        "strokeOpacity": 1,
+        "lineDash": [
+          0
+        ],
+        "lineDashOffset": 0
+      }
+    },
+    "data": [
+      {
+        "label": "Sector",
+        "value": "Alpha"
+      },
+      {
+        "label": "Price",
+        "value": "12345.6789"
+      }
+    ]
+  },
+  "pie": {
+    "type": "structured",
+    "title": "",
+    "symbol": {
+      "marker": {
+        "fill": "#5090dc",
+        "stroke": "#2b5c95",
+        "fillOpacity": 1,
+        "strokeOpacity": 1,
+        "strokeWidth": 0,
+        "lineDash": [
+          0
+        ],
+        "lineDashOffset": 0
+      }
+    },
+    "data": [
+      {
+        "label": "Alpha",
+        "fallbackLabel": "price",
+        "value": "12345.679"
+      }
+    ]
+  },
+  "treemap": {
+    "type": "structured",
+    "title": "Alpha",
+    "symbol": {
+      "marker": {
+        "shape": "square",
+        "fill": "#459d55",
+        "fillOpacity": 1,
+        "strokeWidth": 0,
+        "strokeOpacity": 1,
+        "lineDash": [
+          0
+        ],
+        "lineDashOffset": 0
+      }
+    },
+    "data": [
+      {
+        "label": "Price",
+        "fallbackLabel": "price",
+        "value": 12345.6789
+      },
+      {
+        "label": "Volume",
+        "fallbackLabel": "volume",
+        "value": 7890.1234
+      }
+    ]
+  },
+  "scatter": {
+    "type": "structured",
+    "title": "Volume vs Price",
+    "symbol": {
+      "marker": {
+        "size": 7,
+        "shape": "circle",
+        "fill": "#5090dc",
+        "fillOpacity": 0.8,
+        "stroke": "#2b5c95",
+        "strokeWidth": 1,
+        "strokeOpacity": 1,
+        "lineDash": [
+          0
+        ],
+        "lineDashOffset": 0
+      }
+    },
+    "data": [
+      {
+        "label": "Price",
+        "fallbackLabel": "price",
+        "value": "12345.679"
+      },
+      {
+        "label": "Volume",
+        "fallbackLabel": "volume",
+        "value": "7890.123"
+      }
+    ]
+  },
+  "bubble": {
+    "type": "structured",
+    "title": "Volume vs Price",
+    "symbol": {
+      "marker": {
+        "size": 7,
+        "shape": "circle",
+        "fill": "#5090dc",
+        "fillOpacity": 0.8,
+        "stroke": "#2b5c95",
+        "strokeWidth": 1,
+        "strokeOpacity": 1,
+        "lineDash": [
+          0
+        ],
+        "lineDashOffset": 0
+      }
+    },
+    "data": [
+      {
+        "label": "Price",
+        "fallbackLabel": "price",
+        "value": "12345.679"
+      },
+      {
+        "label": "Volume",
+        "fallbackLabel": "volume",
+        "value": "7890.123"
+      },
+      {
+        "label": "Change",
+        "fallbackLabel": "change",
+        "value": "7.89"
+      }
+    ]
+  },
+  "funnel": {
+    "type": "structured",
+    "symbol": {
+      "marker": {
+        "fill": "#5090dc",
+        "fillOpacity": 1,
+        "stroke": "#2b5c95",
+        "strokeWidth": 0,
+        "strokeOpacity": 1,
+        "lineDash": [
+          0
+        ],
+        "lineDashOffset": 0
+      }
+    },
+    "data": [
+      {
+        "label": "Alpha",
+        "value": "12345.679"
+      }
+    ]
+  },
+  "coneFunnel": {
+    "type": "structured",
+    "symbol": {
+      "marker": {
+        "fill": "#5090dc",
+        "fillOpacity": 1,
+        "stroke": "#5090dc",
+        "strokeWidth": 0,
+        "strokeOpacity": 1,
+        "lineDash": [],
+        "lineDashOffset": 0
+      }
+    },
+    "data": [
+      {
+        "label": "Alpha",
+        "value": "12345.679"
+      }
+    ]
+  },
+  "pyramid": {
+    "type": "structured",
+    "symbol": {
+      "marker": {
+        "fill": "#5090dc",
+        "fillOpacity": 1,
+        "stroke": "#2b5c95",
+        "strokeWidth": 0,
+        "strokeOpacity": 1,
+        "lineDash": [
+          0
+        ],
+        "lineDashOffset": 0
+      }
+    },
+    "data": [
+      {
+        "label": "Alpha",
+        "value": "12345.6789"
+      }
+    ]
+  },
+  "radarLine": {
+    "type": "structured",
+    "heading": "Alpha",
+    "symbol": {
+      "marker": {
+        "shape": "circle",
+        "enabled": true,
+        "fill": "#5090dc",
+        "stroke": "#2b5c95",
+        "fillOpacity": 1,
+        "strokeOpacity": 1,
+        "strokeWidth": 0,
+        "lineDash": [
+          0
+        ],
+        "lineDashOffset": 0
+      },
+      "line": {
+        "stroke": "#5090dc",
+        "strokeOpacity": 1,
+        "strokeWidth": 2,
+        "lineDash": [
+          0
+        ]
+      }
+    },
+    "data": [
+      {
+        "label": "Price",
+        "fallbackLabel": "price",
+        "value": "12345.679"
+      }
+    ]
+  },
+  "radialBar": {
+    "type": "structured",
+    "heading": "Alpha",
+    "symbol": {
+      "marker": {
+        "fill": "#5090dc",
+        "stroke": "#2b5c95",
+        "fillOpacity": 1,
+        "strokeOpacity": 1,
+        "strokeWidth": 0,
+        "lineDash": [
+          0
+        ],
+        "lineDashOffset": 0
+      }
+    },
+    "data": [
+      {
+        "label": "Price",
+        "fallbackLabel": "price",
+        "value": "12345.679"
+      }
+    ]
+  }
+}

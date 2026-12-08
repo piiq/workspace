@@ -1,0 +1,1133 @@
+{
+  "groupedColumn": {
+    "plot": {
+      "x": 57,
+      "y": 53,
+      "width": 523,
+      "height": 305
+    },
+    "axes": [
+      {
+        "type": "category",
+        "position": "bottom",
+        "domain": [
+          {
+            "id": 0,
+            "value": "Alpha"
+          },
+          {
+            "id": 1,
+            "value": "Beta"
+          },
+          {
+            "id": 2,
+            "value": "Gamma"
+          }
+        ],
+        "range": [0, 523],
+        "inner": 0.3,
+        "outer": 0.15
+      },
+      {
+        "type": "number",
+        "position": "left",
+        "domain": [-100, 300],
+        "range": [305, 0]
+      }
+    ],
+    "series": [
+      {
+        "type": "bar",
+        "point": {
+          "itemId": "price",
+          "datumIndex": 0,
+          "cumulativeValue": 10,
+          "phantom": false,
+          "yValue": 10,
+          "yKey": "price",
+          "xKey": "sector",
+          "x": 26.149999999999977,
+          "y": 221.125,
+          "width": 38,
+          "height": 7.625,
+          "opacity": 1,
+          "featherRatio": 0,
+          "topLeftCornerRadius": true,
+          "topRightCornerRadius": true,
+          "bottomRightCornerRadius": false,
+          "bottomLeftCornerRadius": false,
+          "crisp": true,
+          "missing": false,
+          "focusable": true
+        }
+      },
+      {
+        "type": "bar",
+        "point": {
+          "itemId": "volume",
+          "datumIndex": 0,
+          "cumulativeValue": 100,
+          "phantom": false,
+          "yValue": 100,
+          "yKey": "volume",
+          "xKey": "sector",
+          "x": 68.14999999999998,
+          "y": 152.5,
+          "width": 38,
+          "height": 76.25,
+          "opacity": 1,
+          "featherRatio": 0,
+          "topLeftCornerRadius": true,
+          "topRightCornerRadius": true,
+          "bottomRightCornerRadius": false,
+          "bottomLeftCornerRadius": false,
+          "crisp": true,
+          "missing": false,
+          "focusable": true
+        }
+      },
+      {
+        "type": "bar",
+        "point": {
+          "itemId": "change",
+          "datumIndex": 0,
+          "cumulativeValue": 3,
+          "phantom": false,
+          "yValue": 3,
+          "yKey": "change",
+          "xKey": "sector",
+          "x": 110.14999999999998,
+          "y": 226.46249999999998,
+          "width": 38,
+          "height": 2.2875000000000227,
+          "opacity": 1,
+          "featherRatio": 0,
+          "topLeftCornerRadius": true,
+          "topRightCornerRadius": true,
+          "bottomRightCornerRadius": false,
+          "bottomLeftCornerRadius": false,
+          "crisp": true,
+          "missing": false,
+          "focusable": true
+        }
+      }
+    ]
+  },
+  "stackedColumn": {
+    "plot": {
+      "x": 57,
+      "y": 53,
+      "width": 523,
+      "height": 305
+    },
+    "axes": [
+      {
+        "type": "category",
+        "position": "bottom",
+        "domain": [
+          {
+            "id": 0,
+            "value": "Alpha"
+          },
+          {
+            "id": 1,
+            "value": "Beta"
+          },
+          {
+            "id": 2,
+            "value": "Gamma"
+          }
+        ],
+        "range": [0, 523],
+        "inner": 0.3,
+        "outer": 0.15
+      },
+      {
+        "type": "number",
+        "position": "left",
+        "domain": [-100, 400],
+        "range": [305, 0]
+      }
+    ],
+    "series": [
+      {
+        "type": "bar",
+        "point": {
+          "itemId": "price",
+          "datumIndex": 0,
+          "cumulativeValue": 10,
+          "phantom": false,
+          "yValue": 10,
+          "yKey": "price",
+          "xKey": "sector",
+          "x": 26.149999999999977,
+          "y": 175.07,
+          "width": 122,
+          "height": 68.93,
+          "opacity": 1,
+          "featherRatio": 0,
+          "topLeftCornerRadius": true,
+          "topRightCornerRadius": true,
+          "bottomRightCornerRadius": false,
+          "bottomLeftCornerRadius": false,
+          "crisp": true,
+          "missing": false,
+          "focusable": true
+        }
+      },
+      {
+        "type": "bar",
+        "point": {
+          "itemId": "volume",
+          "datumIndex": 0,
+          "cumulativeValue": 110,
+          "phantom": false,
+          "yValue": 100,
+          "yKey": "volume",
+          "xKey": "sector",
+          "x": 26.149999999999977,
+          "y": 175.07,
+          "width": 122,
+          "height": 68.93,
+          "opacity": 1,
+          "featherRatio": 0,
+          "topLeftCornerRadius": true,
+          "topRightCornerRadius": true,
+          "bottomRightCornerRadius": false,
+          "bottomLeftCornerRadius": false,
+          "crisp": true,
+          "missing": false,
+          "focusable": true
+        }
+      },
+      {
+        "type": "bar",
+        "point": {
+          "itemId": "change",
+          "datumIndex": 0,
+          "cumulativeValue": 113,
+          "phantom": false,
+          "yValue": 3,
+          "yKey": "change",
+          "xKey": "sector",
+          "x": 26.149999999999977,
+          "y": 175.07,
+          "width": 122,
+          "height": 68.93,
+          "opacity": 1,
+          "featherRatio": 0,
+          "topLeftCornerRadius": true,
+          "topRightCornerRadius": true,
+          "bottomRightCornerRadius": false,
+          "bottomLeftCornerRadius": false,
+          "crisp": true,
+          "missing": false,
+          "focusable": true
+        }
+      }
+    ]
+  },
+  "normalizedColumn": {
+    "plot": {
+      "x": 63,
+      "y": 53,
+      "width": 517,
+      "height": 305
+    },
+    "axes": [
+      {
+        "type": "category",
+        "position": "bottom",
+        "domain": [
+          {
+            "id": 0,
+            "value": "Alpha"
+          },
+          {
+            "id": 1,
+            "value": "Beta"
+          },
+          {
+            "id": 2,
+            "value": "Gamma"
+          }
+        ],
+        "range": [0, 517],
+        "inner": 0.3,
+        "outer": 0.15
+      },
+      {
+        "type": "number",
+        "position": "left",
+        "domain": [-20, 100],
+        "range": [305, 0]
+      }
+    ],
+    "series": [
+      {
+        "type": "bar",
+        "point": {
+          "itemId": "price",
+          "datumIndex": 0,
+          "cumulativeValue": 8.849557522123893,
+          "phantom": false,
+          "yValue": 10,
+          "yKey": "price",
+          "xKey": "sector",
+          "x": 25.849999999999966,
+          "y": 0,
+          "width": 120,
+          "height": 254.16666666666669,
+          "opacity": 1,
+          "featherRatio": 0,
+          "topLeftCornerRadius": true,
+          "topRightCornerRadius": true,
+          "bottomRightCornerRadius": false,
+          "bottomLeftCornerRadius": false,
+          "crisp": true,
+          "missing": false,
+          "focusable": true
+        }
+      },
+      {
+        "type": "bar",
+        "point": {
+          "itemId": "volume",
+          "datumIndex": 0,
+          "cumulativeValue": 97.34513274336283,
+          "phantom": false,
+          "yValue": 100,
+          "yKey": "volume",
+          "xKey": "sector",
+          "x": 25.849999999999966,
+          "y": 0,
+          "width": 120,
+          "height": 254.16666666666669,
+          "opacity": 1,
+          "featherRatio": 0,
+          "topLeftCornerRadius": true,
+          "topRightCornerRadius": true,
+          "bottomRightCornerRadius": false,
+          "bottomLeftCornerRadius": false,
+          "crisp": true,
+          "missing": false,
+          "focusable": true
+        }
+      },
+      {
+        "type": "bar",
+        "point": {
+          "itemId": "change",
+          "datumIndex": 0,
+          "cumulativeValue": 100,
+          "phantom": false,
+          "yValue": 3,
+          "yKey": "change",
+          "xKey": "sector",
+          "x": 25.849999999999966,
+          "y": 0,
+          "width": 120,
+          "height": 254.16666666666669,
+          "opacity": 1,
+          "featherRatio": 0,
+          "topLeftCornerRadius": true,
+          "topRightCornerRadius": true,
+          "bottomRightCornerRadius": false,
+          "bottomLeftCornerRadius": false,
+          "crisp": true,
+          "missing": false,
+          "focusable": true
+        }
+      }
+    ]
+  },
+  "groupedBar": {
+    "plot": {
+      "x": 74,
+      "y": 53,
+      "width": 506,
+      "height": 307
+    },
+    "axes": [
+      {
+        "type": "category",
+        "position": "left",
+        "domain": [
+          {
+            "id": 0,
+            "value": "Alpha"
+          },
+          {
+            "id": 1,
+            "value": "Beta"
+          },
+          {
+            "id": 2,
+            "value": "Gamma"
+          }
+        ],
+        "range": [0, 307],
+        "inner": 0.3,
+        "outer": 0.15
+      },
+      {
+        "type": "number",
+        "position": "bottom",
+        "domain": [-100, 300],
+        "range": [0, 506]
+      }
+    ],
+    "series": [
+      {
+        "type": "bar",
+        "point": {
+          "itemId": "price",
+          "datumIndex": 0,
+          "cumulativeValue": 10,
+          "phantom": false,
+          "yValue": 10,
+          "yKey": "price",
+          "xKey": "sector",
+          "x": 126.5,
+          "y": 16.349999999999994,
+          "width": 12.650000000000006,
+          "height": 22,
+          "opacity": 1,
+          "featherRatio": 0,
+          "topLeftCornerRadius": false,
+          "topRightCornerRadius": true,
+          "bottomRightCornerRadius": true,
+          "bottomLeftCornerRadius": false,
+          "crisp": true,
+          "missing": false,
+          "focusable": true
+        }
+      },
+      {
+        "type": "bar",
+        "point": {
+          "itemId": "volume",
+          "datumIndex": 0,
+          "cumulativeValue": 100,
+          "phantom": false,
+          "yValue": 100,
+          "yKey": "volume",
+          "xKey": "sector",
+          "x": 126.5,
+          "y": 40.349999999999994,
+          "width": 126.5,
+          "height": 22,
+          "opacity": 1,
+          "featherRatio": 0,
+          "topLeftCornerRadius": false,
+          "topRightCornerRadius": true,
+          "bottomRightCornerRadius": true,
+          "bottomLeftCornerRadius": false,
+          "crisp": true,
+          "missing": false,
+          "focusable": true
+        }
+      },
+      {
+        "type": "bar",
+        "point": {
+          "itemId": "change",
+          "datumIndex": 0,
+          "cumulativeValue": 3,
+          "phantom": false,
+          "yValue": 3,
+          "yKey": "change",
+          "xKey": "sector",
+          "x": 126.5,
+          "y": 64.35,
+          "width": 3.795000000000016,
+          "height": 22,
+          "opacity": 1,
+          "featherRatio": 0,
+          "topLeftCornerRadius": false,
+          "topRightCornerRadius": true,
+          "bottomRightCornerRadius": true,
+          "bottomLeftCornerRadius": false,
+          "crisp": true,
+          "missing": false,
+          "focusable": true
+        }
+      }
+    ]
+  },
+  "stackedBar": {
+    "plot": {
+      "x": 74,
+      "y": 53,
+      "width": 506,
+      "height": 307
+    },
+    "axes": [
+      {
+        "type": "category",
+        "position": "left",
+        "domain": [
+          {
+            "id": 0,
+            "value": "Alpha"
+          },
+          {
+            "id": 1,
+            "value": "Beta"
+          },
+          {
+            "id": 2,
+            "value": "Gamma"
+          }
+        ],
+        "range": [0, 307],
+        "inner": 0.3,
+        "outer": 0.15
+      },
+      {
+        "type": "number",
+        "position": "bottom",
+        "domain": [-100, 400],
+        "range": [0, 506]
+      }
+    ],
+    "series": [
+      {
+        "type": "bar",
+        "point": {
+          "itemId": "price",
+          "datumIndex": 0,
+          "cumulativeValue": 10,
+          "phantom": false,
+          "yValue": 10,
+          "yKey": "price",
+          "xKey": "sector",
+          "x": 101.2,
+          "y": 15.349999999999994,
+          "width": 114.35599999999998,
+          "height": 71,
+          "opacity": 1,
+          "featherRatio": 0,
+          "topLeftCornerRadius": false,
+          "topRightCornerRadius": true,
+          "bottomRightCornerRadius": true,
+          "bottomLeftCornerRadius": false,
+          "crisp": true,
+          "missing": false,
+          "focusable": true
+        }
+      },
+      {
+        "type": "bar",
+        "point": {
+          "itemId": "volume",
+          "datumIndex": 0,
+          "cumulativeValue": 110,
+          "phantom": false,
+          "yValue": 100,
+          "yKey": "volume",
+          "xKey": "sector",
+          "x": 101.2,
+          "y": 15.349999999999994,
+          "width": 114.35599999999998,
+          "height": 71,
+          "opacity": 1,
+          "featherRatio": 0,
+          "topLeftCornerRadius": false,
+          "topRightCornerRadius": true,
+          "bottomRightCornerRadius": true,
+          "bottomLeftCornerRadius": false,
+          "crisp": true,
+          "missing": false,
+          "focusable": true
+        }
+      },
+      {
+        "type": "bar",
+        "point": {
+          "itemId": "change",
+          "datumIndex": 0,
+          "cumulativeValue": 113,
+          "phantom": false,
+          "yValue": 3,
+          "yKey": "change",
+          "xKey": "sector",
+          "x": 101.2,
+          "y": 15.349999999999994,
+          "width": 114.35599999999998,
+          "height": 71,
+          "opacity": 1,
+          "featherRatio": 0,
+          "topLeftCornerRadius": false,
+          "topRightCornerRadius": true,
+          "bottomRightCornerRadius": true,
+          "bottomLeftCornerRadius": false,
+          "crisp": true,
+          "missing": false,
+          "focusable": true
+        }
+      }
+    ]
+  },
+  "normalizedBar": {
+    "plot": {
+      "x": 74,
+      "y": 53,
+      "width": 506,
+      "height": 307
+    },
+    "axes": [
+      {
+        "type": "category",
+        "position": "left",
+        "domain": [
+          {
+            "id": 0,
+            "value": "Alpha"
+          },
+          {
+            "id": 1,
+            "value": "Beta"
+          },
+          {
+            "id": 2,
+            "value": "Gamma"
+          }
+        ],
+        "range": [0, 307],
+        "inner": 0.3,
+        "outer": 0.15
+      },
+      {
+        "type": "number",
+        "position": "bottom",
+        "domain": [-20, 100],
+        "range": [0, 506]
+      }
+    ],
+    "series": [
+      {
+        "type": "bar",
+        "point": {
+          "itemId": "price",
+          "datumIndex": 0,
+          "cumulativeValue": 8.849557522123893,
+          "phantom": false,
+          "yValue": 10,
+          "yKey": "price",
+          "xKey": "sector",
+          "x": 84.33333333333333,
+          "y": 15.349999999999994,
+          "width": 421.6666666666667,
+          "height": 71,
+          "opacity": 1,
+          "featherRatio": 0,
+          "topLeftCornerRadius": false,
+          "topRightCornerRadius": true,
+          "bottomRightCornerRadius": true,
+          "bottomLeftCornerRadius": false,
+          "crisp": true,
+          "missing": false,
+          "focusable": true
+        }
+      },
+      {
+        "type": "bar",
+        "point": {
+          "itemId": "volume",
+          "datumIndex": 0,
+          "cumulativeValue": 97.34513274336283,
+          "phantom": false,
+          "yValue": 100,
+          "yKey": "volume",
+          "xKey": "sector",
+          "x": 84.33333333333333,
+          "y": 15.349999999999994,
+          "width": 421.6666666666667,
+          "height": 71,
+          "opacity": 1,
+          "featherRatio": 0,
+          "topLeftCornerRadius": false,
+          "topRightCornerRadius": true,
+          "bottomRightCornerRadius": true,
+          "bottomLeftCornerRadius": false,
+          "crisp": true,
+          "missing": false,
+          "focusable": true
+        }
+      },
+      {
+        "type": "bar",
+        "point": {
+          "itemId": "change",
+          "datumIndex": 0,
+          "cumulativeValue": 100,
+          "phantom": false,
+          "yValue": 3,
+          "yKey": "change",
+          "xKey": "sector",
+          "x": 84.33333333333333,
+          "y": 15.349999999999994,
+          "width": 421.6666666666667,
+          "height": 71,
+          "opacity": 1,
+          "featherRatio": 0,
+          "topLeftCornerRadius": false,
+          "topRightCornerRadius": true,
+          "bottomRightCornerRadius": true,
+          "bottomLeftCornerRadius": false,
+          "crisp": true,
+          "missing": false,
+          "focusable": true
+        }
+      }
+    ]
+  },
+  "line": {
+    "plot": {
+      "x": 57,
+      "y": 53,
+      "width": 523,
+      "height": 305
+    },
+    "axes": [
+      {
+        "type": "category",
+        "position": "bottom",
+        "domain": [
+          {
+            "id": 0,
+            "value": "Alpha"
+          },
+          {
+            "id": 1,
+            "value": "Beta"
+          },
+          {
+            "id": 2,
+            "value": "Gamma"
+          }
+        ],
+        "range": [0, 523],
+        "inner": 1,
+        "outer": 0.1
+      },
+      {
+        "type": "number",
+        "position": "left",
+        "domain": [-100, 300],
+        "range": [305, 0]
+      }
+    ],
+    "series": [
+      {
+        "type": "line",
+        "point": {
+          "datumIndex": 0,
+          "yKey": "price",
+          "xKey": "sector",
+          "yValue": 10
+        }
+      },
+      {
+        "type": "line",
+        "point": {
+          "datumIndex": 0,
+          "yKey": "volume",
+          "xKey": "sector",
+          "yValue": 100
+        }
+      },
+      {
+        "type": "line",
+        "point": {
+          "datumIndex": 0,
+          "yKey": "change",
+          "xKey": "sector",
+          "yValue": 3
+        }
+      }
+    ]
+  },
+  "stackedLine": {
+    "plot": {
+      "x": 57,
+      "y": 53,
+      "width": 523,
+      "height": 305
+    },
+    "axes": [
+      {
+        "type": "category",
+        "position": "bottom",
+        "domain": [
+          {
+            "id": 0,
+            "value": "Alpha"
+          },
+          {
+            "id": 1,
+            "value": "Beta"
+          },
+          {
+            "id": 2,
+            "value": "Gamma"
+          }
+        ],
+        "range": [0, 523],
+        "inner": 1,
+        "outer": 0.1
+      },
+      {
+        "type": "number",
+        "position": "left",
+        "domain": [-100, 400],
+        "range": [305, 0]
+      }
+    ],
+    "series": [
+      {
+        "type": "line",
+        "point": {
+          "datumIndex": 0,
+          "yKey": "price",
+          "xKey": "sector",
+          "cumulativeValue": 10,
+          "yValue": 10
+        }
+      },
+      {
+        "type": "line",
+        "point": {
+          "datumIndex": 0,
+          "yKey": "volume",
+          "xKey": "sector",
+          "cumulativeValue": 110,
+          "yValue": 100
+        }
+      },
+      {
+        "type": "line",
+        "point": {
+          "datumIndex": 0,
+          "yKey": "change",
+          "xKey": "sector",
+          "cumulativeValue": 113,
+          "yValue": 3
+        }
+      }
+    ]
+  },
+  "normalizedLine": {
+    "plot": {
+      "x": 63,
+      "y": 53,
+      "width": 517,
+      "height": 305
+    },
+    "axes": [
+      {
+        "type": "category",
+        "position": "bottom",
+        "domain": [
+          {
+            "id": 0,
+            "value": "Alpha"
+          },
+          {
+            "id": 1,
+            "value": "Beta"
+          },
+          {
+            "id": 2,
+            "value": "Gamma"
+          }
+        ],
+        "range": [0, 517],
+        "inner": 1,
+        "outer": 0.1
+      },
+      {
+        "type": "number",
+        "position": "left",
+        "domain": [-20, 100],
+        "range": [305, 0]
+      }
+    ],
+    "series": [
+      {
+        "type": "line",
+        "point": {
+          "datumIndex": 0,
+          "yKey": "price",
+          "xKey": "sector",
+          "cumulativeValue": 8.849557522123893,
+          "yValue": 10
+        }
+      },
+      {
+        "type": "line",
+        "point": {
+          "datumIndex": 0,
+          "yKey": "volume",
+          "xKey": "sector",
+          "cumulativeValue": 97.34513274336283,
+          "yValue": 100
+        }
+      },
+      {
+        "type": "line",
+        "point": {
+          "datumIndex": 0,
+          "yKey": "change",
+          "xKey": "sector",
+          "cumulativeValue": 100,
+          "yValue": 3
+        }
+      }
+    ]
+  },
+  "area": {
+    "plot": {
+      "x": 57,
+      "y": 53,
+      "width": 523,
+      "height": 305
+    },
+    "axes": [
+      {
+        "type": "category",
+        "position": "bottom",
+        "domain": [
+          {
+            "id": 0,
+            "value": "Alpha"
+          },
+          {
+            "id": 1,
+            "value": "Beta"
+          },
+          {
+            "id": 2,
+            "value": "Gamma"
+          }
+        ],
+        "range": [0, 523],
+        "inner": 1,
+        "outer": 0
+      },
+      {
+        "type": "number",
+        "position": "left",
+        "domain": [-100, 300],
+        "range": [305, 0]
+      }
+    ],
+    "series": [
+      {
+        "type": "area",
+        "point": {
+          "itemId": "price",
+          "datumIndex": 0,
+          "cumulativeValue": 10,
+          "yValue": 10,
+          "yKey": "price",
+          "xKey": "sector",
+          "fill": "#5090dc",
+          "stroke": "#74a8e6",
+          "strokeWidth": 0
+        }
+      },
+      {
+        "type": "area",
+        "point": {
+          "itemId": "volume",
+          "datumIndex": 0,
+          "cumulativeValue": 100,
+          "yValue": 100,
+          "yKey": "volume",
+          "xKey": "sector",
+          "fill": "#ffa03a",
+          "stroke": "#ffbe70",
+          "strokeWidth": 0
+        }
+      },
+      {
+        "type": "area",
+        "point": {
+          "itemId": "change",
+          "datumIndex": 0,
+          "cumulativeValue": 3,
+          "yValue": 3,
+          "yKey": "change",
+          "xKey": "sector",
+          "fill": "#459d55",
+          "stroke": "#6cb176",
+          "strokeWidth": 0
+        }
+      }
+    ]
+  },
+  "stackedArea": {
+    "plot": {
+      "x": 57,
+      "y": 53,
+      "width": 523,
+      "height": 305
+    },
+    "axes": [
+      {
+        "type": "category",
+        "position": "bottom",
+        "domain": [
+          {
+            "id": 0,
+            "value": "Alpha"
+          },
+          {
+            "id": 1,
+            "value": "Beta"
+          },
+          {
+            "id": 2,
+            "value": "Gamma"
+          }
+        ],
+        "range": [0, 523],
+        "inner": 1,
+        "outer": 0
+      },
+      {
+        "type": "number",
+        "position": "left",
+        "domain": [-100, 400],
+        "range": [305, 0]
+      }
+    ],
+    "series": [
+      {
+        "type": "area",
+        "point": {
+          "itemId": "price",
+          "datumIndex": 0,
+          "cumulativeValue": 10,
+          "yValue": 10,
+          "yKey": "price",
+          "xKey": "sector",
+          "fill": "#5090dc",
+          "stroke": "#74a8e6",
+          "strokeWidth": 0
+        }
+      },
+      {
+        "type": "area",
+        "point": {
+          "itemId": "volume",
+          "datumIndex": 0,
+          "cumulativeValue": 110,
+          "yValue": 100,
+          "yKey": "volume",
+          "xKey": "sector",
+          "fill": "#ffa03a",
+          "stroke": "#ffbe70",
+          "strokeWidth": 0
+        }
+      },
+      {
+        "type": "area",
+        "point": {
+          "itemId": "change",
+          "datumIndex": 0,
+          "cumulativeValue": 113,
+          "yValue": 3,
+          "yKey": "change",
+          "xKey": "sector",
+          "fill": "#459d55",
+          "stroke": "#6cb176",
+          "strokeWidth": 0
+        }
+      }
+    ]
+  },
+  "normalizedArea": {
+    "plot": {
+      "x": 63,
+      "y": 53,
+      "width": 517,
+      "height": 305
+    },
+    "axes": [
+      {
+        "type": "category",
+        "position": "bottom",
+        "domain": [
+          {
+            "id": 0,
+            "value": "Alpha"
+          },
+          {
+            "id": 1,
+            "value": "Beta"
+          },
+          {
+            "id": 2,
+            "value": "Gamma"
+          }
+        ],
+        "range": [0, 517],
+        "inner": 1,
+        "outer": 0
+      },
+      {
+        "type": "number",
+        "position": "left",
+        "domain": [-20, 100],
+        "range": [305, 0]
+      }
+    ],
+    "series": [
+      {
+        "type": "area",
+        "point": {
+          "itemId": "price",
+          "datumIndex": 0,
+          "cumulativeValue": 8.849557522123893,
+          "yValue": 10,
+          "yKey": "price",
+          "xKey": "sector",
+          "fill": "#5090dc",
+          "stroke": "#74a8e6",
+          "strokeWidth": 0
+        }
+      },
+      {
+        "type": "area",
+        "point": {
+          "itemId": "volume",
+          "datumIndex": 0,
+          "cumulativeValue": 97.34513274336283,
+          "yValue": 100,
+          "yKey": "volume",
+          "xKey": "sector",
+          "fill": "#ffa03a",
+          "stroke": "#ffbe70",
+          "strokeWidth": 0
+        }
+      },
+      {
+        "type": "area",
+        "point": {
+          "itemId": "change",
+          "datumIndex": 0,
+          "cumulativeValue": 100,
+          "yValue": 3,
+          "yKey": "change",
+          "xKey": "sector",
+          "fill": "#459d55",
+          "stroke": "#6cb176",
+          "strokeWidth": 0
+        }
+      }
+    ]
+  }
+}

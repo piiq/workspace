@@ -1,0 +1,934 @@
+{
+  "chartModel": {
+    "chartType": "line",
+    "suppressChartRanges": true,
+    "cellRange": {
+      "columns": [
+        "date",
+        "ag-Grid-AutoColumn",
+        "value"
+      ]
+    },
+    "switchCategorySeries": false,
+    "aggFunc": "none",
+    "seriesGroupType": "grouped",
+    "chartThemeOverrides": {
+      "common": {
+        "padding": {
+          "top": 20,
+          "right": 20,
+          "bottom": 20,
+          "left": 20
+        },
+        "legend": {
+          "position": "top",
+          "spacing": 20,
+          "item": {
+            "paddingX": 32,
+            "paddingY": 8,
+            "marker": {
+              "size": 11,
+              "padding": 5
+            },
+            "label": {
+              "fontSize": 11
+            }
+          }
+        },
+        "axes": {
+          "number": {
+            "label": {
+              "fontSize": 11,
+              "autoRotate": false,
+              "avoidCollisions": true
+            },
+            "position": "left",
+            "crosshair": {
+              "label": {}
+            }
+          },
+          "category": {
+            "label": {
+              "fontSize": 11,
+              "avoidCollisions": true,
+              "minSpacing": 5,
+              "autoRotate": true
+            },
+            "position": "bottom"
+          },
+          "radius-category": {
+            "label": {
+              "avoidCollisions": true,
+              "fontSize": 11,
+              "minSpacing": 5
+            }
+          },
+          "angle-category": {
+            "label": {
+              "avoidCollisions": true,
+              "fontSize": 11,
+              "minSpacing": 5
+            }
+          },
+          "grouped-category": {
+            "label": {
+              "avoidCollisions": true,
+              "fontSize": 11,
+              "minSpacing": 5,
+              "rotation": 0
+            }
+          },
+          "time": {
+            "position": "bottom",
+            "label": {
+              "avoidCollisions": true,
+              "fontSize": 11,
+              "rotation": 0
+            }
+          }
+        }
+      },
+      "treemap": {
+        "padding": {
+          "bottom": 10
+        }
+      },
+      "sunburst": {
+        "padding": {
+          "bottom": 10
+        }
+      },
+      "heatmap": {
+        "padding": {
+          "bottom": 10
+        }
+      },
+      "bar": {
+        "series": {
+          "strokeWidth": 0
+        }
+      },
+      "pie": {
+        "series": {
+          "calloutLabel": {
+            "enabled": true
+          },
+          "sectorLabel": {
+            "enabled": true
+          }
+        }
+      },
+      "donut": {
+        "series": {
+          "calloutLabel": {
+            "enabled": true
+          },
+          "sectorLabel": {
+            "enabled": true
+          }
+        }
+      },
+      "line": {
+        "axes": {
+          "category": {
+            "label": {
+              "avoidCollisions": true,
+              "fontSize": 11,
+              "minSpacing": 5,
+              "autoRotate": true
+            },
+            "position": "bottom"
+          },
+          "radius-category": {
+            "label": {
+              "avoidCollisions": true,
+              "fontSize": 11,
+              "minSpacing": 5
+            }
+          },
+          "angle-category": {
+            "label": {
+              "avoidCollisions": true,
+              "fontSize": 11,
+              "minSpacing": 5
+            }
+          },
+          "grouped-category": {
+            "label": {
+              "avoidCollisions": true,
+              "fontSize": 11,
+              "minSpacing": 5,
+              "rotation": 0
+            }
+          },
+          "number": {
+            "position": "left",
+            "crosshair": {
+              "label": {}
+            },
+            "label": {
+              "fontSize": 11,
+              "autoRotate": false,
+              "avoidCollisions": true
+            }
+          },
+          "time": {
+            "position": "bottom",
+            "label": {
+              "avoidCollisions": true,
+              "fontSize": 11,
+              "rotation": 0
+            }
+          }
+        },
+        "series": {
+          "label": {
+            "enabled": false
+          },
+          "tooltip": {
+            "enabled": true
+          }
+        }
+      }
+    },
+    "chartThemeName": "openbb-dark",
+    "chartOptions": {
+      "common": {
+        "padding": {
+          "top": 20,
+          "right": 20,
+          "bottom": 20,
+          "left": 20
+        },
+        "legend": {
+          "position": "top",
+          "spacing": 20,
+          "item": {
+            "paddingX": 32,
+            "paddingY": 8,
+            "marker": {
+              "size": 11,
+              "padding": 5
+            },
+            "label": {
+              "fontSize": 11
+            }
+          }
+        },
+        "axes": {
+          "number": {
+            "label": {
+              "fontSize": 11,
+              "autoRotate": false,
+              "avoidCollisions": true
+            },
+            "position": "left",
+            "crosshair": {
+              "label": {}
+            }
+          },
+          "category": {
+            "label": {
+              "fontSize": 11,
+              "avoidCollisions": true,
+              "minSpacing": 5,
+              "autoRotate": true
+            },
+            "position": "bottom"
+          },
+          "radius-category": {
+            "label": {
+              "avoidCollisions": true,
+              "fontSize": 11,
+              "minSpacing": 5
+            }
+          },
+          "angle-category": {
+            "label": {
+              "avoidCollisions": true,
+              "fontSize": 11,
+              "minSpacing": 5
+            }
+          },
+          "grouped-category": {
+            "label": {
+              "avoidCollisions": true,
+              "fontSize": 11,
+              "minSpacing": 5,
+              "rotation": 0
+            }
+          },
+          "time": {
+            "position": "bottom",
+            "label": {
+              "avoidCollisions": true,
+              "fontSize": 11,
+              "rotation": 0
+            }
+          }
+        }
+      },
+      "treemap": {
+        "padding": {
+          "bottom": 10
+        }
+      },
+      "sunburst": {
+        "padding": {
+          "bottom": 10
+        }
+      },
+      "heatmap": {
+        "padding": {
+          "bottom": 10
+        }
+      },
+      "bar": {
+        "series": {
+          "strokeWidth": 0
+        }
+      },
+      "pie": {
+        "series": {
+          "calloutLabel": {
+            "enabled": true
+          },
+          "sectorLabel": {
+            "enabled": true
+          }
+        }
+      },
+      "donut": {
+        "series": {
+          "calloutLabel": {
+            "enabled": true
+          },
+          "sectorLabel": {
+            "enabled": true
+          }
+        }
+      },
+      "line": {
+        "axes": {
+          "category": {
+            "label": {
+              "avoidCollisions": true,
+              "fontSize": 11,
+              "minSpacing": 5,
+              "autoRotate": true
+            },
+            "position": "bottom"
+          },
+          "radius-category": {
+            "label": {
+              "avoidCollisions": true,
+              "fontSize": 11,
+              "minSpacing": 5
+            }
+          },
+          "angle-category": {
+            "label": {
+              "avoidCollisions": true,
+              "fontSize": 11,
+              "minSpacing": 5
+            }
+          },
+          "grouped-category": {
+            "label": {
+              "avoidCollisions": true,
+              "fontSize": 11,
+              "minSpacing": 5,
+              "rotation": 0
+            }
+          },
+          "number": {
+            "position": "left",
+            "crosshair": {
+              "label": {}
+            },
+            "label": {
+              "fontSize": 11,
+              "autoRotate": false,
+              "avoidCollisions": true
+            }
+          },
+          "time": {
+            "position": "bottom",
+            "label": {
+              "avoidCollisions": true,
+              "fontSize": 11,
+              "rotation": 0
+            }
+          }
+        },
+        "series": {
+          "label": {
+            "enabled": false
+          },
+          "tooltip": {
+            "enabled": true
+          }
+        }
+      }
+    },
+    "appliedThemeName": "openbb-dark",
+    "chartId": "73fbd476-6c93-4797-83c3-df33b8c388bb",
+    "category": "__category__",
+    "categories": [
+      "__category__"
+    ],
+    "series": [],
+    "options": {
+      "title": {
+        "enabled": false,
+        "text": "Chart Title",
+        "font": {
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "color": "#fff",
+          "fontWeight": 400,
+          "fontStyle": "normal"
+        },
+        "spacing": 10
+      },
+      "subtitle": {
+        "enabled": false,
+        "text": "Subtitle",
+        "font": {
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 13,
+          "color": "#7a7a7b",
+          "fontWeight": 400,
+          "fontStyle": "normal"
+        },
+        "spacing": 20
+      },
+      "padding": {
+        "top": 20,
+        "right": 20,
+        "bottom": 20,
+        "left": 20
+      },
+      "background": "#151518",
+      "backgroundVisible": true,
+      "legend": {
+        "enabled": false,
+        "enabledExplicit": false,
+        "position": "top",
+        "font": {
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 11,
+          "color": "#fff",
+          "fontWeight": 400,
+          "fontStyle": "normal"
+        },
+        "spacing": 20,
+        "itemPaddingX": 32,
+        "itemPaddingY": 8,
+        "markerSize": 11,
+        "markerPadding": 5,
+        "maxHeight": 50
+      },
+      "axes": {
+        "x": {
+          "type": "category",
+          "enabled": true,
+          "position": "bottom",
+          "title": "Axis Title",
+          "titleEnabled": false,
+          "reverse": false,
+          "grid": false,
+          "line": true,
+          "ticks": false,
+          "rotation": 0,
+          "labelSpacing": 11,
+          "font": {
+            "fontFamily": "Verdana, sans-serif",
+            "fontSize": 11,
+            "color": "#fff",
+            "fontWeight": 400,
+            "fontStyle": "normal",
+            "avoidCollisions": true,
+            "minSpacing": 5,
+            "autoRotate": true
+          },
+          "titleFont": {
+            "fontFamily": "Verdana, sans-serif",
+            "fontSize": 13,
+            "color": "#fff",
+            "fontWeight": 400,
+            "fontStyle": "normal"
+          },
+          "titleSpacing": 25,
+          "tickSize": 6,
+          "crosshair": true,
+          "autoRotate": true
+        },
+        "y": {
+          "type": "number",
+          "enabled": true,
+          "position": "left",
+          "title": "Axis Title",
+          "titleEnabled": false,
+          "reverse": false,
+          "grid": true,
+          "line": false,
+          "ticks": false,
+          "rotation": 0,
+          "labelSpacing": 11,
+          "font": {
+            "fontFamily": "Verdana, sans-serif",
+            "fontSize": 11,
+            "color": "#fff",
+            "fontWeight": 400,
+            "fontStyle": "normal",
+            "autoRotate": false,
+            "avoidCollisions": true
+          },
+          "titleFont": {
+            "fontFamily": "Verdana, sans-serif",
+            "fontSize": 13,
+            "color": "#fff",
+            "fontWeight": 400,
+            "fontStyle": "normal"
+          },
+          "titleSpacing": 25,
+          "tickSize": 6,
+          "crosshair": true,
+          "autoRotate": false
+        }
+      },
+      "series": {},
+      "palette": [
+        "#5090dc",
+        "#ffa03a",
+        "#459d55",
+        "#34bfe1",
+        "#e1cc00",
+        "#9669cb",
+        "#b5b5b5",
+        "#bd5aa7",
+        "#8a6224",
+        "#ef5452"
+      ],
+      "strokes": [
+        "#74a8e6",
+        "#ffbe70",
+        "#6cb176",
+        "#75d4ef",
+        "#f6e559",
+        "#aa86d8",
+        "#a1a1a1",
+        "#ce7ab9",
+        "#997b52",
+        "#ff7872"
+      ],
+      "direction": "vertical",
+      "grouping": "grouped",
+      "tooltip": true,
+      "tooltipMode": "shared",
+      "histogramBins": 0,
+      "navigator": {
+        "enabled": false,
+        "miniChart": false,
+        "height": 18,
+        "min": 0,
+        "max": 1
+      },
+      "zoom": {
+        "enabled": true,
+        "selecting": false,
+        "scrolling": true,
+        "step": 0.1,
+        "minVisibleItems": 4
+      },
+      "animation": {
+        "enabled": false,
+        "duration": 1000,
+        "durationCustom": false
+      },
+      "crosshair": {
+        "label": false,
+        "snap": true,
+        "color": "#7a7a7b"
+      },
+      "polarInnerRadius": 0,
+      "polarShape": "circle",
+      "polarOrientation": "fixed",
+      "gradientLegend": {
+        "enabled": true,
+        "position": "right",
+        "reverse": false,
+        "thickness": 16,
+        "length": 200,
+        "spacing": 20,
+        "font": {
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "color": "#fff",
+          "fontWeight": 400,
+          "fontStyle": "normal"
+        }
+      },
+      "themeParams": {
+        "backgroundColor": "#151518",
+        "foregroundColor": "#fff",
+        "textColor": "#fff",
+        "fontFamily": "Verdana, sans-serif",
+        "fontSize": 12,
+        "gridLineColor": "#515151",
+        "axisColor": "#bfbfc2"
+      },
+      "showToolbar": true,
+      "hiddenItems": []
+    },
+    "groupedCategory": false,
+    "columns": [
+      {
+        "field": "ag-Grid-AutoColumn",
+        "label": "Group",
+        "type": "string",
+        "width": 200,
+        "chartDataType": "category"
+      },
+      {
+        "field": "date",
+        "label": "Date",
+        "type": "date",
+        "width": 200,
+        "cellDataType": "dateString",
+        "chartDataType": "category",
+        "headerName": "Date",
+        "renderFnParams": {},
+        "rowGroup": false,
+        "hide": false,
+        "headerTooltip": "The date of the data.",
+        "maxWidth": null,
+        "minWidth": 50,
+        "pinned": "left",
+        "resizable": true,
+        "sortable": true,
+        "filter": "agDateColumnFilter",
+        "workspaceColumn": {
+          "field": "date",
+          "headerName": "Date",
+          "cellDataType": "dateString",
+          "chartDataType": "category",
+          "renderFnParams": {},
+          "headerTooltip": "The date of the data.",
+          "pinned": "left"
+        },
+        "colId": "date",
+        "suppressAutoSize": false,
+        "filterParams": {},
+        "cellRendererParams": {
+          "widgetColDefs": {
+            "date": {
+              "field": "date",
+              "headerName": "Date",
+              "cellDataType": "dateString",
+              "chartDataType": "category",
+              "renderFnParams": {},
+              "headerTooltip": "The date of the data.",
+              "pinned": "left"
+            },
+            "country": {
+              "field": "country",
+              "headerName": "Country",
+              "cellDataType": "text",
+              "chartDataType": "category",
+              "renderFnParams": {},
+              "headerTooltip": "Country"
+            },
+            "value": {
+              "field": "value",
+              "headerName": "Value",
+              "cellDataType": "number",
+              "chartDataType": "series",
+              "renderFnParams": {},
+              "headerTooltip": "CPI index value or period change."
+            }
+          },
+          "decimalPlacesToUse": 2
+        },
+        "enableRowGroup": true,
+        "enableValue": false,
+        "enablePivot": true,
+        "__groupPath": [],
+        "groupPath": [],
+        "filterType": "date"
+      },
+      {
+        "field": "country",
+        "label": "Country",
+        "type": "string",
+        "width": 200,
+        "cellDataType": "text",
+        "chartDataType": "category",
+        "headerName": "Country",
+        "renderFnParams": {},
+        "rowGroup": false,
+        "hide": false,
+        "headerTooltip": "Country",
+        "maxWidth": null,
+        "minWidth": 50,
+        "pinned": null,
+        "resizable": true,
+        "sortable": true,
+        "filter": "agTextColumnFilter",
+        "workspaceColumn": {
+          "field": "country",
+          "headerName": "Country",
+          "cellDataType": "text",
+          "chartDataType": "category",
+          "renderFnParams": {},
+          "headerTooltip": "Country"
+        },
+        "colId": "country",
+        "suppressAutoSize": false,
+        "filterParams": {},
+        "cellRendererParams": {
+          "widgetColDefs": {
+            "date": {
+              "field": "date",
+              "headerName": "Date",
+              "cellDataType": "dateString",
+              "chartDataType": "category",
+              "renderFnParams": {},
+              "headerTooltip": "The date of the data.",
+              "pinned": "left"
+            },
+            "country": {
+              "field": "country",
+              "headerName": "Country",
+              "cellDataType": "text",
+              "chartDataType": "category",
+              "renderFnParams": {},
+              "headerTooltip": "Country"
+            },
+            "value": {
+              "field": "value",
+              "headerName": "Value",
+              "cellDataType": "number",
+              "chartDataType": "series",
+              "renderFnParams": {},
+              "headerTooltip": "CPI index value or period change."
+            }
+          },
+          "decimalPlacesToUse": 2
+        },
+        "enableRowGroup": true,
+        "enableValue": false,
+        "enablePivot": true,
+        "__groupPath": [],
+        "groupPath": [],
+        "filterType": "text"
+      },
+      {
+        "field": "value",
+        "label": "Value",
+        "type": "float",
+        "width": 200,
+        "cellDataType": "number",
+        "chartDataType": "series",
+        "headerName": "Value",
+        "renderFnParams": {},
+        "rowGroup": false,
+        "hide": false,
+        "headerTooltip": "CPI index value or period change.",
+        "maxWidth": null,
+        "minWidth": 50,
+        "pinned": null,
+        "resizable": true,
+        "sortable": true,
+        "filter": "agNumberColumnFilter",
+        "workspaceColumn": {
+          "field": "value",
+          "headerName": "Value",
+          "cellDataType": "number",
+          "chartDataType": "series",
+          "renderFnParams": {},
+          "headerTooltip": "CPI index value or period change."
+        },
+        "colId": "value",
+        "suppressAutoSize": false,
+        "filterParams": {},
+        "cellRendererParams": {
+          "widgetColDefs": {
+            "date": {
+              "field": "date",
+              "headerName": "Date",
+              "cellDataType": "dateString",
+              "chartDataType": "category",
+              "renderFnParams": {},
+              "headerTooltip": "The date of the data.",
+              "pinned": "left"
+            },
+            "country": {
+              "field": "country",
+              "headerName": "Country",
+              "cellDataType": "text",
+              "chartDataType": "category",
+              "renderFnParams": {},
+              "headerTooltip": "Country"
+            },
+            "value": {
+              "field": "value",
+              "headerName": "Value",
+              "cellDataType": "number",
+              "chartDataType": "series",
+              "renderFnParams": {},
+              "headerTooltip": "CPI index value or period change."
+            }
+          },
+          "decimalPlacesToUse": 2
+        },
+        "enableRowGroup": false,
+        "enableValue": true,
+        "enablePivot": true,
+        "allowedAggFuncs": [
+          "sum",
+          "min",
+          "max",
+          "avg",
+          "count",
+          "first",
+          "last"
+        ],
+        "defaultAggFunc": "sum",
+        "__groupPath": [],
+        "groupPath": [],
+        "filterType": "number"
+      }
+    ],
+    "prepared": true
+  },
+  "table": {
+    "showAll": true,
+    "chartView": {
+      "enabled": false,
+      "chartType": "line",
+      "chartSettingsOpen": false
+    },
+    "columnsDefs": [
+      {
+        "field": "date",
+        "enableCellChangeWs": true,
+        "headerName": "Date",
+        "cellDataType": "dateString",
+        "formatterFn": null,
+        "headerTooltip": "The date of the data.",
+        "pinned": "left"
+      },
+      {
+        "field": "country",
+        "enableCellChangeWs": true,
+        "headerName": "Country",
+        "cellDataType": "text",
+        "formatterFn": null,
+        "headerTooltip": "Country"
+      },
+      {
+        "field": "value",
+        "enableCellChangeWs": true,
+        "headerName": "Value",
+        "cellDataType": "number",
+        "formatterFn": null,
+        "headerTooltip": "CPI index value or period change."
+      }
+    ],
+    "columnState": {
+      "default_": {
+        "sort": {
+          "sortModel": [
+            {
+              "colId": "date",
+              "sort": "desc"
+            }
+          ]
+        },
+        "columnPinning": {
+          "leftColIds": [
+            "date"
+          ],
+          "rightColIds": []
+        }
+      },
+      "default": {
+        "version": "perspective-1",
+        "columnOrder": {
+          "orderedColIds": [
+            "date",
+            "country",
+            "value"
+          ]
+        },
+        "columnSizing": {
+          "columnSizingModel": [
+            {
+              "colId": "date",
+              "width": 236.66666666666663
+            },
+            {
+              "colId": "country",
+              "width": 236.66666666666663
+            },
+            {
+              "colId": "value",
+              "width": 236.66666666666663
+            },
+            {
+              "colId": "ag-Grid-AutoColumn"
+            }
+          ]
+        },
+        "columnVisibility": {
+          "hiddenColIds": [
+            "country"
+          ]
+        },
+        "columnPinning": {
+          "leftColIds": [
+            "date"
+          ],
+          "rightColIds": []
+        },
+        "rowGroup": {
+          "groupColIds": [
+            "country"
+          ]
+        },
+        "rowGroupExpansion": {
+          "expandedRowGroupIds": [
+            "row-group-country-denmark"
+          ]
+        },
+        "aggregation": {
+          "aggregationModel": []
+        },
+        "pivot": {
+          "pivotMode": false,
+          "pivotColIds": []
+        },
+        "sort": {
+          "sortModel": []
+        },
+        "filter": {
+          "filterModel": {}
+        },
+        "pagination": {
+          "page": 0,
+          "pageSize": 100
+        },
+        "sideBar": {
+          "openToolPanel": "",
+          "visible": true
+        }
+      }
+    },
+    "enableAdvanced": true,
+    "filterModel": {
+      "default": {}
+    }
+  }
+}

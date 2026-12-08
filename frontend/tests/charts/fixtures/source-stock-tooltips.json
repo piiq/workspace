@@ -1,0 +1,5770 @@
+{
+  "base": {
+    "groupedColumn": [
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "3"
+            }
+          ]
+        }
+      }
+    ],
+    "stackedColumn": [
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "3"
+            }
+          ]
+        }
+      }
+    ],
+    "normalizedColumn": [
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10%"
+            }
+          ]
+        }
+      },
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100%"
+            }
+          ]
+        }
+      },
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "3%"
+            }
+          ]
+        }
+      }
+    ],
+    "groupedBar": [
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "3"
+            }
+          ]
+        }
+      }
+    ],
+    "stackedBar": [
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "3"
+            }
+          ]
+        }
+      }
+    ],
+    "normalizedBar": [
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10%"
+            }
+          ]
+        }
+      },
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100%"
+            }
+          ]
+        }
+      },
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "3%"
+            }
+          ]
+        }
+      }
+    ],
+    "line": [
+      {
+        "type": "line",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "shape": "circle",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#5090dc",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "line",
+        "xKey": "sector",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "shape": "circle",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#ffa03a",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "line",
+        "xKey": "sector",
+        "yKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "shape": "circle",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#459d55",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "3"
+            }
+          ]
+        }
+      }
+    ],
+    "stackedLine": [
+      {
+        "type": "line",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "shape": "circle",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#5090dc",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "line",
+        "xKey": "sector",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "shape": "circle",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#ffa03a",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "line",
+        "xKey": "sector",
+        "yKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "shape": "circle",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#459d55",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "3"
+            }
+          ]
+        }
+      }
+    ],
+    "normalizedLine": [
+      {
+        "type": "line",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "shape": "circle",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#5090dc",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10%"
+            }
+          ]
+        }
+      },
+      {
+        "type": "line",
+        "xKey": "sector",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "shape": "circle",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#ffa03a",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100%"
+            }
+          ]
+        }
+      },
+      {
+        "type": "line",
+        "xKey": "sector",
+        "yKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "shape": "circle",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#459d55",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "3%"
+            }
+          ]
+        }
+      }
+    ],
+    "area": [
+      {
+        "type": "area",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#5090dc",
+              "fillOpacity": 0.8,
+              "shape": "circle",
+              "stroke": "#2b5c95",
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#2b5c95",
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "area",
+        "xKey": "sector",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#ffa03a",
+              "fillOpacity": 0.8,
+              "shape": "circle",
+              "stroke": "#cc6f10",
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#cc6f10",
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "area",
+        "xKey": "sector",
+        "yKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#459d55",
+              "fillOpacity": 0.8,
+              "shape": "circle",
+              "stroke": "#1e652e",
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#1e652e",
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "3"
+            }
+          ]
+        }
+      }
+    ],
+    "stackedArea": [
+      {
+        "type": "area",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#5090dc",
+              "fillOpacity": 0.8,
+              "shape": "circle",
+              "stroke": "#2b5c95",
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#2b5c95",
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "area",
+        "xKey": "sector",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#ffa03a",
+              "fillOpacity": 0.8,
+              "shape": "circle",
+              "stroke": "#cc6f10",
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#cc6f10",
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "area",
+        "xKey": "sector",
+        "yKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#459d55",
+              "fillOpacity": 0.8,
+              "shape": "circle",
+              "stroke": "#1e652e",
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#1e652e",
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "3"
+            }
+          ]
+        }
+      }
+    ],
+    "normalizedArea": [
+      {
+        "type": "area",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#5090dc",
+              "fillOpacity": 0.8,
+              "shape": "circle",
+              "stroke": "#2b5c95",
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#2b5c95",
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10%"
+            }
+          ]
+        }
+      },
+      {
+        "type": "area",
+        "xKey": "sector",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#ffa03a",
+              "fillOpacity": 0.8,
+              "shape": "circle",
+              "stroke": "#cc6f10",
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#cc6f10",
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100%"
+            }
+          ]
+        }
+      },
+      {
+        "type": "area",
+        "xKey": "sector",
+        "yKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#459d55",
+              "fillOpacity": 0.8,
+              "shape": "circle",
+              "stroke": "#1e652e",
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#1e652e",
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "3%"
+            }
+          ]
+        }
+      }
+    ],
+    "pie": [
+      {
+        "type": "pie",
+        "angleKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "title": "",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Alpha",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      }
+    ],
+    "donut": [
+      {
+        "type": "donut",
+        "angleKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "title": "Price",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Alpha",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "donut",
+        "angleKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "title": "Volume",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Alpha",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "donut",
+        "angleKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "title": "Change",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Alpha",
+              "fallbackLabel": "change",
+              "value": "3"
+            }
+          ]
+        }
+      }
+    ],
+    "scatter": [
+      {
+        "type": "scatter",
+        "xKey": "price",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "title": "Volume vs Price",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "shape": "circle",
+              "fill": "#5090dc",
+              "fillOpacity": 0.8,
+              "stroke": "#2b5c95",
+              "strokeWidth": 1,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            },
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      }
+    ],
+    "bubble": [
+      {
+        "type": "bubble",
+        "xKey": "price",
+        "yKey": "volume",
+        "sizeKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "title": "Volume vs Price",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "shape": "circle",
+              "fill": "#5090dc",
+              "fillOpacity": 0.8,
+              "stroke": "#2b5c95",
+              "strokeWidth": 1,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            },
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            },
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "3"
+            }
+          ]
+        }
+      }
+    ],
+    "histogram": [
+      {
+        "type": "histogram",
+        "xKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10 - 12"
+            },
+            {
+              "label": "Frequency",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    ],
+    "radarLine": [
+      {
+        "type": "radar-line",
+        "angleKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "shape": "circle",
+              "enabled": true,
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            },
+            "line": {
+              "stroke": "#5090dc",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "radar-line",
+        "angleKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "shape": "circle",
+              "enabled": true,
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            },
+            "line": {
+              "stroke": "#ffa03a",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "radar-line",
+        "angleKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "shape": "circle",
+              "enabled": true,
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            },
+            "line": {
+              "stroke": "#459d55",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "3"
+            }
+          ]
+        }
+      }
+    ],
+    "radarArea": [
+      {
+        "type": "radar-area",
+        "angleKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "shape": "circle",
+              "enabled": false,
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            },
+            "line": {
+              "stroke": "#2b5c95",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "radar-area",
+        "angleKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "shape": "circle",
+              "enabled": false,
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            },
+            "line": {
+              "stroke": "#cc6f10",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "radar-area",
+        "angleKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "shape": "circle",
+              "enabled": false,
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            },
+            "line": {
+              "stroke": "#1e652e",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "3"
+            }
+          ]
+        }
+      }
+    ],
+    "radialColumn": [
+      {
+        "type": "radial-column",
+        "angleKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "radial-column",
+        "angleKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "radial-column",
+        "angleKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "3"
+            }
+          ]
+        }
+      }
+    ],
+    "radialBar": [
+      {
+        "type": "radial-bar",
+        "angleKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "radial-bar",
+        "angleKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "radial-bar",
+        "angleKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "3"
+            }
+          ]
+        }
+      }
+    ],
+    "nightingale": [
+      {
+        "type": "nightingale",
+        "angleKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "white",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "nightingale",
+        "angleKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#ffa03a",
+              "stroke": "white",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "nightingale",
+        "angleKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#459d55",
+              "stroke": "white",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "3"
+            }
+          ]
+        }
+      }
+    ],
+    "rangeBar": [
+      {
+        "type": "range-bar",
+        "xKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "Min - Max",
+              "value": "10 - 10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "range-bar",
+        "xKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "Min - Max",
+              "value": "100 - 100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "range-bar",
+        "xKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "Min - Max",
+              "value": "3 - 3"
+            }
+          ]
+        }
+      }
+    ],
+    "rangeArea": [
+      {
+        "type": "range-area",
+        "xKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "shape": "circle",
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            },
+            "line": {
+              "stroke": "#2b5c95",
+              "strokeOpacity": 1,
+              "strokeWidth": 1,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "Min - Max",
+              "value": "10 - 10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "range-area",
+        "xKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "shape": "circle",
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            },
+            "line": {
+              "stroke": "#cc6f10",
+              "strokeOpacity": 1,
+              "strokeWidth": 1,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "Min - Max",
+              "value": "100 - 100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "range-area",
+        "xKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "shape": "circle",
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            },
+            "line": {
+              "stroke": "#1e652e",
+              "strokeOpacity": 1,
+              "strokeWidth": 1,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "Min - Max",
+              "value": "3 - 3"
+            }
+          ]
+        }
+      }
+    ],
+    "boxPlot": [
+      {
+        "type": "box-plot",
+        "xKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "title": "Price",
+          "symbol": {
+            "marker": {
+              "fill": "#cbdef4",
+              "fillOpacity": 1,
+              "stroke": "#2b5c95",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Min",
+              "fallbackLabel": "min:0",
+              "value": "10"
+            },
+            {
+              "label": "Q1",
+              "fallbackLabel": "q1:0",
+              "value": "10"
+            },
+            {
+              "label": "Median",
+              "fallbackLabel": "median:0",
+              "value": "10"
+            },
+            {
+              "label": "Q3",
+              "fallbackLabel": "q3:0",
+              "value": "10"
+            },
+            {
+              "label": "Max",
+              "fallbackLabel": "max:0",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "box-plot",
+        "xKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "title": "Volume",
+          "symbol": {
+            "marker": {
+              "fill": "#ffe3c4",
+              "fillOpacity": 1,
+              "stroke": "#cc6f10",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Min",
+              "fallbackLabel": "min:1",
+              "value": "100"
+            },
+            {
+              "label": "Q1",
+              "fallbackLabel": "q1:1",
+              "value": "100"
+            },
+            {
+              "label": "Median",
+              "fallbackLabel": "median:1",
+              "value": "100"
+            },
+            {
+              "label": "Q3",
+              "fallbackLabel": "q3:1",
+              "value": "100"
+            },
+            {
+              "label": "Max",
+              "fallbackLabel": "max:1",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "box-plot",
+        "xKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "title": "Change",
+          "symbol": {
+            "marker": {
+              "fill": "#c7e2cc",
+              "fillOpacity": 1,
+              "stroke": "#1e652e",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Min",
+              "fallbackLabel": "min:2",
+              "value": "3"
+            },
+            {
+              "label": "Q1",
+              "fallbackLabel": "q1:2",
+              "value": "3"
+            },
+            {
+              "label": "Median",
+              "fallbackLabel": "median:2",
+              "value": "3"
+            },
+            {
+              "label": "Q3",
+              "fallbackLabel": "q3:2",
+              "value": "3"
+            },
+            {
+              "label": "Max",
+              "fallbackLabel": "max:2",
+              "value": "3"
+            }
+          ]
+        }
+      }
+    ],
+    "waterfall": [
+      {
+        "type": "waterfall",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      }
+    ],
+    "treemap": [
+      {
+        "type": "treemap",
+        "sizeKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "title": "Alpha",
+          "symbol": {
+            "marker": {
+              "shape": "square",
+              "fill": "#ffa03a",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": 10
+            },
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": 100
+            }
+          ]
+        }
+      }
+    ],
+    "sunburst": [
+      {
+        "type": "sunburst",
+        "sizeKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "title": "Alpha",
+          "symbol": {
+            "marker": {
+              "shape": "square",
+              "fill": "#ffa03a",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": 10
+            },
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": 100
+            }
+          ]
+        }
+      }
+    ],
+    "heatmap": [
+      {
+        "type": "heatmap",
+        "xKey": "AG-GRID-DEFAULT-HEATMAP-SERIES-KEY",
+        "yKey": "AG-GRID-DEFAULT-HEATMAP-CATEGORY-KEY",
+        "tooltip": {
+          "type": "structured",
+          "title": "",
+          "symbol": {
+            "marker": {
+              "shape": "square",
+              "fill": "rgb(254, 164, 50)",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Sector",
+              "value": "Alpha"
+            },
+            {
+              "label": "Price",
+              "value": "10"
+            }
+          ]
+        }
+      }
+    ],
+    "funnel": [
+      {
+        "type": "funnel",
+        "tooltip": {
+          "type": "structured",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "fillOpacity": 1,
+              "stroke": "#2b5c95",
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Alpha",
+              "value": "10"
+            }
+          ]
+        }
+      }
+    ],
+    "coneFunnel": [
+      {
+        "type": "cone-funnel",
+        "tooltip": {
+          "type": "structured",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "fillOpacity": 1,
+              "stroke": "#5090dc",
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Alpha",
+              "value": "10"
+            }
+          ]
+        }
+      }
+    ],
+    "pyramid": [
+      {
+        "type": "pyramid",
+        "tooltip": {
+          "type": "structured",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "fillOpacity": 1,
+              "stroke": "#2b5c95",
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Alpha",
+              "value": "10"
+            }
+          ]
+        }
+      }
+    ],
+    "columnLineCombo": [
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "line",
+        "xKey": "sector",
+        "yKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "shape": "circle",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#459d55",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "3"
+            }
+          ]
+        }
+      }
+    ],
+    "areaColumnCombo": [
+      {
+        "type": "area",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#5090dc",
+              "fillOpacity": 0.8,
+              "shape": "circle",
+              "stroke": "#2b5c95",
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#2b5c95",
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "area",
+        "xKey": "sector",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#ffa03a",
+              "fillOpacity": 0.8,
+              "shape": "circle",
+              "stroke": "#cc6f10",
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#cc6f10",
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "3"
+            }
+          ]
+        }
+      }
+    ],
+    "customCombo": [
+      {
+        "type": "line",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "shape": "circle",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#5090dc",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "line",
+        "xKey": "sector",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "shape": "circle",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#ffa03a",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "line",
+        "xKey": "sector",
+        "yKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "shape": "circle",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#459d55",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "3"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "repeated": {
+    "groupedColumn": [
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    ],
+    "stackedColumn": [
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    ],
+    "normalizedColumn": [
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10%"
+            }
+          ]
+        }
+      },
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100%"
+            }
+          ]
+        }
+      },
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "1%"
+            }
+          ]
+        }
+      }
+    ],
+    "groupedBar": [
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    ],
+    "stackedBar": [
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    ],
+    "normalizedBar": [
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10%"
+            }
+          ]
+        }
+      },
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100%"
+            }
+          ]
+        }
+      },
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "1%"
+            }
+          ]
+        }
+      }
+    ],
+    "line": [
+      {
+        "type": "line",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "shape": "circle",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#5090dc",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "line",
+        "xKey": "sector",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "shape": "circle",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#ffa03a",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "line",
+        "xKey": "sector",
+        "yKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "shape": "circle",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#459d55",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    ],
+    "stackedLine": [
+      {
+        "type": "line",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "shape": "circle",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#5090dc",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "line",
+        "xKey": "sector",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "shape": "circle",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#ffa03a",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "line",
+        "xKey": "sector",
+        "yKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "shape": "circle",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#459d55",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    ],
+    "normalizedLine": [
+      {
+        "type": "line",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "shape": "circle",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#5090dc",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10%"
+            }
+          ]
+        }
+      },
+      {
+        "type": "line",
+        "xKey": "sector",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "shape": "circle",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#ffa03a",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100%"
+            }
+          ]
+        }
+      },
+      {
+        "type": "line",
+        "xKey": "sector",
+        "yKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "shape": "circle",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#459d55",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "1%"
+            }
+          ]
+        }
+      }
+    ],
+    "area": [
+      {
+        "type": "area",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#5090dc",
+              "fillOpacity": 0.8,
+              "shape": "circle",
+              "stroke": "#2b5c95",
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#2b5c95",
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "area",
+        "xKey": "sector",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#ffa03a",
+              "fillOpacity": 0.8,
+              "shape": "circle",
+              "stroke": "#cc6f10",
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#cc6f10",
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "area",
+        "xKey": "sector",
+        "yKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#459d55",
+              "fillOpacity": 0.8,
+              "shape": "circle",
+              "stroke": "#1e652e",
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#1e652e",
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    ],
+    "stackedArea": [
+      {
+        "type": "area",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#5090dc",
+              "fillOpacity": 0.8,
+              "shape": "circle",
+              "stroke": "#2b5c95",
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#2b5c95",
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "area",
+        "xKey": "sector",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#ffa03a",
+              "fillOpacity": 0.8,
+              "shape": "circle",
+              "stroke": "#cc6f10",
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#cc6f10",
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "area",
+        "xKey": "sector",
+        "yKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#459d55",
+              "fillOpacity": 0.8,
+              "shape": "circle",
+              "stroke": "#1e652e",
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#1e652e",
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    ],
+    "normalizedArea": [
+      {
+        "type": "area",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#5090dc",
+              "fillOpacity": 0.8,
+              "shape": "circle",
+              "stroke": "#2b5c95",
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#2b5c95",
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10%"
+            }
+          ]
+        }
+      },
+      {
+        "type": "area",
+        "xKey": "sector",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#ffa03a",
+              "fillOpacity": 0.8,
+              "shape": "circle",
+              "stroke": "#cc6f10",
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#cc6f10",
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100%"
+            }
+          ]
+        }
+      },
+      {
+        "type": "area",
+        "xKey": "sector",
+        "yKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#459d55",
+              "fillOpacity": 0.8,
+              "shape": "circle",
+              "stroke": "#1e652e",
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#1e652e",
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "1%"
+            }
+          ]
+        }
+      }
+    ],
+    "pie": [
+      {
+        "type": "pie",
+        "angleKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "title": "",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Alpha",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      }
+    ],
+    "donut": [
+      {
+        "type": "donut",
+        "angleKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "title": "Price",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Alpha",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "donut",
+        "angleKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "title": "Volume",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Alpha",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "donut",
+        "angleKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "title": "Change",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Alpha",
+              "fallbackLabel": "change",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    ],
+    "scatter": [
+      {
+        "type": "scatter",
+        "xKey": "price",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "title": "Volume vs Price",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "shape": "circle",
+              "fill": "#5090dc",
+              "fillOpacity": 0.8,
+              "stroke": "#2b5c95",
+              "strokeWidth": 1,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            },
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      }
+    ],
+    "bubble": [
+      {
+        "type": "bubble",
+        "xKey": "price",
+        "yKey": "volume",
+        "sizeKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "title": "Volume vs Price",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "shape": "circle",
+              "fill": "#5090dc",
+              "fillOpacity": 0.8,
+              "stroke": "#2b5c95",
+              "strokeWidth": 1,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            },
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            },
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    ],
+    "histogram": [
+      {
+        "type": "histogram",
+        "xKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10 - 15"
+            },
+            {
+              "label": "Frequency",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    ],
+    "radarLine": [
+      {
+        "type": "radar-line",
+        "angleKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "shape": "circle",
+              "enabled": true,
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            },
+            "line": {
+              "stroke": "#5090dc",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "radar-line",
+        "angleKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "shape": "circle",
+              "enabled": true,
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            },
+            "line": {
+              "stroke": "#ffa03a",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "radar-line",
+        "angleKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "shape": "circle",
+              "enabled": true,
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            },
+            "line": {
+              "stroke": "#459d55",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    ],
+    "radarArea": [
+      {
+        "type": "radar-area",
+        "angleKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "shape": "circle",
+              "enabled": false,
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            },
+            "line": {
+              "stroke": "#2b5c95",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "radar-area",
+        "angleKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "shape": "circle",
+              "enabled": false,
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            },
+            "line": {
+              "stroke": "#cc6f10",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "radar-area",
+        "angleKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "shape": "circle",
+              "enabled": false,
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            },
+            "line": {
+              "stroke": "#1e652e",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    ],
+    "radialColumn": [
+      {
+        "type": "radial-column",
+        "angleKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "radial-column",
+        "angleKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "radial-column",
+        "angleKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    ],
+    "radialBar": [
+      {
+        "type": "radial-bar",
+        "angleKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "radial-bar",
+        "angleKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "radial-bar",
+        "angleKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    ],
+    "nightingale": [
+      {
+        "type": "nightingale",
+        "angleKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "white",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "nightingale",
+        "angleKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#ffa03a",
+              "stroke": "white",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "nightingale",
+        "angleKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#459d55",
+              "stroke": "white",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    ],
+    "rangeBar": [
+      {
+        "type": "range-bar",
+        "xKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "Min - Max",
+              "value": "-5 - 20"
+            }
+          ]
+        }
+      },
+      {
+        "type": "range-bar",
+        "xKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "Min - Max",
+              "value": "100 - 300"
+            }
+          ]
+        }
+      },
+      {
+        "type": "range-bar",
+        "xKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "Min - Max",
+              "value": "1 - 3"
+            }
+          ]
+        }
+      }
+    ],
+    "rangeArea": [
+      {
+        "type": "range-area",
+        "xKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "shape": "circle",
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            },
+            "line": {
+              "stroke": "#2b5c95",
+              "strokeOpacity": 1,
+              "strokeWidth": 1,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "Min - Max",
+              "value": "-5 - 20"
+            }
+          ]
+        }
+      },
+      {
+        "type": "range-area",
+        "xKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "shape": "circle",
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            },
+            "line": {
+              "stroke": "#cc6f10",
+              "strokeOpacity": 1,
+              "strokeWidth": 1,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "Min - Max",
+              "value": "100 - 300"
+            }
+          ]
+        }
+      },
+      {
+        "type": "range-area",
+        "xKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "shape": "circle",
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            },
+            "line": {
+              "stroke": "#1e652e",
+              "strokeOpacity": 1,
+              "strokeWidth": 1,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "Min - Max",
+              "value": "1 - 3"
+            }
+          ]
+        }
+      }
+    ],
+    "boxPlot": [
+      {
+        "type": "box-plot",
+        "xKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "title": "Price",
+          "symbol": {
+            "marker": {
+              "fill": "#cbdef4",
+              "fillOpacity": 1,
+              "stroke": "#2b5c95",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Min",
+              "fallbackLabel": "min:0",
+              "value": "-5"
+            },
+            {
+              "label": "Q1",
+              "fallbackLabel": "q1:0",
+              "value": "2.5"
+            },
+            {
+              "label": "Median",
+              "fallbackLabel": "median:0",
+              "value": "10"
+            },
+            {
+              "label": "Q3",
+              "fallbackLabel": "q3:0",
+              "value": "15"
+            },
+            {
+              "label": "Max",
+              "fallbackLabel": "max:0",
+              "value": "20"
+            }
+          ]
+        }
+      },
+      {
+        "type": "box-plot",
+        "xKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "title": "Volume",
+          "symbol": {
+            "marker": {
+              "fill": "#ffe3c4",
+              "fillOpacity": 1,
+              "stroke": "#cc6f10",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Min",
+              "fallbackLabel": "min:1",
+              "value": "100"
+            },
+            {
+              "label": "Q1",
+              "fallbackLabel": "q1:1",
+              "value": "150"
+            },
+            {
+              "label": "Median",
+              "fallbackLabel": "median:1",
+              "value": "200"
+            },
+            {
+              "label": "Q3",
+              "fallbackLabel": "q3:1",
+              "value": "250"
+            },
+            {
+              "label": "Max",
+              "fallbackLabel": "max:1",
+              "value": "300"
+            }
+          ]
+        }
+      },
+      {
+        "type": "box-plot",
+        "xKey": "sector",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "title": "Change",
+          "symbol": {
+            "marker": {
+              "fill": "#c7e2cc",
+              "fillOpacity": 1,
+              "stroke": "#1e652e",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Min",
+              "fallbackLabel": "min:2",
+              "value": "1"
+            },
+            {
+              "label": "Q1",
+              "fallbackLabel": "q1:2",
+              "value": "1.5"
+            },
+            {
+              "label": "Median",
+              "fallbackLabel": "median:2",
+              "value": "2"
+            },
+            {
+              "label": "Q3",
+              "fallbackLabel": "q3:2",
+              "value": "2.5"
+            },
+            {
+              "label": "Max",
+              "fallbackLabel": "max:2",
+              "value": "3"
+            }
+          ]
+        }
+      }
+    ],
+    "waterfall": [
+      {
+        "type": "waterfall",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      }
+    ],
+    "treemap": [
+      {
+        "type": "treemap",
+        "sizeKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "title": "Beta",
+          "symbol": {
+            "marker": {
+              "shape": "square",
+              "fill": "#459d55",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": 30
+            },
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": 500
+            }
+          ]
+        }
+      }
+    ],
+    "sunburst": [
+      {
+        "type": "sunburst",
+        "sizeKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "title": "Beta",
+          "symbol": {
+            "marker": {
+              "shape": "square",
+              "fill": "#459d55",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": 30
+            },
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": 500
+            }
+          ]
+        }
+      }
+    ],
+    "heatmap": [
+      {
+        "type": "heatmap",
+        "xKey": "AG-GRID-DEFAULT-HEATMAP-SERIES-KEY",
+        "yKey": "AG-GRID-DEFAULT-HEATMAP-CATEGORY-KEY",
+        "tooltip": {
+          "type": "structured",
+          "title": "",
+          "symbol": {
+            "marker": {
+              "shape": "square",
+              "fill": "rgb(254, 162, 53)",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Sector",
+              "value": "Alpha"
+            },
+            {
+              "label": "Price",
+              "value": "10"
+            }
+          ]
+        }
+      }
+    ],
+    "funnel": [
+      {
+        "type": "funnel",
+        "tooltip": {
+          "type": "structured",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "fillOpacity": 1,
+              "stroke": "#2b5c95",
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Alpha",
+              "value": "10"
+            }
+          ]
+        }
+      }
+    ],
+    "coneFunnel": [
+      {
+        "type": "cone-funnel",
+        "tooltip": {
+          "type": "structured",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "fillOpacity": 1,
+              "stroke": "#5090dc",
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Alpha",
+              "value": "10"
+            }
+          ]
+        }
+      }
+    ],
+    "pyramid": [
+      {
+        "type": "pyramid",
+        "tooltip": {
+          "type": "structured",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "fillOpacity": 1,
+              "stroke": "#2b5c95",
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Alpha",
+              "value": "10"
+            }
+          ]
+        }
+      }
+    ],
+    "columnLineCombo": [
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "line",
+        "xKey": "sector",
+        "yKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "shape": "circle",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#459d55",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    ],
+    "areaColumnCombo": [
+      {
+        "type": "area",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#5090dc",
+              "fillOpacity": 0.8,
+              "shape": "circle",
+              "stroke": "#2b5c95",
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#2b5c95",
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "area",
+        "xKey": "sector",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#ffa03a",
+              "fillOpacity": 0.8,
+              "shape": "circle",
+              "stroke": "#cc6f10",
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#cc6f10",
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "bar",
+        "xKey": "sector",
+        "yKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "strokeWidth": 0,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    ],
+    "customCombo": [
+      {
+        "type": "line",
+        "xKey": "sector",
+        "yKey": "price",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#5090dc",
+              "stroke": "#2b5c95",
+              "shape": "circle",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#5090dc",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Price",
+              "fallbackLabel": "price",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      {
+        "type": "line",
+        "xKey": "sector",
+        "yKey": "volume",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#ffa03a",
+              "stroke": "#cc6f10",
+              "shape": "circle",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#ffa03a",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Volume",
+              "fallbackLabel": "volume",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      {
+        "type": "line",
+        "xKey": "sector",
+        "yKey": "change",
+        "tooltip": {
+          "type": "structured",
+          "heading": "Alpha",
+          "symbol": {
+            "marker": {
+              "size": 7,
+              "fill": "#459d55",
+              "stroke": "#1e652e",
+              "shape": "circle",
+              "fillOpacity": 1,
+              "strokeWidth": 0,
+              "strokeOpacity": 1,
+              "lineDash": [
+                0
+              ],
+              "lineDashOffset": 0,
+              "enabled": true
+            },
+            "line": {
+              "stroke": "#459d55",
+              "strokeOpacity": 1,
+              "strokeWidth": 2,
+              "lineDash": [
+                0
+              ]
+            }
+          },
+          "data": [
+            {
+              "label": "Change",
+              "fallbackLabel": "change",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

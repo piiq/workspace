@@ -1,0 +1,312 @@
+{
+  "rangeBar-vertical-inside": {
+    "plot": {
+      "x": 50,
+      "y": 20,
+      "width": 530,
+      "height": 338
+    },
+    "labels": [
+      {
+        "text": "-5",
+        "x": 182.5,
+        "y": 310,
+        "font": {
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": "400",
+          "color": "#151518"
+        },
+        "align": "center",
+        "baseline": "bottom"
+      },
+      {
+        "text": "20",
+        "x": 182.5,
+        "y": 111,
+        "font": {
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": "400",
+          "color": "#151518"
+        },
+        "align": "center",
+        "baseline": "top"
+      },
+      {
+        "text": "15",
+        "x": 447.5,
+        "y": 141,
+        "font": {
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": "400",
+          "color": "#151518"
+        },
+        "align": "center",
+        "baseline": "bottom"
+      },
+      {
+        "text": "30",
+        "x": 447.5,
+        "y": 26,
+        "font": {
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": "400",
+          "color": "#151518"
+        },
+        "align": "center",
+        "baseline": "top"
+      }
+    ]
+  },
+  "rangeBar-vertical-outside": {
+    "plot": {
+      "x": 50,
+      "y": 20,
+      "width": 530,
+      "height": 338
+    },
+    "labels": [
+      {
+        "text": "-5",
+        "x": 182.5,
+        "y": 322,
+        "font": {
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": "400",
+          "color": "#151518"
+        },
+        "align": "center",
+        "baseline": "top"
+      },
+      {
+        "text": "20",
+        "x": 182.5,
+        "y": 99,
+        "font": {
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": "400",
+          "color": "#151518"
+        },
+        "align": "center",
+        "baseline": "bottom"
+      },
+      {
+        "text": "15",
+        "x": 447.5,
+        "y": 153,
+        "font": {
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": "400",
+          "color": "#151518"
+        },
+        "align": "center",
+        "baseline": "top"
+      },
+      {
+        "text": "30",
+        "x": 447.5,
+        "y": 14,
+        "font": {
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": "400",
+          "color": "#151518"
+        },
+        "align": "center",
+        "baseline": "bottom"
+      }
+    ]
+  },
+  "rangeBar-horizontal-inside": {
+    "plot": {
+      "x": 62,
+      "y": 20,
+      "width": 518,
+      "height": 340
+    },
+    "labels": [
+      {
+        "text": "-5",
+        "x": 133,
+        "y": 105,
+        "font": {
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": "400",
+          "color": "#151518"
+        },
+        "align": "left",
+        "baseline": "middle"
+      },
+      {
+        "text": "20",
+        "x": 445,
+        "y": 105,
+        "font": {
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": "400",
+          "color": "#151518"
+        },
+        "align": "right",
+        "baseline": "middle"
+      },
+      {
+        "text": "15",
+        "x": 392,
+        "y": 275,
+        "font": {
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": "400",
+          "color": "#151518"
+        },
+        "align": "left",
+        "baseline": "middle"
+      },
+      {
+        "text": "30",
+        "x": 574,
+        "y": 275,
+        "font": {
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": "400",
+          "color": "#151518"
+        },
+        "align": "right",
+        "baseline": "middle"
+      }
+    ]
+  },
+  "rangeBar-horizontal-outside": {
+    "plot": {
+      "x": 62,
+      "y": 20,
+      "width": 518,
+      "height": 340
+    },
+    "labels": [
+      {
+        "text": "-5",
+        "x": 121,
+        "y": 105,
+        "font": {
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": "400",
+          "color": "#151518"
+        },
+        "align": "right",
+        "baseline": "middle"
+      },
+      {
+        "text": "20",
+        "x": 457,
+        "y": 105,
+        "font": {
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": "400",
+          "color": "#151518"
+        },
+        "align": "left",
+        "baseline": "middle"
+      },
+      {
+        "text": "15",
+        "x": 380,
+        "y": 275,
+        "font": {
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": "400",
+          "color": "#151518"
+        },
+        "align": "right",
+        "baseline": "middle"
+      },
+      {
+        "text": "30",
+        "x": 586,
+        "y": 275,
+        "font": {
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": "400",
+          "color": "#151518"
+        },
+        "align": "left",
+        "baseline": "middle"
+      }
+    ]
+  },
+  "rangeArea-vertical-outside": {
+    "plot": {
+      "x": 50,
+      "y": 20,
+      "width": 530,
+      "height": 338
+    },
+    "labels": [
+      {
+        "text": "20",
+        "x": 50,
+        "y": 94.5,
+        "font": {
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": "400",
+          "color": "#fff"
+        },
+        "align": "center",
+        "baseline": "bottom"
+      },
+      {
+        "text": "-5",
+        "x": 50,
+        "y": 325.75,
+        "font": {
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": "400",
+          "color": "#fff"
+        },
+        "align": "center",
+        "baseline": "top"
+      },
+      {
+        "text": "30",
+        "x": 580,
+        "y": 10,
+        "font": {
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": "400",
+          "color": "#fff"
+        },
+        "align": "center",
+        "baseline": "bottom"
+      },
+      {
+        "text": "15",
+        "x": 580,
+        "y": 156.75,
+        "font": {
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": "400",
+          "color": "#fff"
+        },
+        "align": "center",
+        "baseline": "top"
+      }
+    ]
+  }
+}
