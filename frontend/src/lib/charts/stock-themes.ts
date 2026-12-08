@@ -1,4 +1,5 @@
 import palettes from "./stock-palettes.json";
+import { stockChartColors } from "./theme-colors";
 import type { ChartTheme } from "./types";
 export const stockThemeNames = Object.keys(palettes);
 export const stockThemes: Record<string, ChartTheme> = Object.fromEntries(
@@ -10,23 +11,23 @@ export const stockThemes: Record<string, ChartTheme> = Object.fromEntries(
         fontFamily: "Verdana, sans-serif",
         fontSize: 12,
         fontWeight: 400,
-        backgroundColor: "#ffffff",
-        chartBackgroundColor: "#ffffff",
-        foregroundColor: "#181d1f",
-        textColor: "#181d1f",
-        axisColor: "#b4b6b6",
-        gridLineColor: "#e8e8e9",
-        subtleTextColor: "#707374",
-        borderColor: "rgba(24, 29, 31, 0.15)",
+        backgroundColor: stockChartColors.background,
+        chartBackgroundColor: stockChartColors.background,
+        foregroundColor: stockChartColors.text,
+        textColor: stockChartColors.text,
+        axisColor: stockChartColors.axis,
+        gridLineColor: stockChartColors.gridLine,
+        subtleTextColor: stockChartColors.subtleText,
+        borderColor: stockChartColors.themeBorder,
         borderRadius: 4,
-        chromeBackgroundColor: "#fafafb",
-        chromeTextColor: "#181d1f",
-        chromeSubtleTextColor: "#707374",
-        tooltipBackgroundColor: "#fafafb",
-        tooltipTextColor: "#181d1f",
-        tooltipSubtleTextColor: "#707374",
+        chromeBackgroundColor: stockChartColors.chrome,
+        chromeTextColor: stockChartColors.text,
+        chromeSubtleTextColor: stockChartColors.subtleText,
+        tooltipBackgroundColor: stockChartColors.chrome,
+        tooltipTextColor: stockChartColors.text,
+        tooltipSubtleTextColor: stockChartColors.subtleText,
         tooltipBorder: true,
-        popupShadow: "0 0 16px rgba(0, 0, 0, 0.15)",
+        popupShadow: stockChartColors.popupShadow,
         ...Object.fromEntries(
           Object.entries(palette).filter(
             ([key]) => !["fills", "strokes", "fillsFallback"].includes(key),

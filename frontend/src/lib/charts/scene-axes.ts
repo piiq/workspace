@@ -10,6 +10,7 @@ import {
 } from "./layout";
 import { type ChartScene, sceneText } from "./scene";
 import { automaticNumericViewport } from "./scene-auto-zoom";
+import { chartColorsForBackground } from "./theme-colors";
 import type { ChartModel } from "./types";
 
 export function cartesianLayout(
@@ -279,13 +280,13 @@ export function cartesianLayout(
     numberAxis.gridColor ??
     String(
       options.themeParams.gridLineColor ??
-        (options.background === "#ffffff" ? "#e6e6e6" : "#515153"),
+        chartColorsForBackground(options.background).plotGridLine,
     );
   const line =
     categoryAxis.lineColor ??
     String(
       options.themeParams.axisColor ??
-        (options.background === "#ffffff" ? "#bfbfbf" : "#c1c1c2"),
+        chartColorsForBackground(options.background).plotAxis,
     );
   const tick = (axis: typeof xAxis, coordinate: number, x: boolean) => {
     if (!axis.ticks) return;

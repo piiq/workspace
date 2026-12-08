@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
+import { chartColors } from "./theme-colors";
 import "./ChartLegend.css";
 import { transposeChartRows } from "./data";
 import { type LegendPage, legendGridLayout } from "./legend-layout";
@@ -444,10 +445,15 @@ export function layoutChartLegend(
     const active = String(
       themeParams.foregroundColor ??
         themeParams.textColor ??
-        (font.color === "#181d1f" ? "#181d1f" : "#fff"),
+        (font.color === chartColors.light.text
+          ? chartColors.light.text
+          : chartColors.dark.text),
     );
     const inactive = String(
-      themeParams.subtleTextColor ?? (active === "#181d1f" ? "#707374" : "#7a7a7b"),
+      themeParams.subtleTextColor ??
+        (active === chartColors.light.text
+          ? chartColors.light.subtleText
+          : chartColors.dark.subtleText),
     );
     for (const [direction, enabled, cx] of [
       [-1, page > 0, x + 6],

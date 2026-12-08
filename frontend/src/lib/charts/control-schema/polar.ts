@@ -1,0 +1,118 @@
+import type { ChartType } from "../types";
+import {
+  chartBackgroundFields,
+  chartPaddingFields,
+  chartTitleFields,
+  legendFields,
+  polarTitleFields,
+  subtitleFields,
+} from "./chart-fields";
+import { nightingaleGroups, radarGroups, radialGroups } from "./groups";
+import {
+  nightingaleAxisFields,
+  nightingaleStrokeFields,
+  polarLabelsFields,
+  polarPaddingFields,
+  radarAreaMarkersFields,
+  radarAreaStrokeFields,
+  radarAxisFields,
+  radarLineMarkersFields,
+  radarLineStrokeFields,
+  radialBarAxisFields,
+  radialBarLabelsFields,
+  radialColumnAxisFields,
+} from "./polar-fields";
+import {
+  barStrokeFields,
+  darkLabelsFields,
+  labelsFields,
+  singleTooltipFields,
+} from "./series-fields";
+import type { ChartControlSchema } from "./types";
+
+export const polarSchemas = {
+  radarLine: {
+    groups: radarGroups,
+    fields: [
+      ...chartPaddingFields,
+      ...chartBackgroundFields,
+      ...chartTitleFields,
+      ...subtitleFields,
+      ...polarTitleFields,
+      ...legendFields,
+      ...singleTooltipFields,
+      ...radarLineStrokeFields,
+      ...radarLineMarkersFields,
+      ...labelsFields,
+      ...radarAxisFields,
+      ...polarLabelsFields,
+    ],
+  },
+  radarArea: {
+    groups: radarGroups,
+    fields: [
+      ...chartPaddingFields,
+      ...chartBackgroundFields,
+      ...chartTitleFields,
+      ...subtitleFields,
+      ...polarTitleFields,
+      ...legendFields,
+      ...singleTooltipFields,
+      ...radarAreaStrokeFields,
+      ...radarAreaMarkersFields,
+      ...labelsFields,
+      ...radarAxisFields,
+      ...polarLabelsFields,
+    ],
+  },
+  radialColumn: {
+    groups: radialGroups,
+    fields: [
+      ...chartPaddingFields,
+      ...chartBackgroundFields,
+      ...chartTitleFields,
+      ...subtitleFields,
+      ...polarTitleFields,
+      ...legendFields,
+      ...singleTooltipFields,
+      ...barStrokeFields,
+      ...labelsFields,
+      ...radialColumnAxisFields,
+      ...polarLabelsFields,
+      ...polarPaddingFields,
+    ],
+  },
+  radialBar: {
+    groups: radialGroups,
+    fields: [
+      ...chartPaddingFields,
+      ...chartBackgroundFields,
+      ...chartTitleFields,
+      ...subtitleFields,
+      ...polarTitleFields,
+      ...legendFields,
+      ...singleTooltipFields,
+      ...barStrokeFields,
+      ...darkLabelsFields,
+      ...radialBarAxisFields,
+      ...radialBarLabelsFields,
+      ...polarPaddingFields,
+    ],
+  },
+  nightingale: {
+    groups: nightingaleGroups,
+    fields: [
+      ...chartPaddingFields,
+      ...chartBackgroundFields,
+      ...chartTitleFields,
+      ...subtitleFields,
+      ...polarTitleFields,
+      ...legendFields,
+      ...singleTooltipFields,
+      ...nightingaleStrokeFields,
+      ...labelsFields,
+      ...nightingaleAxisFields,
+      ...polarLabelsFields,
+    ],
+  },
+} satisfies Partial<Record<ChartType, ChartControlSchema>>;

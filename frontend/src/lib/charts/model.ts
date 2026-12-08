@@ -1,6 +1,13 @@
 import { merge } from "lodash";
 import { controlStyleFamily } from "./control-bindings";
 import { initializeStockOptions, initializeStockSeries } from "./stock";
+import {
+  chartColors,
+  chartPalette,
+  chartStrokes,
+  lightChartStrokes,
+  seriesColors,
+} from "./theme-colors";
 import type {
   ChartAxis,
   ChartColumn,
@@ -15,42 +22,7 @@ import type {
 } from "./types";
 import { chartTypes } from "./types";
 
-export const chartPalette = [
-  "#5090dc",
-  "#ffa03a",
-  "#459d55",
-  "#34bfe1",
-  "#e1cc00",
-  "#9669cb",
-  "#b5b5b5",
-  "#bd5aa7",
-  "#8a6224",
-  "#ef5452",
-];
-export const chartStrokes = [
-  "#74a8e6",
-  "#ffbe70",
-  "#6cb176",
-  "#75d4ef",
-  "#f6e559",
-  "#aa86d8",
-  "#a1a1a1",
-  "#ce7ab9",
-  "#997b52",
-  "#ff7872",
-];
-export const lightChartStrokes = [
-  "#2b5c95",
-  "#cc6f10",
-  "#1e652e",
-  "#18859e",
-  "#a69400",
-  "#603c88",
-  "#575757",
-  "#7d2f6d",
-  "#4f3508",
-  "#a82529",
-];
+export { chartPalette, chartStrokes, lightChartStrokes } from "./theme-colors";
 export const themeIsDark = (theme: string | ChartTheme | undefined) =>
   typeof theme === "string"
     ? theme === "dark"
@@ -58,7 +30,7 @@ export const themeIsDark = (theme: string | ChartTheme | undefined) =>
 const font = (dark: boolean, size = 12): ChartFont => ({
   fontFamily: "Verdana, sans-serif",
   fontSize: size,
-  color: dark ? "#fff" : "#181d1f",
+  color: chartColors[dark ? "dark" : "light"].text,
   fontWeight: 400,
   fontStyle: "normal",
 });
@@ -143,7 +115,7 @@ export function defaultSeries(dark: boolean): SeriesOptions {
     visible: true,
     secondaryAxis: false,
     shadow: false,
-    shadowColor: "#00000080",
+    shadowColor: seriesColors.shadow,
     shadowBlur: 5,
     shadowX: 3,
     shadowY: 3,
@@ -173,11 +145,14 @@ export function defaultOptions(dark = true): ChartOptions {
     subtitle: {
       enabled: false,
       text: "Subtitle",
-      font: { ...font(dark, 13), color: dark ? "#7a7a7b" : "#707374" },
+      font: {
+        ...font(dark, 13),
+        color: chartColors[dark ? "dark" : "light"].subtleText,
+      },
       spacing: 20,
     },
     padding: { top: 20, right: 20, bottom: 20, left: 20 },
-    background: dark ? "#151518" : "#ffffff",
+    background: chartColors[dark ? "dark" : "light"].background,
     backgroundVisible: true,
     legend: {
       enabled: true,
@@ -212,7 +187,7 @@ export function defaultOptions(dark = true): ChartOptions {
     crosshair: {
       label: false,
       snap: true,
-      color: dark ? "#7a7a7b" : "#707374",
+      color: chartColors[dark ? "dark" : "light"].subtleText,
     },
     polarInnerRadius: 0,
     polarShape: "polygon",
@@ -597,7 +572,7 @@ export function normalizeModel(
   if (!input.options)
     applyLegacyChartOptions(options, type, input.chartOptions, series);
   if (input.chartThemeName && input.appliedThemeName !== input.chartThemeName) {
-    options.background = dark ? "#151518" : "#ffffff";
+    options.background = chartColors[dark ? "dark" : "light"].background;
     for (const node of [
       options.title.font,
       options.subtitle.font,
@@ -608,15 +583,27 @@ export function normalizeModel(
       options.axes.y.titleFont,
       options.gradientLegend.font,
     ])
-      if (["#fff", "#ffffff", "#181d1f", "#151518"].includes(node.color))
-        node.color = dark ? "#fff" : "#181d1f";
+      if (
+        [
+          chartColors.dark.text,
+          chartColors.light.background,
+          chartColors.light.text,
+          chartColors.dark.background,
+        ].includes(node.color)
+      )
+        node.color = chartColors[dark ? "dark" : "light"].text;
     for (const field of series) {
       const style = options.series[field];
       const explicit =
         options.seriesDefaults?.[controlStyleFamily(type)]?.labelFont?.color;
       if (
         explicit === undefined &&
-        ["#fff", "#ffffff", "#181d1f", "#151518"].includes(style.labelFont.color)
+        [
+          chartColors.dark.text,
+          chartColors.light.background,
+          chartColors.light.text,
+          chartColors.dark.background,
+        ].includes(style.labelFont.color)
       )
         style.labelFont.color = [
           "pie",
@@ -630,9 +617,7 @@ export function normalizeModel(
           "histogram",
         ].includes(type)
           ? options.background
-          : dark
-            ? "#fff"
-            : "#181d1f";
+          : chartColors[dark ? "dark" : "light"].text;
     }
   }
   if (typeof theme !== "string") {
@@ -644,7 +629,8 @@ export function normalizeModel(
       typeof params.backgroundColor === "string" &&
       (!input.options ||
         options.background ===
-          (previousParams.backgroundColor ?? (dark ? "#151518" : "#ffffff")))
+          (previousParams.backgroundColor ??
+            chartColors[dark ? "dark" : "light"].background))
     )
       options.background = params.backgroundColor;
     if (
@@ -690,7 +676,8 @@ export function normalizeModel(
         node.fontWeight = params.fontWeight;
       if (
         typeof params.textColor === "string" &&
-        node.color === (previousParams.textColor ?? (dark ? "#fff" : "#181d1f"))
+        node.color ===
+          (previousParams.textColor ?? chartColors[dark ? "dark" : "light"].text)
       )
         node.color = params.textColor;
     }
@@ -749,10 +736,10 @@ export function normalizeModel(
       const style = options.series[field];
       const before =
         (input.options?.themeParams.neutral as { stroke?: string } | undefined)
-          ?.stroke ?? "#575757";
+          ?.stroke ?? seriesColors.stockWaterfallConnector;
       const next =
         (options.themeParams.neutral as { stroke?: string } | undefined)?.stroke ??
-        "#575757";
+        seriesColors.stockWaterfallConnector;
       if (
         options.seriesDefaults?.waterfall?.connectorColor === undefined &&
         (style.connectorColor === undefined || style.connectorColor === before)
@@ -1182,7 +1169,8 @@ function waterfallItemOptions(
 export function transitionChartType(
   previous: ChartModel,
   next: ChartModel,
-  theme: "dark" | "light" | ChartTheme = previous.options?.background === "#ffffff"
+  theme: "dark" | "light" | ChartTheme = previous.options?.background ===
+  chartColors.light.background
     ? "light"
     : "dark",
   overrides?: Partial<ChartOptions>,

@@ -1,4 +1,5 @@
 import { layoutGroupedCategoryAxis } from "./grouped-axis";
+import { chartColors, chartInteractionColors } from "./theme-colors";
 import type { ChartModel } from "./types";
 
 export function renderPlotGroupedAxis(element: HTMLElement, model: ChartModel) {
@@ -48,10 +49,10 @@ export function renderPlotGroupedAxis(element: HTMLElement, model: ChartModel) {
         (kind === "grid"
           ? (axis.gridColor ?? model.options!.themeParams.gridLineColor)
           : kind === "tick"
-            ? (axis.tickColor ?? "#7f8389")
+            ? (axis.tickColor ?? chartInteractionColors.tick)
             : undefined) ??
           axis.lineColor ??
-          String(model.options!.themeParams.axisColor ?? "#c1c1c2"),
+          String(model.options!.themeParams.axisColor ?? chartColors.dark.plotAxis),
       ),
     );
     node.setAttribute(

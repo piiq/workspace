@@ -9,6 +9,7 @@ import {
   waterfallItemStyle,
 } from "./scene-cartesian";
 import { createSpecializedScene } from "./specialized";
+import { chartColors, chartColorsForBackground } from "./theme-colors";
 import type { ChartColumn, ChartModel, ChartRow } from "./types";
 
 export function miniatureModel(
@@ -21,7 +22,7 @@ export function miniatureModel(
     { ...model, options: undefined, chartOptions: undefined },
     columns,
     rows,
-    source.background === "#ffffff" ? "light" : "dark",
+    source.background === chartColors.light.background ? "light" : "dark",
   );
   const options = mini.options!;
   options.themeParams = cloneDeep(source.themeParams);
@@ -56,7 +57,7 @@ export function miniatureModel(
       fontWeight: (source.themeParams.fontWeight as string | number) ?? 400,
       color: String(
         source.themeParams.textColor ??
-          (source.background === "#ffffff" ? "#181d1f" : "#fff"),
+          chartColorsForBackground(source.background).text,
       ),
     };
   }

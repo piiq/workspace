@@ -2,6 +2,11 @@
 import { useEffect, useRef } from "react";
 import { chartPalette, chartStrokes, lightChartStrokes } from "./model";
 import stockPalettes from "./stock-palettes.json";
+import {
+  chartColors,
+  galleryGradientEndpoints,
+  stockChartColors,
+} from "./theme-colors";
 import type { ChartModel, ChartType } from "./types";
 import { chartTypes } from "./types";
 
@@ -42,7 +47,8 @@ function Thumbnail({ type, model }: { type: ChartType; model: ChartModel }) {
   const strokes = model.options!.strokes;
   const scheme =
     model.chartThemeName?.includes("light") ||
-    (!model.chartThemeName && model.options!.background === "#ffffff")
+    (!model.chartThemeName &&
+      model.options!.background === chartColors.light.background)
       ? "light"
       : "dark";
   useEffect(() => {
@@ -69,7 +75,7 @@ function Thumbnail({ type, model }: { type: ChartType; model: ChartModel }) {
       const sourceGradient = Array.from(
         { length: 9 },
         (_, index) =>
-          `rgb(${[80, 144, 220].map((value, channel) => Math.min(255, Math.max(0, Math.round(value + ([255, 160, 58][channel] - value) * index * 0.2)))).join(", ")})`,
+          `rgb(${galleryGradientEndpoints.start.map((value, channel) => Math.min(255, Math.max(0, Math.round(value + (galleryGradientEndpoints.end[channel] - value) * index * 0.2)))).join(", ")})`,
       );
       const gradient =
         model.profile === "stock" ? stockPalettes.default.divergingColors : palette;
@@ -81,7 +87,7 @@ function Thumbnail({ type, model }: { type: ChartType; model: ChartModel }) {
           kind === "stroke" &&
           ["treemap", "heatmap"].includes(type)
         )
-          return "#ffffff";
+          return stockChartColors.hierarchyStroke;
         const gradientIndex = type === "heatmap" ? sourceGradient.indexOf(value) : -1;
         if (gradientIndex >= 0) {
           const result = gradientStart.map((value, channel) =>
@@ -102,7 +108,7 @@ function Thumbnail({ type, model }: { type: ChartType; model: ChartModel }) {
           const fill = palette[index % palette.length];
           if (model.profile === "stock" && type === "boxPlot" && kind === "fill") {
             const a = channels(fill);
-            const b = channels("#ffffff");
+            const b = channels(stockChartColors.boxPlotBlend);
             return `rgb(${a
               .slice(0, 3)
               .map((value, channel) =>

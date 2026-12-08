@@ -1,6 +1,7 @@
+import { stockChartColors } from "./theme-colors";
 import type { ChartFont, ChartOptions, ChartType, SeriesOptions } from "./types";
 
-const font = (size = 12, color = "#181d1f"): ChartFont => ({
+const font = (size = 12, color = stockChartColors.text): ChartFont => ({
   fontFamily: "Verdana, sans-serif",
   fontSize: size,
   fontWeight: 400,
@@ -13,13 +14,13 @@ export function initializeStockOptions(
   type: ChartType,
   fields: string[],
 ) {
-  options.background = "#ffffff";
+  options.background = stockChartColors.background;
   options.backgroundVisible = true;
   options.padding = { top: 40, right: 20, bottom: 20, left: 20 };
   options.title = { ...options.title, font: font(17), spacing: 20 };
   options.subtitle = {
     ...options.subtitle,
-    font: font(13, "#707374"),
+    font: font(13, stockChartColors.subtleText),
     spacing: 20,
   };
   Object.assign(options.legend, {
@@ -39,14 +40,14 @@ export function initializeStockOptions(
   });
   options.themeParams = {
     ...options.themeParams,
-    foregroundColor: "#181d1f",
-    textColor: "#181d1f",
-    backgroundColor: "#ffffff",
-    axisColor: "#b4b6b6",
-    gridLineColor: "#e8e8e9",
-    chromeBackgroundColor: "#fafafb",
-    borderColor: "rgba(24,29,31,0.15)",
-    subtleTextColor: "#707374",
+    foregroundColor: stockChartColors.text,
+    textColor: stockChartColors.text,
+    backgroundColor: stockChartColors.background,
+    axisColor: stockChartColors.axis,
+    gridLineColor: stockChartColors.gridLine,
+    chromeBackgroundColor: stockChartColors.chrome,
+    borderColor: stockChartColors.border,
+    subtleTextColor: stockChartColors.subtleText,
   };
   options.zoom.minVisibleItems = 2;
   options.animation.enabled = true;
@@ -55,10 +56,10 @@ export function initializeStockOptions(
     axis.titleFont = font(13);
     axis.title = "";
     axis.titleSpacing = 25;
-    axis.lineColor = "#b4b6b6";
+    axis.lineColor = stockChartColors.axis;
     axis.lineWidth = axis.type === "number" ? 0 : 1;
-    axis.gridColor = "#e8e8e9";
-    axis.tickColor = "#b4b6b6";
+    axis.gridColor = stockChartColors.gridLine;
+    axis.tickColor = stockChartColors.axis;
   }
   if (["scatter", "bubble"].includes(type))
     options.axes.x.titleEnabled = options.axes.y.titleEnabled = false;
@@ -107,7 +108,10 @@ export function initializeStockSeries(
     "funnel",
     "pyramid",
   ].includes(seriesType);
-  style.labelFont = font(12, white ? "white" : "#181d1f");
+  style.labelFont = font(
+    12,
+    white ? stockChartColors.labelOnFill : stockChartColors.text,
+  );
   if (type === "treemap" || type === "sunburst")
     style.labelFont = font(type === "treemap" ? 18 : 14, "white");
   style.calloutFont = font();

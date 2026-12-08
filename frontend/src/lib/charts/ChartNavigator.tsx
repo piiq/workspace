@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { lazyLoadPlotly } from "~/components/Charting/utils";
 import { miniatureFigure, miniatureScene } from "./miniature";
 import { SceneView } from "./SceneView";
+import { chartColorsForBackground } from "./theme-colors";
 import type { ChartColumn, ChartModel, ChartRow } from "./types";
 
 type Props = {
@@ -73,7 +74,7 @@ export function ChartNavigator({
   const right = Math.round(width * navigator.max) - 0.5;
   const border = String(
     options.themeParams.borderColor ??
-      (options.background === "#ffffff" ? "#b7b7b7" : "#48484a"),
+      chartColorsForBackground(options.background).border,
   );
   const foreground = options.axes.x.font.color;
   useLayoutEffect(() => {

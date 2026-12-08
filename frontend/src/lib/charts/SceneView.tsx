@@ -2,6 +2,7 @@ import { useId, useLayoutEffect, useRef } from "react";
 import { paintChartCrosshair } from "./ChartCrosshair";
 import type { Box, ChartScene, Primitive, SceneMark } from "./scene";
 import { textLineOffsets } from "./scene";
+import { chartInteractionColors } from "./theme-colors";
 import type { ChartFont } from "./types";
 
 const images = new Map<string, Promise<HTMLImageElement | undefined>>();
@@ -287,9 +288,9 @@ export function SceneView({
             fill:
               mark.detail?.highlightFill === false
                 ? node.paint.fill
-                : "rgba(255,255,255,.33)",
+                : chartInteractionColors.zoomFill,
             fillOpacity: 1,
-            stroke: "rgba(0,0,0,.4)",
+            stroke: chartInteractionColors.zoomStroke,
             strokeWidth: 2,
             strokeOpacity: 1,
             shadow: undefined,

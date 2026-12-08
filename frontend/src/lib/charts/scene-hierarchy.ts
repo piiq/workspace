@@ -11,6 +11,7 @@ import {
   sceneMark,
   sceneText,
 } from "./scene";
+import { chartColors, chartColorsForBackground, hierarchyColors } from "./theme-colors";
 import type { ChartColumn, ChartFont, ChartModel, ChartRow } from "./types";
 
 type HierarchyNode = {
@@ -33,7 +34,7 @@ type Legend = {
   font: ChartFont;
   color: string;
 };
-const colors = ["#ffa03a", "#e1cc00", "#459d55"];
+const colors = hierarchyColors.heatmap;
 function extent(values: number[]) {
   let min = Number.POSITIVE_INFINITY;
   let max = Number.NEGATIVE_INFINITY;
@@ -450,7 +451,7 @@ export function drawHierarchyScene(
   const field = fields[0] ?? "__hierarchy_count__";
   const size = Number(options.themeParams.fontSize ?? 12);
   const style = options.series[field] ?? {
-    ...defaultSeries(options.background !== "#ffffff"),
+    ...defaultSeries(options.background !== chartColors.light.background),
     strokeWidth: 0,
     sectorSpacing: 2,
     labels: true,
@@ -667,13 +668,13 @@ export function drawHierarchyScene(
         const color = fill(node, inherited);
         const strokeWidth = group ? 1 : style.strokeWidth;
         const groupFills =
-          options.background === "#ffffff"
-            ? ["#fff", "#e0e5ea", "#c1ccd5", "#a3b4c1", "#859cad"]
-            : ["#192834", "#253746", "#324859", "#3f596c", "#4d6a80"];
+          hierarchyColors.groupFills[
+            options.background === chartColors.light.background ? "light" : "dark"
+          ];
         const groupStrokes =
-          options.background === "#ffffff"
-            ? ["#fff", "#c5cbd1", "#a4b1bd", "#8498a9", "#648096"]
-            : ["#192834", "#3b5164", "#496275", "#577287", "#668399"];
+          hierarchyColors.groupStrokes[
+            options.background === chartColors.light.background ? "light" : "dark"
+          ];
         const paint = group ? groupFills[Math.min(depth, 4)] : color;
         scene.nodes.push({
           kind: "path",
@@ -864,7 +865,7 @@ function drawHeatmap(
   const yOffset = -(yRange[0] + 0.5) * height;
   const axisColor = String(
     options.themeParams.axisColor ??
-      (options.background === "#ffffff" ? "#bfbfbf" : "#c1c1c2"),
+      chartColorsForBackground(options.background).plotAxis,
   );
   scene.domains = { ...scene.domains, x: xDomain, y: yDomain };
   const firstAxisNode = scene.nodes.length;

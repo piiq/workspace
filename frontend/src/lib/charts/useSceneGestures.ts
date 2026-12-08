@@ -2,6 +2,7 @@ import { type RefObject, useEffect, useRef } from "react";
 import { chartHasCartesianAxes } from "./model";
 import { ChartPanMotion } from "./pan-motion";
 import type { ChartScene } from "./scene";
+import { chartInteractionColors } from "./theme-colors";
 import type { ChartModel } from "./types";
 
 export function useSceneGestures(
@@ -160,7 +161,9 @@ export function useSceneGestures(
       if (drag.selecting) {
         selection = document.createElement("div");
         selection.className = "workspace-chart-zoom-selection";
-        const accent = String(options.themeParams.accentColor ?? "#337dba");
+        const accent = String(
+          options.themeParams.accentColor ?? chartInteractionColors.accent,
+        );
         selection.style.cssText = `position:absolute;pointer-events:none;left:${x}px;top:${p.y}px;width:0;height:${p.height}px;background:color-mix(in srgb, ${accent} 25%, transparent);border:1px solid ${accent};z-index:3`;
         element.append(selection);
       } else pan.start(event.clientX, event.clientY);

@@ -5,6 +5,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { chartColorsForBackground } from "./theme-colors";
 import "./chart-zoom-toolbar.css";
 import type { ChartModel } from "./types";
 
@@ -114,10 +115,9 @@ export function ChartZoomToolbar({
           top,
           "--chart-chrome": String(
             options.themeParams.chromeBackgroundColor ??
-              (options.background === "#ffffff" ? "#fafafb" : "#252528"),
+              chartColorsForBackground(options.background).toolbar,
           ),
-          "--zoom-border":
-            options.background === "#ffffff" ? "rgba(24,29,31,.15)" : "#48484a",
+          "--zoom-border": chartColorsForBackground(options.background).toolbarBorder,
         } as CSSProperties
       }
     >

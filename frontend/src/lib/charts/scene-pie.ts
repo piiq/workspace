@@ -9,6 +9,7 @@ import {
   sceneText,
   sectorPath,
 } from "./scene";
+import { chartColors } from "./theme-colors";
 import type { ChartColumn, ChartFont, ChartModel, ChartRow } from "./types";
 
 type Slice = {
@@ -42,7 +43,7 @@ export function drawPieScene(
   const titleFont: ChartFont = {
     ...options.axes.x.font,
     fontSize: Math.round((Number(options.themeParams.fontSize ?? 12) * 7) / 6),
-    color: String(options.themeParams.subtleTextColor ?? "#7a7a7b"),
+    color: String(options.themeParams.subtleTextColor ?? chartColors.dark.subtleText),
   };
   const defaultCalloutFont: ChartFont = {
     ...options.axes.x.font,

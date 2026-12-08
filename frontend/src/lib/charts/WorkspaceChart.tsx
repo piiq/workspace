@@ -16,6 +16,7 @@ import { gridIcon } from "../table/grid-icons";
 import { menu as openChartMenu } from "../table/ui";
 import { plotAxisHitBounds } from "./axis-hit-bounds";
 import { chartZoomHasMinimum } from "./chart-zoom";
+import { chartColors, chartColorsForBackground } from "./theme-colors";
 import "./chart.css";
 import { ChartAdvanced } from "./ChartAdvanced";
 import { useChartControlTheme } from "./ChartControlFields";
@@ -131,7 +132,7 @@ function getPlotCrosshair(
       xPosition: xAxis.side ?? options.axes.x.position,
       yPosition: yAxis.side ?? options.axes.y.position,
       label: options.crosshair?.label ?? false,
-      color: options.crosshair?.color ?? "#7a7a7b",
+      color: options.crosshair?.color ?? chartColors.dark.subtleText,
       background: options.background,
       foreground: String(
         options.themeParams.foregroundColor ?? options.axes.x.font.color,
@@ -184,8 +185,8 @@ function selectedTheme(input: ChartInput, model: Partial<ChartModel> | undefined
     baseTheme: dark ? "dark" : "light",
     params: {
       ...input.theme.params,
-      backgroundColor: dark ? "#151518" : "#ffffff",
-      textColor: dark ? "#fff" : "#181d1f",
+      backgroundColor: chartColors[dark ? "dark" : "light"].background,
+      textColor: chartColors[dark ? "dark" : "light"].text,
     },
   };
 }
@@ -1350,25 +1351,25 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
             color: options.axes.x.font.color,
             "--chart-chrome": String(
               options.themeParams.chromeBackgroundColor ??
-                (options.background === "#ffffff" ? "#f8f8f8" : "#252528"),
+                chartColorsForBackground(options.background).chrome,
             ),
             "--chart-panel": String(
               options.themeParams.chromeBackgroundColor ??
-                (options.background === "#ffffff" ? "#f8f8f8" : "#202023"),
+                chartColorsForBackground(options.background).panel,
             ),
             "--chart-text": String(
               options.themeParams.chromeTextColor ?? options.axes.x.font.color,
             ),
             "--chart-border": String(
               options.themeParams.borderColor ??
-                (options.background === "#ffffff" ? "#b7b7b7" : "#48484a"),
+                chartColorsForBackground(options.background).border,
             ),
             "--chart-input": String(
               options.themeParams.inputBackgroundColor ??
-                (options.background === "#ffffff" ? "#ffffff" : "#252528"),
+                chartColorsForBackground(options.background).input,
             ),
             "--chart-input-border": String(
-              options.themeParams.inputBorderColor ?? "#68686a",
+              options.themeParams.inputBorderColor ?? chartColors.dark.inputBorder,
             ),
           } as React.CSSProperties
         }
@@ -1774,13 +1775,13 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
                     background: String(
                       options.themeParams.tooltipBackgroundColor ??
                         options.themeParams.chromeBackgroundColor ??
-                        (options.background === "#ffffff" ? "#fafafa" : "#252528"),
+                        chartColorsForBackground(options.background).tooltip,
                     ),
                     color: String(
                       options.themeParams.tooltipTextColor ??
                         options.themeParams.chromeTextColor ??
                         options.themeParams.textColor ??
-                        (options.background === "#ffffff" ? "#181d1f" : "#fff"),
+                        chartColorsForBackground(options.background).text,
                     ),
                     fontFamily: String(
                       options.themeParams.chromeFontFamily ??
@@ -1796,13 +1797,16 @@ export const WorkspaceChart = forwardRef<ChartRef, ChartInput>(
                       (options.themeParams.chromeFontWeight as string | number) ??
                       (options.themeParams.fontWeight as string | number) ??
                       400,
-                    borderColor: String(options.themeParams.borderColor ?? "#48484a"),
+                    borderColor: String(
+                      options.themeParams.borderColor ?? chartColors.dark.border,
+                    ),
                     boxShadow:
                       typeof options.themeParams.popupShadow === "string"
                         ? options.themeParams.popupShadow
-                        : model.profile === "stock" || options.background === "#ffffff"
-                          ? "0 0 16px rgba(0,0,0,0.15)"
-                          : "0 0 16px rgba(0,0,0,0.33)",
+                        : model.profile === "stock" ||
+                            options.background === chartColors.light.background
+                          ? chartColors.light.popupShadow
+                          : chartColors.dark.popupShadow,
                   }
                 : undefined
             }

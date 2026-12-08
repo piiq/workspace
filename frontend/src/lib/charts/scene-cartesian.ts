@@ -13,6 +13,7 @@ import {
   sceneText,
 } from "./scene";
 import { cartesianLayout } from "./scene-axes";
+import { seriesColors } from "./theme-colors";
 import type { ChartColumn, ChartModel, ChartRow } from "./types";
 
 export { cartesianLayout } from "./scene-axes";
@@ -656,7 +657,7 @@ export function drawWaterfallScene(
       kind: "path",
       d: connectors.join(""),
       paint: {
-        stroke: style.connectorColor ?? "#a1a1a1",
+        stroke: style.connectorColor ?? seriesColors.waterfallConnector,
         strokeWidth: style.connectorWidth ?? 2,
         strokeOpacity: style.connectorOpacity ?? 1,
         dash:

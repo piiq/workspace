@@ -8,6 +8,7 @@ import {
   inheritTableTheme,
   type TableTheme,
 } from "../table/theme";
+import { chartColors } from "./theme-colors";
 import "./chart-advanced.css";
 import {
   ControlCheck,
@@ -94,7 +95,7 @@ export function ChartAdvanced({ model, change, close, anchor, theme }: Props) {
   const crosshair = options.crosshair ?? {
     label: false,
     snap: true,
-    color: "#7a7a7b",
+    color: chartColors.dark.subtleText,
   };
   const update = (callback: (next: ChartModel) => void) => {
     const next = {

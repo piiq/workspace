@@ -12,6 +12,7 @@ import {
   sceneText,
   sectorPath,
 } from "./scene";
+import { chartColorsForBackground } from "./theme-colors";
 import type { ChartColumn, ChartFont, ChartModel, ChartRow } from "./types";
 
 const tau = Math.PI * 2;
@@ -230,12 +231,12 @@ export function drawPolarScene(
       tau;
   const grid = String(
     options.themeParams.gridLineColor ??
-      (options.background === "#ffffff" ? "#e6e6e6" : "#515153"),
+      chartColorsForBackground(options.background).plotGridLine,
   );
   const axisColor = String(
     options.polarAxis?.lineColor ??
       options.themeParams.axisColor ??
-      (options.background === "#ffffff" ? "#bfbfbf" : "#c1c1c2"),
+      chartColorsForBackground(options.background).plotAxis,
   );
   if (bar) {
     const angular = Array.from(

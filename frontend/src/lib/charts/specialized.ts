@@ -15,6 +15,7 @@ import { drawHierarchyScene } from "./scene-hierarchy";
 import { attachSceneMotion } from "./scene-motion";
 import { drawPieScene } from "./scene-pie";
 import { drawPolarScene } from "./scene-polar";
+import { chartColors, funnelBlueScale } from "./theme-colors";
 import type { ChartColumn, ChartModel, ChartRow } from "./types";
 
 export function createSpecializedScene(
@@ -126,7 +127,7 @@ export function createSpecializedScene(
       y: options.axes.y.crosshair,
       snap: options.crosshair?.snap ?? true,
       label: options.crosshair?.label ?? false,
-      color: options.crosshair?.color ?? "#7a7a7b",
+      color: options.crosshair?.color ?? chartColors.dark.subtleText,
       background: options.background,
       foreground: options.axes.x.font.color,
       labelBackground: options.themeParams.crosshairLabelBackgroundColor as
@@ -216,7 +217,7 @@ function drawStages(
   const font = style.stageFont ?? {
     ...options.axes.x.font,
     fontSize: Number(options.themeParams.fontSize ?? 12),
-    color: String(options.themeParams.textColor ?? "#fff"),
+    color: String(options.themeParams.textColor ?? chartColors.dark.text),
   };
   const labels = rows.map(label);
   const context = document.createElement("canvas").getContext("2d")!;
@@ -260,16 +261,7 @@ function drawStages(
     model.profile === "stock" &&
     Array.isArray(options.themeParams.secondSequentialColors)
       ? (options.themeParams.secondSequentialColors as string[])
-      : [
-          "#5090dc",
-          "#4882c6",
-          "#4073b0",
-          "#38659a",
-          "#305684",
-          "#28486e",
-          "#203a58",
-          "#182b42",
-        ];
+      : funnelBlueScale;
   let cumulative = 0;
   const stageLabels = { ...scene, nodes: [] as typeof scene.nodes };
   const valueLabels = { ...scene, nodes: [] as typeof scene.nodes };

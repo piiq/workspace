@@ -1,5 +1,6 @@
 import { type ChartScene, type Primitive, sectorPath } from "./scene";
 import { radialColumnPath } from "./scene-polar";
+import { seriesColors } from "./theme-colors";
 import type { ChartModel, ChartRow } from "./types";
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
@@ -127,7 +128,8 @@ export function attachSceneMotion(
         (mark ||
           (node.clip &&
             node.paint.stroke ===
-              (options.series[model.series![0]].connectorColor ?? "#a1a1a1")))
+              (options.series[model.series![0]].connectorColor ??
+                seriesColors.waterfallConnector)))
       ) {
         const origin = numeric(0);
         const box = boxOf(node);
