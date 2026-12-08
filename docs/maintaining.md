@@ -36,6 +36,18 @@ The [Plugin SDK Package workflow](../.github/workflows/plugin-sdk-release.yml) p
 
 Plugins can use the [latest plugin SDK tarball](https://github.com/piiq/workspace/releases/latest/download/workspace-plugin-sdk.tgz) as a dependency. Refresh cached downloads and lockfiles when updating it.
 
+### SDK 0.2.0
+
+Version `0.2.0` has breaking changes for plugins using the AG Grid integration:
+
+- The `@piiq/workspace-plugin-sdk/ag-grid` entry point and its host accessors and types are unsupported.
+- The `agGridCapabilityMetadataSchema` export, `agGridCapabilities` declarations, and renderer `wrapper: "ag-grid"` metadata are unsupported.
+- Plugin builds reject AG Grid and AG Charts imports.
+
+Use Workspace's built-in `table`, `ssrm_table`, and `ssrm_advanced` widget types for tables. Plugins can render table data with `host.ui.RawDataTable`. The supported SDK entry points are `@piiq/workspace-plugin-sdk` and `@piiq/workspace-plugin-sdk/build`.
+
+The generic plugin registration protocol retains `apiVersion: 1`. The `widgets.json`, `apps.json`, and `agents.json` interfaces remain compatible.
+
 ## Repository security
 
 Enable Dependabot alerts and security updates, secret scanning, and push protection in GitHub's security settings. Update schedules are in [dependabot.yml](../.github/dependabot.yml).
