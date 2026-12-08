@@ -18,7 +18,7 @@ related:
 |---------|-------|-----|
 | `widgets.json must be object` | Top-level is `[ ... ]` | Change to `{ "widget_id": { ... } }` |
 | `Missing required field: name` | Widget has no `name` | Add `"name": "Widget Name"` |
-| `Invalid widget type: xxx` | Typo or invented alias | Use a supported type: `table`, `chart`, `metric`, `markdown`, `newsfeed`, `table_ssrm`, `live_grid`, `advanced_charting`, `chart-highcharts` |
+| `Invalid widget type: xxx` | Typo or invented alias | Use a supported type: `table`, `chart`, `metric`, `markdown`, `newsfeed`, `ssrm_table`, `ssrm_advanced`, `live_grid`, `advanced_charting`, `chart-highcharts` |
 | `Invalid formatterFn: currency` | `"currency"` is not a valid value | Use `"none"` and pre-format the value if needed |
 | `data.columnsDefs must be an array` | Columns nested at the wrong path | Move to `data.table.columnsDefs` |
 | `gridData.w out of range` | Width too small/large | Use `w` between 10 and 40 |

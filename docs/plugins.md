@@ -10,9 +10,9 @@ Install frontend dependencies using the [frontend development guide](../frontend
 
 Use `definePlugin(packageJson, declarations)` to take the plugin name and version from its `package.json`. Declare renderer metadata and components together: `name`, `title`, optional `description`, `kind` (`content` or `table`), input/parameter/state JSON schemas, and optional capability names. `createPluginDescriptor(plugin, { entry, assets, styles })` produces serializable metadata from those declarations.
 
-`kind: "table"` describes the renderer's content and does not select a table library. A renderer that needs the host's AG Grid table context declares `wrapper: "ag-grid"`. A renderer using its own table library, such as Perspective, omits that field. Backend `widgets.json` declarations reference renderers through `type`.
+`kind: "table"` describes a renderer's content. Plugin renderers manage their own table state or use `host.ui.RawDataTable` for Workspace's table controls. Backend `widgets.json` declarations reference renderers through `type`.
 
-Plugin IDs use the scoped package name from `package.json`, such as `@piiq/tradingview`. Scope, package, local renderer, and capability names use lowercase kebab-case. A renderer named `chart` becomes `@piiq/tradingview/chart`. Built-in renderers retain identifiers such as `ag_grid_table` and `metric`.
+Plugin IDs use the scoped package name from `package.json`, such as `@piiq/tradingview`. Scope, package, local renderer, and capability names use lowercase kebab-case. A renderer named `chart` becomes `@piiq/tradingview/chart`. Built-in widget types include `table`, `ssrm_table`, `ssrm_advanced` and `metric`.
 
 An entry module's `register(api)` function calls `api.registerPlugin(plugin)`. Both loading modes use that API and the same registry. The API supports `apiVersion: 1`; incompatible descriptors and duplicate registrations are rejected. A local renderer name can appear in different plugins because its qualified ID includes the package name.
 
@@ -28,23 +28,23 @@ Standalone widgets clear dependent selections before executing changed parameter
 
 Missing, incompatible, or failed plugins display an actionable message on the affected widget. Other widgets remain usable. Installing the renderer makes a mounted widget render its saved definition without substituting a table or rewriting its ID.
 
-For existing widget definitions, Workspace resolves these renderer IDs:
+Backend widgets select these renderers:
 
-| Saved renderer ID | Bound renderer ID |
+| Widget type | Renderer |
 | --- | --- |
-| `table` | `ag_grid_table` |
+| `table` | Built-in table |
+| `ssrm_table` | Built-in server-side table |
+| `ssrm_advanced` | Built-in server-side query editor |
 | `charting`, `advanced_charting` | `@piiq/tradingview/chart` |
-| `ssrm_table` | `@piiq/ag-enterprise/server-side-table` |
-| `ssrm_advanced` | `@piiq/ag-enterprise/advanced-server-side-table` |
 | `chart-highcharts` | `@piiq/highcharts/chart` |
 
 A renderer registered under the saved ID takes precedence over its binding. An absent plugin does not invalidate a saved definition.
 
-These aliases select renderers; they do not install plugins or identify file locations. Plugin authors choose their own package and renderer names and use those qualified IDs in widget declarations, such as `@example/perspective/table`. The fixed aliases apply to existing widget types; independent plugins do not need an entry in this table.
+Plugin authors choose package and renderer names, then use their qualified IDs in widget declarations, such as `@example/metrics/table`.
 
 ## Host interfaces
 
-`api.host` provides the application's React, ReactDOM, ReactDOM client, and JSX runtime. Plugins use these React instances to share the application's hooks. `host.useTheme()` follows the application's light/dark theme. The core SDK has no AG Grid imports; plugins using other rendering libraries do not need to install AG Grid.
+`api.host` provides the application's React, ReactDOM, ReactDOM client, and JSX runtime. Plugins use these React instances to share the application's hooks. `host.useTheme()` follows the application's light/dark theme. The host interfaces are independent of table and chart libraries.
 
 `host.ui` provides Button, Icon, Tooltip, WidgetShell, and RawDataTable. Wrap them in a React Suspense boundary. WidgetShell provides the draggable card, loading/error display, parameter controls, agent data access, CSV/XLSX downloads for array data, and a `toolbar` slot. Render plugin content as its children. Use RawDataTable to display an array with Workspace's table controls.
 
@@ -55,28 +55,26 @@ Renderer declarations can include a Toolbar component. The host provides these h
 - `useWidgetContext()` returns the widget instance ID, renderer ID, endpoint configuration, parameters, `options` from the widget's `data` field, saved plugin state, and reactive theme. `setParameters()` merges parameter values into the widget's stored parameters; `setState()` merges values into `storage.pluginState`. Both persist through the host's widget update path.
 - `useWidgetData<Data>(options?)` uses the application's fetcher, authentication, query cache, and refresh handling. Endpoint query values, optional `options.query`, and stored parameters merge in that order. Stored parameters take precedence; change them with `setParameters()`. It preserves endpoint headers and method, applies the widget's `data.dataKey`, and returns data, loading/fetching/error state, refresh time, and `refetch()`. Options support POST bodies, text responses, and disabling the query.
 - `useChartData<Data>()` supplies chart payloads and the shared raw-data toggle. It merges endpoint query values and stored parameters, then sets `theme` to the current application theme. A declaration's `raw` flag enables the toggle; `storage.rawDataView` saves the selected view. Raw requests force `raw: true` and unwrap `results`. The result includes the active payload, `showTable`, `toggle`, loading/error state, and refresh time. Put `toggle` in WidgetShell's toolbar and render RawDataTable when `showTable` is true. `refetch()` resolves to the refreshed active payload for immediate lifecycle exports. The host interface declares this hook as optional; a plugin that requires it must check availability and report an unsupported host. Chart requests use the widget's `staleTime` or 15 minutes; raw requests use zero stale time.
-- `useWidgetDataExport({ data, enabled, lastUpdated, ... })` publishes data and widget metadata for agents independently of an active chat. It records columns and the parameters used for the response; The component using the hook decides whether to include the widget in a Copilot conversation. WidgetShell publishes its `data` prop through the same hook. Use one publication path for a given payload.
+- `useWidgetDataExport({ data, enabled, lastUpdated, ... })` publishes data and widget metadata for agents independently of an active chat. It records columns and the parameters used for the response. The component using the hook decides whether to include the widget in a Copilot conversation. WidgetShell publishes its `data` prop through the same hook. Use one publication path for a given payload.
 - `useWidgetLifecycle({ refresh, exportData?, dispose? })` registers callbacks for the mounted instance. `refresh` can use the data hook's `refetch`. `exportData` returns `{ data, columns? }` for agent requests; without that callback, requests use published data. Callbacks follow renderer updates and are removed on unmount, which also calls `dispose`. Native widget callbacks are separate from the iframe bridge. Backend widget requests with matching parameters use the export callback; requests with different parameters fetch the endpoint. Destructive MCP tools refresh matching mounted widgets using the backend's existing `mcp_tool` mapping. A refresh failure reports a widget error while preserving the tool result.
 
-## AG Grid integration
+## Built-in tables and charts
 
-`@piiq/workspace-plugin-sdk/ag-grid` exports `AgGridPluginDefinition`, `AgGridCapabilityDefinition`, and `getAgGrid(host)`. Plugins using this export install the matching `ag-grid-community` version for development types. At runtime, `getAgGrid(api.host)` supplies Workspace's Community exports, so module registration applies to the application's grids.
+Workspace supplies its table and table-chart renderers directly. Client-side data operations use Perspective, and server-side tables send queries to their backend. Chart views use Plotly and Canvas. See [table and chart development](development.md#tables-and-table-charts) for implementation paths and test commands.
 
-AG Grid Community, AG Charts Community, and Charts Core are optional peer dependencies. They describe the versions provided by Workspace and are not bundled into the plugin SDK. Plugins using other rendering libraries do not need to install them.
+Plugins declare renderer capabilities as string metadata, such as `refresh` and `data-export`. The SDK exposes data, lifecycle and UI interfaces. Use `host.ui.RawDataTable` when a plugin needs Workspace's table controls.
 
-Declare `agGridCapabilities` alongside renderers, using `AgGridCapabilityDefinition` for `name`, `title`, AG `modules`, and an optional `configureGrid(options)` function. Descriptor generation retains capability metadata and excludes executable grid configuration and modules. Registration installs modules through the host's Community registry before exposing renderers or capabilities. The host applies registered configuration functions to its shared grid options. Keep changes specific to the grid behaviour the capability supports.
-
-`getAgGridUi(host)` provides the shared table shell, SQL editor, request handling, saved settings, and agent access to widget data through the `agGridUi` interface. A server-side renderer passes its datasource hook to the interface's `ServerSideTable` component. The host also shares AG Charts Community and Charts Core with plugin bundles so chart modules use the same registries.
+The plugin builder rejects AG Grid and AG Charts imports.
 
 ## Configuration files
 
 | File | Contents |
 | --- | --- |
 | `plugins.json` | Administrator selection: `plugins` entries with a loading `mode` and source or descriptor URL. It does not repeat renderer metadata. |
-| `plugin.json` | Generated descriptor: package name/version, API version, renderer and AG Grid capability metadata, entry module, and asset paths. |
+| `plugin.json` | Generated descriptor: package name/version, API version, renderer metadata, entry module, and asset paths. |
 | `entry.js` | Browser module exporting `register(api)`. |
 
-Selection formats and source choices are documented in [plugin installation](plugin-installation.md). Application flags remain in `frontend/src/lib/runtimeConfigSchema.ts`.
+Selection formats and source choices are documented in [plugin installation](plugin-installation.md). Application flags are defined in `frontend/src/lib/runtimeConfigSchema.ts`.
 
 Keep each plugin's dependencies and lockfile in its repository, and generated files in its build output.
 
@@ -101,7 +99,7 @@ The generated descriptor lists copied files in `assets` and page stylesheets in 
 
 Default-export a `PluginDefinition` created with `definePlugin(packageJson, declarations)` from the entry module. Its name/version must match `package.json`. Put browser initialization in `setup(host)` or the renderer component. Install dependencies and run the plugin's TypeScript check before building.
 
-Plugins can import `react`, `react-dom`, `react-dom/client`, `react/jsx-runtime`, `ag-grid-community`, `ag-charts-community`, and `ag-charts-core` from the host. Other dependencies are bundled from the plugin project.
+Plugins import `react`, `react-dom`, `react-dom/client`, and `react/jsx-runtime` from the host. Other dependencies are bundled from the plugin project.
 
 Copied assets keep their project-relative paths under the output directory. Imported assets receive generated names. Use `new URL(assetPath, import.meta.url)` for URLs relative to `entry.js`, or resolve descriptor asset paths relative to `plugin.json`.
 

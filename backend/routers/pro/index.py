@@ -1390,7 +1390,7 @@ async def get_ag_grid_theme_settings(
     db: AsyncSession = Depends(aget_read_db),
     user=Depends(auth_helpers.GetCurrentUser(["uuid"], pro=True)),
 ):
-    """Get the ag-grid theme settings for the entity"""
+    """Get the entity's Workspace table and chart theme settings."""
     entity_uuid = await pro_helpers.get_entity_uuid(db, user.uuid)
     return await pro_helpers.get_entity_theme_settings(db, entity_uuid)
 

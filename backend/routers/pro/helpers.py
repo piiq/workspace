@@ -103,7 +103,7 @@ async def get_user_questions_history(db: AsyncSession, user_uuid: UUID) -> list[
 
 
 async def get_entity_theme_settings(db: AsyncSession, entity_uuid: UUID):
-    """Get the ag-grid theme settings for the entity"""
+    """Get the entity's Workspace table and chart theme settings."""
     query = (
         select(models.EntityThemeSettings.settings)
         .where(models.EntityThemeSettings.entity_uuid == entity_uuid)
