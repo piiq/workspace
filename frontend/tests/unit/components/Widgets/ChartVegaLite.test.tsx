@@ -60,12 +60,12 @@ vi.mock("react-resize-detector", () => ({
 
 vi.mock("~/components/General/Table/hooks", () => ({
   Table: ({ children }: any) => <div data-testid="_raw-table">{children}</div>,
-  AgGridProvider: ({ rowData }: any) => (
+  TableView: ({ rowData }: any) => (
     <div data-testid="_ag-grid" data-rows={JSON.stringify(rowData)} />
   ),
 }));
 
-vi.mock("~/components/General/Table/AgGridUtils", () => ({
+vi.mock("~/components/General/Table/TableUtils", () => ({
   getColumnDefs: vi.fn(() => []),
   isDate: (_value: any) => false,
 }));

@@ -9,15 +9,15 @@ import { WorkspaceChart } from "~/lib/charts/WorkspaceChart";
 import { useShallowThemeStore } from "~/lib/state/theme";
 import { PerspectiveTable } from "~/lib/table/ReactTable";
 import type { ColumnDefinition } from "~/lib/table/types";
-import { ChartViewButton } from "./Chart/AgChartView";
-import { useAgThemes } from "./Chart/themes";
-import { Table, useAgGridContext } from "./hooks";
+import { ChartViewButton } from "./Chart/TableChartView";
+import { useTableChartThemes } from "./Chart/themes";
+import { Table, useTableContext } from "./hooks";
 
 function ChartFromTableContent() {
   const { widget, updateWidget } = useWidgetContext();
-  const { gridRef, chartRef, updateAgGrid } = useAgGridContext();
+  const { gridRef, chartRef, updateTable } = useTableContext();
   const mode = useShallowThemeStore((state) => state.theme);
-  const { agTheme, customChartThemes, chartThemes } = useAgThemes(mode);
+  const { tableTheme, customChartThemes, chartThemes } = useTableChartThemes(mode);
   const storage = widget.storage ?? {};
   const enabled = storage.chartView?.enabled ?? true;
   const source =
@@ -64,8 +64,8 @@ function ChartFromTableContent() {
     ],
   );
   useEffect(() => {
-    updateAgGrid({ rowData, columnDefs, dataRevision: Date.now() });
-  }, [rowData, columnDefs, updateAgGrid]);
+    updateTable({ rowData, columnDefs, dataRevision: Date.now() });
+  }, [rowData, columnDefs, updateTable]);
   const save = (model: ChartModel) =>
     updateWidget((previous) => ({
       ...previous,
@@ -149,7 +149,7 @@ function ChartFromTableContent() {
           <PerspectiveTable
             ref={gridRef}
             className="h-full w-full"
-            theme={agTheme}
+            theme={tableTheme}
             rowData={rowData}
             columnDefs={columnDefs}
             onGridReady={(event) => {
@@ -161,11 +161,11 @@ function ChartFromTableContent() {
     </DraggableCard>
   );
 }
-export function AgChartFromTable() {
+export function ChartFromTable() {
   return (
     <Table>
       <ChartFromTableContent />
     </Table>
   );
 }
-export default memo(AgChartFromTable);
+export default memo(ChartFromTable);

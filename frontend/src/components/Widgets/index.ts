@@ -3,13 +3,13 @@ import { registerBuiltinRenderers } from "~/lib/plugins/api";
 import { builtinWidgets } from "~/lib/plugins/builtinWidgets";
 import { widgetRegistry } from "~/lib/plugins/registry";
 
-const AgChartFC = lazy(() => import("./AgChart"));
-const AgWebSocketsFC = lazy(() => import("../General/Table/AgWebSockets"));
+const ChartWidgetFC = lazy(() => import("./ChartWidget"));
+const StreamingTableFC = lazy(() => import("../General/Table/StreamingTable"));
 const MarkdownFC = lazy(() => import("./custom/Markdown"));
-const AgChartFromTableFC = lazy(() => import("../General/Table/AgChartFromTable"));
-const AgGridFileFC = lazy(() => import("../General/Table/AgGridFile"));
-const AgGridSQLFC = lazy(() => import("../General/Table/AgGridSQL"));
-const AgGridTableFC = lazy(() => import("../General/Table/AgGridTable"));
+const ChartFromTableFC = lazy(() => import("../General/Table/ChartFromTable"));
+const FileTableFC = lazy(() => import("../General/Table/FileTable"));
+const SQLTableFC = lazy(() => import("../General/Table/SQLTable"));
+const DataTableFC = lazy(() => import("../General/Table/DataTable"));
 const ServerSideTableFC = lazy(() => import("./ServerSideTable"));
 const AdvancedServerSideTableFC = lazy(() =>
   import("./ServerSideTable").then((module) => ({
@@ -39,12 +39,12 @@ const MultiFileViewerFC = lazy(() => import("./MultiFileViewer"));
 export const TableComponents = {
   ssrm_table: "ServerSideTable",
   ssrm_advanced: "AdvancedServerSideTable",
-  ag_grid_file: "AgGridFile",
-  ag_grid_sql: "AgGridSQL",
-  ag_grid_table: "AgGridTable",
+  ag_grid_file: "FileTable",
+  ag_grid_sql: "SQLTable",
+  ag_grid_table: "DataTable",
   xml_viewer: "XMLViewer",
   copilot_table: "CopilotTable",
-  live_grid: "AgWebSockets",
+  live_grid: "StreamingTable",
   omni: "OmniWidget",
 } as const;
 
@@ -62,8 +62,8 @@ export const NonTableComponents = {
   pdf: "PdfViewer",
   html: "HtmlViewer",
   navigation_bar: "NavigationBar",
-  ag_chart_from_table: "AgChartFromTable",
-  ag_chart: "AgChart",
+  ag_chart_from_table: "ChartFromTable",
+  ag_chart: "ChartWidget",
   multi_file_viewer: "MultiFileViewer",
   newsfeed: "CustomNews",
 } as const;
@@ -71,13 +71,13 @@ export const NonTableComponents = {
 export const Widgets = {
   ServerSideTable: ServerSideTableFC,
   AdvancedServerSideTable: AdvancedServerSideTableFC,
-  AgChart: AgChartFC,
-  AgWebSockets: AgWebSocketsFC,
+  ChartWidget: ChartWidgetFC,
+  StreamingTable: StreamingTableFC,
   Markdown: MarkdownFC,
-  AgChartFromTable: AgChartFromTableFC,
-  AgGridFile: AgGridFileFC,
-  AgGridSQL: AgGridSQLFC,
-  AgGridTable: AgGridTableFC,
+  ChartFromTable: ChartFromTableFC,
+  FileTable: FileTableFC,
+  SQLTable: SQLTableFC,
+  DataTable: DataTableFC,
   Chart: ChartFC,
   ChartVegaLite: ChartVegaLiteFC,
   MetricWidget: MetricWidgetFC,

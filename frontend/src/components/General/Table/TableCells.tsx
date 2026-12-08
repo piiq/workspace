@@ -20,10 +20,10 @@ import type { WidgetColumnDefT } from "~/components/types";
 import { useWidgetContext } from "~/components/Widget.context";
 import { setTableDefaults } from "~/lib/table/defaults";
 import type {
-  AgGridReact,
   GetMainMenuItemsParams,
   IHeaderParams,
   MenuItemDef,
+  TableRef,
   WithoutGridCommon,
 } from "~/lib/table/types";
 import {
@@ -32,14 +32,6 @@ import {
   formatNumberThousands,
   parseMarkdownParams,
 } from "~/lib/utils";
-import {
-  convertToReadableLabel,
-  formatDate,
-  formatObjectValue,
-  isDate,
-  isDateTime,
-  isLink,
-} from "./AgGridUtils";
 import CellOnHover, { type CellOnHoverProps } from "./CellRenderers/CellOnHover";
 import type {
   CellHoverCardProps,
@@ -47,6 +39,14 @@ import type {
   CellRendererProps,
   TriggerElementProps,
 } from "./hooks/types";
+import {
+  convertToReadableLabel,
+  formatDate,
+  formatObjectValue,
+  isDate,
+  isDateTime,
+  isLink,
+} from "./TableUtils";
 import { clearCellSelection } from "./utils";
 
 const MarkdownContent = lazy(() =>
@@ -76,7 +76,7 @@ function checkCellCount(cellCount: number) {
 }
 
 export const CustomHeader = memo(
-  (props: IHeaderParams<WithoutGridCommon<AgGridReact> | AgGridReact>) => {
+  (props: IHeaderParams<WithoutGridCommon<TableRef> | TableRef>) => {
     const colId = props.column?.getColId();
     const colDef = props.column?.getColDef();
     const isRightAligned = useMemo(
@@ -682,7 +682,7 @@ export function CellOnClickRenderer(params: CellOnClickedProps) {
   );
 }
 
-export function getMainMenuItems(params: GetMainMenuItemsParams<AgGridReact>) {
+export function getMainMenuItems(params: GetMainMenuItemsParams<TableRef>) {
   // you don't need to switch, we switch below to just demonstrate some different options
   // you have on how to build up the menu to return
   const colDef = params.column?.getColDef();

@@ -13,10 +13,10 @@ import type {
   IServerSideGetRowsRequest,
 } from "~/lib/table/types";
 import { handleWidgetMetadata } from "~/utils/dataConnectorsHelpers";
-import { TOTAL_CELL_LIMIT } from "../../AgGrid";
-import { getColumnDefs } from "../../AgGridUtils";
+import { TOTAL_CELL_LIMIT } from "../../TableCells";
+import { getColumnDefs } from "../../TableUtils";
 import { getTableData } from "../../utils";
-import type { AgSQLState } from "./useAgSQLState";
+import type { SQLState } from "./useSQLState";
 
 export type WidgetDataState = {
   aiData: any[];
@@ -148,7 +148,7 @@ export function useAddCopilotWidgetData() {
   return addWidgetData;
 }
 
-export function useGridOptions(dispatch: Dispatch<DispatchAction<AgSQLState>>) {
+export function useGridOptions(dispatch: Dispatch<DispatchAction<SQLState>>) {
   const { getWidget, updateWidget } = useWidgetContext();
 
   const theme = useShallowThemeStore((themeState) => themeState.theme);

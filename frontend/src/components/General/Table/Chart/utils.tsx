@@ -4,11 +4,11 @@ import type { ChartType, ChartTypeExCombo } from "~/lib/charts/types";
 import { CHART_TYPE_TO_SERIES_TYPE } from "~/lib/constants";
 import type { ColDef, Column } from "~/lib/table/types";
 import { formatNumber, formatNumberMagnitude } from "~/lib/utils";
-import { colDefFormatter } from "../AgGrid";
-import { getColumnDefs, isDate, isDateTime } from "../AgGridUtils";
 import { getWidgetStorage } from "../hooks";
-import type { AgGridElement, ChartDataT } from "../hooks/types";
+import type { ChartDataT, TableRef } from "../hooks/types";
 import { getSelectedRangeData } from "../hooks/useCreateChart";
+import { colDefFormatter } from "../TableCells";
+import { getColumnDefs, isDate, isDateTime } from "../TableUtils";
 
 type ToolTipRendererParams = Record<string, any>;
 
@@ -454,7 +454,7 @@ export function processSelectedNode(params: ProcessSelectedNodeParams) {
 }
 
 export type GetChartDataProps = {
-  gridApi?: AgGridElement["api"];
+  gridApi?: TableRef["api"];
   selectedRowNodes?: any[];
   columnDefs: ColDef[];
   chartType?: string;

@@ -14,7 +14,7 @@ import {
 import { toast } from "sonner";
 import { useDebouncedCallback } from "use-debounce";
 import type { ExtraActionT } from "~/components/DraggableCard/NavBar";
-import { AgGridSetLoadingOnResize } from "~/components/DraggableCard/SetLoadingOnResize";
+import { TableSetLoadingOnResize } from "~/components/DraggableCard/SetLoadingOnResize";
 import { FormulasToolDef } from "~/components/General/Table/SubMenus/FormulasToolPanel";
 import type { WidgetT } from "~/components/types";
 import { useWidgetContext } from "~/components/Widget.context";
@@ -32,21 +32,21 @@ import type {
   ToolPanelDef,
 } from "~/lib/table/types";
 import { cn, isSSRMType } from "~/lib/utils";
-import { getMainMenuItems } from "../AgGrid";
-import { createRangeChart } from "../Chart/AgChartView";
 import { useChartCloseButtonListener } from "../Chart/hooks/useChartOptions";
 import { useCreateChartData } from "../Chart/hooks/useCreateChartData";
-import { useAgThemes } from "../Chart/themes";
+import { createRangeChart } from "../Chart/TableChartView";
+import { useTableChartThemes } from "../Chart/themes";
 import { ActiveFiltersBanner } from "../components/ActiveFiltersBanner";
 import { NoRowsOverlay } from "../components/NoRowsOverlay";
 import { compileExpression } from "../SubMenus/formulaParser";
-import { areTruthy, ensureAgGrid, someTruthy } from "../utils";
+import { getMainMenuItems } from "../TableCells";
+import { areTruthy, ensureTable, someTruthy } from "../utils";
 import type {
-  AgGridContextValue,
-  AgGridElement,
-  AgGridProps,
   GridStateT,
+  TableContextValue,
   TableProps,
+  TableRef,
+  TableViewProps,
 } from "./types";
 import { useCreateChart } from "./useCreateChart";
 import {
@@ -58,18 +58,18 @@ import { useIsFirstRender } from "./utils";
 
 const paginationPageSizeSelector = [100, 200, 500, 1000];
 
-export const AgGridContext = createContext<AgGridContextValue | null>(null);
+export const TableContext = createContext<TableContextValue | null>(null);
 
-export const useAgGridContext = () => {
-  const context = useContext(AgGridContext);
+export const useTableContext = () => {
+  const context = useContext(TableContext);
   if (!context) {
-    throw new Error("useAgGridContext must be used within a AgGridProvider");
+    throw new Error("useTableContext must be used within a TableView");
   }
   return context;
 };
 
 export function useGridSync(rowData: any[], columnDefs: ColDef[]) {
-  const updateAgGrid = useAgGridContext().updateAgGrid;
+  const updateTable = useTableContext().updateTable;
 
   const { formulas, isPivotMode } = useWidgetContext()?.widget?.storage ?? {};
 
@@ -110,7 +110,7 @@ export function useGridSync(rowData: any[], columnDefs: ColDef[]) {
   useEffect(() => {
     if (!(columnDefs?.length > 0 && rowData?.length > 0)) return;
 
-    updateAgGrid({
+    updateTable({
       ...cleanState,
       needsUpdate: true,
       dataRevision: (prev) => (prev !== null ? prev + 1 : 0),
@@ -123,7 +123,7 @@ export function useGridSync(rowData: any[], columnDefs: ColDef[]) {
 const Table: FC<TableProps> = memo((props: TableProps) => {
   const childrenMemo = useMemo(() => props.children, [props.children]);
 
-  const gridRef = useRef<AgGridElement | null>(null);
+  const gridRef = useRef<TableRef | null>(null);
   const columnDefsRef = useRef<ColDef<any, any>[]>([]);
   const chartRef = useRef<ChartRef>(null);
   const chartViewElementRef = useRef<HTMLDivElement>(null);
@@ -148,7 +148,7 @@ const Table: FC<TableProps> = memo((props: TableProps) => {
     dataRevision: null,
   });
 
-  const updateAgGrid = useCallback(
+  const updateTable = useCallback(
     (options: GridStateT | ((prev: GridStateT) => GridStateT)) => {
       if (typeof options === "function") {
         dispatch((prev) => options(prev));
@@ -169,7 +169,7 @@ const Table: FC<TableProps> = memo((props: TableProps) => {
   const getGridState = useCallback(() => gridState, [gridState]);
 
   return (
-    <AgGridContext.Provider
+    <TableContext.Provider
       value={{
         gridRef,
         chartRef,
@@ -180,7 +180,7 @@ const Table: FC<TableProps> = memo((props: TableProps) => {
         createChartData,
         gridState,
         getGridState,
-        updateAgGrid,
+        updateTable,
         createRangeChartParamsCbRef,
         handleChartViewToggleRef,
         flushColumnStateRef,
@@ -188,17 +188,17 @@ const Table: FC<TableProps> = memo((props: TableProps) => {
       }}
     >
       {childrenMemo}
-    </AgGridContext.Provider>
+    </TableContext.Provider>
   );
 });
 
-Table.displayName = "AgGridProvider";
+Table.displayName = "TableView";
 
 export function useUpdateChartView(
   chartThemeOverrides: ChartThemeOverrides,
   chartThemeName: string,
 ) {
-  const { gridState, gridRef, chartRef, ...agGrid } = useAgGridContext();
+  const { gridState, gridRef, chartRef, ...table } = useTableContext();
   const { widget, getWidget } = useWidgetContext();
 
   const applyColumnState = useApplyColumnState();
@@ -211,7 +211,7 @@ export function useUpdateChartView(
       chartParams: CreateRangeChartParams,
       isUpdate = false,
     ) => {
-      if (!ensureAgGrid(gridRef.current)) return;
+      if (!ensureTable(gridRef.current)) return;
       if (!options) options = { loading: false };
       if (!isSSRMType(widget?.type)) options.pagination = false;
 
@@ -252,7 +252,7 @@ export function useUpdateChartView(
     const { chartView: tableChartView } = widget.data?.table ?? {};
 
     const shouldCreate = areTruthy(
-      ensureAgGrid(gridRef.current),
+      ensureTable(gridRef.current),
       gridState.rowData,
       gridState.columnDefs,
       chartView?.enabled,
@@ -270,7 +270,7 @@ export function useUpdateChartView(
       const widget = getWidget();
       const isPivotMode = gridApi.isPivotMode();
 
-      const { createChartData, getGridState } = agGrid;
+      const { createChartData, getGridState } = table;
 
       const { stateCellRange, chartType, chartModel } = getCellRangeState(
         widget,
@@ -294,7 +294,7 @@ export function useUpdateChartView(
         chartModel,
       });
 
-      const rangeChartParams = agGrid.createRangeChartParamsCbRef.current(chartParams);
+      const rangeChartParams = table.createRangeChartParamsCbRef.current(chartParams);
       const columns = rangeChartParams.cellRange.columns || [];
 
       const defaultColumns = tableChartView?.cellRangeCols?.[chartType]?.filter((col) =>
@@ -362,7 +362,7 @@ export function useUpdateChartView(
       rangeChartParams.chartThemeName = chartThemeName;
 
       const withOptions = chartData.isReallyTransposed && !isPivotMode;
-      agGrid.isReallyTransposedRef.current =
+      table.isReallyTransposedRef.current =
         chartData.isReallyTransposed && !isPivotMode;
 
       setChartUpdate(
@@ -385,15 +385,15 @@ export function useUpdateChartView(
     getWidget,
     widget.storage?.chartView?.enabled,
     chartRef,
-    agGrid.createRangeChartParamsCbRef,
-    agGrid.isReallyTransposedRef,
-    agGrid.getGridState,
+    table.createRangeChartParamsCbRef,
+    table.isReallyTransposedRef,
+    table.getGridState,
   ]);
 
   // Apply theme override changes (e.g. navigator toggle) to existing charts
   useEffect(() => {
     const chartId = chartRef.current?.chartId;
-    if (!(chartId && ensureAgGrid(gridRef.current))) return;
+    if (!(chartId && ensureTable(gridRef.current))) return;
     const chartNavigatorEnabled = widget?.storage?.chartNavigatorEnabled;
     const chartMiniChartEnabled = widget?.storage?.chartMiniChartEnabled;
 
@@ -421,7 +421,7 @@ export function useUpdateChartView(
 type GridOptions = Partial<ManagedGridOptions>;
 
 export function useSyncTableData(gridOptions: GridOptions) {
-  const { chartRef, gridRef, columnDefsRef, gridState, ...agGrid } = useAgGridContext();
+  const { chartRef, gridRef, columnDefsRef, gridState, ...table } = useTableContext();
 
   const tablePagination = useShallowThemeStore((state) => state.tablePagination);
   const {
@@ -441,7 +441,7 @@ export function useSyncTableData(gridOptions: GridOptions) {
   const setPendingUpdate = useCallback(
     async (options: GridOptions, chartViewEnabled?: boolean) => {
       if (isFirstRender) return;
-      if (!ensureAgGrid(gridRef.current)) return;
+      if (!ensureTable(gridRef.current)) return;
       if (options.rowData || options.columnDefs)
         gridRef.current.api.clearCellSelection();
       gridRef.current.api.updateGridOptions(options);
@@ -454,20 +454,20 @@ export function useSyncTableData(gridOptions: GridOptions) {
 
   const handleChartViewToggle = useCallback(
     (chartViewEnabled: boolean) => {
-      if (!ensureAgGrid(gridRef.current)) return;
+      if (!ensureTable(gridRef.current)) return;
       const { rowData, columnDefs } = gridState;
       const pagination = isServerSide || (rowData?.length > 100 && enablePagination);
-      const isReallyTransposed = agGrid.isReallyTransposedRef.current;
+      const isReallyTransposed = table.isReallyTransposedRef.current;
 
       const updateState = { pagination, loading: false } as GridStateT;
       if (chartViewEnabled && chartRef.current) {
         if (!isServerSide) gridRef.current?.api?.updateGridOptions({ loading: true });
-        if (!ensureAgGrid(gridRef.current)) return;
+        if (!ensureTable(gridRef.current)) return;
         if (!isServerSide) Object.assign(updateState, { rowData, columnDefs });
 
         if (!isServerSide) setPendingUpdate(updateState, chartViewEnabled);
         if (isReallyTransposed)
-          queueMicrotask(() => agGrid.updateAgGrid({ needsUpdate: true }));
+          queueMicrotask(() => table.updateTable({ needsUpdate: true }));
         chartRef.current?.destroyChart();
         chartRef.current = null;
       }
@@ -480,14 +480,14 @@ export function useSyncTableData(gridOptions: GridOptions) {
       gridState.rowData,
       gridState.columnDefs,
       chartRef,
-      agGrid.updateAgGrid,
+      table.updateTable,
       setPendingUpdate,
-      agGrid.isReallyTransposedRef,
+      table.isReallyTransposedRef,
     ],
   );
 
   useEffect(() => {
-    agGrid.handleChartViewToggleRef.current = handleChartViewToggle;
+    table.handleChartViewToggleRef.current = handleChartViewToggle;
   }, [handleChartViewToggle]);
 
   const setPendingDebounce = useDebouncedCallback(setPendingUpdate, 300, {
@@ -529,7 +529,7 @@ export function useSyncTableData(gridOptions: GridOptions) {
 
     const updateState = { loading: false } as GridStateT;
 
-    if (!ensureAgGrid(gridRef?.current)) return;
+    if (!ensureTable(gridRef?.current)) return;
 
     const pageSize = gridRef.current?.api.paginationGetPageSize();
 
@@ -557,7 +557,7 @@ export function useSyncTableData(gridOptions: GridOptions) {
 
   useLayoutEffect(() => {
     if (isFirstRender) return;
-    if (!ensureAgGrid(gridRef.current)) return;
+    if (!ensureTable(gridRef.current)) return;
 
     if (isServerSide && isFirstServerSideRenderRef.current) {
       isFirstServerSideRenderRef.current = false;
@@ -581,8 +581,8 @@ export function useSyncTableData(gridOptions: GridOptions) {
   }, [gridOptions, enableStats, enablePagination, isFirstServerSideRenderRef]);
 }
 
-const AgGridProvider = memo(
-  forwardRef<AgGridElement, AgGridProps>((props, ref) => {
+const TableView = memo(
+  forwardRef<TableRef, TableViewProps>((props, ref) => {
     const {
       extraClassName,
       className = extraClassName,
@@ -591,7 +591,7 @@ const AgGridProvider = memo(
       ...rest
     } = props;
 
-    const gridRef = useAgGridContext()?.gridRef;
+    const gridRef = useTableContext()?.gridRef;
 
     const composeRefs = useComposeRefs(gridRef, ref);
 
@@ -603,7 +603,7 @@ const AgGridProvider = memo(
     const enablePagination =
       useWidgetContext()?.widgetRef?.current?.storage?.enablePagination;
 
-    const { agTheme, chartThemes, customChartThemes } = useAgThemes(theme);
+    const { tableTheme, chartThemes, customChartThemes } = useTableChartThemes(theme);
 
     const createChartContainer = useCreateChart();
     const gridOptions = useMemo(() => callerGridOptions ?? {}, [callerGridOptions]);
@@ -644,7 +644,7 @@ const AgGridProvider = memo(
             },
             className,
           )}
-          theme={agTheme}
+          theme={tableTheme}
           cellSelection={true}
           ref={composeRefs}
           pagination={
@@ -683,7 +683,7 @@ const AgGridProvider = memo(
       ),
       [
         theme,
-        agTheme,
+        tableTheme,
         columnDefs?.length < 10,
         rest?.serverSideDatasource,
         customChartThemes,
@@ -706,20 +706,20 @@ const AgGridProvider = memo(
     useUpdateChartView(rest?.chartThemeOverrides, chartThemes[0]);
 
     return (
-      <AgGridSetLoadingOnResize>
+      <TableSetLoadingOnResize>
         <div className="workspace-table-stack flex flex-col h-full w-full">
           <ActiveFiltersBanner />
           <div className="flex-1 min-h-0">{Table}</div>
         </div>
-      </AgGridSetLoadingOnResize>
+      </TableSetLoadingOnResize>
     );
   }),
 );
 
-export { AgGridProvider, Table };
+export { Table, TableView };
 
-export function useAgExportFuncs() {
-  const gridRef = useAgGridContext()?.gridRef;
+export function useTableExports() {
+  const gridRef = useTableContext()?.gridRef;
 
   return useMemo(
     () => ({
@@ -735,7 +735,7 @@ export function useAgExportFuncs() {
 }
 
 export function useQuickActionsSettings(transpose?: boolean | undefined) {
-  const { gridRef } = useAgGridContext();
+  const { gridRef } = useTableContext();
   const { updateWidget } = useWidgetContext();
 
   const memoizedQuickActions = useMemo<ExtraActionT>(() => {

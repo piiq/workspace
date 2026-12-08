@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import AgChart from "~/components/Widgets/AgChart";
+import ChartWidget from "~/components/Widgets/ChartWidget";
 
 vi.mock("~/lib/charts/WorkspaceChart", () => ({
   ChartOptionsView: ({ options }: any) => (
@@ -43,27 +43,27 @@ vi.mock("~/components/DraggableCard", () => ({
   ),
 }));
 
-describe("AgChartWidget", () => {
+describe("ChartWidget", () => {
   it("renders chart container", () => {
-    render(<AgChart />);
+    render(<ChartWidget />);
 
     expect(screen.getByTestId("draggable-card")).toBeInTheDocument();
   });
 
   it("renders Workspace Chart component", () => {
-    render(<AgChart />);
+    render(<ChartWidget />);
 
     expect(screen.getByTestId("workspace-chart")).toBeInTheDocument();
   });
 
   it("wraps chart in SetLoadingOnResize", () => {
-    render(<AgChart />);
+    render(<ChartWidget />);
 
     expect(screen.getByTestId("set-loading-on-resize")).toBeInTheDocument();
   });
 
   it("passes options to Workspace Chart", () => {
-    render(<AgChart />);
+    render(<ChartWidget />);
 
     const chart = screen.getByTestId("workspace-chart");
     const options = JSON.parse(chart.getAttribute("data-options") || "{}");
@@ -75,7 +75,7 @@ describe("AgChartWidget", () => {
   });
 
   it("uses dark theme when theme is dark", () => {
-    render(<AgChart />);
+    render(<ChartWidget />);
 
     const chart = screen.getByTestId("workspace-chart");
     const options = JSON.parse(chart.getAttribute("data-options") || "{}");
@@ -84,7 +84,7 @@ describe("AgChartWidget", () => {
   });
 
   it("configures series based on yKey", () => {
-    render(<AgChart />);
+    render(<ChartWidget />);
 
     const chart = screen.getByTestId("workspace-chart");
     const options = JSON.parse(chart.getAttribute("data-options") || "{}");
@@ -96,7 +96,7 @@ describe("AgChartWidget", () => {
   });
 
   it("configures legend", () => {
-    render(<AgChart />);
+    render(<ChartWidget />);
 
     const chart = screen.getByTestId("workspace-chart");
     const options = JSON.parse(chart.getAttribute("data-options") || "{}");

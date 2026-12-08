@@ -14,7 +14,7 @@ import {
   isDateorYearField,
   isDateTime,
   isLink,
-} from "~/components/General/Table/AgGridUtils";
+} from "~/components/General/Table/TableUtils";
 
 describe("isDate", () => {
   it("returns true for valid date string in ISO format", () => {

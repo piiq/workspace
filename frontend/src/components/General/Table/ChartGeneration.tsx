@@ -10,8 +10,8 @@ import type {
 } from "~/lib/table/types";
 
 import { cn } from "~/lib/utils";
-import { checkCellRange, getContextMenuItems } from "./AgGridUtils";
-import { ensureAgGrid, useAgGridContext } from "./hooks";
+import { ensureTable, useTableContext } from "./hooks";
+import { checkCellRange, getContextMenuItems } from "./TableUtils";
 
 const chartCellLimit =
   Number(import.meta.env.VITE_CHART_FROM_TABLE_CELL_LIMIT) || 200000;
@@ -22,7 +22,7 @@ export default function ChartGeneration({
   params?: CellSelectionChangedEvent;
 }) {
   const { isPreview } = useWidgetContext();
-  const { gridRef } = useAgGridContext();
+  const { gridRef } = useTableContext();
 
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -104,7 +104,7 @@ export default function ChartGeneration({
   }));
 
   const checkIfParamsValid = useCallback(() => {
-    if (!ensureAgGrid(params)) return false;
+    if (!ensureTable(params)) return false;
     if (!params?.api?.getCellRanges?.()?.length) return false;
     const { totalSeries } = checkCellRange(params);
     if (totalSeries === 0) return false;

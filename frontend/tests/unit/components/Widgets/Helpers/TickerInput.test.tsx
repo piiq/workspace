@@ -9,7 +9,7 @@ vi.mock("~/components/Widgets/Helpers/GroupDropdown", () => ({
   ),
 }));
 
-vi.mock("~/components/General/Table/AgSQL", () => ({
+vi.mock("~/components/General/Table/SQL", () => ({
   measureTextWidth: (text: string) => text.length * 8,
 }));
 

@@ -1,39 +1,39 @@
 import { useCallback, useMemo } from "react";
 import DraggableCard from "~/components/DraggableCard";
 import { useWidgetContext } from "~/components/Widget.context";
-import { processAgGridTableData } from "~/components/Widgets/dataProcessors";
+import { processTableData } from "~/components/Widgets/dataProcessors";
 import { type StateDispatch, useStateReducer } from "~/hooks/useStateReducer";
 import { useJsonData } from "~/lib/api";
 import { usePluginWidgetLifecycle } from "~/lib/plugins/widgetHooks";
 import { useShallowThemeStore } from "~/lib/state/theme";
 import { cn, getWidgetColumnDefs } from "~/lib/utils";
-import { getContextMenuItems, onPivotModeChanged } from "./AgGridUtils";
-import { ChartViewButton, ChartViewElement } from "./Chart/AgChartView";
 import useChartOptions, {
   useChartToolPanelAction,
 } from "./Chart/hooks/useChartOptions";
+import { ChartViewButton, ChartViewElement } from "./Chart/TableChartView";
 import {
-  AgGridProvider,
   getSideBarOptions,
-  useAgExportFuncs,
-  useAgGridContext,
+  TableView,
   useColumnVisibility,
   useQuickActionsSettings,
+  useTableContext,
+  useTableExports,
 } from "./hooks";
-import type { AgGridEvents } from "./hooks/types";
+import type { TableEvents } from "./hooks/types";
 import { useCopilotFilteredWidgetData } from "./hooks/useCopilotFilteredData";
 import { PeriodParams, useWidgetParamsPositions } from "./NavBar/QueryParams";
 import TableSettings, { type EnableSettings } from "./SubMenus/TableSettings";
+import { getContextMenuItems, onPivotModeChanged } from "./TableUtils";
 
-type AgGridTableState = {
+type DataTableState = {
   decimalDigitsSettings: number;
   failingUrl: string | undefined;
   enableSettings?: EnableSettings;
 };
 
 export function useGetTableData(
-  state: AgGridTableState,
-  dispatch: StateDispatch<AgGridTableState>,
+  state: DataTableState,
+  dispatch: StateDispatch<DataTableState>,
 ) {
   const { widget, getWidget } = useWidgetContext();
   const columnDefsFromJSON = useMemo(
@@ -116,7 +116,7 @@ export function useGetTableData(
       dispatch({ failingUrl: undefined });
     }
 
-    return processAgGridTableData(queryData, widgetMemo, decimalDigitsToUse);
+    return processTableData(queryData, widgetMemo, decimalDigitsToUse);
   }, [queryData, widgetMemo, decimalDigitsToUse]);
 
   const gridOptions = useMemo(() => {
@@ -153,7 +153,7 @@ export function useGetTableData(
   ]);
 
   const publishSnapshot = useCopilotFilteredWidgetData(rowData, dataUpdatedAt);
-  const { gridRef } = useAgGridContext();
+  const { gridRef } = useTableContext();
   usePluginWidgetLifecycle({
     refresh: async () => {
       const refreshed = await refetch();
@@ -163,11 +163,7 @@ export function useGetTableData(
       const api = gridRef.current?.api;
       if (!api || api.isDestroyed())
         throw new Error("The table was closed before its refresh completed.");
-      const data = processAgGridTableData(
-        refreshed.data,
-        widgetMemo,
-        decimalDigitsToUse,
-      );
+      const data = processTableData(refreshed.data, widgetMemo, decimalDigitsToUse);
       await api.updateGridOptions(data);
       publishSnapshot({ api });
     },
@@ -175,14 +171,14 @@ export function useGetTableData(
   return { rowData, columnDefs, gridOptions, dataUpdatedAt, isLoading, error };
 }
 
-export default function AgGridTable() {
+export default function DataTable() {
   const { updateWidget, widget, widgetFromJSON } = useWidgetContext();
 
   const decimalDigits = useShallowThemeStore((s) => s.decimalDigits);
 
   const decimalDigitsToUse = widget?.storage?.decimalDigits ?? decimalDigits;
 
-  const [state, dispatch] = useStateReducer<AgGridTableState>({
+  const [state, dispatch] = useStateReducer<DataTableState>({
     decimalDigitsSettings: decimalDigitsToUse,
     failingUrl: undefined,
     enableSettings: {
@@ -215,19 +211,19 @@ export default function AgGridTable() {
     [widget?.external, widgetFromJSON?.data?.table?.enableCharts],
   );
 
-  const agChartViewProps = useChartOptions();
+  const chartViewProps = useChartOptions();
   const ChartToolPanelActions = useChartToolPanelAction();
 
   const extraSettings = useMemo(() => {
     return [quickActions, ...(chartView ? ChartToolPanelActions : [])];
   }, [chartView, quickActions, ChartToolPanelActions]);
 
-  const exportFns = useAgExportFuncs();
+  const exportFns = useTableExports();
 
   const { renderRow0Params, renderBelowNavbarRows } = useWidgetParamsPositions();
 
   const onColumnPivotModeChanged = useCallback(
-    (event: AgGridEvents) => onPivotModeChanged(event, updateWidget),
+    (event: TableEvents) => onPivotModeChanged(event, updateWidget),
     [updateWidget],
   );
 
@@ -272,13 +268,13 @@ export default function AgGridTable() {
           "h-0 w-0 max-h-0 overflow-hidden invisible pointer-events-none": chartView,
         })}
       >
-        <AgGridProvider
+        <TableView
           columnDefs={columnDefs}
           rowData={rowData}
           getContextMenuItems={contextMenuItems}
           gridOptions={gridOptions}
           onColumnPivotModeChanged={onColumnPivotModeChanged}
-          {...agChartViewProps}
+          {...chartViewProps}
         />
       </div>
     </DraggableCard>

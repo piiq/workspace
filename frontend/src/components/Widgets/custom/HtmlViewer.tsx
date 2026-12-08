@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import DraggableCard from "~/components/DraggableCard";
-import { getColumnDefs } from "~/components/General/Table/AgGridUtils";
-import { AgGridProvider, Table } from "~/components/General/Table/hooks";
+import { Table, TableView } from "~/components/General/Table/hooks";
 import { useWidgetParamsPositions } from "~/components/General/Table/NavBar/QueryParams";
+import { getColumnDefs } from "~/components/General/Table/TableUtils";
 import { getTableData } from "~/components/General/Table/utils";
 import Icon from "~/components/Icon";
 import Tooltip from "~/components/Tooltip";
@@ -360,7 +360,7 @@ export default function HtmlViewer() {
     const columnDefs = getColumnDefs(rowData, widget);
     return (
       <Table>
-        <AgGridProvider rowData={rowData} columnDefs={columnDefs} />
+        <TableView rowData={rowData} columnDefs={columnDefs} />
       </Table>
     );
   }, [rawDataView, rawData, widget?.data?.table?.columnsDefs, widget?.data?.dataKey]);

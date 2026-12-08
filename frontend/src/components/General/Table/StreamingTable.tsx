@@ -9,10 +9,10 @@ import type {
   GridReadyEvent,
   RowDataTransaction,
 } from "~/lib/table/types";
-import { getColumnDefs, getContextMenuItems } from "./AgGridUtils";
-import { AgGridProvider, ensureAgGrid, useAgGridContext } from "./hooks";
+import { ensureTable, TableView, useTableContext } from "./hooks";
 import { useCopilotFilteredWidgetData } from "./hooks/useCopilotFilteredData";
 import { useWidgetParamsPositions } from "./NavBar/QueryParams";
+import { getColumnDefs, getContextMenuItems } from "./TableUtils";
 import { getTableData, someTruthy } from "./utils";
 
 export function useWebsocketData() {
@@ -42,10 +42,10 @@ export function useWebsocketData() {
   }, [params]);
 
   const onMessage = useCallback(
-    (event: MessageEvent, agGrid: GridReadyEvent) => {
+    (event: MessageEvent, table: GridReadyEvent) => {
       try {
         const newData = JSON.parse(event.data);
-        if (!ensureAgGrid(agGrid)) return;
+        if (!ensureTable(table)) return;
 
         const data = Array.isArray(newData) ? newData : [newData];
         let params: RowDataTransaction<any> = { add: data };
@@ -54,7 +54,7 @@ export function useWebsocketData() {
           params = { update: [] };
           for (const row of data) {
             const rowId = wsRowIdColumns.map((col) => row[col]).join("-");
-            const node = agGrid.api?.getRowNode(rowId);
+            const node = table.api?.getRowNode(rowId);
             if (node?.data) {
               const newRow = { ...node.data };
               for (const col of cellChangeColumns ?? []) {
@@ -73,7 +73,7 @@ export function useWebsocketData() {
         )
           return;
 
-        agGrid.api.applyTransactionAsync(params);
+        table.api.applyTransactionAsync(params);
       } catch (e) {
         console.error("Failed to parse live_grid data:", e);
       }
@@ -82,17 +82,17 @@ export function useWebsocketData() {
   );
 
   const startFeed = useCallback(
-    (agGrid: GridReadyEvent) => {
+    (table: GridReadyEvent) => {
       const client = wsClientRef.current;
       const msg = JSON.stringify({ type: "params", params });
 
       if (client && client._ws?.readyState === WebSocket.OPEN) {
         client.abort();
-        return (wsClientRef.current = client.init(agGrid, onMessage).send(msg));
+        return (wsClientRef.current = client.init(table, onMessage).send(msg));
       }
 
       const url = wsEndpoint.replace("http", "ws");
-      wsClientRef.current = new WebSocketGrid(url).init(agGrid, onMessage, msg);
+      wsClientRef.current = new WebSocketGrid(url).init(table, onMessage, msg);
     },
     [params, wsEndpoint, wsClientRef, onMessage],
   );
@@ -163,11 +163,11 @@ function useWsTableData() {
   };
 }
 
-export default function AgWebSockets() {
+export default function StreamingTable() {
   const { id: widgetUuid, data: { wsRowIdColumns } = {} } =
     useWidgetContext()?.widget ?? {};
   const queryData = useWsTableData();
-  const { gridRef } = useAgGridContext();
+  const { gridRef } = useTableContext();
   const publishSnapshot = useCopilotFilteredWidgetData(
     queryData.rowData,
     queryData.dataUpdatedAt,
@@ -217,7 +217,7 @@ export default function AgWebSockets() {
       elementBelowNavbar={renderBelowNavbarRows}
     >
       <div className="grid h-[calc(100%-5px)] min-h-[100px]">
-        <AgGridProvider
+        <TableView
           rowData={queryData.rowData}
           getContextMenuItems={contextMenuItems}
           columnDefs={queryData.columnDefs}
@@ -234,7 +234,7 @@ export class WebSocketGrid {
   _ws: WebSocket | null = null;
   _connectionString: string | URL;
 
-  _agGrid: GridReadyEvent | null = null;
+  _table: GridReadyEvent | null = null;
   _abortController: AbortController | null = null;
 
   constructor(connectionString: string | URL) {
@@ -246,11 +246,11 @@ export class WebSocketGrid {
   }
 
   init(
-    agGrid: GridReadyEvent,
-    onMessage: (msg: MessageEvent, agGrid: GridReadyEvent) => void,
+    table: GridReadyEvent,
+    onMessage: (msg: MessageEvent, table: GridReadyEvent) => void,
     onOpenMsg?: string,
   ) {
-    this._agGrid = agGrid;
+    this._table = table;
     if (!this._ws) {
       this._abortController = this._abortController ?? new AbortController();
       this._ws = new WebSocket(this._connectionString);
@@ -286,11 +286,11 @@ export class WebSocketGrid {
     );
   }
 
-  onMessageSync(cb: (msg: MessageEvent, agGrid: GridReadyEvent) => void): void {
+  onMessageSync(cb: (msg: MessageEvent, table: GridReadyEvent) => void): void {
     this._ws.addEventListener(
       "message",
       (e) => {
-        cb?.(e, this._agGrid);
+        cb?.(e, this._table);
       },
       { signal: this._abortController?.signal },
     );

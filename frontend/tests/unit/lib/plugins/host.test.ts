@@ -17,7 +17,7 @@ describe("plugin host bindings", () => {
     expect(pluginHost.reactDomClient.createRoot).toBe(createRoot);
     expect(pluginHost.ui.Button).toBeDefined();
     expect(pluginHost.ui.RawDataTable).toBeDefined();
-    expect(pluginHost).not.toHaveProperty("agGrid");
+    expect(pluginHost).not.toHaveProperty("table");
   });
 
   it("updates plugin consumers when the application theme changes", () => {

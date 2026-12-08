@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { AgGridContext } from "~/components/General/Table/hooks/useTableContext";
+import { TableContext } from "~/components/General/Table/hooks/useTableContext";
 import { useApplyColumnState } from "~/components/General/Table/hooks/useUpdateColumnState";
 import { WidgetContext } from "~/components/Widget.context";
 
@@ -63,13 +63,13 @@ const renderApplyColumnState = ({
     return null;
   };
 
-  const agGridValue = {
+  const tableValue = {
     gridRef: { current: null },
     chartRef: { current: null },
     chartViewElementRef: { current: null },
     columnDefsRef: { current: [] },
     getGridState: () => ({ columnDefs: [{ field: "a" }, { field: "b" }] }),
-    updateAgGrid: vi.fn(),
+    updateTable: vi.fn(),
   };
 
   render(
@@ -84,9 +84,9 @@ const renderApplyColumnState = ({
         } as any
       }
     >
-      <AgGridContext.Provider value={agGridValue as any}>
+      <TableContext.Provider value={tableValue as any}>
         <Harness />
-      </AgGridContext.Provider>
+      </TableContext.Provider>
     </WidgetContext.Provider>,
   );
 

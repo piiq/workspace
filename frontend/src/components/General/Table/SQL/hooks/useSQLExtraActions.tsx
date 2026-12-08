@@ -4,13 +4,13 @@ import { Button } from "~/components/ds/atoms/Button";
 import { useWidgetContext } from "~/components/Widget.context";
 import type { DispatchAction } from "~/hooks/useStateReducer";
 import { getNewQuery, getReset } from "../utils";
-import { paramsErrorMessage } from "./useAgSQLSettings";
-import type { AgSQLState } from "./useAgSQLState";
+import { paramsErrorMessage } from "./useSQLSettings";
+import type { SQLState } from "./useSQLState";
 
 export function useSQLExtraActions(
   handleSaveClick: () => void,
-  state: AgSQLState,
-  dispatch: Dispatch<DispatchAction<AgSQLState>>,
+  state: SQLState,
+  dispatch: Dispatch<DispatchAction<SQLState>>,
 ) {
   const { editSQL, loadingSave, loadingSaveAs, sqlValue, dialogParams } = state;
   const { widget } = useWidgetContext();

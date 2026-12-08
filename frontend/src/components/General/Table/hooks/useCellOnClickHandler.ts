@@ -12,7 +12,7 @@ import {
   parseMarkdownParams,
 } from "~/lib/utils";
 
-export function getCellOnClickActionParamsFromAgGrid(
+export function getCellOnClickActionParamsFromTable(
   params: CellClickedEvent,
 ): CellOnClickedProps | null {
   const target = params.event?.target as Element | null;

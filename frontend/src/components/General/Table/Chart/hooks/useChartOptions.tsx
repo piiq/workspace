@@ -5,8 +5,8 @@ import { useWidgetContext } from "~/components/Widget.context";
 import { normalizeChartType } from "~/lib/charts/model";
 import type { ChartModel, ChartThemeOverrides, ChartType } from "~/lib/charts/types";
 import { useShallowThemeStore } from "~/lib/state/theme";
-import { useAgGridContext } from "../../hooks";
-import { AgGridContext } from "../../hooks/useTableContext";
+import { useTableContext } from "../../hooks";
+import { TableContext } from "../../hooks/useTableContext";
 import { getCellRangeState, getStateKey } from "../../hooks/useUpdateColumnState";
 import { getOpenBBChartTheme } from "../themes";
 import { createDefaultAxis, createDefaultSeries, getSeriesType } from "../utils";
@@ -23,7 +23,7 @@ export function getDefaultChartOptions(
 }
 export function useChartCloseButtonListener() {
   const { updateWidget } = useWidgetContext();
-  const chartRef = useContext(AgGridContext)?.chartRef;
+  const chartRef = useContext(TableContext)?.chartRef;
   return useCallback(() => {
     const element = chartRef?.current?.chartElement;
     if (!element || element.dataset.settingsListener) return;
@@ -43,7 +43,7 @@ export function useChartCloseButtonListener() {
 }
 export function useChartToolPanelAction() {
   const { widget, updateWidget } = useWidgetContext();
-  const chartRef = useContext(AgGridContext)?.chartRef;
+  const chartRef = useContext(TableContext)?.chartRef;
   const listen = useChartCloseButtonListener();
   return useMemo<ExtraActionT[]>(
     () =>
@@ -70,7 +70,7 @@ export function useChartToolPanelAction() {
 }
 export function useChartBarFillQuickAction() {
   const { widget, updateWidget } = useWidgetContext();
-  const chartRef = useContext(AgGridContext)?.chartRef;
+  const chartRef = useContext(TableContext)?.chartRef;
   const storage = widget.storage ?? {};
   const type = normalizeChartType(
     getCellRangeState(widget).chartType ?? storage.chartType,
@@ -114,7 +114,7 @@ export function useChartBarFillQuickAction() {
 }
 export function useChartQuickActions() {
   const { widget, updateWidget } = useWidgetContext();
-  const chartRef = useContext(AgGridContext)?.chartRef;
+  const chartRef = useContext(TableContext)?.chartRef;
   const storage = widget.storage ?? {};
   return useMemo<ExtraAction[]>(
     () =>
@@ -175,7 +175,7 @@ export default function useChartOptions(
   const { widget, widgetFromJSON, updateWidget, getWidget } = useWidgetContext();
   const theme = useShallowThemeStore((state) => state.theme);
   const decimalDigits = useShallowThemeStore((state) => state.decimalDigits);
-  const { chartRef } = useAgGridContext();
+  const { chartRef } = useTableContext();
   const type = normalizeChartType(
     getCellRangeState(widget).chartType ??
       widgetFromJSON?.data?.table?.chartView?.chartType,

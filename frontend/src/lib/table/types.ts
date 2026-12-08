@@ -250,8 +250,6 @@ export type Column = WorkspaceColumn;
 export type GridOptions<T = any> = TableOptions<T>;
 export type ManagedGridOptions<T = any> = TableOptions<T>;
 export type GridState = TableState;
-export type AgGridReactProps<T = any> = TableOptions<T>;
-export type AgGridReact<T = any> = TableRef;
 export type IRowNode<T = any> = RowNode<T>;
 export type RowDataTransaction<T = any> = {
   add?: T[];

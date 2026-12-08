@@ -12,7 +12,7 @@ import {
 } from "react";
 import { cn } from "~/lib/utils";
 import { Button } from "../ds/atoms/Button";
-import { formatDate } from "../General/Table/AgGridUtils";
+import { formatDate } from "../General/Table/TableUtils";
 import Tooltip from "../Tooltip";
 import { GroupDropdownAnchorContext } from "../Widgets/Helpers/GroupDropdown";
 import { Calendar } from "./Calendar";

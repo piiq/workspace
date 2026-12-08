@@ -14,7 +14,7 @@ import { round } from "lodash";
 import { useCallback, useEffect } from "react";
 import { v4 as uuidLibv4 } from "uuid";
 import type { CreateWidgetParams } from "~/components/AI/hooks/useCreateWidgetFromArtifact";
-import { isDate } from "~/components/General/Table/AgGridUtils";
+import { isDate } from "~/components/General/Table/TableUtils";
 import { areTruthy } from "~/components/General/Table/utils";
 import type { NewWidgetT } from "~/components/types";
 import type { ColumnDefinition } from "~/lib/table/types";

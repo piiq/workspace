@@ -8,14 +8,14 @@ import { useServerSideContext } from "~/lib/table/serverSideContext";
 import type { IServerSideGetRowsParams } from "~/lib/table/types";
 import { getWidgetData } from "~/lib/widgetData";
 
-vi.mock("~/components/General/Table/AgGridSSRM", () => ({
-  AgGridSSRTable: () => null,
+vi.mock("~/components/General/Table/ServerSideTableView", () => ({
+  ServerSideTableView: () => null,
 }));
-vi.mock("~/components/General/Table/AgGridSSRMAdvanced", () => ({
+vi.mock("~/components/General/Table/AdvancedServerSideTableView", () => ({
   default: () => null,
 }));
 vi.mock("~/components/General/Table/hooks", () => ({
-  useAgGridContext: () => ({ gridRef: { current: null } }),
+  useTableContext: () => ({ gridRef: { current: null } }),
 }));
 
 afterEach(() => {

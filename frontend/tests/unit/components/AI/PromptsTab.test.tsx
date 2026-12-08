@@ -99,7 +99,7 @@ vi.mock("~/components/AI/TextStyle", () => ({
   ),
 }));
 
-vi.mock("~/components/General/Table/AgGridUtils", () => ({
+vi.mock("~/components/General/Table/TableUtils", () => ({
   formatDate: (date: Date) => date.toISOString().split("T")[0],
   isDate: (_value: any) => false,
 }));

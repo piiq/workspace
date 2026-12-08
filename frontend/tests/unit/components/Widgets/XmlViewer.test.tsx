@@ -40,7 +40,7 @@ vi.mock("~/components/Widget.context", () => ({
 }));
 
 vi.mock("~/components/General/Table/hooks", () => ({
-  AgGridProvider: ({ rowData, columnDefs }: any) => (
+  TableView: ({ rowData, columnDefs }: any) => (
     <div
       data-testid="ag-grid-provider"
       data-rows={rowData.length}

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { formatSSRMError } from "~/components/General/Table/AgGridSSRMAdvanced";
+import { formatSSRMError } from "~/components/General/Table/AdvancedServerSideTableView";
 
 describe("formatSSRMError", () => {
   it("short error without colon returns default title and full error as details", () => {

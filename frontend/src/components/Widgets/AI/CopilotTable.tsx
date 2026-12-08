@@ -1,27 +1,27 @@
 import { useCallback, useMemo } from "react";
 import { downloadData } from "~/components/Charting/utils";
 import DraggableCard from "~/components/DraggableCard";
-import {
-  getColumnDefs,
-  getContextMenuItems,
-  isDateorYearField,
-} from "~/components/General/Table/AgGridUtils";
-import {
-  ChartViewButton,
-  ChartViewElement,
-} from "~/components/General/Table/Chart/AgChartView";
 import useChartOptions, {
   useChartToolPanelAction,
 } from "~/components/General/Table/Chart/hooks/useChartOptions";
 import {
-  AgGridProvider,
+  ChartViewButton,
+  ChartViewElement,
+} from "~/components/General/Table/Chart/TableChartView";
+import {
   getSideBarOptions,
+  TableView,
   useColumnVisibility,
 } from "~/components/General/Table/hooks";
 import { useCopilotFilteredWidgetData } from "~/components/General/Table/hooks/useCopilotFilteredData";
 import TableSettings, {
   type EnableSettings,
 } from "~/components/General/Table/SubMenus/TableSettings";
+import {
+  getColumnDefs,
+  getContextMenuItems,
+  isDateorYearField,
+} from "~/components/General/Table/TableUtils";
 import { useWidgetContext } from "~/components/Widget.context";
 import { useStateReducer } from "~/hooks/useStateReducer";
 import { useShallowThemeStore } from "~/lib/state/theme";
@@ -102,7 +102,7 @@ export default function CopilotTable() {
     widget.storage?.isPivotMode,
   ]);
 
-  const agChartViewProps = useChartOptions();
+  const chartViewProps = useChartOptions();
   const ChartToolPanelActions = useChartToolPanelAction();
   useCopilotFilteredWidgetData(rowData);
 
@@ -156,12 +156,12 @@ export default function CopilotTable() {
           "h-0 w-0 max-h-0 overflow-hidden invisible pointer-events-none": chartView,
         })}
       >
-        <AgGridProvider
+        <TableView
           rowData={rowData}
           columnDefs={columnDefs}
           getContextMenuItems={contextMenuItems}
           gridOptions={gridOptions}
-          {...agChartViewProps}
+          {...chartViewProps}
         />
       </div>
     </DraggableCard>

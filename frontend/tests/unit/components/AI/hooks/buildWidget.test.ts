@@ -15,7 +15,7 @@ vi.mock("uuid", () => ({
   v4: vi.fn(() => "test-uuid"),
 }));
 
-vi.mock("~/components/General/Table/AgGridUtils", () => ({
+vi.mock("~/components/General/Table/TableUtils", () => ({
   convertToReadableLabel: (label: string) =>
     label.charAt(0).toUpperCase() + label.slice(1).replace(/_/g, " "),
   isDate: (_value: any) => false,

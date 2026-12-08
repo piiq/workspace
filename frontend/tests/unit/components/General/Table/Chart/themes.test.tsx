@@ -1,6 +1,6 @@
 import { renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { useAgThemes } from "~/components/General/Table/Chart/themes";
+import { useTableChartThemes } from "~/components/General/Table/Chart/themes";
 import { registerTableThemeStore } from "~/lib/table/theme";
 
 const settings = vi.hoisted(() => ({
@@ -38,7 +38,7 @@ describe("integrated chart themes", () => {
     }
     const prefix = "openbb";
     const { result, rerender } = renderHook(
-      ({ theme }: { theme: "light" | "dark" }) => useAgThemes(theme),
+      ({ theme }: { theme: "light" | "dark" }) => useTableChartThemes(theme),
       { initialProps: { theme: "dark" } },
     );
     expect(result.current.chartThemes).toEqual([`${prefix}-dark`, `${prefix}-light`]);

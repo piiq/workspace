@@ -1,11 +1,11 @@
 import { useCallback, useMemo } from "react";
 import { toast } from "sonner";
-import { TOTAL_CELL_LIMIT } from "~/components/General/Table/AgGrid";
-import { getColumnDefs } from "~/components/General/Table/AgGridUtils";
-import { useAgGridContext } from "~/components/General/Table/hooks";
+import { useTableContext } from "~/components/General/Table/hooks";
 import { getSelectedRangeData } from "~/components/General/Table/hooks/useCreateChart";
+import { TOTAL_CELL_LIMIT } from "~/components/General/Table/TableCells";
+import { getColumnDefs } from "~/components/General/Table/TableUtils";
 import {
-  ensureAgGrid,
+  ensureTable,
   getNewQuery,
   getSSRRows,
   getTableData,
@@ -33,7 +33,7 @@ import { handleWidgetMetadata } from "~/utils/dataConnectorsHelpers";
 export function useServerSideContext(): ServerSideContext {
   const { widget, isPreview, getWidget, updateWidget } = useWidgetContext();
   const storage = widget.storage ?? {};
-  const gridRef = useAgGridContext().gridRef;
+  const gridRef = useTableContext().gridRef;
   const publishData = useAddCopilotWidgetData();
   const beginExecution = useShallowCopilotDataStore(
     (state) => state.beginWidgetCopilotExecution,
@@ -224,7 +224,7 @@ function useAddCopilotWidgetData() {
       const ssmRequest = params.request;
       if (options.rowData)
         return addWidgetFullData(options.rowData, ssmRequest, options);
-      if (!ensureAgGrid(params)) return addWidgetFullData([], ssmRequest, options);
+      if (!ensureTable(params)) return addWidgetFullData([], ssmRequest, options);
       await params.api.whenReady();
       if (params.api.isDestroyed()) return;
       const hiddenColIds = params.api.getState()?.columnVisibility?.hiddenColIds || [];

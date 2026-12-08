@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import AgGridTable from "~/components/General/Table/AgGridTable";
+import DataTable from "~/components/General/Table/DataTable";
 
 vi.mock("~/components/DraggableCard", () => ({
   default: ({ children, loading, error }: any) => (
@@ -45,19 +45,19 @@ vi.mock("~/components/Widget.context", () => ({
 }));
 
 vi.mock("~/components/General/Table/hooks", () => ({
-  AgGridProvider: ({ children, rowData }: any) => (
+  TableView: ({ children, rowData }: any) => (
     <div data-testid="ag-grid-provider" data-rows={rowData?.length || 0}>
       {children}
     </div>
   ),
   getWidgetStorage: () => ({}),
-  useAgGridContext: () => ({ gridRef: { current: null } }),
+  useTableContext: () => ({ gridRef: { current: null } }),
   useColumnVisibility: () => ({
     columnVisibility: {},
     toggleColumnVisibility: vi.fn(),
   }),
   getSideBarOptions: () => [],
-  useAgExportFuncs: () => ({}),
+  useTableExports: () => ({}),
   useQuickActionsSettings: () => ({}),
 }));
 
@@ -69,7 +69,7 @@ vi.mock("~/components/General/Table/NavBar/QueryParams", () => ({
   PeriodParams: () => null,
 }));
 
-vi.mock("~/components/General/Table/Chart/AgChartView", () => ({
+vi.mock("~/components/General/Table/Chart/TableChartView", () => ({
   ChartViewButton: () => <button data-testid="chart-view-btn">Chart</button>,
   ChartViewElement: () => <div data-testid="chart-view">Chart View</div>,
 }));
@@ -92,21 +92,21 @@ vi.mock("@radix-ui/react-toggle-group", () => ({
   Item: ({ children }: any) => <div>{children}</div>,
 }));
 
-describe("AgGridTable", () => {
+describe("DataTable", () => {
   it("renders table container", () => {
-    render(<AgGridTable />);
+    render(<DataTable />);
 
     expect(screen.getByTestId("draggable-card")).toBeInTheDocument();
   });
 
   it("renders AG Grid provider", () => {
-    render(<AgGridTable />);
+    render(<DataTable />);
 
     expect(screen.getByTestId("ag-grid-provider")).toBeInTheDocument();
   });
 
   it("renders grid within the wrapper div", () => {
-    render(<AgGridTable />);
+    render(<DataTable />);
 
     // Check that grid is inside a flex wrapper
     const card = screen.getByTestId("draggable-card");
@@ -114,7 +114,7 @@ describe("AgGridTable", () => {
   });
 });
 
-describe("AgGridTable - Loading State", () => {
+describe("DataTable - Loading State", () => {
   beforeEach(() => {
     vi.doMock("~/lib/api", () => ({
       useJsonData: () => ({
@@ -127,7 +127,7 @@ describe("AgGridTable - Loading State", () => {
   });
 
   it("shows loading state", () => {
-    render(<AgGridTable />);
+    render(<DataTable />);
 
     expect(screen.getByTestId("draggable-card")).toBeInTheDocument();
   });

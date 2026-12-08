@@ -1,7 +1,7 @@
 import { normalizeChartType } from "~/lib/charts/model";
 import type { ChartType } from "~/lib/charts/types";
 import type { ArtifactT, CopilotWidget, Message } from "~/lib/state/copilot";
-import { convertToReadableLabel } from "../../General/Table/AgGridUtils";
+import { convertToReadableLabel } from "../../General/Table/TableUtils";
 import type { WidgetColumnDefT, WidgetJsonT, WidgetT } from "../../types";
 
 export interface ConversationContext {

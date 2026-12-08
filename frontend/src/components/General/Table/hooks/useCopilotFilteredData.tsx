@@ -9,8 +9,8 @@ import type {
 } from "~/lib/table/types";
 import { extractColumns, useWidgetDataSource } from "~/lib/utils";
 import { handleWidgetMetadata } from "~/utils/dataConnectorsHelpers";
-import { ensureAgGrid } from "../utils";
-import { useAgGridContext } from "./useTableContext";
+import { ensureTable } from "../utils";
+import { useTableContext } from "./useTableContext";
 
 type RowDataEvent =
   | FilterChangedEvent
@@ -61,7 +61,7 @@ export function useCopilotFilteredWidgetData(
   const widgetSource = useWidgetDataSource();
   const widgetMetadata = handleWidgetMetadata(widget);
 
-  const gridRef = useAgGridContext()?.gridRef;
+  const gridRef = useTableContext()?.gridRef;
 
   const widgetInfo = useMemo(() => {
     const name = widget?.name || widgetFromJSON?.name;
@@ -127,7 +127,7 @@ export function useCopilotFilteredWidgetData(
 
   const onColumnVisible = useCallback(
     (params: RowDataEvent) => {
-      if (!ensureAgGrid(params as any)) return;
+      if (!ensureTable(params as any)) return;
 
       const { filterModel, rowNodes } = getGridData(params);
 
@@ -137,7 +137,7 @@ export function useCopilotFilteredWidgetData(
   );
 
   useEffect(() => {
-    if (!ensureAgGrid(gridRef?.current)) return;
+    if (!ensureTable(gridRef?.current)) return;
 
     onColumnVisible(gridRef.current as any);
     const api = gridRef.current.api;

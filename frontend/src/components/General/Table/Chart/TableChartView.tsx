@@ -8,7 +8,7 @@ import { useComposeRefs } from "~/hooks/useRefHooks";
 import { useStateReducer } from "~/hooks/useStateReducer";
 import type { ChartModel, ColDef, CreateRangeChartParams } from "~/lib/table/types";
 import { cn } from "~/lib/utils";
-import { useAgGridContext } from "../hooks";
+import { useTableContext } from "../hooks";
 import type { ChartDataT } from "../hooks/types";
 
 export type CreateRangeChartProps = {
@@ -48,7 +48,7 @@ export function createRangeChart(props: CreateRangeChartProps): CreateRangeChart
 export function ChartViewElement() {
   const chartPlaceholderRef = useRef<HTMLDivElement | null>(null);
   const { chartRef, chartViewElementRef, createRangeChartParamsCbRef } =
-    useAgGridContext();
+    useTableContext();
 
   const composeRef = useComposeRefs(chartPlaceholderRef, chartViewElementRef);
 
@@ -87,7 +87,7 @@ export function ChartViewButton() {
   const { widget: { storage: { chartView } = {} } = {}, updateWidget } =
     useWidgetContext();
   const { gridState, handleChartViewToggleRef, flushColumnStateRef } =
-    useAgGridContext();
+    useTableContext();
 
   const [state, dispatch] = useStateReducer({
     tooltipmessage: null as string | null,

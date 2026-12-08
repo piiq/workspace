@@ -8,26 +8,25 @@ import type {
 } from "~/lib/table/server-types";
 import type { GridOptions, PaginationChangedEvent } from "~/lib/table/types";
 import { cn } from "~/lib/utils";
-import { getContextMenuItems, onPivotModeChanged } from "./AgGridUtils";
-import { ChartViewButton, ChartViewElement } from "./Chart/AgChartView";
 import useChartOptions, {
   useChartToolPanelAction,
 } from "./Chart/hooks/useChartOptions";
+import { ChartViewButton, ChartViewElement } from "./Chart/TableChartView";
 import {
-  AgGridProvider,
-  useAgExportFuncs,
+  TableView,
   useColumnVisibility,
   useQuickActionsSettings,
+  useTableExports,
 } from "./hooks";
-import type { AgGridEvents } from "./hooks/types";
+import type { TableEvents } from "./hooks/types";
 import { useSizeColumns } from "./hooks/useUpdateColumnState";
 import { useWidgetParamsPositions } from "./NavBar/QueryParams";
 import { FormulasToolDef } from "./SubMenus/FormulasToolPanel";
 import TableSettings from "./SubMenus/TableSettings";
+import { getContextMenuItems, onPivotModeChanged } from "./TableUtils";
 
 const paginationPageSizeSelector = [500, 1000, 5000];
-export type AgGridSSRGridOptionsReturn = ServerSideTableData;
-export function AgGridSSRTable({
+export function ServerSideTableView({
   useDataSource,
 }: {
   useDataSource: UseServerSideDataSource;
@@ -43,7 +42,7 @@ export function AgGridSSRTable({
 
   const ssrmGridOptions = useDataSource();
 
-  const exportFns = useAgExportFuncs();
+  const exportFns = useTableExports();
   const quickActions = useQuickActionsSettings();
   const ChartToolPanelActions = useChartToolPanelAction();
 
@@ -81,14 +80,14 @@ export function AgGridSSRTable({
           "h-0 w-0 max-h-0 overflow-hidden invisible pointer-events-none": chartView,
         })}
       >
-        <AgGridSSRTableProvider ssrmGridOptions={ssrmGridOptions} />
+        <ServerSideGrid ssrmGridOptions={ssrmGridOptions} />
       </div>
     </DraggableCard>
   );
 }
 
-export const AgGridSSRTableProvider = memo(
-  (props: { ssrmGridOptions: AgGridSSRGridOptionsReturn }) => {
+export const ServerSideGrid = memo(
+  (props: { ssrmGridOptions: ServerSideTableData }) => {
     const {
       Datasource,
       tableData,
@@ -107,7 +106,7 @@ export const AgGridSSRTableProvider = memo(
       [],
     );
 
-    const agChartViewProps = useChartOptions();
+    const chartViewProps = useChartOptions();
 
     const onPaginationChanged = useCallback((event: PaginationChangedEvent) => {
       const pageSize = event.api?.paginationGetPageSize();
@@ -140,13 +139,13 @@ export const AgGridSSRTableProvider = memo(
         onColumnRowGroupChanged: sizeColumns,
         onColumnValueChanged: sizeColumns,
         onColumnPivotChanged: sizeColumns,
-        onColumnPivotModeChanged: (event: AgGridEvents) =>
+        onColumnPivotModeChanged: (event: TableEvents) =>
           onPivotModeChanged(event, updateWidget),
       } as Partial<GridOptions<any>>;
     }, [sizeColumns, updateWidget]);
 
     return (
-      <AgGridProvider
+      <TableView
         rowData={tableData.rowData}
         columnDefs={tableData.columnDefs}
         gridOptions={gridOptions}
@@ -162,10 +161,10 @@ export const AgGridSSRTableProvider = memo(
         onRowGroupOpened={onRowGroupOpened}
         onPaginationChanged={onPaginationChanged}
         {...onEventProps}
-        {...agChartViewProps}
+        {...chartViewProps}
       />
     );
   },
 );
 
-export default AgGridSSRTable;
+export default ServerSideTableView;

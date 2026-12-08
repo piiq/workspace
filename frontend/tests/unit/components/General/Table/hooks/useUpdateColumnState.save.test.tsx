@@ -2,7 +2,7 @@ import { act, cleanup, render } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { apiClient } from "~/api/api";
 import { saveDashboards } from "~/api/dashboard.api";
-import { AgGridContext } from "~/components/General/Table/hooks/useTableContext";
+import { TableContext } from "~/components/General/Table/hooks/useTableContext";
 import { useUpdateColumnState } from "~/components/General/Table/hooks/useUpdateColumnState";
 import { WidgetProvider } from "~/components/Widget.context";
 import { TabContext } from "~/lib/contexts/TabContext";
@@ -51,7 +51,7 @@ function mountTable(chartEnabled = false) {
     getGridState: () => ({
       columnDefs: [{ field: "frequency" }, { field: "popularity" }],
     }),
-    updateAgGrid: vi.fn(),
+    updateTable: vi.fn(),
     flushColumnStateRef: { current: () => {} },
   };
   let onStateUpdated: ReturnType<typeof useUpdateColumnState>[1];
@@ -69,9 +69,9 @@ function mountTable(chartEnabled = false) {
       }}
     >
       <WidgetProvider uuid={widget.id} activeDashboardId="dashboard">
-        <AgGridContext.Provider value={grid as any}>
+        <TableContext.Provider value={grid as any}>
           <Table />
-        </AgGridContext.Provider>
+        </TableContext.Provider>
       </WidgetProvider>
     </TabContext.Provider>
   );

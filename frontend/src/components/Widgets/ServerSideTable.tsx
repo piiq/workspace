@@ -1,9 +1,9 @@
-import { AgGridSSRTable } from "~/components/General/Table/AgGridSSRM";
-import AdvancedTable from "~/components/General/Table/AgGridSSRMAdvanced";
+import AdvancedTable from "~/components/General/Table/AdvancedServerSideTableView";
+import { ServerSideTableView } from "~/components/General/Table/ServerSideTableView";
 import { useServerSideDataSource } from "~/lib/table/useServerSideDataSource";
 
 export default function ServerSideTable() {
-  return <AgGridSSRTable useDataSource={useServerSideDataSource} />;
+  return <ServerSideTableView useDataSource={useServerSideDataSource} />;
 }
 
 export function AdvancedServerSideTable() {

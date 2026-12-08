@@ -1301,7 +1301,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 .table-page-description,
 .table-page-summary {
-  white-space: nowrap; /* so we dont show the stats in multiple lines for src/components/General/Table/AgGridSSRMAdvanced.tsx https://openbb.atlassian.net/browse/AA-3871 */
+  white-space: nowrap; /* so we dont show the stats in multiple lines for src/components/General/Table/AdvancedServerSideTableView.tsx https://openbb.atlassian.net/browse/AA-3871 */
 }
 
 /* vega-embed applies `.vega-embed` directly to our ref div and ships

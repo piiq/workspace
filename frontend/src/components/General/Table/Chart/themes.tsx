@@ -1,5 +1,10 @@
 import { useMemo } from "react";
-import { chartPalette, chartStrokes, lightChartStrokes } from "~/lib/charts/model";
+import {
+  chartColors,
+  chartPalette,
+  chartStrokes,
+  lightChartStrokes,
+} from "~/lib/charts/theme-colors";
 import type { ChartTheme } from "~/lib/charts/types";
 import { useShallowTableChartThemesStore } from "~/lib/state/tableChartThemes";
 import { savedTableTheme } from "~/lib/table/theme";
@@ -12,13 +17,13 @@ const defaults = (mode: ThemeMode): ChartTheme => ({
     strokes: [...(mode === "dark" ? chartStrokes : lightChartStrokes)],
   },
   params: {
-    backgroundColor: mode === "dark" ? "#151518" : "#ffffff",
-    foregroundColor: mode === "dark" ? "#fff" : "#181d1f",
-    textColor: mode === "dark" ? "#fff" : "#181d1f",
+    backgroundColor: chartColors[mode].background,
+    foregroundColor: chartColors[mode].text,
+    textColor: chartColors[mode].text,
     fontFamily: "Verdana, sans-serif",
     fontSize: 12,
-    gridLineColor: mode === "dark" ? "#515151" : "#dddddd",
-    axisColor: "#bfbfc2",
+    gridLineColor: chartColors[mode].gridLine,
+    axisColor: chartColors[mode].axis,
   },
   overrides: {
     common: {
@@ -56,11 +61,11 @@ const defaults = (mode: ThemeMode): ChartTheme => ({
     },
   },
 });
-export const AgChartDarkTheme = defaults("dark");
-export const AgChartLightTheme = defaults("light");
+export const ChartDarkTheme = defaults("dark");
+export const ChartLightTheme = defaults("light");
 export const OpenBBChartThemes = {
-  dark: AgChartDarkTheme,
-  light: AgChartLightTheme,
+  dark: ChartDarkTheme,
+  light: ChartLightTheme,
 };
 export const getOpenBBChartTheme = (mode: ThemeMode): ChartTheme => defaults(mode);
 export function getCustomChartTheme(settings: ChartTheme): ChartTheme {
@@ -81,7 +86,7 @@ export function getCustomChartTheme(settings: ChartTheme): ChartTheme {
     },
   };
 }
-export function useAgThemes(mode: ThemeMode) {
+export function useTableChartThemes(mode: ThemeMode) {
   const themes = useShallowTableChartThemesStore((state) => ({
     dark: state.dark?.chartTheme,
     light: state.light?.chartTheme,
@@ -93,7 +98,7 @@ export function useAgThemes(mode: ThemeMode) {
     };
     return {
       themePalette: customChartThemes[`openbb-${mode}`].palette,
-      agTheme: savedTableTheme(mode),
+      tableTheme: savedTableTheme(mode),
       chartThemes: [`openbb-${mode}`, `openbb-${mode === "dark" ? "light" : "dark"}`],
       customChartThemes,
     };

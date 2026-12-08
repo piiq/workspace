@@ -9,21 +9,21 @@ import useIsMobile from "~/hooks/useIsMobile";
 import { useShallowAppStore } from "~/lib/state/app";
 import { useShallowThemeStore } from "~/lib/state/theme";
 import {
-  getReset,
-  measureTextWidth,
-  useAgSQLSettings,
-  useAgSQLState,
-  useGridOptions,
-  useSQLExtraActions,
-  widgetIconId,
-} from "./AgSQL";
-import {
-  AgGridProvider,
-  useAgExportFuncs,
+  TableView,
   useColumnVisibility,
   useQuickActionsSettings,
+  useTableExports,
 } from "./hooks";
 import { useChartGeneration } from "./NavBar/useChartGeneration";
+import {
+  getReset,
+  measureTextWidth,
+  useGridOptions,
+  useSQLExtraActions,
+  useSQLSettings,
+  useSQLState,
+  widgetIconId,
+} from "./SQL";
 
 const dropdownSettings = {
   showSettings: true,
@@ -34,7 +34,7 @@ const dropdownSettings = {
   showMove: true,
 };
 
-export function AgGridSQLTable() {
+export function SQLTable() {
   const isMobile = useIsMobile();
   const widget = useWidgetContext()?.widget;
   const dbType = widget.connectionType as DBType;
@@ -44,7 +44,7 @@ export function AgGridSQLTable() {
   );
   const decimalDigits = useShallowThemeStore((s) => s.decimalDigits);
 
-  const [state, dispatch, handleSave] = useAgSQLState(decimalDigits);
+  const [state, dispatch, handleSave] = useSQLState(decimalDigits);
 
   const sqlGridOptions = useGridOptions(dispatch);
 
@@ -121,7 +121,7 @@ export function AgGridSQLTable() {
     settingsModalChildren,
     setOpenSettings,
     onSaveSettings,
-  } = useAgSQLSettings({
+  } = useSQLSettings({
     editSQL: state.editSQL,
     sqlValue: state.sqlValue,
     errorMessage: state.errorMessage,
@@ -132,7 +132,7 @@ export function AgGridSQLTable() {
     handleSaveColumnVisibility,
   });
 
-  const exportFns = useAgExportFuncs();
+  const exportFns = useTableExports();
   const quickActions = useQuickActionsSettings();
 
   return (
@@ -190,7 +190,7 @@ export function AgGridSQLTable() {
       extraSettings={[quickActions]}
     >
       <div className={"grid h-[calc(100%-5px)] min-h-[100px]"}>
-        <AgGridProvider
+        <TableView
           columnDefs={state.columnDefs}
           rowData={state.rowData}
           rowGroupPanelShow="onlyWhenGrouping"
@@ -217,4 +217,4 @@ export function AgGridSQLTable() {
   );
 }
 
-export default AgGridSQLTable;
+export default SQLTable;

@@ -40,12 +40,12 @@ import { createCustomTemplateTab } from "~/lib/utils/createTemplates";
 import { HTML_SANITIZE_CONFIG } from "~/lib/utils/sanitize";
 import { ConfirmDialog } from "../ds/dialogs/ConfirmDialog";
 import { cn } from "../ds/utils";
-import { convertToReadableLabel, getColumnDefs } from "../General/Table/AgGridUtils";
-import { useAgThemes } from "../General/Table/Chart/themes";
+import { useTableChartThemes } from "../General/Table/Chart/themes";
 import {
   createChartArtifactAxes,
   createDefaultSeries,
 } from "../General/Table/Chart/utils";
+import { convertToReadableLabel, getColumnDefs } from "../General/Table/TableUtils";
 import Icon from "../Icon";
 import Tooltip from "../Tooltip";
 import type { WidgetT } from "../types";
@@ -482,7 +482,7 @@ export const ChartArtifact = memo<ArtifactProps<"chart">>(
   ({ artifact, inAiMessage }) => {
     const theme = useShallowThemeStore((state) => state.theme);
     const decimalPlaces = useShallowThemeStore((state) => state.decimalDigits);
-    const { customChartThemes, chartThemes } = useAgThemes(theme);
+    const { customChartThemes, chartThemes } = useTableChartThemes(theme);
 
     const isHighlighted = useShallowCopilotStore(
       (s) => s.hoveredCitationWidgetId === artifact.name,

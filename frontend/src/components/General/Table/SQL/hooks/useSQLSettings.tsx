@@ -4,18 +4,18 @@ import type { DispatchAction } from "~/hooks/useStateReducer";
 import TableSettings from "../../SubMenus/TableSettings";
 import { SQLEditor } from "../SQLEditor";
 import { getReset } from "../utils";
-import type { AgSQLState } from "./useAgSQLState";
+import type { SQLState } from "./useSQLState";
 
 export const paramsErrorMessage = "Please replace the following parameters:";
 
-export function useAgSQLSettings(props: {
+export function useSQLSettings(props: {
   editSQL: boolean;
   sqlValue: string;
   errorMessage: string | null;
   decimalDigitsSettings: number;
   namePopup: boolean;
   dialogParams: { [key: string]: string };
-  dispatch: Dispatch<DispatchAction<AgSQLState>>;
+  dispatch: Dispatch<DispatchAction<SQLState>>;
   handleSaveColumnVisibility: () => void;
 }) {
   const {

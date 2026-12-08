@@ -65,8 +65,8 @@ vi.mock("~/components/General/Table/NavBar/QueryParams", () => ({
 }));
 
 vi.mock("~/components/General/Table/Chart/themes", () => ({
-  useAgThemes: () => ({
-    agTheme: {},
+  useTableChartThemes: () => ({
+    tableTheme: {},
   }),
 }));
 

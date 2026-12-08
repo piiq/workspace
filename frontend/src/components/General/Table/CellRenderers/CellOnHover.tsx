@@ -45,7 +45,6 @@ export const CellOnHover = memo((props: CellOnHoverProps) => {
   }, [elemRef, title, value]);
 
   const cleanedValue = useMemo(() => {
-    // Large strings cause performance issues in ag-Grid when scrolling (e.g. document texts)
     if (typeof value === "string" && value.length > 200) {
       return `${value.slice(0, 200)}...`;
     }

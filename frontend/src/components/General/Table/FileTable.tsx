@@ -11,21 +11,21 @@ import { useJsonData } from "~/lib/api";
 import type { Widget } from "~/lib/state/app";
 import { useShallowThemeStore } from "~/lib/state/theme";
 import { cn, formatNumberNoMagnitude, magnitudeRegex, numberRegex } from "~/lib/utils";
-import { getColumnDefs, getContextMenuItems, onPivotModeChanged } from "./AgGridUtils";
-import { ChartViewButton, ChartViewElement } from "./Chart/AgChartView";
 import useChartOptions, {
   useChartToolPanelAction,
 } from "./Chart/hooks/useChartOptions";
+import { ChartViewButton, ChartViewElement } from "./Chart/TableChartView";
 import {
-  AgGridProvider,
   getSideBarOptions,
-  useAgExportFuncs,
-  useAgGridContext,
+  TableView,
+  useTableContext,
+  useTableExports,
 } from "./hooks";
-import type { AgGridEvents } from "./hooks/types";
+import type { TableEvents } from "./hooks/types";
 import { useColumnVisibility } from "./hooks/useColumnVisibility";
 import { useCopilotFilteredWidgetData } from "./hooks/useCopilotFilteredData";
 import TableSettings, { type EnableSettings } from "./SubMenus/TableSettings";
+import { getColumnDefs, getContextMenuItems, onPivotModeChanged } from "./TableUtils";
 import { getTableData } from "./utils";
 
 async function getCSVData(data: string, resolve: (value: object[]) => void) {
@@ -189,10 +189,10 @@ async function getExcelData(
   }
 }
 
-export default function AgGridFile() {
+export default function FileTable() {
   const { widget, updateWidget } = useWidgetContext();
-  const gridRef = useAgGridContext()?.gridRef;
-  const exportFns = useAgExportFuncs();
+  const gridRef = useTableContext()?.gridRef;
+  const exportFns = useTableExports();
   const decimalDigits = useShallowThemeStore((state) => state.decimalDigits);
 
   const chartView = widget.storage?.chartView?.enabled;
@@ -201,7 +201,7 @@ export default function AgGridFile() {
   const fileType = getFileType(widget.endpoint.url);
 
   // API Loading information
-  const [state, dispatch] = useStateReducer<AgGridFileState>({
+  const [state, dispatch] = useStateReducer<FileTableState>({
     sheetData: null,
     decimalDigitsSettings: decimalDigitsToUse,
     enableSettings: {
@@ -303,7 +303,7 @@ export default function AgGridFile() {
     [],
   );
 
-  const agChartViewProps = useChartOptions();
+  const chartViewProps = useChartOptions();
   const ChartToolPanelActions = useChartToolPanelAction();
   useCopilotFilteredWidgetData(rowData, dataUpdatedAt, fileType);
 
@@ -337,7 +337,7 @@ export default function AgGridFile() {
   ]);
 
   const onColumnPivotModeChanged = useCallback(
-    (event: AgGridEvents) => onPivotModeChanged(event, updateWidget),
+    (event: TableEvents) => onPivotModeChanged(event, updateWidget),
     [updateWidget],
   );
 
@@ -411,14 +411,14 @@ export default function AgGridFile() {
           "h-0 w-0 max-h-0 overflow-hidden invisible pointer-events-none": chartView,
         })}
       >
-        <AgGridProvider
+        <TableView
           columnDefs={columnDefs}
           rowData={rowData}
           getContextMenuItems={contextMenuItems}
           paginationPageSizeSelector={[100, 500, 1000, 5000]}
           gridOptions={gridOptions}
           onColumnPivotModeChanged={onColumnPivotModeChanged}
-          {...agChartViewProps}
+          {...chartViewProps}
         />
       </div>
     </DraggableCard>
@@ -446,7 +446,7 @@ enum FileType {
   xls = "xls",
 }
 
-type AgGridFileState = {
+type FileTableState = {
   sheetData: object[] | null;
   decimalDigitsSettings: number;
   enableSettings?: EnableSettings;

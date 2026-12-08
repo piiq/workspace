@@ -2,18 +2,18 @@ import { useCallback } from "react";
 import { useWidgetContext } from "~/components/Widget.context";
 import type { ColDef } from "~/lib/table/types";
 import type { EnableSettings } from "../SubMenus/TableSettings";
-import { ensureAgGrid } from "../utils";
-import { useAgGridContext } from "./useTableContext";
+import { ensureTable } from "../utils";
+import { useTableContext } from "./useTableContext";
 
 export function useColumnVisibility(
   decimalDigitsSettings: number,
   enableSettings?: EnableSettings,
 ) {
   const { widget, updateWidget } = useWidgetContext();
-  const { gridRef, columnDefsRef, columnVisibility } = useAgGridContext();
+  const { gridRef, columnDefsRef, columnVisibility } = useTableContext();
 
   const handleSave = useCallback(() => {
-    if (!ensureAgGrid(gridRef?.current)) return;
+    if (!ensureTable(gridRef?.current)) return;
 
     const localColDefs = gridRef.current.api.getColumnDefs() as ColDef[];
     if (!localColDefs?.length) return;

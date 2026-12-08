@@ -10,11 +10,11 @@ import type { ReactNode } from "react";
 import { toast } from "sonner";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
-  AgGridContext,
-  AgGridProvider,
+  TableContext,
+  TableView,
   Table,
-  useAgExportFuncs,
-  useAgGridContext,
+  useTableExports,
+  useTableContext,
   useGridSync,
   useSyncTableData,
   useUpdateChartView,
@@ -62,7 +62,7 @@ vi.mock("~/lib/table/ReactTable", () => ({
 }));
 
 vi.mock("~/components/DraggableCard/SetLoadingOnResize", () => ({
-  AgGridSetLoadingOnResize: ({ children }: any) => <>{children}</>,
+  TableSetLoadingOnResize: ({ children }: any) => <>{children}</>,
 }));
 
 vi.mock("~/lib/state/theme", () => ({
@@ -73,8 +73,8 @@ vi.mock("~/lib/state/theme", () => ({
 }));
 
 vi.mock("~/components/General/Table/Chart/themes", () => ({
-  useAgThemes: () => ({
-    agTheme: {},
+  useTableChartThemes: () => ({
+    tableTheme: {},
     chartThemes: [],
     customChartThemes: {},
   }),
@@ -116,7 +116,7 @@ vi.mock("~/components/General/Table/Chart/hooks/useChartOptions", () => ({
   useChartCloseButtonListener: () => vi.fn(),
 }));
 
-vi.mock("~/components/General/Table/Chart/AgChartView", () => ({
+vi.mock("~/components/General/Table/Chart/TableChartView", () => ({
   createRangeChart: vi.fn(() => ({
     rowData: [],
     columnDefs: [],
@@ -187,7 +187,7 @@ const createMockWidget = (overrides = {}) => ({
 });
 
 const createTestContext = (
-  value: Partial<ReturnType<typeof useAgGridContext>> = {},
+  value: Partial<ReturnType<typeof useTableContext>> = {},
 ) => ({
   gridRef: { current: null },
   chartRef: { current: null },
@@ -205,7 +205,7 @@ const createTestContext = (
     dataRevision: null,
   },
   getGridState: vi.fn(),
-  updateAgGrid: vi.fn(),
+  updateTable: vi.fn(),
   createRangeChartParamsCbRef: { current: vi.fn() },
   handleChartViewToggleRef: { current: vi.fn() },
   isReallyTransposedRef: { current: false },
@@ -247,37 +247,37 @@ const renderWithProviders = (ui: ReactNode, widgetOverrides = {}) => {
   );
 };
 
-describe("useAgGridContext", () => {
-  it("throws error when used outside AgGridContext", () => {
+describe("useTableContext", () => {
+  it("throws error when used outside TableContext", () => {
     const TestComponent = () => {
-      useAgGridContext();
+      useTableContext();
       return null;
     };
 
     expect(() => render(<TestComponent />)).toThrow(
-      "useAgGridContext must be used within a AgGridProvider",
+      "useTableContext must be used within a TableView",
     );
   });
 
-  it("returns context value when used inside AgGridContext", () => {
+  it("returns context value when used inside TableContext", () => {
     const testContext = createTestContext();
     let result: any;
 
     const TestComponent = () => {
-      result = useAgGridContext();
+      result = useTableContext();
       return null;
     };
 
     render(
-      <AgGridContext.Provider value={testContext as any}>
+      <TableContext.Provider value={testContext as any}>
         <TestComponent />
-      </AgGridContext.Provider>,
+      </TableContext.Provider>,
     );
 
     expect(result).toBeDefined();
     expect(result.gridRef).toBeDefined();
     expect(result.gridState).toBeDefined();
-    expect(result.updateAgGrid).toBeDefined();
+    expect(result.updateTable).toBeDefined();
   });
 });
 
@@ -292,11 +292,11 @@ describe("Table Component", () => {
     expect(screen.getByTestId("child")).toBeInTheDocument();
   });
 
-  it("provides AgGridContext to children", () => {
+  it("provides TableContext to children", () => {
     let contextValue: any;
 
     const TestChild = () => {
-      contextValue = useAgGridContext();
+      contextValue = useTableContext();
       return <div data-testid="context-test">Has Context</div>;
     };
 
@@ -315,7 +315,7 @@ describe("Table Component", () => {
     let gridState: any;
 
     const TestChild = () => {
-      const ctx = useAgGridContext();
+      const ctx = useTableContext();
       gridState = ctx.gridState;
       return null;
     };
@@ -334,12 +334,12 @@ describe("Table Component", () => {
     });
   });
 
-  it("provides updateAgGrid function", () => {
+  it("provides updateTable function", () => {
     let updateFn: any;
 
     const TestChild = () => {
-      const ctx = useAgGridContext();
-      updateFn = ctx.updateAgGrid;
+      const ctx = useTableContext();
+      updateFn = ctx.updateTable;
       return null;
     };
 
@@ -353,11 +353,11 @@ describe("Table Component", () => {
   });
 });
 
-describe("AgGridProvider Component", () => {
+describe("TableView Component", () => {
   it("preserves built-in chart, sidebar, and status options", () => {
     renderWithProviders(
       <Table>
-        <AgGridProvider
+        <TableView
           rowData={[{ price: 42 }]}
           columnDefs={[{ field: "price" }]}
           enableCharts
@@ -376,7 +376,7 @@ describe("AgGridProvider Component", () => {
   it("merges direct props over gridOptions", () => {
     renderWithProviders(
       <Table>
-        <AgGridProvider
+        <TableView
           rowData={[{ price: 42 }]}
           columnDefs={[{ field: "price" }]}
           enableCharts={false}
@@ -392,7 +392,7 @@ describe("AgGridProvider Component", () => {
     });
   });
 
-  it("renders AgGridReact with row data", async () => {
+  it("renders TableRef with row data", async () => {
     const rowData = [
       { id: 1, name: "Test 1" },
       { id: 2, name: "Test 2" },
@@ -401,7 +401,7 @@ describe("AgGridProvider Component", () => {
 
     renderWithProviders(
       <Table>
-        <AgGridProvider rowData={rowData} columnDefs={columnDefs} />
+        <TableView rowData={rowData} columnDefs={columnDefs} />
       </Table>,
     );
 
@@ -420,7 +420,7 @@ describe("AgGridProvider Component", () => {
 
     renderWithProviders(
       <Table>
-        <AgGridProvider rowData={rowData} columnDefs={columnDefs} />
+        <TableView rowData={rowData} columnDefs={columnDefs} />
       </Table>,
     );
 
@@ -435,7 +435,7 @@ describe("AgGridProvider Component", () => {
 
     renderWithProviders(
       <Table>
-        <AgGridProvider rowData={rowData} columnDefs={columnDefs} />
+        <TableView rowData={rowData} columnDefs={columnDefs} />
       </Table>,
     );
 
@@ -447,7 +447,7 @@ describe("AgGridProvider Component", () => {
   it("handles empty data", async () => {
     renderWithProviders(
       <Table>
-        <AgGridProvider rowData={[]} columnDefs={[]} />
+        <TableView rowData={[]} columnDefs={[]} />
       </Table>,
     );
 
@@ -462,7 +462,7 @@ describe("AgGridProvider Component", () => {
 
     renderWithProviders(
       <Table>
-        <AgGridProvider
+        <TableView
           rowData={rowData}
           columnDefs={columnDefs}
           extraClassName="custom-class"
@@ -477,9 +477,9 @@ describe("AgGridProvider Component", () => {
 });
 
 describe("useGridSync Hook", () => {
-  it("calls updateAgGrid when data changes", async () => {
-    const mockUpdateAgGrid = vi.fn();
-    const testContext = createTestContext({ updateAgGrid: mockUpdateAgGrid });
+  it("calls updateTable when data changes", async () => {
+    const mockUpdateTable = vi.fn();
+    const testContext = createTestContext({ updateTable: mockUpdateTable });
 
     const TestComponent = ({ rowData, columnDefs }: any) => {
       useGridSync(rowData, columnDefs);
@@ -487,26 +487,26 @@ describe("useGridSync Hook", () => {
     };
 
     const { rerender } = render(
-      <AgGridContext.Provider value={testContext as any}>
+      <TableContext.Provider value={testContext as any}>
         <TestComponent rowData={[]} columnDefs={[]} />
-      </AgGridContext.Provider>,
+      </TableContext.Provider>,
     );
 
     // Rerender with actual data
     rerender(
-      <AgGridContext.Provider value={testContext as any}>
+      <TableContext.Provider value={testContext as any}>
         <TestComponent rowData={[{ id: 1 }]} columnDefs={[{ field: "id" }]} />
-      </AgGridContext.Provider>,
+      </TableContext.Provider>,
     );
 
     await waitFor(() => {
-      expect(mockUpdateAgGrid).toHaveBeenCalled();
+      expect(mockUpdateTable).toHaveBeenCalled();
     });
   });
 
-  it("does not call updateAgGrid for empty data", async () => {
-    const mockUpdateAgGrid = vi.fn();
-    const testContext = createTestContext({ updateAgGrid: mockUpdateAgGrid });
+  it("does not call updateTable for empty data", async () => {
+    const mockUpdateTable = vi.fn();
+    const testContext = createTestContext({ updateTable: mockUpdateTable });
 
     const TestComponent = () => {
       useGridSync([], []);
@@ -514,13 +514,13 @@ describe("useGridSync Hook", () => {
     };
 
     render(
-      <AgGridContext.Provider value={testContext as any}>
+      <TableContext.Provider value={testContext as any}>
         <TestComponent />
-      </AgGridContext.Provider>,
+      </TableContext.Provider>,
     );
 
     // Should not be called for empty data
-    expect(mockUpdateAgGrid).not.toHaveBeenCalled();
+    expect(mockUpdateTable).not.toHaveBeenCalled();
   });
 });
 
@@ -530,7 +530,7 @@ describe("Context Value Management", () => {
     let columnVisibility: any;
 
     const TestChild = () => {
-      const ctx = useAgGridContext();
+      const ctx = useTableContext();
       setColumnVisibility = ctx.setColumnVisibility;
       columnVisibility = ctx.columnVisibility;
       return null;
@@ -557,7 +557,7 @@ describe("Context Value Management", () => {
     let chartViewElementRef: any;
 
     const TestChild = () => {
-      const ctx = useAgGridContext();
+      const ctx = useTableContext();
       chartRef = ctx.chartRef;
       chartViewElementRef = ctx.chartViewElementRef;
       return null;
@@ -583,11 +583,11 @@ describe("Excel export", () => {
     const context = createTestContext({
       gridRef: { current: { api: { exportDataAsExcel } } as any },
     });
-    const { result } = renderHook(useAgExportFuncs, {
+    const { result } = renderHook(useTableExports, {
       wrapper: ({ children }) => (
-        <AgGridContext.Provider value={context as any}>
+        <TableContext.Provider value={context as any}>
           {children}
-        </AgGridContext.Provider>
+        </TableContext.Provider>
       ),
     });
     result.current.excelFunction("Prices");
@@ -610,9 +610,9 @@ describe("integrated chart theme updates", () => {
         initialProps: { name: "openbb-dark" },
         wrapper: ({ children }) => (
           <WidgetContext.Provider value={{ widget: { storage: {} } } as any}>
-            <AgGridContext.Provider value={context as any}>
+            <TableContext.Provider value={context as any}>
               {children}
-            </AgGridContext.Provider>
+            </TableContext.Provider>
           </WidgetContext.Provider>
         ),
       },
@@ -690,9 +690,9 @@ describe("chart creation readiness", () => {
         <WidgetContext.Provider
           value={{ widget, getWidget: () => widget } as any}
         >
-          <AgGridContext.Provider value={context as any}>
+          <TableContext.Provider value={context as any}>
             {children}
-          </AgGridContext.Provider>
+          </TableContext.Provider>
         </WidgetContext.Provider>
       ),
     });
@@ -738,9 +738,9 @@ it("cancels a chart request while its table model is still updating", async () =
   const { unmount } = renderHook(() => useUpdateChartView({}, "openbb-dark"), {
     wrapper: ({ children }) => (
       <WidgetContext.Provider value={{ widget, getWidget } as any}>
-        <AgGridContext.Provider value={context as any}>
+        <TableContext.Provider value={context as any}>
           {children}
-        </AgGridContext.Provider>
+        </TableContext.Provider>
       </WidgetContext.Provider>
     ),
   });
@@ -780,9 +780,9 @@ describe("selection during delayed table updates", () => {
         <WidgetContext.Provider
           value={{ widget, widgetRef: { current: widget } } as any}
         >
-          <AgGridContext.Provider value={context as any}>
+          <TableContext.Provider value={context as any}>
             {children}
-          </AgGridContext.Provider>
+          </TableContext.Provider>
         </WidgetContext.Provider>
       ),
     });

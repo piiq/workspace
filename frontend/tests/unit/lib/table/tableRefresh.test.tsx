@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { useGetTableData } from "~/components/General/Table/AgGridTable";
+import { useGetTableData } from "~/components/General/Table/DataTable";
 
 const fixture = vi.hoisted(() => ({
   refetch: vi.fn(),
@@ -32,7 +32,7 @@ vi.mock("~/lib/api", () => ({
   }),
 }));
 vi.mock("~/components/General/Table/hooks", () => ({
-  useAgGridContext: () => ({
+  useTableContext: () => ({
     gridRef: {
       current: {
         api: { isDestroyed: () => false, updateGridOptions: fixture.update },

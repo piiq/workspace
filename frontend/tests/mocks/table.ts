@@ -7,9 +7,9 @@ import { vi } from "vitest";
 
 // Table hooks - commonly used across widget tests
 vi.mock("~/components/General/Table/hooks", () => ({
-  AgGridProvider: ({ children }: any) => children,
-  ensureAgGrid: () => false,
-  useAgGridContext: () => ({
+  TableView: ({ children }: any) => children,
+  ensureTable: () => false,
+  useTableContext: () => ({
     gridRef: { current: null },
     setGridRef: vi.fn(),
   }),
@@ -20,7 +20,7 @@ vi.mock("~/components/General/Table/hooks", () => ({
     toggleColumnVisibility: vi.fn(),
   }),
   getSideBarOptions: () => [],
-  useAgExportFuncs: () => ({}),
+  useTableExports: () => ({}),
   useQuickActionsSettings: () => ({}),
 }));
 

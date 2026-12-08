@@ -5,14 +5,14 @@ import type { TSaveAs } from "~/components/DataConnectors/NamePopup";
 import { useWidgetContext } from "~/components/Widget.context";
 import { type DispatchAction, useStateReducer } from "~/hooks/useStateReducer";
 import { useShallowAppStore } from "~/lib/state/app";
-import type { AgGridReact, ColDef } from "~/lib/table/types";
+import type { ColDef, TableRef } from "~/lib/table/types";
 import { query } from "~/utils/zodForms";
-import { ensureAgGrid, useAgGridContext } from "../../hooks";
+import { ensureTable, useTableContext } from "../../hooks";
 import { getNewQuery, getReset } from "../utils";
 import { useNewEndpoint } from "./useNewEndpoint";
 import { useUpdateSQLData } from "./useUpdateSQLData";
 
-export type AgSQLState = {
+export type SQLState = {
   editSQL: boolean;
   openSettings: boolean;
   errorMessage: string | null;
@@ -26,7 +26,7 @@ export type AgSQLState = {
   columnDefs: ColDef[];
 };
 
-const initialState: AgSQLState = {
+const initialState: SQLState = {
   editSQL: false,
   openSettings: false,
   errorMessage: null,
@@ -40,13 +40,13 @@ const initialState: AgSQLState = {
   columnDefs: [],
 };
 
-function setLoading(agGrid: AgGridReact, loading: boolean, saveAs = false) {
-  if (!saveAs && ensureAgGrid(agGrid)) {
-    agGrid?.api?.updateGridOptions({ loading, columnDefs: [] });
+function setLoading(table: TableRef, loading: boolean, saveAs = false) {
+  if (!saveAs && ensureTable(table)) {
+    table?.api?.updateGridOptions({ loading, columnDefs: [] });
   }
 }
 
-export function useAgSQLState(decimalDigits: number) {
+export function useSQLState(decimalDigits: number) {
   const { widget, activeDashboardId, updateWidget } = useWidgetContext();
 
   const [state, dispatch] = useStateReducer({
@@ -57,7 +57,7 @@ export function useAgSQLState(decimalDigits: number) {
   });
   const addWidget = useShallowAppStore((appState) => appState.addWidget);
   const newEndpoint = useNewEndpoint();
-  const gridRef = useAgGridContext()?.gridRef;
+  const gridRef = useTableContext()?.gridRef;
 
   const updateSQLData = useUpdateSQLData();
 
@@ -163,8 +163,8 @@ export function useAgSQLState(decimalDigits: number) {
   }, [state.editSQL]);
 
   return [state, dispatch, handleSave] as [
-    AgSQLState,
-    Dispatch<DispatchAction<AgSQLState>>,
+    SQLState,
+    Dispatch<DispatchAction<SQLState>>,
     typeof handleSave,
   ];
 }

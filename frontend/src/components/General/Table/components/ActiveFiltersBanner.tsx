@@ -4,8 +4,8 @@ import Icon from "~/components/Icon";
 import Tooltip from "~/components/Tooltip";
 import type { GridApi } from "~/lib/table/types";
 import { cn } from "~/lib/utils";
-import { useAgGridContext } from "../hooks";
-import { ensureAgGrid } from "../utils";
+import { useTableContext } from "../hooks";
+import { ensureTable } from "../utils";
 
 const OP_LABELS: Record<string, string> = {
   equals: "=",
@@ -126,19 +126,19 @@ function readActiveFilters(api: GridApi): ActiveFilter[] {
 }
 
 export function ActiveFiltersBanner() {
-  const { gridRef, gridState } = useAgGridContext();
+  const { gridRef, gridState } = useTableContext();
   const gridReady = gridState?.gridReady;
   const [filters, setFilters] = useState<ActiveFilter[]>([]);
 
   const refresh = useCallback(() => {
     const grid = gridRef.current;
-    if (!ensureAgGrid(grid)) return;
+    if (!ensureTable(grid)) return;
     setFilters(readActiveFilters(grid.api));
   }, [gridRef]);
 
   useEffect(() => {
     const grid = gridRef.current;
-    if (!ensureAgGrid(grid)) return;
+    if (!ensureTable(grid)) return;
 
     refresh();
     grid.api.addEventListener("filterChanged", refresh);
@@ -147,7 +147,7 @@ export function ActiveFiltersBanner() {
     grid.api.addEventListener("rowDataUpdated", refresh);
 
     return () => {
-      if (!ensureAgGrid(gridRef.current)) return;
+      if (!ensureTable(gridRef.current)) return;
       gridRef.current.api.removeEventListener("filterChanged", refresh);
       gridRef.current.api.removeEventListener("firstDataRendered", refresh);
       gridRef.current.api.removeEventListener("newColumnsLoaded", refresh);
@@ -158,7 +158,7 @@ export function ActiveFiltersBanner() {
   const clearFilter = useCallback(
     async (colId: string) => {
       const grid = gridRef.current;
-      if (!ensureAgGrid(grid)) return;
+      if (!ensureTable(grid)) return;
       await grid.api.setColumnFilterModel(colId, null);
       grid.api.onFilterChanged();
     },
@@ -167,7 +167,7 @@ export function ActiveFiltersBanner() {
 
   const clearAll = useCallback(() => {
     const grid = gridRef.current;
-    if (!ensureAgGrid(grid)) return;
+    if (!ensureTable(grid)) return;
     grid.api.setFilterModel(null);
   }, [gridRef]);
 

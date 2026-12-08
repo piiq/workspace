@@ -6,7 +6,6 @@ import { useWidgetContext } from "~/components/Widget.context";
 import { useCallbackRef } from "~/hooks/useRefHooks";
 import { useShallowAppStore, type Widget } from "~/lib/state/app";
 import type {
-  AgGridReact,
   CellRangeParams,
   ChartDestroyedEvent,
   ChartModel,
@@ -19,13 +18,14 @@ import type {
   GridState,
   NewColumnsLoadedEvent,
   StateUpdatedEvent,
+  TableRef,
   VirtualColumnsChangedEvent,
 } from "~/lib/table/types";
 import { isSSRMType } from "~/lib/utils";
-import { ensureAgGrid, someTruthy } from "../utils";
+import { ensureTable, someTruthy } from "../utils";
 import { ignoreSources } from "./constants";
-import type { AgGridEvents, AgGridProps, GridStateT, SavedState } from "./types";
-import { useAgGridContext } from "./useTableContext";
+import type { GridStateT, SavedState, TableEvents, TableViewProps } from "./types";
+import { useTableContext } from "./useTableContext";
 import {
   getAverageWidth,
   getSavedColumnState,
@@ -135,11 +135,11 @@ export function getNewCellRange(
 }
 
 export const useUpdateColumnState = (
-  gridReady: AgGridProps["onGridReady"],
-  gridPreDestroyed: AgGridProps["onGridPreDestroyed"],
+  gridReady: TableViewProps["onGridReady"],
+  gridPreDestroyed: TableViewProps["onGridPreDestroyed"],
 ) => {
-  const { gridRef, chartRef, updateAgGrid, getGridState, flushColumnStateRef } =
-    useAgGridContext();
+  const { gridRef, chartRef, updateTable, getGridState, flushColumnStateRef } =
+    useTableContext();
   const { widget, getWidget, updateWidget, snapshotTableStateRef } = useWidgetContext();
 
   const restGridReady = useCallbackRef(gridReady ?? (() => {}));
@@ -181,7 +181,7 @@ export const useUpdateColumnState = (
         if (!pivotModeChanged) return;
       }
 
-      if (!ensureAgGrid(params) || isFirstRender) return;
+      if (!ensureTable(params) || isFirstRender) return;
 
       const { columnDefs } = getGridState();
       if (columnDefs?.length === 0) return;
@@ -304,7 +304,7 @@ export const useUpdateColumnState = (
   useEffect(() => {
     if (!snapshotTableStateRef) return;
     const snapshot = (widget: WidgetT) => {
-      if (!ensureAgGrid(gridRef.current)) return widget;
+      if (!ensureTable(gridRef.current)) return widget;
       const pending = pendingStateRef.current;
       pendingStateRef.current = null;
       updatedDebounce.cancel();
@@ -410,7 +410,7 @@ export const useUpdateColumnState = (
     if (chartRef.current) return;
 
     if (getGridState()?.needsUpdate) {
-      updateAgGrid({ needsUpdate: false });
+      updateTable({ needsUpdate: false });
       if (isServerSide && isFirstServerSideRender.current) {
         isFirstServerSideRender.current = false;
         return;
@@ -432,7 +432,7 @@ export const useUpdateColumnState = (
   });
 
   const onGridReady = useCallbackRef((params: GridReadyEvent) => {
-    updateAgGrid({ gridReady: true });
+    updateTable({ gridReady: true });
     if (chartRef.current) return;
 
     queueMicrotask(() => {
@@ -497,7 +497,7 @@ export function needsAutoFitOnRestore(
 }
 
 export function useSizeColumns() {
-  const chartRef = useAgGridContext().chartRef;
+  const chartRef = useTableContext().chartRef;
   const { activeDashboardId, getWidget } = useWidgetContext();
 
   const getWidgetGridData = useShallowAppStore((s) => s.getWidgetGridData);
@@ -509,7 +509,7 @@ export function useSizeColumns() {
 
   const sizeColumns = useCallback(
     (
-      params: AgGridReact | AgGridEvents,
+      params: TableRef | TableEvents,
       resized?: GridStateT["resized"],
       columnsToSize?: (string | ColDef | Column)[],
     ) => {
@@ -519,7 +519,7 @@ export function useSizeColumns() {
 
       queueMicrotask(() =>
         setTimeout(() => {
-          if (!ensureAgGrid(params)) return;
+          if (!ensureTable(params)) return;
           if (widget?.storage?.chartView?.enabled) return;
 
           const { from, to } = resized ?? {};
@@ -546,14 +546,14 @@ export function useSizeColumns() {
 }
 
 export function useApplyColumnState() {
-  const { chartRef, getGridState } = useAgGridContext();
+  const { chartRef, getGridState } = useTableContext();
   const { widget } = useWidgetContext();
 
   const sizeColumns = useSizeColumns();
 
   const setPendingColumnState = useCallbackRef(
     (
-      params: AgGridReact | AgGridEvents,
+      params: TableRef | TableEvents,
       columnState: ColumnState[],
       currentFilterModel: any,
       savedColumnState: SavedState | ColumnState[],
@@ -561,7 +561,7 @@ export function useApplyColumnState() {
     ) => {
       const { columnDefs } = getGridState();
 
-      if (!ensureAgGrid(params) || (columnDefs?.length === 0 && checkColDefs)) return;
+      if (!ensureTable(params) || (columnDefs?.length === 0 && checkColDefs)) return;
 
       if (isSavedState(savedColumnState)) {
         const { openColumnGroupIds, expandedRowGroupIds, columnSizingModel } =
@@ -613,7 +613,7 @@ export function useApplyColumnState() {
   );
 
   const applyColumnState = useCallback(
-    (params: AgGridReact | AgGridEvents, ...args: ApplyColumnArgs) => {
+    (params: TableRef | TableEvents, ...args: ApplyColumnArgs) => {
       let options = { ...defaultArgs } as ApplyColumnOptions;
 
       for (const [i, arg] of args.entries()) {
@@ -645,7 +645,7 @@ export function useApplyColumnState() {
       const savedColumnState = getSavedState(columnState ?? {});
       if (isSavedState(savedColumnState)) {
         if (skipSavedState) return;
-        if (!ensureAgGrid(params)) return;
+        if (!ensureTable(params)) return;
 
         const currentColumnState = params?.api?.getColumnState();
 

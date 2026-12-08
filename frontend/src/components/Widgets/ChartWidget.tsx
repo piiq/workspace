@@ -7,7 +7,7 @@ import { formatNumberMagnitude } from "~/lib/utils";
 import DraggableCard, { SetLoadingOnResize } from "../DraggableCard";
 import { useWidgetContext } from "../Widget.context";
 
-export default function AgChart() {
+export default function ChartWidget() {
   const { widget } = useWidgetContext();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const chartRef = useRef<ChartRef>();

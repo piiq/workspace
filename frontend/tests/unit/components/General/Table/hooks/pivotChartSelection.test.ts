@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { checkCellRange } from "~/components/General/Table/AgGridUtils";
+import { checkCellRange } from "~/components/General/Table/TableUtils";
 import { getChartData } from "~/components/General/Table/Chart/utils";
 import { getSelectedRangeData } from "~/components/General/Table/hooks/useCreateChart";
 import type { RowNode } from "~/lib/table/types";

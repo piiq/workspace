@@ -4,7 +4,7 @@ import { useWidgetContext } from "~/components/Widget.context";
 import { useJsonData } from "~/lib/api";
 import type { Widget } from "~/lib/state/app";
 import { useShallowAuthStore } from "~/lib/state/auth";
-import { getColumnDefs } from "../../AgGridUtils";
+import { getColumnDefs } from "../../TableUtils";
 import { getTableData } from "../../utils";
 import { getNewQuery } from "../utils";
 

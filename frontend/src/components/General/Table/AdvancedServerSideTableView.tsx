@@ -44,23 +44,19 @@ import {
   triggerCustomEvent,
   useEventListener,
 } from "~/lib/utils";
-import { AgGridSSRTableProvider } from "./AgGridSSRM";
-import { ChartViewButton, ChartViewElement } from "./Chart/AgChartView";
 import { useChartToolPanelAction } from "./Chart/hooks/useChartOptions";
+import { ChartViewButton, ChartViewElement } from "./Chart/TableChartView";
 import {
   GenerateCodeFooter,
   PromptGeneratorOverlay,
 } from "./components/PromptGeneratorOverlay";
-import {
-  useAgExportFuncs,
-  useColumnVisibility,
-  useQuickActionsSettings,
-} from "./hooks";
+import { useColumnVisibility, useQuickActionsSettings, useTableExports } from "./hooks";
 import {
   type AutoMetadataUpdateOptions,
   useAutoMetadataUpdate,
 } from "./hooks/useAutoMetadataUpdate";
 import { useWidgetParamsPositions } from "./NavBar/QueryParams";
+import { ServerSideGrid } from "./ServerSideTableView";
 import SQLParams from "./SubMenus/SQLParams";
 import TableSettings from "./SubMenus/TableSettings";
 
@@ -115,7 +111,7 @@ interface PromptWidgetState {
   pendingFixPrompt: string | null;
 }
 
-export default function AgGridSSRMAdvanced({
+export default function AdvancedServerSideTableView({
   useDataSource,
 }: {
   useDataSource: UseServerSideDataSource;
@@ -140,7 +136,7 @@ export default function AgGridSSRMAdvanced({
 
   const runAttemptRef = useRef<RunAttempt | null>(null);
 
-  const exportFns = useAgExportFuncs();
+  const exportFns = useTableExports();
   const quickActions = useQuickActionsSettings();
   const ChartToolPanelActions = useChartToolPanelAction();
 
@@ -820,7 +816,7 @@ export default function AgGridSSRMAdvanced({
                       ssrmGridOptions?.tableData?.rowData?.length > 0,
                   })}
                 >
-                  <AgGridSSRTableProvider ssrmGridOptions={ssrmGridOptions} />
+                  <ServerSideGrid ssrmGridOptions={ssrmGridOptions} />
                   {!chartView &&
                     state.isEditorExpanded &&
                     ssrmGridOptions?.tableData?.rowData?.length > 0 && (

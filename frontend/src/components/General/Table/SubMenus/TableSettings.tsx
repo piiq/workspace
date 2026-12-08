@@ -9,7 +9,7 @@ import Tooltip from "~/components/Tooltip";
 import { useWidgetContext } from "~/components/Widget.context";
 import { useStateReducer } from "~/hooks/useStateReducer";
 import { useShallowThemeStore } from "~/lib/state/theme";
-import { ensureAgGrid, getWidgetStorage, useAgGridContext } from "../hooks";
+import { ensureTable, getWidgetStorage, useTableContext } from "../hooks";
 
 export type EnableSettings = {
   enableStats?: boolean;
@@ -105,11 +105,11 @@ const TableSettings = memo(
 function TableColumnSettings() {
   const widget = useWidgetContext().widget;
   const { gridRef, columnDefsRef, columnVisibility, setColumnVisibility } =
-    useAgGridContext();
+    useTableContext();
 
   const [state, dispatch] = useStateReducer({
     search: "",
-    isLoading: !ensureAgGrid(gridRef.current) || columnDefsRef.current?.length === 0,
+    isLoading: !ensureTable(gridRef.current) || columnDefsRef.current?.length === 0,
     errorMessage: "",
   });
   const [debouncedSearch] = useDebounceValue(state.search, 300);
@@ -121,7 +121,7 @@ function TableColumnSettings() {
   }, [widget]);
 
   useEffect(() => {
-    if (ensureAgGrid(gridRef.current)) {
+    if (ensureTable(gridRef.current)) {
       const visibility = {};
       for (const col of columnDefsRef.current) {
         if (col?.children) {
@@ -171,7 +171,7 @@ function TableColumnSettings() {
 
   useEffect(() => {
     const isLoading =
-      !ensureAgGrid(gridRef.current) || columnDefsRef.current?.length === 0;
+      !ensureTable(gridRef.current) || columnDefsRef.current?.length === 0;
     const getErrorMessage = () => {
       return document.getElementById(`widget-error-${widget.id}`)?.textContent;
     };

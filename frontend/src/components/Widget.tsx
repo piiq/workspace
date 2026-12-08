@@ -247,7 +247,7 @@ export function WidgetComponent() {
   if (widget?.endpoint) {
     return (
       <Table>
-        <Widgets.AgGridTable />
+        <Widgets.DataTable />
       </Table>
     );
   }

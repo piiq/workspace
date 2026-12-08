@@ -64,8 +64,8 @@ vi.mock("~/components/General/Table/CellRenderers/CellOnHover", () => ({
   default: ({ value }: { value: string }) => <span>{value}</span>,
 }));
 
-const { CellOnClickRenderer } = await import("~/components/General/Table/AgGrid");
-const { getCellOnClickActionParamsFromAgGrid } = await import(
+const { CellOnClickRenderer } = await import("~/components/General/Table/TableCells");
+const { getCellOnClickActionParamsFromTable } = await import(
   "~/components/General/Table/hooks/useCellOnClickHandler"
 );
 
@@ -201,11 +201,11 @@ describe("CellOnClickRenderer", () => {
   });
 });
 
-describe("getCellOnClickActionParamsFromAgGrid", () => {
+describe("getCellOnClickActionParamsFromTable", () => {
   it("returns group action params for clicks on the AG Grid cell body", () => {
     const target = document.createElement("div");
 
-    const result = getCellOnClickActionParamsFromAgGrid({
+    const result = getCellOnClickActionParamsFromTable({
       event: { target },
       colDef: {
         cellRendererParams: {
@@ -231,7 +231,7 @@ describe("getCellOnClickActionParamsFromAgGrid", () => {
     const target = document.createElement("span");
     renderer.append(target);
 
-    const result = getCellOnClickActionParamsFromAgGrid({
+    const result = getCellOnClickActionParamsFromTable({
       event: { target },
       colDef: {
         cellRendererParams: {

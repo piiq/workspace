@@ -8,7 +8,7 @@ import type { ChartRef, ColDef, IRowNode, RowNode } from "~/lib/table/types";
 
 import { getWidgetDefinition, uuidv4 } from "~/lib/utils";
 import { getChartData } from "../Chart/utils";
-import { useAgGridContext } from "./useTableContext";
+import { useTableContext } from "./useTableContext";
 
 export type RestProps = {
   rowData?: any[];
@@ -107,7 +107,7 @@ export function getSelectedRangeData<T = Record<string, any>>(
 }
 
 export function useCreateChart() {
-  const { gridRef, getGridState } = useAgGridContext();
+  const { gridRef, getGridState } = useTableContext();
   const { getWidget, activeDashboardId } = useWidgetContext();
 
   const [searchParams] = useSearchParams();

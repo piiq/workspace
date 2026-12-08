@@ -541,14 +541,14 @@ export function ChartSettings() {
     const updatedState = {} as EntityThemeSettings;
 
     for await (const mode of THEME_MODES) {
-      const { isReset, ...agTheme } = themesState[mode];
+      const { isReset, ...tableTheme } = themesState[mode];
       const {
         selectedBaseTheme: baseTheme,
         fills: paletteF,
         strokes: paletteS,
         backgroundImage,
         ...chartParams
-      } = agTheme;
+      } = tableTheme;
 
       const palette: ChartThemePalette = { fills: paletteF, strokes: paletteS };
       const filteredParams = Object.fromEntries(
@@ -567,7 +567,7 @@ export function ChartSettings() {
         chartTheme.backgroundImage = backgroundImage;
       }
 
-      if (!isReset && isEqual(agTheme, STATE_DEFAULT[mode])) {
+      if (!isReset && isEqual(tableTheme, STATE_DEFAULT[mode])) {
         console.log(`No changes detected for ${mode} theme, skipping save.`);
         continue;
       }

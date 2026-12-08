@@ -59,7 +59,7 @@ export async function mountSourceHoverCell(
   const source =
     typeof column.cellRenderer === "function"
       ? undefined
-      : await import("~/components/General/Table/AgGrid");
+      : await import("~/components/General/Table/TableCells");
   const update = (column: Column, row: Row, columns: Column[], decimals: number) => {
     const metadata = Object.fromEntries(
       columns.map((column) => [column.field, { ...column, headerName: column.label }]),

@@ -1,6 +1,6 @@
 import dayjs from "dayjs";
 import { isCopilotAvailable } from "~/components/AI/hooks/useCopilotAvailable";
-import type { AgGridEvents } from "~/components/General/Table/hooks/types";
+import type { TableEvents } from "~/components/General/Table/hooks/types";
 import type { WidgetColumnDefT, WidgetContextType } from "~/components/types";
 import type { Widget } from "~/lib/state/app";
 import type {
@@ -12,12 +12,12 @@ import type {
   MenuItemDef,
 } from "~/lib/table/types";
 import { formatNumber } from "~/lib/utils/utils";
+import { getSelectedRangeData } from "./hooks/useCreateChart";
 import {
   CellOnClickRenderer,
   CustomCellRenderer,
   HoverCardCellRenderer,
-} from "./AgGrid";
-import { getSelectedRangeData } from "./hooks/useCreateChart";
+} from "./TableCells";
 
 const datePattern = /^\d{4}-\d{2}-\d{2}$|^\d{1,2}\/\d{1,2}\/\d{4}$/;
 const dateTimePattern = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}(\.\d*)?/;
@@ -674,7 +674,7 @@ export function getAddToCopilotMenuItem(
 }
 
 export function onPivotModeChanged(
-  event: AgGridEvents,
+  event: TableEvents,
   updateWidget: WidgetContextType["updateWidget"],
 ) {
   const isPivotMode = event.api.isPivotMode();

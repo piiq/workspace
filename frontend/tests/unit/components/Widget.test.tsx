@@ -23,8 +23,8 @@ vi.mock("~/components/Widgets/Metric", () => ({
   },
 }));
 
-vi.mock("~/components/General/Table/AgGridTable", () => ({ default: () => <span>Table content</span> }));
-vi.mock("~/components/General/Table/AgGridSQL", () => ({ default: () => <span>SQL content</span> }));
+vi.mock("~/components/General/Table/DataTable", () => ({ default: () => <span>Table content</span> }));
+vi.mock("~/components/General/Table/SQLTable", () => ({ default: () => <span>SQL content</span> }));
 
 function renderWidget(
   type: string,
