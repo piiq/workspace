@@ -1,6 +1,6 @@
-import type { CustomNoRowsOverlayProps } from "ag-grid-react";
 import { useEffect, useState } from "react";
 import Icon from "~/components/Icon";
+import type { CustomNoRowsOverlayProps } from "~/lib/table/types";
 
 export function NoRowsOverlay({ api }: CustomNoRowsOverlayProps) {
   const [hasActiveFilters, setHasActiveFilters] = useState(

@@ -34,7 +34,7 @@ vi.mock("~/components/Charting/utils", () => ({
   downloadData: vi.fn(),
 }));
 
-vi.mock("~/components/General/Table/AgGridUtils", () => ({
+vi.mock("~/components/General/Table/TableUtils", () => ({
   getColumnDefs: () => [
     { field: "name", headerName: "Name" },
     { field: "price", headerName: "Price" },
@@ -44,7 +44,7 @@ vi.mock("~/components/General/Table/AgGridUtils", () => ({
   isDate: (_value: any) => false,
 }));
 
-vi.mock("~/components/General/Table/Chart/AgChartView", () => ({
+vi.mock("~/components/General/Table/Chart/TableChartView", () => ({
   ChartViewButton: () => <button data-testid="chart-view-btn">Chart</button>,
   ChartViewElement: () => <div data-testid="chart-view">Chart View</div>,
 }));
@@ -55,7 +55,7 @@ vi.mock("~/components/General/Table/Chart/hooks/useChartOptions", () => ({
 }));
 
 vi.mock("~/components/General/Table/hooks", () => ({
-  AgGridProvider: ({ rowData, columnDefs }: any) => (
+  TableView: ({ rowData, columnDefs }: any) => (
     <div
       data-testid="ag-grid-provider"
       data-rows={rowData?.length || 0}
@@ -66,7 +66,7 @@ vi.mock("~/components/General/Table/hooks", () => ({
   ),
   useColumnVisibility: () => vi.fn(),
   getSideBarOptions: () => [],
-  useAgExportFuncs: () => ({}),
+  useTableExports: () => ({}),
   useQuickActionsSettings: () => ({}),
 }));
 

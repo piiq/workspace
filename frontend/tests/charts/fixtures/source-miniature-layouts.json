@@ -1,0 +1,2633 @@
+{
+  "Range Area": {
+    "module": {
+      "enabled": true,
+      "height": 18,
+      "spacing": 10,
+      "x": 45,
+      "y": 345,
+      "width": 535,
+      "maskVisible": true
+    },
+    "axes": [
+      {
+        "type": "category",
+        "position": "bottom",
+        "direction": "x",
+        "nice": false,
+        "domain": [
+          "Alpha",
+          "Beta",
+          "Gamma"
+        ],
+        "range": [
+          0,
+          535
+        ],
+        "label": {
+          "enabled": true,
+          "fontSize": 10,
+          "fontFamily": "Verdana, sans-serif",
+          "color": "#fff",
+          "spacing": 5
+        },
+        "line": {
+          "enabled": false,
+          "width": 1,
+          "stroke": "#c1c1c2"
+        },
+        "grid": false,
+        "tick": false
+      },
+      {
+        "type": "number",
+        "position": "left",
+        "direction": "y",
+        "nice": false,
+        "domain": [
+          -5,
+          20
+        ],
+        "range": [
+          18,
+          0
+        ],
+        "label": {
+          "enabled": false,
+          "color": "#575757",
+          "spacing": 5
+        },
+        "line": {
+          "enabled": false,
+          "width": 1,
+          "stroke": "#c1c1c2"
+        },
+        "grid": false,
+        "tick": false
+      }
+    ],
+    "series": [
+      {
+        "type": "range-area",
+        "nodes": [
+          {
+            "index": 0,
+            "itemId": "high",
+            "datumIndex": 0,
+            "midPoint": {
+              "x": 0,
+              "y": 7.200000000000001
+            },
+            "yHighValue": 10,
+            "yLowValue": 10,
+            "xValue": "Alpha",
+            "xKey": "sector",
+            "yLowKey": "min:0",
+            "yHighKey": "max:0",
+            "point": {
+              "x": 0,
+              "y": 7.200000000000001,
+              "size": 6
+            },
+            "enabled": true
+          },
+          {
+            "index": 0,
+            "itemId": "low",
+            "datumIndex": 0,
+            "midPoint": {
+              "x": 0,
+              "y": 7.200000000000001
+            },
+            "yHighValue": 10,
+            "yLowValue": 10,
+            "xValue": "Alpha",
+            "xKey": "sector",
+            "yLowKey": "min:0",
+            "yHighKey": "max:0",
+            "point": {
+              "x": 0,
+              "y": 7.200000000000001,
+              "size": 6
+            },
+            "enabled": true
+          },
+          {
+            "index": 1,
+            "itemId": "high",
+            "datumIndex": 1,
+            "midPoint": {
+              "x": 267.5,
+              "y": 18
+            },
+            "yHighValue": -5,
+            "yLowValue": -5,
+            "xValue": "Beta",
+            "xKey": "sector",
+            "yLowKey": "min:0",
+            "yHighKey": "max:0",
+            "point": {
+              "x": 267.5,
+              "y": 18,
+              "size": 6
+            },
+            "enabled": true
+          },
+          {
+            "index": 1,
+            "itemId": "low",
+            "datumIndex": 1,
+            "midPoint": {
+              "x": 267.5,
+              "y": 18
+            },
+            "yHighValue": -5,
+            "yLowValue": -5,
+            "xValue": "Beta",
+            "xKey": "sector",
+            "yLowKey": "min:0",
+            "yHighKey": "max:0",
+            "point": {
+              "x": 267.5,
+              "y": 18,
+              "size": 6
+            },
+            "enabled": true
+          },
+          {
+            "index": 2,
+            "itemId": "high",
+            "datumIndex": 2,
+            "midPoint": {
+              "x": 535,
+              "y": 0
+            },
+            "yHighValue": 20,
+            "yLowValue": 20,
+            "xValue": "Gamma",
+            "xKey": "sector",
+            "yLowKey": "min:0",
+            "yHighKey": "max:0",
+            "point": {
+              "x": 535,
+              "y": 0,
+              "size": 6
+            },
+            "enabled": true
+          },
+          {
+            "index": 2,
+            "itemId": "low",
+            "datumIndex": 2,
+            "midPoint": {
+              "x": 535,
+              "y": 0
+            },
+            "yHighValue": 20,
+            "yLowValue": 20,
+            "xValue": "Gamma",
+            "xKey": "sector",
+            "yLowKey": "min:0",
+            "yHighKey": "max:0",
+            "point": {
+              "x": 535,
+              "y": 0,
+              "size": 6
+            },
+            "enabled": true
+          }
+        ],
+        "strokeWidth": 1,
+        "fillOpacity": 0.7
+      }
+    ]
+  },
+  "Scatter": {
+    "module": {
+      "enabled": true,
+      "height": 18,
+      "spacing": 10,
+      "x": 75,
+      "y": 345,
+      "width": 505,
+      "maskVisible": true
+    },
+    "axes": [
+      {
+        "type": "number",
+        "position": "bottom",
+        "direction": "x",
+        "nice": false,
+        "domain": [
+          -5,
+          20
+        ],
+        "range": [
+          0,
+          505
+        ],
+        "label": {
+          "enabled": true,
+          "fontSize": 10,
+          "fontFamily": "Verdana, sans-serif",
+          "color": "#fff",
+          "spacing": 5
+        },
+        "line": {
+          "enabled": false,
+          "width": 1,
+          "stroke": "#c1c1c2"
+        },
+        "grid": false,
+        "tick": false
+      },
+      {
+        "type": "number",
+        "position": "left",
+        "direction": "y",
+        "nice": false,
+        "domain": [
+          100,
+          300
+        ],
+        "range": [
+          18,
+          0
+        ],
+        "label": {
+          "enabled": false,
+          "color": "#575757",
+          "spacing": 5
+        },
+        "line": {
+          "enabled": false,
+          "width": 1,
+          "stroke": "#c1c1c2"
+        },
+        "grid": false,
+        "tick": false
+      }
+    ],
+    "series": [
+      {
+        "type": "scatter",
+        "nodes": [
+          {
+            "itemId": "volume",
+            "yKey": "volume",
+            "xKey": "price",
+            "datumIndex": 0,
+            "xValue": 10,
+            "yValue": 100,
+            "capDefaults": {
+              "lengthRatioMultiplier": 8,
+              "lengthMax": null
+            },
+            "point": {
+              "x": 303,
+              "y": 18,
+              "size": 7
+            },
+            "midPoint": {
+              "x": 303,
+              "y": 18
+            },
+            "label": {
+              "text": "100",
+              "width": 15,
+              "height": 6.8115234375,
+              "lineHeight": 13
+            },
+            "anchor": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "placement": "top",
+            "count": 1,
+            "dilation": 1
+          },
+          {
+            "itemId": "volume",
+            "yKey": "volume",
+            "xKey": "price",
+            "datumIndex": 1,
+            "xValue": -5,
+            "yValue": 200,
+            "capDefaults": {
+              "lengthRatioMultiplier": 8,
+              "lengthMax": null
+            },
+            "point": {
+              "x": 0,
+              "y": 9,
+              "size": 7
+            },
+            "midPoint": {
+              "x": 0,
+              "y": 9
+            },
+            "label": {
+              "text": "200",
+              "width": 15,
+              "height": 6.8310546875,
+              "lineHeight": 13
+            },
+            "anchor": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "placement": "top",
+            "count": 1,
+            "dilation": 1
+          },
+          {
+            "itemId": "volume",
+            "yKey": "volume",
+            "xKey": "price",
+            "datumIndex": 2,
+            "xValue": 20,
+            "yValue": 300,
+            "capDefaults": {
+              "lengthRatioMultiplier": 8,
+              "lengthMax": null
+            },
+            "point": {
+              "x": 505,
+              "y": 0,
+              "size": 7
+            },
+            "midPoint": {
+              "x": 505,
+              "y": 0
+            },
+            "label": {
+              "text": "300",
+              "width": 15,
+              "height": 6.8603515625,
+              "lineHeight": 13
+            },
+            "anchor": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "placement": "top",
+            "count": 1,
+            "dilation": 1
+          }
+        ],
+        "strokeWidth": 1,
+        "fillOpacity": 0.8
+      }
+    ]
+  },
+  "Heatmap": {
+    "module": {
+      "enabled": true,
+      "height": 18,
+      "spacing": 10,
+      "x": 74,
+      "y": 355,
+      "width": 441.7421875,
+      "maskVisible": true
+    },
+    "axes": [
+      {
+        "type": "category",
+        "position": "left",
+        "direction": "y",
+        "nice": false,
+        "domain": [
+          {
+            "id": 0,
+            "value": "Alpha"
+          },
+          {
+            "id": 1,
+            "value": "Beta"
+          },
+          {
+            "id": 2,
+            "value": "Gamma"
+          }
+        ],
+        "range": [
+          0,
+          18
+        ],
+        "label": {
+          "enabled": false,
+          "color": "#575757",
+          "spacing": 5
+        },
+        "line": {
+          "enabled": true,
+          "width": 1,
+          "stroke": "#c1c1c2"
+        },
+        "grid": false,
+        "tick": false
+      },
+      {
+        "type": "category",
+        "position": "bottom",
+        "direction": "x",
+        "nice": false,
+        "domain": [
+          "Price"
+        ],
+        "range": [
+          0,
+          441.7421875
+        ],
+        "label": {
+          "enabled": true,
+          "fontSize": 10,
+          "fontFamily": "Verdana, sans-serif",
+          "color": "#fff",
+          "spacing": 5
+        },
+        "line": {
+          "enabled": false,
+          "width": 1,
+          "stroke": "#c1c1c2"
+        },
+        "grid": false,
+        "tick": false
+      }
+    ],
+    "series": [
+      {
+        "type": "heatmap",
+        "nodes": [
+          {
+            "itemId": "AG-GRID-DEFAULT-HEATMAP-CATEGORY-KEY",
+            "datumIndex": 0,
+            "yKey": "AG-GRID-DEFAULT-HEATMAP-CATEGORY-KEY",
+            "xKey": "AG-GRID-DEFAULT-HEATMAP-SERIES-KEY",
+            "xValue": "Price",
+            "yValue": {
+              "id": 0,
+              "value": "Alpha"
+            },
+            "colorValue": 10,
+            "point": {
+              "x": 220.87109375,
+              "y": 3,
+              "size": 0
+            },
+            "width": 441.7421875,
+            "height": 6,
+            "midPoint": {
+              "x": 220.87109375,
+              "y": 3
+            },
+            "missing": false
+          },
+          {
+            "itemId": "AG-GRID-DEFAULT-HEATMAP-CATEGORY-KEY",
+            "datumIndex": 1,
+            "yKey": "AG-GRID-DEFAULT-HEATMAP-CATEGORY-KEY",
+            "xKey": "AG-GRID-DEFAULT-HEATMAP-SERIES-KEY",
+            "xValue": "Price",
+            "yValue": {
+              "id": 1,
+              "value": "Beta"
+            },
+            "colorValue": -5,
+            "point": {
+              "x": 220.87109375,
+              "y": 9,
+              "size": 0
+            },
+            "width": 441.7421875,
+            "height": 6,
+            "midPoint": {
+              "x": 220.87109375,
+              "y": 9
+            },
+            "missing": false
+          },
+          {
+            "itemId": "AG-GRID-DEFAULT-HEATMAP-CATEGORY-KEY",
+            "datumIndex": 2,
+            "yKey": "AG-GRID-DEFAULT-HEATMAP-CATEGORY-KEY",
+            "xKey": "AG-GRID-DEFAULT-HEATMAP-SERIES-KEY",
+            "xValue": "Price",
+            "yValue": {
+              "id": 2,
+              "value": "Gamma"
+            },
+            "colorValue": 20,
+            "point": {
+              "x": 220.87109375,
+              "y": 15,
+              "size": 0
+            },
+            "width": 441.7421875,
+            "height": 6,
+            "midPoint": {
+              "x": 220.87109375,
+              "y": 15
+            },
+            "missing": false
+          }
+        ],
+        "strokeWidth": 0,
+        "fillOpacity": null
+      }
+    ]
+  },
+  "Histogram": {
+    "module": {
+      "enabled": true,
+      "height": 18,
+      "spacing": 10,
+      "x": 49,
+      "y": 345,
+      "width": 531,
+      "maskVisible": true
+    },
+    "axes": [
+      {
+        "type": "number",
+        "position": "bottom",
+        "direction": "x",
+        "nice": false,
+        "domain": [
+          -6,
+          22
+        ],
+        "range": [
+          0,
+          531
+        ],
+        "label": {
+          "enabled": true,
+          "fontSize": 10,
+          "fontFamily": "Verdana, sans-serif",
+          "color": "#fff",
+          "spacing": 5
+        },
+        "line": {
+          "enabled": false,
+          "width": 1,
+          "stroke": "#c1c1c2"
+        },
+        "grid": false,
+        "tick": false
+      },
+      {
+        "type": "number",
+        "position": "left",
+        "direction": "y",
+        "nice": false,
+        "domain": [
+          0,
+          1
+        ],
+        "range": [
+          18,
+          0
+        ],
+        "label": {
+          "enabled": false,
+          "color": "#575757",
+          "spacing": 5
+        },
+        "line": {
+          "enabled": false,
+          "width": 1,
+          "stroke": "#c1c1c2"
+        },
+        "grid": false,
+        "tick": false
+      }
+    ],
+    "series": [
+      {
+        "type": "histogram",
+        "nodes": [
+          {
+            "datumIndex": 1,
+            "aggregatedValue": 1,
+            "frequency": 1,
+            "domain": [
+              -6,
+              -4
+            ],
+            "xKey": "price",
+            "x": 0,
+            "y": 0,
+            "xValue": 0,
+            "yValue": 0,
+            "width": 37.92857142857142,
+            "height": 18,
+            "midPoint": {
+              "x": 18.96428571428571,
+              "y": 9
+            },
+            "topLeftCornerRadius": true,
+            "topRightCornerRadius": true,
+            "bottomRightCornerRadius": false,
+            "bottomLeftCornerRadius": false,
+            "label": {
+              "x": 18.96428571428571,
+              "y": 9,
+              "text": "1"
+            },
+            "crisp": true
+          },
+          {
+            "datumIndex": 0,
+            "aggregatedValue": 1,
+            "frequency": 1,
+            "domain": [
+              10,
+              12
+            ],
+            "xKey": "price",
+            "x": 303.4285714285714,
+            "y": 0,
+            "xValue": 303.4285714285714,
+            "yValue": 0,
+            "width": 37.9285714285715,
+            "height": 18,
+            "midPoint": {
+              "x": 322.3928571428571,
+              "y": 9
+            },
+            "topLeftCornerRadius": true,
+            "topRightCornerRadius": true,
+            "bottomRightCornerRadius": false,
+            "bottomLeftCornerRadius": false,
+            "label": {
+              "x": 322.3928571428571,
+              "y": 9,
+              "text": "1"
+            },
+            "crisp": true
+          },
+          {
+            "datumIndex": 2,
+            "aggregatedValue": 1,
+            "frequency": 1,
+            "domain": [
+              20,
+              22
+            ],
+            "xKey": "price",
+            "x": 493.0714285714286,
+            "y": 0,
+            "xValue": 493.0714285714286,
+            "yValue": 0,
+            "width": 37.92857142857139,
+            "height": 18,
+            "midPoint": {
+              "x": 512.0357142857143,
+              "y": 9
+            },
+            "topLeftCornerRadius": true,
+            "topRightCornerRadius": true,
+            "bottomRightCornerRadius": false,
+            "bottomLeftCornerRadius": false,
+            "label": {
+              "x": 512.0357142857143,
+              "y": 9,
+              "text": "1"
+            },
+            "crisp": true
+          }
+        ],
+        "strokeWidth": 1,
+        "fillOpacity": 1
+      }
+    ]
+  },
+  "Waterfall": {
+    "module": {
+      "enabled": true,
+      "height": 18,
+      "spacing": 10,
+      "x": 45,
+      "y": 345,
+      "width": 535,
+      "maskVisible": true
+    },
+    "axes": [
+      {
+        "type": "category",
+        "position": "bottom",
+        "direction": "x",
+        "nice": false,
+        "domain": [
+          {
+            "id": 0,
+            "value": "Alpha"
+          },
+          {
+            "id": 1,
+            "value": "Beta"
+          },
+          {
+            "id": 2,
+            "value": "Gamma"
+          }
+        ],
+        "range": [
+          0,
+          535
+        ],
+        "label": {
+          "enabled": true,
+          "fontSize": 10,
+          "fontFamily": "Verdana, sans-serif",
+          "color": "#fff",
+          "spacing": 5
+        },
+        "line": {
+          "enabled": false,
+          "width": 1,
+          "stroke": "#c1c1c2"
+        },
+        "grid": false,
+        "tick": false
+      },
+      {
+        "type": "number",
+        "position": "left",
+        "direction": "y",
+        "nice": false,
+        "domain": [
+          0,
+          25
+        ],
+        "range": [
+          18,
+          0
+        ],
+        "label": {
+          "enabled": false,
+          "color": "#575757",
+          "spacing": 5
+        },
+        "line": {
+          "enabled": false,
+          "width": 1,
+          "stroke": "#c1c1c2"
+        },
+        "grid": false,
+        "tick": false
+      }
+    ],
+    "series": [
+      {
+        "type": "waterfall",
+        "nodes": [
+          {
+            "index": 0,
+            "itemId": "positive",
+            "datumIndex": 0,
+            "cumulativeValue": 10,
+            "xValue": {
+              "id": 0,
+              "value": "Alpha"
+            },
+            "yValue": 10,
+            "yKey": "price",
+            "xKey": "sector",
+            "x": 27,
+            "y": 11,
+            "width": 124.83333333333333,
+            "height": 7,
+            "midPoint": {
+              "x": 89.41666666666666,
+              "y": 14.5
+            },
+            "crisp": true,
+            "label": {
+              "text": "10",
+              "x": 89.41666666666666,
+              "y": 14.5,
+              "textAlign": "center",
+              "textBaseline": "middle"
+            }
+          },
+          {
+            "index": 1,
+            "itemId": "negative",
+            "datumIndex": 1,
+            "cumulativeValue": 5,
+            "xValue": {
+              "id": 1,
+              "value": "Beta"
+            },
+            "yValue": -5,
+            "yKey": "price",
+            "xKey": "sector",
+            "x": 205,
+            "y": 11,
+            "width": 124.83333333333333,
+            "height": 3,
+            "midPoint": {
+              "x": 267.4166666666667,
+              "y": 12.5
+            },
+            "crisp": true,
+            "label": {
+              "text": "-5",
+              "x": 267.4166666666667,
+              "y": 12.5,
+              "textAlign": "center",
+              "textBaseline": "middle"
+            }
+          },
+          {
+            "index": 2,
+            "itemId": "positive",
+            "datumIndex": 2,
+            "cumulativeValue": 25,
+            "xValue": {
+              "id": 2,
+              "value": "Gamma"
+            },
+            "yValue": 20,
+            "yKey": "price",
+            "xKey": "sector",
+            "x": 383,
+            "y": 0,
+            "width": 124.83333333333333,
+            "height": 14,
+            "midPoint": {
+              "x": 445.4166666666667,
+              "y": 7
+            },
+            "crisp": true,
+            "label": {
+              "text": "20",
+              "x": 445.4166666666667,
+              "y": 7,
+              "textAlign": "center",
+              "textBaseline": "middle"
+            }
+          }
+        ],
+        "strokeWidth": null,
+        "fillOpacity": null
+      }
+    ]
+  },
+  "Line": {
+    "module": {
+      "enabled": true,
+      "height": 18,
+      "spacing": 10,
+      "x": 45,
+      "y": 345,
+      "width": 535,
+      "maskVisible": true
+    },
+    "axes": [
+      {
+        "type": "category",
+        "position": "bottom",
+        "direction": "x",
+        "nice": false,
+        "domain": [
+          {
+            "id": 0,
+            "value": "Alpha"
+          },
+          {
+            "id": 1,
+            "value": "Beta"
+          },
+          {
+            "id": 2,
+            "value": "Gamma"
+          }
+        ],
+        "range": [
+          0,
+          535
+        ],
+        "label": {
+          "enabled": true,
+          "fontSize": 10,
+          "fontFamily": "Verdana, sans-serif",
+          "color": "#fff",
+          "spacing": 5
+        },
+        "line": {
+          "enabled": false,
+          "width": 1,
+          "stroke": "#c1c1c2"
+        },
+        "grid": false,
+        "tick": false
+      },
+      {
+        "type": "number",
+        "position": "left",
+        "direction": "y",
+        "nice": false,
+        "domain": [
+          -5,
+          20
+        ],
+        "range": [
+          18,
+          0
+        ],
+        "label": {
+          "enabled": false,
+          "color": "#575757",
+          "spacing": 5
+        },
+        "line": {
+          "enabled": false,
+          "width": 1,
+          "stroke": "#c1c1c2"
+        },
+        "grid": false,
+        "tick": false
+      }
+    ],
+    "series": [
+      {
+        "type": "line",
+        "nodes": [
+          {
+            "datumIndex": 0,
+            "yKey": "price",
+            "xKey": "sector",
+            "point": {
+              "x": 24.31818181818184,
+              "y": 7.200000000000001,
+              "size": 0
+            },
+            "midPoint": {
+              "x": 24.31818181818184,
+              "y": 7.200000000000001
+            },
+            "yValue": 10,
+            "xValue": {
+              "id": 0,
+              "value": "Alpha"
+            },
+            "capDefaults": {
+              "lengthRatioMultiplier": 7,
+              "lengthMax": null
+            },
+            "labelText": "10"
+          },
+          {
+            "datumIndex": 1,
+            "yKey": "price",
+            "xKey": "sector",
+            "point": {
+              "x": 267.5,
+              "y": 18,
+              "size": 0
+            },
+            "midPoint": {
+              "x": 267.5,
+              "y": 18
+            },
+            "yValue": -5,
+            "xValue": {
+              "id": 1,
+              "value": "Beta"
+            },
+            "capDefaults": {
+              "lengthRatioMultiplier": 7,
+              "lengthMax": null
+            },
+            "labelText": "-5"
+          },
+          {
+            "datumIndex": 2,
+            "yKey": "price",
+            "xKey": "sector",
+            "point": {
+              "x": 510.68181818181813,
+              "y": 0,
+              "size": 0
+            },
+            "midPoint": {
+              "x": 510.68181818181813,
+              "y": 0
+            },
+            "yValue": 20,
+            "xValue": {
+              "id": 2,
+              "value": "Gamma"
+            },
+            "capDefaults": {
+              "lengthRatioMultiplier": 7,
+              "lengthMax": null
+            },
+            "labelText": "20"
+          }
+        ],
+        "strokeWidth": 2,
+        "fillOpacity": null
+      }
+    ]
+  },
+  "Bubble": {
+    "module": {
+      "enabled": true,
+      "height": 18,
+      "spacing": 10,
+      "x": 52,
+      "y": 345,
+      "width": 528,
+      "maskVisible": true
+    },
+    "axes": [
+      {
+        "type": "number",
+        "position": "bottom",
+        "direction": "x",
+        "nice": false,
+        "domain": [
+          -5,
+          20
+        ],
+        "range": [
+          0,
+          528
+        ],
+        "label": {
+          "enabled": true,
+          "fontSize": 10,
+          "fontFamily": "Verdana, sans-serif",
+          "color": "#fff",
+          "spacing": 5
+        },
+        "line": {
+          "enabled": false,
+          "width": 1,
+          "stroke": "#c1c1c2"
+        },
+        "grid": false,
+        "tick": false
+      },
+      {
+        "type": "number",
+        "position": "left",
+        "direction": "y",
+        "nice": false,
+        "domain": [
+          100,
+          300
+        ],
+        "range": [
+          18,
+          0
+        ],
+        "label": {
+          "enabled": false,
+          "color": "#575757",
+          "spacing": 5
+        },
+        "line": {
+          "enabled": false,
+          "width": 1,
+          "stroke": "#c1c1c2"
+        },
+        "grid": false,
+        "tick": false
+      }
+    ],
+    "series": [
+      {
+        "type": "bubble",
+        "nodes": [
+          {
+            "itemId": "volume",
+            "yKey": "volume",
+            "xKey": "price",
+            "datumIndex": 0,
+            "xValue": 10,
+            "yValue": 100,
+            "sizeValue": 3,
+            "capDefaults": {
+              "lengthRatioMultiplier": 8,
+              "lengthMax": null
+            },
+            "point": {
+              "x": 316.8,
+              "y": 18,
+              "size": 26.166666666666668
+            },
+            "midPoint": {
+              "x": 316.8,
+              "y": 18
+            },
+            "label": {
+              "text": "3",
+              "width": 5,
+              "height": 6.8408203125,
+              "lineHeight": 13
+            },
+            "anchor": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "placement": "top",
+            "count": 1,
+            "dilation": 1
+          },
+          {
+            "itemId": "volume",
+            "yKey": "volume",
+            "xKey": "price",
+            "datumIndex": 1,
+            "xValue": -5,
+            "yValue": 200,
+            "sizeValue": -2,
+            "capDefaults": {
+              "lengthRatioMultiplier": 8,
+              "lengthMax": null
+            },
+            "point": {
+              "x": 0,
+              "y": 9,
+              "size": 7
+            },
+            "midPoint": {
+              "x": 0,
+              "y": 9
+            },
+            "label": {
+              "text": "-2",
+              "width": 8.330078125,
+              "height": 6.73828125,
+              "lineHeight": 13
+            },
+            "anchor": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "placement": "top",
+            "count": 1,
+            "dilation": 1
+          },
+          {
+            "itemId": "volume",
+            "yKey": "volume",
+            "xKey": "price",
+            "datumIndex": 2,
+            "xValue": 20,
+            "yValue": 300,
+            "sizeValue": 4,
+            "capDefaults": {
+              "lengthRatioMultiplier": 8,
+              "lengthMax": null
+            },
+            "point": {
+              "x": 528,
+              "y": 0,
+              "size": 30
+            },
+            "midPoint": {
+              "x": 528,
+              "y": 0
+            },
+            "label": {
+              "text": "4",
+              "width": 5,
+              "height": 6.708984375,
+              "lineHeight": 13
+            },
+            "anchor": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "placement": "top",
+            "count": 1,
+            "dilation": 1
+          }
+        ],
+        "strokeWidth": 1,
+        "fillOpacity": 0.8
+      }
+    ]
+  },
+  "Box Plot": {
+    "module": {
+      "enabled": true,
+      "height": 18,
+      "spacing": 10,
+      "x": 45,
+      "y": 345,
+      "width": 535,
+      "maskVisible": true
+    },
+    "axes": [
+      {
+        "type": "category",
+        "position": "bottom",
+        "direction": "x",
+        "nice": false,
+        "domain": [
+          "Alpha",
+          "Beta",
+          "Gamma"
+        ],
+        "range": [
+          0,
+          535
+        ],
+        "label": {
+          "enabled": true,
+          "fontSize": 10,
+          "fontFamily": "Verdana, sans-serif",
+          "color": "#fff",
+          "spacing": 5
+        },
+        "line": {
+          "enabled": false,
+          "width": 1,
+          "stroke": "#c1c1c2"
+        },
+        "grid": false,
+        "tick": false
+      },
+      {
+        "type": "number",
+        "position": "left",
+        "direction": "y",
+        "nice": false,
+        "domain": [
+          -5,
+          20
+        ],
+        "range": [
+          18,
+          0
+        ],
+        "label": {
+          "enabled": false,
+          "color": "#575757",
+          "spacing": 5
+        },
+        "line": {
+          "enabled": false,
+          "width": 1,
+          "stroke": "#c1c1c2"
+        },
+        "grid": false,
+        "tick": false
+      }
+    ],
+    "series": [
+      {
+        "type": "box-plot",
+        "nodes": [
+          {
+            "itemId": "Alpha",
+            "datumIndex": 0,
+            "xKey": "sector",
+            "bandwidth": 124,
+            "scaledValues": {
+              "xValue": 27,
+              "minValue": 7,
+              "q1Value": 7,
+              "medianValue": 7,
+              "q3Value": 7,
+              "maxValue": 7
+            },
+            "midPoint": {
+              "x": 89,
+              "y": 7
+            },
+            "focusRect": {
+              "x": 27,
+              "y": 7,
+              "width": 124,
+              "height": 0
+            }
+          },
+          {
+            "itemId": "Beta",
+            "datumIndex": 1,
+            "xKey": "sector",
+            "bandwidth": 124,
+            "scaledValues": {
+              "xValue": 205,
+              "minValue": 18,
+              "q1Value": 18,
+              "medianValue": 18,
+              "q3Value": 18,
+              "maxValue": 18
+            },
+            "midPoint": {
+              "x": 267,
+              "y": 18
+            },
+            "focusRect": {
+              "x": 205,
+              "y": 18,
+              "width": 124,
+              "height": 0
+            }
+          },
+          {
+            "itemId": "Gamma",
+            "datumIndex": 2,
+            "xKey": "sector",
+            "bandwidth": 124,
+            "scaledValues": {
+              "xValue": 383,
+              "minValue": 0,
+              "q1Value": 0,
+              "medianValue": 0,
+              "q3Value": 0,
+              "maxValue": 0
+            },
+            "midPoint": {
+              "x": 445,
+              "y": 0
+            },
+            "focusRect": {
+              "x": 383,
+              "y": 0,
+              "width": 124,
+              "height": 0
+            }
+          }
+        ],
+        "strokeWidth": 2,
+        "fillOpacity": 1
+      }
+    ]
+  },
+  "Column Line Combo": {
+    "module": {
+      "enabled": true,
+      "height": 18,
+      "spacing": 10,
+      "x": 57,
+      "y": 345,
+      "width": 523,
+      "maskVisible": true
+    },
+    "axes": [
+      {
+        "type": "category",
+        "position": "bottom",
+        "direction": "x",
+        "nice": false,
+        "domain": [
+          {
+            "id": 0,
+            "value": "Alpha"
+          },
+          {
+            "id": 1,
+            "value": "Beta"
+          },
+          {
+            "id": 2,
+            "value": "Gamma"
+          }
+        ],
+        "range": [
+          0,
+          523
+        ],
+        "label": {
+          "enabled": true,
+          "fontSize": 10,
+          "fontFamily": "Verdana, sans-serif",
+          "color": "#fff",
+          "spacing": 5
+        },
+        "line": {
+          "enabled": false,
+          "width": 1,
+          "stroke": "#c1c1c2"
+        },
+        "grid": false,
+        "tick": false
+      },
+      {
+        "type": "number",
+        "position": "left",
+        "direction": "y",
+        "nice": false,
+        "domain": [
+          -5,
+          300
+        ],
+        "range": [
+          18,
+          0
+        ],
+        "label": {
+          "enabled": false,
+          "color": "#575757",
+          "spacing": 5
+        },
+        "line": {
+          "enabled": false,
+          "width": 1,
+          "stroke": "#c1c1c2"
+        },
+        "grid": false,
+        "tick": false
+      }
+    ],
+    "series": [
+      {
+        "type": "bar",
+        "nodes": [
+          {
+            "itemId": "price",
+            "datumIndex": 0,
+            "cumulativeValue": 10,
+            "phantom": false,
+            "xValue": {
+              "id": 0,
+              "value": "Alpha"
+            },
+            "yValue": 10,
+            "yKey": "price",
+            "xKey": "sector",
+            "capDefaults": {
+              "lengthRatioMultiplier": 122,
+              "lengthMax": 122
+            },
+            "x": 26.149999999999977,
+            "y": 17.114754098360656,
+            "width": 122,
+            "height": 0.5901639344262293,
+            "midPoint": {
+              "x": 87.14999999999998,
+              "y": 17.40983606557377
+            },
+            "opacity": 1,
+            "featherRatio": 0,
+            "topLeftCornerRadius": true,
+            "topRightCornerRadius": true,
+            "bottomRightCornerRadius": false,
+            "bottomLeftCornerRadius": false,
+            "clipBBox": {
+              "x": 26.149999999999977,
+              "y": 17.114754098360656,
+              "width": 122,
+              "height": 0.5901639344262293
+            },
+            "crisp": true,
+            "label": {
+              "text": "10",
+              "x": 87.14999999999998,
+              "y": 17.40983606557377,
+              "textAlign": "center",
+              "textBaseline": "middle"
+            },
+            "missing": false,
+            "focusable": true
+          },
+          {
+            "itemId": "price",
+            "datumIndex": 1,
+            "cumulativeValue": -5,
+            "phantom": false,
+            "xValue": {
+              "id": 1,
+              "value": "Beta"
+            },
+            "yValue": -5,
+            "yKey": "price",
+            "xKey": "sector",
+            "capDefaults": {
+              "lengthRatioMultiplier": 122,
+              "lengthMax": 122
+            },
+            "x": 200.48333333333332,
+            "y": 17.704918032786885,
+            "width": 122,
+            "height": 0.29508196721311464,
+            "midPoint": {
+              "x": 261.48333333333335,
+              "y": 17.852459016393443
+            },
+            "opacity": 1,
+            "featherRatio": 0,
+            "topLeftCornerRadius": false,
+            "topRightCornerRadius": false,
+            "bottomRightCornerRadius": true,
+            "bottomLeftCornerRadius": true,
+            "clipBBox": {
+              "x": 200.48333333333332,
+              "y": 17.704918032786885,
+              "width": 122,
+              "height": 0.29508196721311464
+            },
+            "crisp": true,
+            "label": {
+              "text": "-5",
+              "x": 261.48333333333335,
+              "y": 17.852459016393443,
+              "textAlign": "center",
+              "textBaseline": "middle"
+            },
+            "missing": false,
+            "focusable": true
+          },
+          {
+            "itemId": "price",
+            "datumIndex": 2,
+            "cumulativeValue": 20,
+            "phantom": false,
+            "xValue": {
+              "id": 2,
+              "value": "Gamma"
+            },
+            "yValue": 20,
+            "yKey": "price",
+            "xKey": "sector",
+            "capDefaults": {
+              "lengthRatioMultiplier": 122,
+              "lengthMax": 122
+            },
+            "x": 374.81666666666666,
+            "y": 16.524590163934427,
+            "width": 122,
+            "height": 1.1803278688524586,
+            "midPoint": {
+              "x": 435.81666666666666,
+              "y": 17.114754098360656
+            },
+            "opacity": 1,
+            "featherRatio": 0,
+            "topLeftCornerRadius": true,
+            "topRightCornerRadius": true,
+            "bottomRightCornerRadius": false,
+            "bottomLeftCornerRadius": false,
+            "clipBBox": {
+              "x": 374.81666666666666,
+              "y": 16.524590163934427,
+              "width": 122,
+              "height": 1.1803278688524586
+            },
+            "crisp": true,
+            "label": {
+              "text": "20",
+              "x": 435.81666666666666,
+              "y": 17.114754098360656,
+              "textAlign": "center",
+              "textBaseline": "middle"
+            },
+            "missing": false,
+            "focusable": true
+          }
+        ],
+        "strokeWidth": 0,
+        "fillOpacity": 1
+      },
+      {
+        "type": "line",
+        "nodes": [
+          {
+            "datumIndex": 0,
+            "yKey": "volume",
+            "xKey": "sector",
+            "point": {
+              "x": 87.16666666666664,
+              "y": 11.803278688524589,
+              "size": 0
+            },
+            "midPoint": {
+              "x": 87.16666666666664,
+              "y": 11.803278688524589
+            },
+            "yValue": 100,
+            "xValue": {
+              "id": 0,
+              "value": "Alpha"
+            },
+            "capDefaults": {
+              "lengthRatioMultiplier": 7,
+              "lengthMax": null
+            },
+            "labelText": "100"
+          },
+          {
+            "datumIndex": 1,
+            "yKey": "volume",
+            "xKey": "sector",
+            "point": {
+              "x": 261.5,
+              "y": 5.901639344262296,
+              "size": 0
+            },
+            "midPoint": {
+              "x": 261.5,
+              "y": 5.901639344262296
+            },
+            "yValue": 200,
+            "xValue": {
+              "id": 1,
+              "value": "Beta"
+            },
+            "capDefaults": {
+              "lengthRatioMultiplier": 7,
+              "lengthMax": null
+            },
+            "labelText": "200"
+          },
+          {
+            "datumIndex": 2,
+            "yKey": "volume",
+            "xKey": "sector",
+            "point": {
+              "x": 435.8333333333333,
+              "y": 0,
+              "size": 0
+            },
+            "midPoint": {
+              "x": 435.8333333333333,
+              "y": 0
+            },
+            "yValue": 300,
+            "xValue": {
+              "id": 2,
+              "value": "Gamma"
+            },
+            "capDefaults": {
+              "lengthRatioMultiplier": 7,
+              "lengthMax": null
+            },
+            "labelText": "300"
+          }
+        ],
+        "strokeWidth": 2,
+        "fillOpacity": null
+      }
+    ]
+  },
+  "Area Column Combo": {
+    "module": {
+      "enabled": true,
+      "height": 18,
+      "spacing": 10,
+      "x": 57,
+      "y": 345,
+      "width": 523,
+      "maskVisible": true
+    },
+    "axes": [
+      {
+        "type": "category",
+        "position": "bottom",
+        "direction": "x",
+        "nice": false,
+        "domain": [
+          {
+            "id": 0,
+            "value": "Alpha"
+          },
+          {
+            "id": 1,
+            "value": "Beta"
+          },
+          {
+            "id": 2,
+            "value": "Gamma"
+          }
+        ],
+        "range": [
+          0,
+          523
+        ],
+        "label": {
+          "enabled": true,
+          "fontSize": 10,
+          "fontFamily": "Verdana, sans-serif",
+          "color": "#fff",
+          "spacing": 5
+        },
+        "line": {
+          "enabled": false,
+          "width": 1,
+          "stroke": "#c1c1c2"
+        },
+        "grid": false,
+        "tick": false
+      },
+      {
+        "type": "number",
+        "position": "left",
+        "direction": "y",
+        "nice": false,
+        "domain": [
+          -5,
+          300
+        ],
+        "range": [
+          18,
+          0
+        ],
+        "label": {
+          "enabled": false,
+          "color": "#575757",
+          "spacing": 5
+        },
+        "line": {
+          "enabled": false,
+          "width": 1,
+          "stroke": "#c1c1c2"
+        },
+        "grid": false,
+        "tick": false
+      }
+    ],
+    "series": [
+      {
+        "type": "area",
+        "nodes": [
+          {
+            "itemId": "price",
+            "datumIndex": 0,
+            "midPoint": {
+              "x": 87.16666666666664,
+              "y": 17.114754098360656
+            },
+            "cumulativeValue": 10,
+            "yValue": 10,
+            "xValue": {
+              "id": 0,
+              "value": "Alpha"
+            },
+            "yKey": "price",
+            "xKey": "sector",
+            "point": {
+              "x": 87.16666666666664,
+              "y": 17.114754098360656,
+              "size": 7
+            },
+            "fill": "#5090dc",
+            "stroke": "#74a8e6",
+            "strokeWidth": 0
+          },
+          {
+            "itemId": "price",
+            "datumIndex": 1,
+            "midPoint": {
+              "x": 261.5,
+              "y": 18
+            },
+            "cumulativeValue": -5,
+            "yValue": -5,
+            "xValue": {
+              "id": 1,
+              "value": "Beta"
+            },
+            "yKey": "price",
+            "xKey": "sector",
+            "point": {
+              "x": 261.5,
+              "y": 18,
+              "size": 7
+            },
+            "fill": "#5090dc",
+            "stroke": "#74a8e6",
+            "strokeWidth": 0
+          },
+          {
+            "itemId": "price",
+            "datumIndex": 2,
+            "midPoint": {
+              "x": 435.8333333333333,
+              "y": 16.524590163934427
+            },
+            "cumulativeValue": 20,
+            "yValue": 20,
+            "xValue": {
+              "id": 2,
+              "value": "Gamma"
+            },
+            "yKey": "price",
+            "xKey": "sector",
+            "point": {
+              "x": 435.8333333333333,
+              "y": 16.524590163934427,
+              "size": 7
+            },
+            "fill": "#5090dc",
+            "stroke": "#74a8e6",
+            "strokeWidth": 0
+          }
+        ],
+        "strokeWidth": 0,
+        "fillOpacity": 0.8
+      },
+      {
+        "type": "bar",
+        "nodes": [
+          {
+            "itemId": "volume",
+            "datumIndex": 0,
+            "cumulativeValue": 100,
+            "phantom": false,
+            "xValue": {
+              "id": 0,
+              "value": "Alpha"
+            },
+            "yValue": 100,
+            "yKey": "volume",
+            "xKey": "sector",
+            "capDefaults": {
+              "lengthRatioMultiplier": 122,
+              "lengthMax": 122
+            },
+            "x": 26.149999999999977,
+            "y": 11.803278688524589,
+            "width": 122,
+            "height": 5.901639344262296,
+            "midPoint": {
+              "x": 87.14999999999998,
+              "y": 14.754098360655737
+            },
+            "opacity": 1,
+            "featherRatio": 0,
+            "topLeftCornerRadius": true,
+            "topRightCornerRadius": true,
+            "bottomRightCornerRadius": false,
+            "bottomLeftCornerRadius": false,
+            "clipBBox": {
+              "x": 26.149999999999977,
+              "y": 11.803278688524589,
+              "width": 122,
+              "height": 5.901639344262296
+            },
+            "crisp": true,
+            "label": {
+              "text": "100",
+              "x": 87.14999999999998,
+              "y": 14.754098360655737,
+              "textAlign": "center",
+              "textBaseline": "middle"
+            },
+            "missing": false,
+            "focusable": true
+          },
+          {
+            "itemId": "volume",
+            "datumIndex": 1,
+            "cumulativeValue": 200,
+            "phantom": false,
+            "xValue": {
+              "id": 1,
+              "value": "Beta"
+            },
+            "yValue": 200,
+            "yKey": "volume",
+            "xKey": "sector",
+            "capDefaults": {
+              "lengthRatioMultiplier": 122,
+              "lengthMax": 122
+            },
+            "x": 200.48333333333332,
+            "y": 5.901639344262296,
+            "width": 122,
+            "height": 11.803278688524589,
+            "midPoint": {
+              "x": 261.48333333333335,
+              "y": 11.80327868852459
+            },
+            "opacity": 1,
+            "featherRatio": 0,
+            "topLeftCornerRadius": true,
+            "topRightCornerRadius": true,
+            "bottomRightCornerRadius": false,
+            "bottomLeftCornerRadius": false,
+            "clipBBox": {
+              "x": 200.48333333333332,
+              "y": 5.901639344262296,
+              "width": 122,
+              "height": 11.803278688524589
+            },
+            "crisp": true,
+            "label": {
+              "text": "200",
+              "x": 261.48333333333335,
+              "y": 11.80327868852459,
+              "textAlign": "center",
+              "textBaseline": "middle"
+            },
+            "missing": false,
+            "focusable": true
+          },
+          {
+            "itemId": "volume",
+            "datumIndex": 2,
+            "cumulativeValue": 300,
+            "phantom": false,
+            "xValue": {
+              "id": 2,
+              "value": "Gamma"
+            },
+            "yValue": 300,
+            "yKey": "volume",
+            "xKey": "sector",
+            "capDefaults": {
+              "lengthRatioMultiplier": 122,
+              "lengthMax": 122
+            },
+            "x": 374.81666666666666,
+            "y": 0,
+            "width": 122,
+            "height": 17.704918032786885,
+            "midPoint": {
+              "x": 435.81666666666666,
+              "y": 8.852459016393443
+            },
+            "opacity": 1,
+            "featherRatio": 0,
+            "topLeftCornerRadius": true,
+            "topRightCornerRadius": true,
+            "bottomRightCornerRadius": false,
+            "bottomLeftCornerRadius": false,
+            "clipBBox": {
+              "x": 374.81666666666666,
+              "y": 0,
+              "width": 122,
+              "height": 17.704918032786885
+            },
+            "crisp": true,
+            "label": {
+              "text": "300",
+              "x": 435.81666666666666,
+              "y": 8.852459016393443,
+              "textAlign": "center",
+              "textBaseline": "middle"
+            },
+            "missing": false,
+            "focusable": true
+          }
+        ],
+        "strokeWidth": 0,
+        "fillOpacity": 1
+      }
+    ]
+  },
+  "Grouped Bar": {
+    "module": {
+      "enabled": true,
+      "height": 18,
+      "spacing": 10,
+      "x": 74,
+      "y": 362,
+      "width": 506,
+      "maskVisible": true
+    },
+    "axes": [
+      {
+        "type": "category",
+        "position": "left",
+        "direction": "y",
+        "nice": false,
+        "domain": [],
+        "range": [
+          0,
+          1
+        ],
+        "label": {
+          "enabled": false,
+          "color": "#575757",
+          "spacing": 5
+        },
+        "line": {
+          "enabled": true,
+          "width": 1,
+          "stroke": "#c1c1c2"
+        },
+        "grid": false,
+        "tick": false
+      },
+      {
+        "type": "number",
+        "position": "bottom",
+        "direction": "x",
+        "nice": false,
+        "domain": [
+          0,
+          1
+        ],
+        "range": [
+          0,
+          1
+        ],
+        "label": {
+          "enabled": true,
+          "fontSize": 10,
+          "fontFamily": "Verdana, sans-serif",
+          "color": "#fff",
+          "spacing": 5
+        },
+        "line": {
+          "enabled": false,
+          "width": 1,
+          "stroke": "#c1c1c2"
+        },
+        "grid": false,
+        "tick": false
+      }
+    ],
+    "series": [
+      {
+        "type": "bar",
+        "nodes": null,
+        "strokeWidth": 0,
+        "fillOpacity": 1
+      }
+    ]
+  },
+  "Range Bar": {
+    "module": {
+      "enabled": true,
+      "height": 18,
+      "spacing": 10,
+      "x": 45,
+      "y": 345,
+      "width": 535,
+      "maskVisible": true
+    },
+    "axes": [
+      {
+        "type": "category",
+        "position": "bottom",
+        "direction": "x",
+        "nice": false,
+        "domain": [
+          "Alpha",
+          "Beta",
+          "Gamma"
+        ],
+        "range": [
+          0,
+          535
+        ],
+        "label": {
+          "enabled": true,
+          "fontSize": 10,
+          "fontFamily": "Verdana, sans-serif",
+          "color": "#fff",
+          "spacing": 5
+        },
+        "line": {
+          "enabled": false,
+          "width": 1,
+          "stroke": "#c1c1c2"
+        },
+        "grid": false,
+        "tick": false
+      },
+      {
+        "type": "number",
+        "position": "left",
+        "direction": "y",
+        "nice": false,
+        "domain": [
+          -5,
+          20
+        ],
+        "range": [
+          18,
+          0
+        ],
+        "label": {
+          "enabled": false,
+          "color": "#575757",
+          "spacing": 5
+        },
+        "line": {
+          "enabled": false,
+          "width": 1,
+          "stroke": "#c1c1c2"
+        },
+        "grid": false,
+        "tick": false
+      }
+    ],
+    "series": [
+      {
+        "type": "range-bar",
+        "nodes": [
+          {
+            "index": 0,
+            "itemId": "min:0-max:0",
+            "datumIndex": 0,
+            "xValue": "Alpha",
+            "yLowValue": 10,
+            "yHighValue": 10,
+            "yLowKey": "min:0",
+            "yHighKey": "max:0",
+            "xKey": "sector",
+            "x": 27,
+            "y": 7,
+            "width": 124,
+            "height": 0,
+            "midPoint": {
+              "x": 89,
+              "y": 7
+            },
+            "crisp": true,
+            "labels": [
+              {
+                "datumIndex": 0,
+                "x": 89,
+                "y": 7,
+                "textAlign": "center",
+                "textBaseline": "bottom",
+                "text": "10",
+                "itemId": "low"
+              },
+              {
+                "datumIndex": 0,
+                "x": 89,
+                "y": 7,
+                "textAlign": "center",
+                "textBaseline": "top",
+                "text": "10",
+                "itemId": "high"
+              }
+            ]
+          },
+          {
+            "index": 0,
+            "itemId": "min:0-max:0",
+            "datumIndex": 1,
+            "xValue": "Beta",
+            "yLowValue": -5,
+            "yHighValue": -5,
+            "yLowKey": "min:0",
+            "yHighKey": "max:0",
+            "xKey": "sector",
+            "x": 205,
+            "y": 18,
+            "width": 124,
+            "height": 0,
+            "midPoint": {
+              "x": 267,
+              "y": 18
+            },
+            "crisp": true,
+            "labels": [
+              {
+                "datumIndex": 1,
+                "x": 267,
+                "y": 18,
+                "textAlign": "center",
+                "textBaseline": "bottom",
+                "text": "-5",
+                "itemId": "low"
+              },
+              {
+                "datumIndex": 1,
+                "x": 267,
+                "y": 18,
+                "textAlign": "center",
+                "textBaseline": "top",
+                "text": "-5",
+                "itemId": "high"
+              }
+            ]
+          },
+          {
+            "index": 0,
+            "itemId": "min:0-max:0",
+            "datumIndex": 2,
+            "xValue": "Gamma",
+            "yLowValue": 20,
+            "yHighValue": 20,
+            "yLowKey": "min:0",
+            "yHighKey": "max:0",
+            "xKey": "sector",
+            "x": 383,
+            "y": 0,
+            "width": 124,
+            "height": 0,
+            "midPoint": {
+              "x": 445,
+              "y": 0
+            },
+            "crisp": true,
+            "labels": [
+              {
+                "datumIndex": 2,
+                "x": 445,
+                "y": 0,
+                "textAlign": "center",
+                "textBaseline": "bottom",
+                "text": "20",
+                "itemId": "low"
+              },
+              {
+                "datumIndex": 2,
+                "x": 445,
+                "y": 0,
+                "textAlign": "center",
+                "textBaseline": "top",
+                "text": "20",
+                "itemId": "high"
+              }
+            ]
+          }
+        ],
+        "strokeWidth": 0,
+        "fillOpacity": 1
+      }
+    ]
+  },
+  "Area": {
+    "module": {
+      "enabled": true,
+      "height": 18,
+      "spacing": 10,
+      "x": 45,
+      "y": 345,
+      "width": 535,
+      "maskVisible": true
+    },
+    "axes": [
+      {
+        "type": "category",
+        "position": "bottom",
+        "direction": "x",
+        "nice": false,
+        "domain": [
+          {
+            "id": 0,
+            "value": "Alpha"
+          },
+          {
+            "id": 1,
+            "value": "Beta"
+          },
+          {
+            "id": 2,
+            "value": "Gamma"
+          }
+        ],
+        "range": [
+          0,
+          535
+        ],
+        "label": {
+          "enabled": true,
+          "fontSize": 10,
+          "fontFamily": "Verdana, sans-serif",
+          "color": "#fff",
+          "spacing": 5
+        },
+        "line": {
+          "enabled": false,
+          "width": 1,
+          "stroke": "#c1c1c2"
+        },
+        "grid": false,
+        "tick": false
+      },
+      {
+        "type": "number",
+        "position": "left",
+        "direction": "y",
+        "nice": false,
+        "domain": [
+          -5,
+          20
+        ],
+        "range": [
+          18,
+          0
+        ],
+        "label": {
+          "enabled": false,
+          "color": "#575757",
+          "spacing": 5
+        },
+        "line": {
+          "enabled": false,
+          "width": 1,
+          "stroke": "#c1c1c2"
+        },
+        "grid": false,
+        "tick": false
+      }
+    ],
+    "series": [
+      {
+        "type": "area",
+        "nodes": [
+          {
+            "itemId": "price",
+            "datumIndex": 0,
+            "midPoint": {
+              "x": 0,
+              "y": 7.200000000000001
+            },
+            "cumulativeValue": 10,
+            "yValue": 10,
+            "xValue": {
+              "id": 0,
+              "value": "Alpha"
+            },
+            "yKey": "price",
+            "xKey": "sector",
+            "point": {
+              "x": 0,
+              "y": 7.200000000000001,
+              "size": 7
+            },
+            "fill": "#5090dc",
+            "stroke": "#74a8e6",
+            "strokeWidth": 0
+          },
+          {
+            "itemId": "price",
+            "datumIndex": 1,
+            "midPoint": {
+              "x": 267.5,
+              "y": 18
+            },
+            "cumulativeValue": -5,
+            "yValue": -5,
+            "xValue": {
+              "id": 1,
+              "value": "Beta"
+            },
+            "yKey": "price",
+            "xKey": "sector",
+            "point": {
+              "x": 267.5,
+              "y": 18,
+              "size": 7
+            },
+            "fill": "#5090dc",
+            "stroke": "#74a8e6",
+            "strokeWidth": 0
+          },
+          {
+            "itemId": "price",
+            "datumIndex": 2,
+            "midPoint": {
+              "x": 535,
+              "y": 0
+            },
+            "cumulativeValue": 20,
+            "yValue": 20,
+            "xValue": {
+              "id": 2,
+              "value": "Gamma"
+            },
+            "yKey": "price",
+            "xKey": "sector",
+            "point": {
+              "x": 535,
+              "y": 0,
+              "size": 7
+            },
+            "fill": "#5090dc",
+            "stroke": "#74a8e6",
+            "strokeWidth": 0
+          }
+        ],
+        "strokeWidth": 0,
+        "fillOpacity": 0.8
+      }
+    ]
+  },
+  "Grouped Column": {
+    "module": {
+      "enabled": true,
+      "height": 18,
+      "spacing": 10,
+      "x": 45,
+      "y": 345,
+      "width": 535,
+      "maskVisible": true
+    },
+    "axes": [
+      {
+        "type": "category",
+        "position": "bottom",
+        "direction": "x",
+        "nice": false,
+        "domain": [
+          {
+            "id": 0,
+            "value": "Alpha"
+          },
+          {
+            "id": 1,
+            "value": "Beta"
+          },
+          {
+            "id": 2,
+            "value": "Gamma"
+          }
+        ],
+        "range": [
+          0,
+          535
+        ],
+        "label": {
+          "enabled": true,
+          "fontSize": 10,
+          "fontFamily": "Verdana, sans-serif",
+          "color": "#fff",
+          "spacing": 5
+        },
+        "line": {
+          "enabled": false,
+          "width": 1,
+          "stroke": "#c1c1c2"
+        },
+        "grid": false,
+        "tick": false
+      },
+      {
+        "type": "number",
+        "position": "left",
+        "direction": "y",
+        "nice": false,
+        "domain": [
+          -5,
+          20
+        ],
+        "range": [
+          18,
+          0
+        ],
+        "label": {
+          "enabled": false,
+          "color": "#575757",
+          "spacing": 5
+        },
+        "line": {
+          "enabled": false,
+          "width": 1,
+          "stroke": "#c1c1c2"
+        },
+        "grid": false,
+        "tick": false
+      }
+    ],
+    "series": [
+      {
+        "type": "bar",
+        "nodes": [
+          {
+            "itemId": "price",
+            "datumIndex": 0,
+            "cumulativeValue": 10,
+            "phantom": false,
+            "xValue": {
+              "id": 0,
+              "value": "Alpha"
+            },
+            "yValue": 10,
+            "yKey": "price",
+            "xKey": "sector",
+            "capDefaults": {
+              "lengthRatioMultiplier": 124,
+              "lengthMax": 124
+            },
+            "x": 26.74999999999997,
+            "y": 7.200000000000001,
+            "width": 124,
+            "height": 7.199999999999999,
+            "midPoint": {
+              "x": 88.74999999999997,
+              "y": 10.8
+            },
+            "opacity": 1,
+            "featherRatio": 0,
+            "topLeftCornerRadius": true,
+            "topRightCornerRadius": true,
+            "bottomRightCornerRadius": false,
+            "bottomLeftCornerRadius": false,
+            "clipBBox": {
+              "x": 26.74999999999997,
+              "y": 7.200000000000001,
+              "width": 124,
+              "height": 7.199999999999999
+            },
+            "crisp": true,
+            "label": {
+              "text": "10",
+              "x": 88.74999999999997,
+              "y": 10.8,
+              "textAlign": "center",
+              "textBaseline": "middle"
+            },
+            "missing": false,
+            "focusable": true
+          },
+          {
+            "itemId": "price",
+            "datumIndex": 1,
+            "cumulativeValue": -5,
+            "phantom": false,
+            "xValue": {
+              "id": 1,
+              "value": "Beta"
+            },
+            "yValue": -5,
+            "yKey": "price",
+            "xKey": "sector",
+            "capDefaults": {
+              "lengthRatioMultiplier": 124,
+              "lengthMax": 124
+            },
+            "x": 205.08333333333331,
+            "y": 14.4,
+            "width": 124,
+            "height": 3.5999999999999996,
+            "midPoint": {
+              "x": 267.0833333333333,
+              "y": 16.2
+            },
+            "opacity": 1,
+            "featherRatio": 0,
+            "topLeftCornerRadius": false,
+            "topRightCornerRadius": false,
+            "bottomRightCornerRadius": true,
+            "bottomLeftCornerRadius": true,
+            "clipBBox": {
+              "x": 205.08333333333331,
+              "y": 14.4,
+              "width": 124,
+              "height": 3.5999999999999996
+            },
+            "crisp": true,
+            "label": {
+              "text": "-5",
+              "x": 267.0833333333333,
+              "y": 16.2,
+              "textAlign": "center",
+              "textBaseline": "middle"
+            },
+            "missing": false,
+            "focusable": true
+          },
+          {
+            "itemId": "price",
+            "datumIndex": 2,
+            "cumulativeValue": 20,
+            "phantom": false,
+            "xValue": {
+              "id": 2,
+              "value": "Gamma"
+            },
+            "yValue": 20,
+            "yKey": "price",
+            "xKey": "sector",
+            "capDefaults": {
+              "lengthRatioMultiplier": 124,
+              "lengthMax": 124
+            },
+            "x": 383.41666666666663,
+            "y": 0,
+            "width": 124,
+            "height": 14.4,
+            "midPoint": {
+              "x": 445.41666666666663,
+              "y": 7.2
+            },
+            "opacity": 1,
+            "featherRatio": 0,
+            "topLeftCornerRadius": true,
+            "topRightCornerRadius": true,
+            "bottomRightCornerRadius": false,
+            "bottomLeftCornerRadius": false,
+            "clipBBox": {
+              "x": 383.41666666666663,
+              "y": 0,
+              "width": 124,
+              "height": 14.4
+            },
+            "crisp": true,
+            "label": {
+              "text": "20",
+              "x": 445.41666666666663,
+              "y": 7.2,
+              "textAlign": "center",
+              "textBaseline": "middle"
+            },
+            "missing": false,
+            "focusable": true
+          }
+        ],
+        "strokeWidth": 0,
+        "fillOpacity": 1
+      }
+    ]
+  }
+}

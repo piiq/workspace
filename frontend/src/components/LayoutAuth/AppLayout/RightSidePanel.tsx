@@ -292,7 +292,7 @@ export const MobileRightSidePanel = forwardRef((_, _ref) => {
    * call sites that cannot import the Zustand store directly:
    *   - `src/lib/utils/createTemplates.ts`
    *   - `src/lib/state/copilotData.ts`
-   *   - `src/components/General/Table/AgGridUtils.tsx`
+   *   - `src/components/General/Table/TableUtils.tsx`
    *
    * Those callers fire `document.getElementById("expand-copilot-mobile-btn")?.click()`.
    * Must be rendered regardless of `mobileCopilotDrawer` state so the trigger

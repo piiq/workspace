@@ -1,10 +1,10 @@
 import type {
   BaseCellDataType,
-  ChartModel,
-  ChartType,
   Column,
   GridState,
-} from "ag-grid-community";
+  ServerSideRequest,
+} from "~/lib/table/types";
+import type { ChartModel, ChartType } from "~/lib/charts/types";
 import type { MutableRefObject } from "react";
 import type { Layout } from "react-grid-layout";
 import type { InnerTab } from "~/lib/state/app";
@@ -114,20 +114,6 @@ export type Ticker = {
   isin?: string | null;
   cusip?: string | null;
   has_options?: boolean;
-};
-
-export type AgGridSSRMOptions = {
-  query?: string;
-  startRow: number;
-  endRow: number;
-  rowGroupCols: any[];
-  valueCols: any[];
-  pivotCols: any[];
-  pivotMode: boolean;
-  groupKeys: any[];
-  filterModel: any;
-  sortModel: any[];
-  disableCache?: boolean;
 };
 
 /**
@@ -499,7 +485,7 @@ export type Widget = {
       chartType?: ChartType; // Chart type for the widget.
       tabs?: InnerTab[];
       formulas?: Formula[];
-      ssmRequest?: Partial<AgGridSSRMOptions>;
+      ssmRequest?: Partial<ServerSideRequest>;
       mcpUrl?: string; // Iframe-only: pre-set MCP server URL from widgets.json — auto-connects on mount
       decimalDigits?: number;
       // SQL parameters for the widget, with type information for endpoint parameters.
@@ -759,6 +745,7 @@ export type WidgetContextType = {
   uuid?: string;
   updateWidget?: (newWidget: NewWidgetT, forceStoreUpdate?: boolean) => void;
   getWidget?: () => WidgetT;
+  snapshotTableStateRef?: MutableRefObject<((widget: WidgetT) => WidgetT) | null>;
 };
 
 export interface WidgetProps {

@@ -143,6 +143,7 @@ export function LibrarySection({
 // ---------------------------------------------------------------------------
 
 interface LibraryItemProps {
+  "data-widget-id"?: string;
   title?: string;
   description?: ReactNode;
   leftSection?: ReactNode;
@@ -261,6 +262,7 @@ export const LibraryItem = memo((props: LibraryItemProps) => {
   if (isCard) {
     return (
       <div
+        data-widget-id={props["data-widget-id"]}
         className={cn("flex flex-col gap-2.5 py-[11px]", LIBRARY_CARD_CLASS, className)}
       >
         {content}
@@ -268,5 +270,9 @@ export const LibraryItem = memo((props: LibraryItemProps) => {
     );
   }
 
-  return <div className={cn(className)}>{content}</div>;
+  return (
+    <div data-widget-id={props["data-widget-id"]} className={cn(className)}>
+      {content}
+    </div>
+  );
 });

@@ -1,3 +1,10 @@
+import isEqual from "lodash.isequal";
+import { useCallback, useEffect, useMemo, useRef } from "react";
+import { useDebouncedCallback } from "use-debounce";
+import type { WidgetT } from "~/components/types";
+import { useWidgetContext } from "~/components/Widget.context";
+import { useCallbackRef } from "~/hooks/useRefHooks";
+import { useShallowAppStore, type Widget } from "~/lib/state/app";
 import type {
   CellRangeParams,
   ChartDestroyedEvent,
@@ -11,21 +18,14 @@ import type {
   GridState,
   NewColumnsLoadedEvent,
   StateUpdatedEvent,
+  TableRef,
   VirtualColumnsChangedEvent,
-} from "ag-grid-community";
-import type { AgGridReact } from "ag-grid-react";
-import isEqual from "lodash.isequal";
-import { useCallback, useEffect, useMemo, useRef } from "react";
-import { useDebouncedCallback } from "use-debounce";
-import { useWidgetContext } from "~/components/Widget.context";
-import { useCallbackRef } from "~/hooks/useRefHooks";
-import { hasAgEnterprise } from "~/lib/plugins/agGrid";
-import { useShallowAppStore, type Widget } from "~/lib/state/app";
+} from "~/lib/table/types";
 import { isSSRMType } from "~/lib/utils";
-import { ensureAgGrid, someTruthy } from "../utils";
+import { ensureTable, someTruthy } from "../utils";
 import { ignoreSources } from "./constants";
-import type { AgGridEvents, AgGridProps, GridStateT, SavedState } from "./types";
-import { useAgGridContext } from "./useTableContext";
+import type { GridStateT, SavedState, TableEvents, TableViewProps } from "./types";
+import { useTableContext } from "./useTableContext";
 import {
   getAverageWidth,
   getSavedColumnState,
@@ -34,7 +34,11 @@ import {
   useIsFirstRender,
 } from "./utils";
 
-const defaultArgs = { ignoreChart: false, checkColDefs: true, skipSavedState: false };
+const defaultArgs = {
+  ignoreChart: false,
+  checkColDefs: true,
+  skipSavedState: false,
+};
 
 const argKeys = Object.keys(defaultArgs);
 type ApplyColumnOptions = Partial<typeof defaultArgs>;
@@ -84,11 +88,16 @@ export function getCellRangeState(
   isPivotMode?: boolean,
 ) {
   const noChartType = chartType === undefined;
-  const { chartView = {} } = widget.storage;
-  const storedState = getStateStorage(widget, isPivotMode);
+  const { chartView = {} } = widget.storage ?? {};
+  const pivotMode = isPivotMode ?? getWidgetStorage(widget)?.isPivotMode;
+  const storedState = getStateStorage(widget, pivotMode);
   const chartModel: Partial<ChartModel> =
-    storedState?.chartModel ?? widget?.storage?.chartModel ?? {};
-  chartType = chartType ?? chartModel?.chartType ?? chartView?.chartType;
+    storedState?.chartModel ?? (pivotMode ? {} : widget?.storage?.chartModel) ?? {};
+  chartType =
+    chartType ??
+    chartModel?.chartType ??
+    storedState?.chartType ??
+    (pivotMode ? "groupedColumn" : chartView?.chartType);
 
   const stateCellRange: CellRangeParams =
     storedState?.[chartType]?.cellRange ?? chartModel?.cellRange ?? (noChartType && {});
@@ -111,9 +120,13 @@ export function getNewCellRange(
   );
 
   if (stateCellRange && newColIds) {
-    const columns = stateCellRange.columns
-      ?.filter((col: string) => !newColumnsRemoved?.includes(col))
-      .concat(newColumnsAdded ?? []);
+    const columns = [
+      ...new Set(
+        stateCellRange.columns
+          ?.filter((col: string) => !newColumnsRemoved?.includes(col))
+          .concat(newColumnsAdded ?? []),
+      ),
+    ];
 
     newCellRange = { ...stateCellRange, columns };
   }
@@ -122,29 +135,32 @@ export function getNewCellRange(
 }
 
 export const useUpdateColumnState = (
-  gridReady: AgGridProps["onGridReady"],
-  gridPreDestroyed: AgGridProps["onGridPreDestroyed"],
+  gridReady: TableViewProps["onGridReady"],
+  gridPreDestroyed: TableViewProps["onGridPreDestroyed"],
 ) => {
-  const { gridRef, chartRef, updateAgGrid, getGridState, flushColumnStateRef } =
-    useAgGridContext();
-  const { widget, getWidget, updateWidget } = useWidgetContext();
+  const { gridRef, chartRef, updateTable, getGridState, flushColumnStateRef } =
+    useTableContext();
+  const { widget, getWidget, updateWidget, snapshotTableStateRef } = useWidgetContext();
 
   const restGridReady = useCallbackRef(gridReady ?? (() => {}));
   const restGridPreDestroyed = useCallbackRef(gridPreDestroyed ?? (() => {}));
   const isServerSide = useMemo(() => isSSRMType(widget.type), [widget.type]);
 
   const stateKeyRef = useRef(getStateKey(widget));
+  const savedPivotModeRef = useRef(!!widget.storage.isPivotMode);
   const isFirstRender = useIsFirstRender();
   const isFirstServerSideRender = useRef(true);
   const currentChartEnabledRef = useRef(widget?.storage?.chartView?.enabled);
+  const pendingStateRef = useRef<StateUpdatedEvent | null>(null);
 
   const updateColumnState = useCallback(
-    (params: StateUpdatedEvent) => {
+    (params: StateUpdatedEvent, snapshotWidget?: WidgetT) => {
+      if (pendingStateRef.current === params) pendingStateRef.current = null;
       if (chartRef.current) return;
       const sources = params?.sources || [];
-      const widget = getWidget();
+      const widget = snapshotWidget ?? getWidget();
 
-      const isPivotMode = hasAgEnterprise() && params.api?.isPivotMode();
+      const isPivotMode = params.api?.isPivotMode();
       const stateKey = getStateKey(widget, isPivotMode);
 
       const chartEnabled = widget?.storage?.chartView?.enabled;
@@ -160,10 +176,12 @@ export const useUpdateColumnState = (
 
       if (stateKeyRef.current !== stateKey) {
         stateKeyRef.current = stateKey;
-        return;
+        const pivotModeChanged = savedPivotModeRef.current !== isPivotMode;
+        savedPivotModeRef.current = isPivotMode;
+        if (!pivotModeChanged) return;
       }
 
-      if (!ensureAgGrid(params) || isFirstRender) return;
+      if (!ensureTable(params) || isFirstRender) return;
 
       const { columnDefs } = getGridState();
       if (columnDefs?.length === 0) return;
@@ -178,7 +196,6 @@ export const useUpdateColumnState = (
           widget?.storage?.[stateKey]?.reversed,
           widget?.data?.table?.showAll,
         ) &&
-        // @ts-expect-error
         orderedColIds?.every((id, i) => columnDefs?.[i]?.field === id)
       ) {
         gridState.columnOrder = undefined;
@@ -222,15 +239,16 @@ export const useUpdateColumnState = (
         }
       }
 
-      updateWidget((prev) => {
-        const newPrev = { ...prev };
+      const applyState = (prev: WidgetT) => {
+        const newPrev = { ...prev, data: { ...prev.data } };
         if (newCellRange && chartType) {
           newPrev.storage = {
             ...newPrev.storage,
-            chartType,
+            ...(!isPivotMode ? { chartType } : {}),
             isPivotMode,
             [stateKey]: {
               ...(newPrev.storage?.[stateKey] || {}),
+              chartType,
               [chartType]: {
                 ...(newPrev.storage?.[stateKey]?.[chartType] || {}),
                 cellRange: newCellRange,
@@ -256,11 +274,13 @@ export const useUpdateColumnState = (
           storage: {
             ...newPrev.storage,
             isPivotMode,
-            openToolPanel,
+            openedToolPanel: openToolPanel,
             paginationPageSize: pageSize,
           },
         };
-      });
+      };
+      if (snapshotWidget) return applyState(snapshotWidget);
+      updateWidget(applyState);
     },
     [
       getWidget,
@@ -280,6 +300,25 @@ export const useUpdateColumnState = (
   const updatedDebounce = useDebouncedCallback(updateColumnState, 300, {
     trailing: true,
   });
+
+  useEffect(() => {
+    if (!snapshotTableStateRef) return;
+    const snapshot = (widget: WidgetT) => {
+      if (!ensureTable(gridRef.current)) return widget;
+      const pending = pendingStateRef.current;
+      pendingStateRef.current = null;
+      updatedDebounce.cancel();
+      const api = gridRef.current.api;
+      return (
+        updateColumnState({ ...pending, api, state: api.getState() }, widget) ?? widget
+      );
+    };
+    snapshotTableStateRef.current = snapshot;
+    return () => {
+      if (snapshotTableStateRef.current === snapshot)
+        snapshotTableStateRef.current = null;
+    };
+  }, [gridRef, snapshotTableStateRef, updateColumnState, updatedDebounce]);
 
   const currentPixelRatioRef = useRef<number | null>(null);
 
@@ -311,7 +350,9 @@ export const useUpdateColumnState = (
       flushColumnStateRef.current = () => {};
     };
   }, [flushColumnStateRef, updatedDebounce]);
-  const sizeColumnsDebounce = useDebouncedCallback(sizeColumns, 200, { leading: true });
+  const sizeColumnsDebounce = useDebouncedCallback(sizeColumns, 200, {
+    leading: true,
+  });
 
   const onChartRangeSelectionChanged = useCallbackRef(
     (params: ChartRangeSelectionChangedEvent) => {
@@ -319,20 +360,18 @@ export const useUpdateColumnState = (
 
       if (chartId !== chartRef.current?.chartId) return;
       if (!widget?.storage?.chartView?.enabled) return;
-      const stateKey = getStateKey(widget);
-      const storedState = widget?.storage?.[stateKey] ?? widget?.storage;
-
-      const { chartView = {}, chartModel = {} } = storedState ?? {};
-
-      const chartType = chartModel?.chartType ?? chartView?.chartType;
+      const pivotMode = params.api.isPivotMode();
+      const stateKey = getStateKey(widget, pivotMode);
+      const { chartType } = getCellRangeState(widget, undefined, pivotMode);
 
       updateWidget((prev) => ({
         ...prev,
         storage: {
           ...prev.storage,
-          chartType,
+          ...(!pivotMode ? { chartType } : {}),
           [stateKey]: {
             ...(prev.storage?.[stateKey] || {}),
+            chartType,
             [chartType]: {
               ...(prev.storage?.[stateKey]?.[chartType] || {}),
               cellRange,
@@ -371,7 +410,7 @@ export const useUpdateColumnState = (
     if (chartRef.current) return;
 
     if (getGridState()?.needsUpdate) {
-      updateAgGrid({ needsUpdate: false });
+      updateTable({ needsUpdate: false });
       if (isServerSide && isFirstServerSideRender.current) {
         isFirstServerSideRender.current = false;
         return;
@@ -386,11 +425,14 @@ export const useUpdateColumnState = (
     if (sources.every((source) => ignoreSources.includes(source))) return;
 
     if (chartRef.current) return;
-    queueMicrotask(() => updatedDebounce(params));
+    pendingStateRef.current = params;
+    queueMicrotask(() => {
+      if (pendingStateRef.current === params) updatedDebounce(params);
+    });
   });
 
   const onGridReady = useCallbackRef((params: GridReadyEvent) => {
-    updateAgGrid({ gridReady: true });
+    updateTable({ gridReady: true });
     if (chartRef.current) return;
 
     queueMicrotask(() => {
@@ -421,7 +463,18 @@ export const useUpdateColumnState = (
 
     const { scroll, cellSelection, focusedCell, ...rest } = columnState ?? {};
 
-    return rest;
+    return {
+      ...rest,
+      ...(rest.pivot
+        ? {}
+        : widget.storage.isPivotMode
+          ? { pivot: { pivotMode: true, pivotColIds: [] } }
+          : {}),
+      sideBar: {
+        ...rest.sideBar,
+        openToolPanel: rest.sideBar?.openToolPanel ?? widget.storage.openedToolPanel,
+      },
+    };
   }, [getWidget]);
 
   return [
@@ -436,22 +489,15 @@ export const useUpdateColumnState = (
   ] as const;
 };
 
-/**
- * Whether restoring a saved column state should re-run auto-fit.
- * Saved widths are preserved when the column count exceeds the auto-fit limit.
- */
+/** Saved widths remain authoritative when restoring table state. */
 export function needsAutoFitOnRestore(
   columnSizingModel: SavedState["columnSizingModel"],
-  autoFitMaxCols?: number,
 ) {
-  const checks = [!columnSizingModel?.length];
-  if (autoFitMaxCols) checks.push(columnSizingModel?.length < autoFitMaxCols);
-
-  return checks.some(Boolean);
+  return !columnSizingModel?.length;
 }
 
 export function useSizeColumns() {
-  const chartRef = useAgGridContext().chartRef;
+  const chartRef = useTableContext().chartRef;
   const { activeDashboardId, getWidget } = useWidgetContext();
 
   const getWidgetGridData = useShallowAppStore((s) => s.getWidgetGridData);
@@ -463,7 +509,7 @@ export function useSizeColumns() {
 
   const sizeColumns = useCallback(
     (
-      params: AgGridReact | AgGridEvents,
+      params: TableRef | TableEvents,
       resized?: GridStateT["resized"],
       columnsToSize?: (string | ColDef | Column)[],
     ) => {
@@ -473,7 +519,7 @@ export function useSizeColumns() {
 
       queueMicrotask(() =>
         setTimeout(() => {
-          if (!ensureAgGrid(params)) return;
+          if (!ensureTable(params)) return;
           if (widget?.storage?.chartView?.enabled) return;
 
           const { from, to } = resized ?? {};
@@ -500,36 +546,26 @@ export function useSizeColumns() {
 }
 
 export function useApplyColumnState() {
-  const { chartRef, getGridState, previousChartEnabledRef } = useAgGridContext();
-  const { widget, activeDashboardId } = useWidgetContext();
-
-  const getWidgetGridData = useShallowAppStore((s) => s.getWidgetGridData);
-
-  const getAutoFitMaxCols = useCallback(() => {
-    const widgetLayout = getWidgetGridData(activeDashboardId, widget?.id);
-    return widgetLayout?.w > 20 ? 10 : 6;
-  }, [activeDashboardId, widget?.id, getWidgetGridData]);
+  const { chartRef, getGridState } = useTableContext();
+  const { widget } = useWidgetContext();
 
   const sizeColumns = useSizeColumns();
 
   const setPendingColumnState = useCallbackRef(
     (
-      params: AgGridReact | AgGridEvents,
+      params: TableRef | TableEvents,
       columnState: ColumnState[],
       currentFilterModel: any,
       savedColumnState: SavedState | ColumnState[],
-      previouslyChartEnabled: boolean,
       checkColDefs = true,
     ) => {
       const { columnDefs } = getGridState();
 
-      if (!ensureAgGrid(params) || (columnDefs?.length === 0 && checkColDefs)) return;
+      if (!ensureTable(params) || (columnDefs?.length === 0 && checkColDefs)) return;
 
       if (isSavedState(savedColumnState)) {
         const { openColumnGroupIds, expandedRowGroupIds, columnSizingModel } =
           savedColumnState || {};
-
-        const autoFitMaxCols = getAutoFitMaxCols();
 
         const avgSize = getAverageWidth(columnState);
         params.api.applyColumnState({
@@ -539,15 +575,12 @@ export function useApplyColumnState() {
         });
 
         if (currentFilterModel) params.api.setFilterModel(currentFilterModel);
-        if (hasAgEnterprise() && savedColumnState?.groupColIds?.length > 0) {
+        if (savedColumnState?.groupColIds?.length > 0) {
           const groupColIds = savedColumnState?.groupColIds;
           params.api?.setRowGroupColumns(groupColIds);
         }
 
-        const needsResize = needsAutoFitOnRestore(
-          columnSizingModel,
-          !previouslyChartEnabled && autoFitMaxCols,
-        );
+        const needsResize = needsAutoFitOnRestore(columnSizingModel);
 
         if (needsResize) sizeColumns(params);
 
@@ -580,7 +613,7 @@ export function useApplyColumnState() {
   );
 
   const applyColumnState = useCallback(
-    (params: AgGridReact | AgGridEvents, ...args: ApplyColumnArgs) => {
+    (params: TableRef | TableEvents, ...args: ApplyColumnArgs) => {
       let options = { ...defaultArgs } as ApplyColumnOptions;
 
       for (const [i, arg] of args.entries()) {
@@ -596,7 +629,7 @@ export function useApplyColumnState() {
 
       if (chartRef.current && !ignoreChart) return;
 
-      const stateKey = getStateKey(widget);
+      const stateKey = getStateKey(widget, params.api?.isPivotMode());
 
       const columnDefs = getGridState()?.columnDefs;
       if (columnDefs?.length === 0 && checkColDefs) return;
@@ -610,20 +643,15 @@ export function useApplyColumnState() {
       const currentFilterModel = widgetTable?.filterModel?.[stateKey];
 
       const savedColumnState = getSavedState(columnState ?? {});
-      // `widget` can be a stale closure while the chart-view toggle flips
-      // storage, so chartEnabled=true here (only reachable with ignoreChart)
-      // also means "restoring the table as the chart closes"
-      const previouslyChartEnabled = previousChartEnabledRef.current;
-
       if (isSavedState(savedColumnState)) {
         if (skipSavedState) return;
-        if (!ensureAgGrid(params)) return;
+        if (!ensureTable(params)) return;
 
         const currentColumnState = params?.api?.getColumnState();
 
         const columnState = getSavedColumnState(currentColumnState, savedColumnState);
 
-        if (hasAgEnterprise() && savedColumnState?.sideBar?.openToolPanel)
+        if (savedColumnState?.sideBar?.openToolPanel)
           params.api.openToolPanel(savedColumnState?.sideBar?.openToolPanel);
 
         queueMicrotask(() =>
@@ -632,7 +660,6 @@ export function useApplyColumnState() {
             columnState,
             currentFilterModel,
             savedColumnState,
-            previouslyChartEnabled,
             checkColDefs,
           ),
         );
@@ -645,14 +672,7 @@ export function useApplyColumnState() {
 
       queueMicrotask(() => sizeColumns(params, null, columnsToSize));
     },
-    [
-      widget,
-      previousChartEnabledRef,
-      chartRef,
-      sizeColumns,
-      getGridState,
-      setPendingColumnState,
-    ],
+    [widget, chartRef, sizeColumns, getGridState, setPendingColumnState],
   );
 
   return applyColumnState;

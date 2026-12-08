@@ -241,7 +241,7 @@ class RolePrompt(Base, UUIDMixin, DateMixin):
 
 
 class EntityThemeSettings(Base, UUIDMixin, DateMixin):
-    """Stores the theme settings for an entity, used by ag-grid"""
+    """Store the entity's Workspace table and chart theme settings."""
 
     __tablename__ = "entity_theme_settings"
 

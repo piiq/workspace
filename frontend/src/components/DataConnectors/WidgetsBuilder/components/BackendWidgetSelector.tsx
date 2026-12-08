@@ -4,6 +4,7 @@ import { useShallowAppWidgetsStore } from "~/components/AI/hooks/useGetAppWidget
 import { EnhancedSelect } from "~/components/ds/atoms/EnhancedSelect";
 import Icon from "~/components/Icon";
 import type { WidgetT } from "~/components/types";
+import { normalizeChartType } from "~/lib/charts/model";
 import { useBackendSelection } from "../hooks/useBackendSelection";
 import { useWidgetConfigContext } from "../WidgetConfigContext";
 
@@ -123,7 +124,7 @@ export function BackendWidgetSelector() {
           enableCharts: nestedWidget.data?.table?.enableCharts,
           showAll: nestedWidget.data?.table?.showAll !== false,
           chartViewEnabled: nestedWidget.data?.table?.chartView?.enabled,
-          chartType: nestedWidget.data?.table?.chartView?.chartType || "column",
+          chartType: normalizeChartType(nestedWidget.data?.table?.chartView?.chartType),
           columnsDefs: (nestedWidget.data?.table?.columnsDefs || []).map(
             (col: any) => ({
               ...col,

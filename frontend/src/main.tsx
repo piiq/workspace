@@ -1,6 +1,5 @@
 import "@jose-donato/react-grid-layout/css/styles.css";
 import { QueryClientProvider } from "@tanstack/react-query";
-import { AllCommunityModule, ModuleRegistry } from "ag-grid-community";
 import posthog from "posthog-js";
 import {
   Fragment,
@@ -22,7 +21,6 @@ import { registerSW } from "virtual:pwa-register";
 import { PostHogProvider } from "posthog-js/react";
 import { ErrorBoundary } from "react-error-boundary";
 import { useMcpAuthHandler } from "./components/AI/hooks/mcp/onMcpAuth";
-import { setGlobalGridOptions } from "./components/General/Table/AgGrid";
 import {
   inSnowflakeNativeApp,
   TOOLTIP_OPEN_DELAY_MS,
@@ -101,10 +99,6 @@ if (
   script.crossOrigin = "anonymous";
   document.head.appendChild(script);
 }
-
-ModuleRegistry.registerModules([AllCommunityModule]);
-
-setGlobalGridOptions();
 
 function OAuthCallback() {
   const handleMcpAuthorization = useMcpAuthHandler();

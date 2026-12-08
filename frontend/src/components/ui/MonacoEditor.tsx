@@ -12,6 +12,11 @@ import type { editor as EditorT } from "monaco-editor";
 import * as monacoLib from "monaco-editor";
 import { language as pythonLanguage } from "monaco-editor/esm/vs/basic-languages/python/python.js";
 import { language as sqlLanguage } from "monaco-editor/esm/vs/basic-languages/sql/sql.js";
+import EditorWorker from "monaco-editor/esm/vs/editor/editor.worker?worker";
+import CssWorker from "monaco-editor/esm/vs/language/css/css.worker?worker";
+import HtmlWorker from "monaco-editor/esm/vs/language/html/html.worker?worker";
+import JsonWorker from "monaco-editor/esm/vs/language/json/json.worker?worker";
+import TypeScriptWorker from "monaco-editor/esm/vs/language/typescript/ts.worker?worker";
 import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { subscribeWithSelector } from "zustand/middleware";
@@ -32,6 +37,27 @@ import { useWidgetContext } from "../Widget.context";
 loader.config({ monaco: monacoLib });
 
 if (!import.meta.env.VITEST) {
+  self.MonacoEnvironment = {
+    getWorker: (_workerId, label) => {
+      switch (label) {
+        case "json":
+          return new JsonWorker();
+        case "css":
+        case "scss":
+        case "less":
+          return new CssWorker();
+        case "html":
+        case "handlebars":
+        case "razor":
+          return new HtmlWorker();
+        case "typescript":
+        case "javascript":
+          return new TypeScriptWorker();
+        default:
+          return new EditorWorker();
+      }
+    },
+  };
   // Define custom themes with flat backgrounds (no line highlight)
   // Colors match bg-white (light) and bg-dark-900 (dark)
   monacoLib.editor.defineTheme("vs-flat", {

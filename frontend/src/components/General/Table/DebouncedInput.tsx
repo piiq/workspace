@@ -11,7 +11,7 @@ import {
 } from "react";
 import { useDebouncedCallback } from "use-debounce";
 import Tooltip from "~/components/Tooltip";
-import { measureTextWidth } from "./AgSQL";
+import { measureTextWidth } from "./SQL";
 
 type DebouncedInputProps = {
   value: string | number;

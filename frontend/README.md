@@ -10,7 +10,9 @@ For installation and data connections, use the [quickstart](../docs/quickstart.m
 - Build Tool: Vite
 - Styling: Tailwind CSS + Radix UI
 - State Management: Zustand + React Query (TanStack Query)
-- Routing: React Router v6
+- Tables: Perspective
+- Table charts: Plotly + Canvas
+- Routing: React Router
 - Testing: Vitest + Playwright + MSW
 - Linting/Formatting: Biome
 
@@ -33,8 +35,10 @@ src/
 ├── hooks/                  # Custom React hooks
 ├── lib/                    # Utilities and business logic
 │   ├── contexts/           # React contexts
+│   ├── charts/             # Table chart rendering and settings
 │   ├── providers/          # Context providers
 │   ├── state/              # Zustand stores
+│   ├── table/              # Perspective data engines and table controls
 │   └── types/              # TypeScript types
 ├── routes/                 # Page components
 ├── types/                  # Global types
@@ -43,6 +47,8 @@ src/
 tests/
 ├── unit/                   # Vitest unit tests
 ├── e2e/                    # Playwright E2E tests
+├── table/                  # Isolated table browser tests
+├── charts/                 # Isolated chart browser tests
 └── mocks/                  # MSW mock handlers
 ```
 
@@ -135,6 +141,8 @@ The development configuration connects to `http://localhost:8000`. Configure the
 ## Testing
 
 Use [frontend unit and integration testing](TESTING.md) for commands, mocks, and test conventions, and [browser tests](tests/e2e/README.md) for Playwright setup and deployment checks.
+
+Table and chart implementation paths and renderer test commands are described in [Workspace development](../docs/development.md#tables-and-table-charts).
 
 ## Searchable backend parameters
 

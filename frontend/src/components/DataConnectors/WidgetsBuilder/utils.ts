@@ -1,7 +1,7 @@
-// Import existing utilities from AgGridUtils
-import { getColumnDefs } from "~/components/General/Table/AgGridUtils";
+// Import existing utilities from TableUtils
+import { getColumnDefs } from "~/components/General/Table/TableUtils";
 import type { ParamDef, WidgetColumnDefT } from "~/components/types";
-import { isAgGridWidget } from "~/components/Widgets";
+import { isTableWidget } from "~/components/Widgets";
 import type { WidgetVizType } from "~/lib/types/app";
 import type { FormState } from "./types";
 
@@ -201,9 +201,9 @@ export function generateColumnDefinitionsFromData(data: any): WidgetColumnDefT[]
     return [];
   }
 
-  // Use the existing getColumnDefs function from AgGridUtils
+  // Use the existing getColumnDefs function from TableUtils
   // This is the same function used by the actual table component
-  const agGridColumns = getColumnDefs(
+  const tableColumns = getColumnDefs(
     tableData,
     {
       data: { table: { columnsDefs: [] } }, // Empty column defs to generate from data
@@ -213,8 +213,8 @@ export function generateColumnDefinitionsFromData(data: any): WidgetColumnDefT[]
     false, // don't consider hide property since we're generating
   );
 
-  // Convert AgGrid ColDef format to our ColumnDefinition format
-  const columns = agGridColumns.map(
+  // Convert table column definitions to widget column definitions.
+  const columns = tableColumns.map(
     (col) =>
       ({
         field: col.field || "",
@@ -233,7 +233,7 @@ export function generateColumnDefinitionsFromData(data: any): WidgetColumnDefT[]
 
 export function isTableWidgetType(type: WidgetVizType) {
   const widgetId = type === "table" ? "ag_grid_table" : type;
-  return isAgGridWidget(widgetId as any);
+  return isTableWidget(widgetId as any);
 }
 
 export async function testEndpoint(props: {

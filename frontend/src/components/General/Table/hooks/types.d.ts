@@ -1,6 +1,7 @@
-import type { AgChartThemeOverrides } from "ag-charts-community";
+import type { ChartThemeOverrides } from "~/lib/charts/types";
 import type {
-  GridState as AgGridState,
+  TableState,
+  TableRef,
   CellClickedEvent,
   CellSelectionChangedEvent,
   ChartModel,
@@ -18,22 +19,12 @@ import type {
   NewColumnsLoadedEvent,
   StateUpdatedEvent,
   VirtualColumnsChangedEvent,
-} from "ag-grid-community";
+} from "~/lib/table/types";
 
-import type {
-  AgGridReact,
-  AgGridReactProps,
-  CustomCellRendererProps,
-} from "ag-grid-react";
-import type {
-  Dispatch,
-  ElementRef,
-  MutableRefObject,
-  ReactNode,
-  SetStateAction,
-} from "react";
+import type { Dispatch, MutableRefObject, ReactNode, SetStateAction } from "react";
 import type { WidgetColumnDefT } from "~/components/types";
 import type { DispatchAction } from "~/hooks/useStateReducer";
+import type { TableOptions, CustomCellRendererProps } from "~/lib/table/types";
 import type { CreateChartDataProps } from "../Chart/hooks/useCreateChartData";
 
 type ChartData = {
@@ -55,7 +46,7 @@ export declare interface TableProps {
   children: ReactNode;
 }
 
-export type AgGridEvents =
+export type TableEvents =
   | NewColumnsLoadedEvent
   | GridReadyEvent
   | StateUpdatedEvent
@@ -68,24 +59,24 @@ export type AgGridEvents =
   | ColumnPivotModeChangedEvent
   | CellClickedEvent;
 
-export interface AgGridElement extends ElementRef<typeof AgGridReact> {}
+export type { TableRef } from "~/lib/table/types";
 export declare type GridStateT = Partial<ManagedGridOptions> & {
   gridReady?: boolean;
   needsUpdate?: boolean;
   resized?: { from?: number; to?: number };
-  chartThemeOverrides?: AgChartThemeOverrides;
+  chartThemeOverrides?: ChartThemeOverrides;
   dataRevision?: number | null;
 };
 
-export declare type AgGridContextValue = {
-  gridRef: MutableRefObject<AgGridElement>;
+export declare type TableContextValue = {
+  gridRef: MutableRefObject<TableRef>;
   chartRef: MutableRefObject<ChartRef>;
   chartViewElementRef: MutableRefObject<HTMLDivElement>;
   columnDefsRef: MutableRefObject<ColDef[]>;
   columnVisibility?: Record<string, boolean>;
   gridState?: GridStateT;
   getGridState: () => GridStateT;
-  updateAgGrid: (
+  updateTable: (
     state: DispatchAction<GridStateT> | ((prev: GridStateT) => GridStateT),
   ) => void;
   setColumnVisibility?: Dispatch<SetStateAction<Record<string, boolean>>>;
@@ -95,27 +86,26 @@ export declare type AgGridContextValue = {
   >;
   handleChartViewToggleRef?: MutableRefObject<(chartView: boolean) => boolean>;
   flushColumnStateRef?: MutableRefObject<() => void>;
-  previousChartEnabledRef?: MutableRefObject<boolean | undefined>;
   isReallyTransposedRef?: MutableRefObject<boolean>;
 };
 
-export interface AgGridProps extends AgGridReactProps {
+export interface TableViewProps extends TableOptions {
   extraClassName?: string;
   hideHeader?: boolean;
 }
 
 export type SavedState = {
-  aggregationModel: AgGridState["aggregation"]["aggregationModel"];
-  orderedColIds: AgGridState["columnOrder"]["orderedColIds"];
-  columnSizingModel: AgGridState["columnSizing"]["columnSizingModel"];
-  hiddenColIds: AgGridState["columnVisibility"]["hiddenColIds"];
-  leftColIds: AgGridState["columnPinning"]["leftColIds"];
-  rightColIds: AgGridState["columnPinning"]["rightColIds"];
-  groupColIds: AgGridState["rowGroup"]["groupColIds"];
-  expandedRowGroupIds: AgGridState["rowGroupExpansion"]["expandedRowGroupIds"];
-  openColumnGroupIds: AgGridState["columnGroup"]["openColumnGroupIds"];
-  scroll: AgGridState["scroll"];
-  sideBar: AgGridState["sideBar"];
+  aggregationModel: TableState["aggregation"]["aggregationModel"];
+  orderedColIds: TableState["columnOrder"]["orderedColIds"];
+  columnSizingModel: TableState["columnSizing"]["columnSizingModel"];
+  hiddenColIds: TableState["columnVisibility"]["hiddenColIds"];
+  leftColIds: TableState["columnPinning"]["leftColIds"];
+  rightColIds: TableState["columnPinning"]["rightColIds"];
+  groupColIds: TableState["rowGroup"]["groupColIds"];
+  expandedRowGroupIds: TableState["rowGroupExpansion"]["expandedRowGroupIds"];
+  openColumnGroupIds: TableState["columnGroup"]["openColumnGroupIds"];
+  scroll: TableState["scroll"];
+  sideBar: TableState["sideBar"];
 };
 
 export interface CellRendererProps extends CustomCellRendererProps {

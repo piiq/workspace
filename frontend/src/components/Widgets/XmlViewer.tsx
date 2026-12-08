@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useJsonData } from "~/lib/api";
 import DraggableCard from "../DraggableCard";
-import { AgGridProvider } from "../General/Table/hooks";
+import { TableView } from "../General/Table/hooks";
 import { useWidgetContext } from "../Widget.context";
 
 const XMLViewer = () => {
@@ -43,7 +43,7 @@ const XMLViewer = () => {
       extraClassName="flex flex-col gap-2 divide-y divide-gray-200"
     >
       {structuredContent.length > 0 ? (
-        <AgGridProvider
+        <TableView
           rowData={structuredContent}
           columnDefs={[
             { field: "title", headerName: "Title", flex: 1 },

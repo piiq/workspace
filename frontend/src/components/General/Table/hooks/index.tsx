@@ -1,24 +1,24 @@
-import { clearCellSelection, ensureAgGrid } from "../utils";
+import { clearCellSelection, ensureTable } from "../utils";
 import { useColumnVisibility } from "./useColumnVisibility";
 import {
-  AgGridProvider,
   getSideBarOptions,
   Table,
-  useAgExportFuncs,
-  useAgGridContext,
+  TableView,
   useQuickActionsSettings,
+  useTableContext,
+  useTableExports,
 } from "./useTableContext";
 import { getWidgetStorage } from "./useUpdateColumnState";
 
 export {
-  AgGridProvider,
   clearCellSelection,
-  ensureAgGrid,
+  ensureTable,
   getSideBarOptions,
   getWidgetStorage,
   Table,
-  useAgExportFuncs,
-  useAgGridContext,
+  TableView,
   useColumnVisibility,
   useQuickActionsSettings,
+  useTableContext,
+  useTableExports,
 };

@@ -1,0 +1,6260 @@
+{
+  "profile": "workspace-integrated",
+  "width": 300,
+  "height": 400,
+  "cases": {
+    "groupedColumn": {
+      "initial": {
+        "groups": [
+          "Navigator",
+          "Zoom",
+          "Animation",
+          "Crosshair"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Navigator",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Zoom",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 104,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Selecting",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 138,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 170,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "range",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 217,
+              "w": 209,
+              "h": 32
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "number",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 242,
+              "y": 217,
+              "w": 45,
+              "h": 32
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(21, 21, 24)",
+            "border": "1px solid color(srgb 1 1 1 / 0.15)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 274,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Crosshair",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 317,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Label",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 351,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Snap to Node",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 383,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ],
+        "color": "#7A7A7B"
+      },
+      "enabled": {
+        "groups": [
+          "Navigator",
+          "Zoom",
+          "Animation",
+          "Crosshair"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Navigator",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Height",
+            "type": "range",
+            "value": "18",
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 110,
+              "w": 209,
+              "h": 32
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Height",
+            "type": "number",
+            "value": "18",
+            "disabled": false,
+            "rect": {
+              "x": 242,
+              "y": 110,
+              "w": 45,
+              "h": 32
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(21, 21, 24)",
+            "border": "1px solid color(srgb 1 1 1 / 0.15)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Mini-Chart",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 158,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Zoom",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 199,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Selecting",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 233,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 265,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "range",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 312,
+              "w": 209,
+              "h": 32
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "number",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 242,
+              "y": 312,
+              "w": 45,
+              "h": 32
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(21, 21, 24)",
+            "border": "1px solid color(srgb 1 1 1 / 0.15)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 369,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Duration (ms)",
+            "type": "number",
+            "value": "",
+            "disabled": false,
+            "rect": {
+              "x": 13,
+              "y": 422,
+              "w": 274,
+              "h": 32
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(21, 21, 24)",
+            "border": "1px solid color(srgb 1 1 1 / 0.15)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Crosshair",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 479,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Label",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 513,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Snap to Node",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 545,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ],
+        "color": "#7A7A7B"
+      }
+    },
+    "stackedColumn": {
+      "initial": {
+        "groups": [
+          "Navigator",
+          "Zoom",
+          "Animation",
+          "Crosshair"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Navigator",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Zoom",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 104,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Selecting",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 138,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 170,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "range",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 217,
+              "w": 209,
+              "h": 32
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "number",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 242,
+              "y": 217,
+              "w": 45,
+              "h": 32
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(21, 21, 24)",
+            "border": "1px solid color(srgb 1 1 1 / 0.15)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 274,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Crosshair",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 317,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Label",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 351,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Snap to Node",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 383,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ],
+        "color": "#7A7A7B"
+      }
+    },
+    "normalizedColumn": {
+      "initial": {
+        "groups": [
+          "Navigator",
+          "Zoom",
+          "Animation",
+          "Crosshair"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Navigator",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Zoom",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 104,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Selecting",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 138,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 170,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "range",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 217,
+              "w": 209,
+              "h": 32
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "number",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 242,
+              "y": 217,
+              "w": 45,
+              "h": 32
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(21, 21, 24)",
+            "border": "1px solid color(srgb 1 1 1 / 0.15)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 274,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Crosshair",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 317,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Label",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 351,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Snap to Node",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 383,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ],
+        "color": "#7A7A7B"
+      }
+    },
+    "groupedBar": {
+      "initial": {
+        "groups": [
+          "Navigator",
+          "Zoom",
+          "Animation",
+          "Crosshair"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Navigator",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Zoom",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 104,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Selecting",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 138,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 170,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "range",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 217,
+              "w": 209,
+              "h": 32
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "number",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 242,
+              "y": 217,
+              "w": 45,
+              "h": 32
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(21, 21, 24)",
+            "border": "1px solid color(srgb 1 1 1 / 0.15)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 274,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Crosshair",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 317,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Label",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 351,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Snap to Node",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 383,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ],
+        "color": "#7A7A7B"
+      }
+    },
+    "stackedBar": {
+      "initial": {
+        "groups": [
+          "Navigator",
+          "Zoom",
+          "Animation",
+          "Crosshair"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Navigator",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Zoom",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 104,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Selecting",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 138,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 170,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "range",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 217,
+              "w": 209,
+              "h": 32
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "number",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 242,
+              "y": 217,
+              "w": 45,
+              "h": 32
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(21, 21, 24)",
+            "border": "1px solid color(srgb 1 1 1 / 0.15)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 274,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Crosshair",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 317,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Label",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 351,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Snap to Node",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 383,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ],
+        "color": "#7A7A7B"
+      }
+    },
+    "normalizedBar": {
+      "initial": {
+        "groups": [
+          "Navigator",
+          "Zoom",
+          "Animation",
+          "Crosshair"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Navigator",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Zoom",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 104,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Selecting",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 138,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 170,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "range",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 217,
+              "w": 209,
+              "h": 32
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "number",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 242,
+              "y": 217,
+              "w": 45,
+              "h": 32
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(21, 21, 24)",
+            "border": "1px solid color(srgb 1 1 1 / 0.15)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 274,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Crosshair",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 317,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Label",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 351,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Snap to Node",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 383,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ],
+        "color": "#7A7A7B"
+      }
+    },
+    "line": {
+      "initial": {
+        "groups": [
+          "Navigator",
+          "Zoom",
+          "Animation",
+          "Crosshair"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Navigator",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Zoom",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 104,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Selecting",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 138,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 170,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "range",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 217,
+              "w": 209,
+              "h": 32
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "number",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 242,
+              "y": 217,
+              "w": 45,
+              "h": 32
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(21, 21, 24)",
+            "border": "1px solid color(srgb 1 1 1 / 0.15)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 274,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Crosshair",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 317,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Label",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 351,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Snap to Node",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 383,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ],
+        "color": "#7A7A7B"
+      }
+    },
+    "stackedLine": {
+      "initial": {
+        "groups": [
+          "Navigator",
+          "Zoom",
+          "Animation",
+          "Crosshair"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Navigator",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Zoom",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 104,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Selecting",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 138,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 170,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "range",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 217,
+              "w": 209,
+              "h": 32
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "number",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 242,
+              "y": 217,
+              "w": 45,
+              "h": 32
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(21, 21, 24)",
+            "border": "1px solid color(srgb 1 1 1 / 0.15)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 274,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Crosshair",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 317,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Label",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 351,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Snap to Node",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 383,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ],
+        "color": "#7A7A7B"
+      }
+    },
+    "normalizedLine": {
+      "initial": {
+        "groups": [
+          "Navigator",
+          "Zoom",
+          "Animation",
+          "Crosshair"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Navigator",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Zoom",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 104,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Selecting",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 138,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 170,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "range",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 217,
+              "w": 209,
+              "h": 32
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "number",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 242,
+              "y": 217,
+              "w": 45,
+              "h": 32
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(21, 21, 24)",
+            "border": "1px solid color(srgb 1 1 1 / 0.15)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 274,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Crosshair",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 317,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Label",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 351,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Snap to Node",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 383,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ],
+        "color": "#7A7A7B"
+      }
+    },
+    "area": {
+      "initial": {
+        "groups": [
+          "Navigator",
+          "Zoom",
+          "Animation",
+          "Crosshair"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Navigator",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Zoom",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 104,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Selecting",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 138,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 170,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "range",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 217,
+              "w": 209,
+              "h": 32
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "number",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 242,
+              "y": 217,
+              "w": 45,
+              "h": 32
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(21, 21, 24)",
+            "border": "1px solid color(srgb 1 1 1 / 0.15)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 274,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Crosshair",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 317,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Label",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 351,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Snap to Node",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 383,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ],
+        "color": "#7A7A7B"
+      }
+    },
+    "stackedArea": {
+      "initial": {
+        "groups": [
+          "Navigator",
+          "Zoom",
+          "Animation",
+          "Crosshair"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Navigator",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Zoom",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 104,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Selecting",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 138,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 170,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "range",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 217,
+              "w": 209,
+              "h": 32
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "number",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 242,
+              "y": 217,
+              "w": 45,
+              "h": 32
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(21, 21, 24)",
+            "border": "1px solid color(srgb 1 1 1 / 0.15)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 274,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Crosshair",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 317,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Label",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 351,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Snap to Node",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 383,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ],
+        "color": "#7A7A7B"
+      }
+    },
+    "normalizedArea": {
+      "initial": {
+        "groups": [
+          "Navigator",
+          "Zoom",
+          "Animation",
+          "Crosshair"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Navigator",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Zoom",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 104,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Selecting",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 138,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 170,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "range",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 217,
+              "w": 209,
+              "h": 32
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "number",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 242,
+              "y": 217,
+              "w": 45,
+              "h": 32
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(21, 21, 24)",
+            "border": "1px solid color(srgb 1 1 1 / 0.15)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 274,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Crosshair",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 317,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Label",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 351,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Snap to Node",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 383,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ],
+        "color": "#7A7A7B"
+      }
+    },
+    "pie": {
+      "initial": {
+        "groups": [
+          "Animation"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ]
+      },
+      "enabled": {
+        "groups": [
+          "Animation"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Duration (ms)",
+            "type": "number",
+            "value": "",
+            "disabled": false,
+            "rect": {
+              "x": 13,
+              "y": 114,
+              "w": 274,
+              "h": 32
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(21, 21, 24)",
+            "border": "1px solid color(srgb 1 1 1 / 0.15)",
+            "borderRadius": "0px"
+          }
+        ]
+      }
+    },
+    "donut": {
+      "initial": {
+        "groups": [
+          "Animation"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ]
+      }
+    },
+    "scatter": {
+      "initial": {
+        "groups": [
+          "Navigator",
+          "Zoom",
+          "Animation",
+          "Crosshair"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Navigator",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Zoom",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 104,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Selecting",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 138,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 170,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "range",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 217,
+              "w": 209,
+              "h": 32
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "number",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 242,
+              "y": 217,
+              "w": 45,
+              "h": 32
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(21, 21, 24)",
+            "border": "1px solid color(srgb 1 1 1 / 0.15)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 274,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Crosshair",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 317,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Label",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 351,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Snap to Node",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 383,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ],
+        "color": "#7A7A7B"
+      }
+    },
+    "bubble": {
+      "initial": {
+        "groups": [
+          "Navigator",
+          "Zoom",
+          "Animation",
+          "Crosshair"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Navigator",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Zoom",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 104,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Selecting",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 138,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 170,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "range",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 217,
+              "w": 209,
+              "h": 32
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "number",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 242,
+              "y": 217,
+              "w": 45,
+              "h": 32
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(21, 21, 24)",
+            "border": "1px solid color(srgb 1 1 1 / 0.15)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 274,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Crosshair",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 317,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Label",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 351,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Snap to Node",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 383,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ],
+        "color": "#7A7A7B"
+      }
+    },
+    "histogram": {
+      "initial": {
+        "groups": [
+          "Navigator",
+          "Zoom",
+          "Animation",
+          "Crosshair"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Navigator",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Zoom",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 104,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Selecting",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 138,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 170,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "range",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 217,
+              "w": 209,
+              "h": 32
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "number",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 242,
+              "y": 217,
+              "w": 45,
+              "h": 32
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(21, 21, 24)",
+            "border": "1px solid color(srgb 1 1 1 / 0.15)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 274,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Crosshair",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 317,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Label",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 351,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Snap to Node",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 383,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ],
+        "color": "#7A7A7B"
+      }
+    },
+    "radarLine": {
+      "initial": {
+        "groups": [
+          "Animation"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ]
+      }
+    },
+    "radarArea": {
+      "initial": {
+        "groups": [
+          "Animation"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ]
+      }
+    },
+    "radialColumn": {
+      "initial": {
+        "groups": [
+          "Animation"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ]
+      }
+    },
+    "radialBar": {
+      "initial": {
+        "groups": [
+          "Animation"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ]
+      }
+    },
+    "nightingale": {
+      "initial": {
+        "groups": [
+          "Animation"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ]
+      }
+    },
+    "rangeBar": {
+      "initial": {
+        "groups": [
+          "Navigator",
+          "Zoom",
+          "Animation",
+          "Crosshair"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Navigator",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Zoom",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 104,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Selecting",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 138,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 170,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "range",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 217,
+              "w": 209,
+              "h": 32
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "number",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 242,
+              "y": 217,
+              "w": 45,
+              "h": 32
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(21, 21, 24)",
+            "border": "1px solid color(srgb 1 1 1 / 0.15)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 274,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Crosshair",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 317,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Label",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 351,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Snap to Node",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 383,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ],
+        "color": "#7A7A7B"
+      }
+    },
+    "rangeArea": {
+      "initial": {
+        "groups": [
+          "Navigator",
+          "Zoom",
+          "Animation",
+          "Crosshair"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Navigator",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Zoom",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 104,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Selecting",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 138,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 170,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "range",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 217,
+              "w": 209,
+              "h": 32
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "number",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 242,
+              "y": 217,
+              "w": 45,
+              "h": 32
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(21, 21, 24)",
+            "border": "1px solid color(srgb 1 1 1 / 0.15)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 274,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Crosshair",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 317,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Label",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 351,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Snap to Node",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 383,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ],
+        "color": "#7A7A7B"
+      }
+    },
+    "boxPlot": {
+      "initial": {
+        "groups": [
+          "Navigator",
+          "Zoom",
+          "Animation",
+          "Crosshair"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Navigator",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Zoom",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 104,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Selecting",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 138,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 170,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "range",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 217,
+              "w": 209,
+              "h": 32
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "number",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 242,
+              "y": 217,
+              "w": 45,
+              "h": 32
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(21, 21, 24)",
+            "border": "1px solid color(srgb 1 1 1 / 0.15)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 274,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Crosshair",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 317,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Label",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 351,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Snap to Node",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 383,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ],
+        "color": "#7A7A7B"
+      }
+    },
+    "waterfall": {
+      "initial": {
+        "groups": [
+          "Navigator",
+          "Zoom",
+          "Animation",
+          "Crosshair"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Navigator",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Zoom",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 104,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Selecting",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 138,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 170,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "range",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 217,
+              "w": 209,
+              "h": 32
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "number",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 242,
+              "y": 217,
+              "w": 45,
+              "h": 32
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(21, 21, 24)",
+            "border": "1px solid color(srgb 1 1 1 / 0.15)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 274,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Crosshair",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 317,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Label",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 351,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Snap to Node",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 383,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ],
+        "color": "#7A7A7B"
+      }
+    },
+    "treemap": {
+      "initial": {
+        "groups": [
+          "Animation"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ]
+      }
+    },
+    "sunburst": {
+      "initial": {
+        "groups": [
+          "Animation"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ]
+      }
+    },
+    "heatmap": {
+      "initial": {
+        "groups": [
+          "Navigator",
+          "Zoom",
+          "Animation",
+          "Crosshair"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Navigator",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Zoom",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 104,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Selecting",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 138,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 170,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "range",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 217,
+              "w": 209,
+              "h": 32
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "number",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 242,
+              "y": 217,
+              "w": 45,
+              "h": 32
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(21, 21, 24)",
+            "border": "1px solid color(srgb 1 1 1 / 0.15)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 274,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Crosshair",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 317,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Label",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 351,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Snap to Node",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 383,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ],
+        "color": "#7A7A7B"
+      }
+    },
+    "funnel": {
+      "initial": {
+        "groups": [
+          "Animation"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ]
+      }
+    },
+    "coneFunnel": {
+      "initial": {
+        "groups": [
+          "Animation"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ]
+      }
+    },
+    "pyramid": {
+      "initial": {
+        "groups": [
+          "Animation"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ]
+      }
+    },
+    "columnLineCombo": {
+      "initial": {
+        "groups": [
+          "Navigator",
+          "Zoom",
+          "Animation",
+          "Crosshair"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Navigator",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Zoom",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 104,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Selecting",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 138,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 170,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "range",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 217,
+              "w": 209,
+              "h": 32
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "number",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 242,
+              "y": 217,
+              "w": 45,
+              "h": 32
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(21, 21, 24)",
+            "border": "1px solid color(srgb 1 1 1 / 0.15)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 274,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Crosshair",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 317,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Label",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 351,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Snap to Node",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 383,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ],
+        "color": "#7A7A7B"
+      }
+    },
+    "areaColumnCombo": {
+      "initial": {
+        "groups": [
+          "Navigator",
+          "Zoom",
+          "Animation",
+          "Crosshair"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Navigator",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Zoom",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 104,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Selecting",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 138,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 170,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "range",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 217,
+              "w": 209,
+              "h": 32
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "number",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 242,
+              "y": 217,
+              "w": 45,
+              "h": 32
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(21, 21, 24)",
+            "border": "1px solid color(srgb 1 1 1 / 0.15)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 274,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Crosshair",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 317,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Label",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 351,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Snap to Node",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 383,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ],
+        "color": "#7A7A7B"
+      }
+    },
+    "customCombo": {
+      "initial": {
+        "groups": [
+          "Navigator",
+          "Zoom",
+          "Animation",
+          "Crosshair"
+        ],
+        "parts": [
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 400
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(36, 36, 42)",
+            "border": "1px solid color(srgb 1 1 1 / 0.2)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "DIV",
+            "name": "",
+            "type": null,
+            "rect": {
+              "x": 1,
+              "y": 1,
+              "w": 298,
+              "h": 48
+            },
+            "font": "700 12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "color(srgb 0.128235 0.128235 0.139412)",
+            "border": "",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Navigator",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 61,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Zoom",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 104,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Selecting",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 138,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 170,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "range",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 217,
+              "w": 209,
+              "h": 32
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Scrolling Step",
+            "type": "number",
+            "value": "0.1",
+            "disabled": false,
+            "rect": {
+              "x": 242,
+              "y": 217,
+              "w": 45,
+              "h": 32
+            },
+            "font": "12px -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgb(21, 21, 24)",
+            "border": "1px solid color(srgb 1 1 1 / 0.15)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Animation",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 274,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Crosshair",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 259,
+              "y": 317,
+              "w": 28,
+              "h": 18
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Label",
+            "type": "checkbox",
+            "checked": false,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 351,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          },
+          {
+            "tag": "INPUT",
+            "name": "Snap to Node",
+            "type": "checkbox",
+            "checked": true,
+            "disabled": false,
+            "rect": {
+              "x": 15,
+              "y": 383,
+              "w": 12,
+              "h": 16
+            },
+            "font": "13.3333px Arial",
+            "color": "rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px"
+          }
+        ],
+        "color": "#7A7A7B"
+      }
+    }
+  }
+}

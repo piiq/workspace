@@ -50,7 +50,7 @@ import {
 import { refreshWidgetData } from "~/lib/widgetData";
 import { linkifyText } from "~/utils/linkifyText";
 import EllipsisDropdownMenu from "../EllipsisDropdown";
-import { TOTAL_CELL_LIMIT } from "../General/Table/AgGrid";
+import { TOTAL_CELL_LIMIT } from "../General/Table/TableCells";
 import Icon from "../Icon";
 import type { IconId } from "../Icon.types";
 import { MetadataDialog } from "../MetadataDialogDraggableCard";
@@ -213,7 +213,7 @@ export function RefreshButton(props: {
   const tooltipMessage = useMemo(() => {
     const dataUpdateFooter = <DataUpdateTooltipFooter />;
 
-    // runButton takes precedence - used by OmniWidget and AgGridSSRMAdvanced
+    // runButton takes precedence - used by OmniWidget and AdvancedServerSideTableView
     if (runButton) {
       return (
         <div>
@@ -938,8 +938,7 @@ const NavBar = forwardRef<HTMLDivElement, NavBarProps>(
       const endpointParam = paramsForFallback.find(
         (p) => (p.row ?? 0) === 0 && p.type === "endpoint" && !p.show,
       );
-      const allHidden =
-        paramsForFallback.length > 0 && paramsForFallback.every((p) => !p.show);
+      const allHidden = params.length > 0 && params.every((p) => !p.show);
 
       if (endpointParam) {
         return <GroupDropdown className="" paramDef={endpointParam} />;

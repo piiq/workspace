@@ -1,13 +1,3 @@
-import type { AgChartThemeOverrides } from "ag-charts-community";
-import type {
-  ChartRef,
-  ColDef,
-  CreateRangeChartParams,
-  ManagedGridOptions,
-  SideBarDef,
-  ToolPanelDef,
-} from "ag-grid-community";
-import { AgGridReact } from "ag-grid-react";
 import {
   createContext,
   type FC,
@@ -20,37 +10,43 @@ import {
   useMemo,
   useRef,
   useState,
-  useSyncExternalStore,
 } from "react";
 import { toast } from "sonner";
 import { useDebouncedCallback } from "use-debounce";
-import { downloadTableData } from "~/components/Charting/utils";
 import type { ExtraActionT } from "~/components/DraggableCard/NavBar";
-import { AgGridSetLoadingOnResize } from "~/components/DraggableCard/SetLoadingOnResize";
+import { TableSetLoadingOnResize } from "~/components/DraggableCard/SetLoadingOnResize";
 import { FormulasToolDef } from "~/components/General/Table/SubMenus/FormulasToolPanel";
 import type { WidgetT } from "~/components/types";
 import { useWidgetContext } from "~/components/Widget.context";
 import { useComposeRefs } from "~/hooks/useRefHooks";
 import { useStateReducer } from "~/hooks/useStateReducer";
-import { configureAgGrid, hasAgEnterprise } from "~/lib/plugins/agGrid";
-import { widgetRegistry } from "~/lib/plugins/registry";
+import type { ChartThemeOverrides } from "~/lib/charts/types";
 import { useShallowThemeStore } from "~/lib/state/theme";
+import { PerspectiveTable } from "~/lib/table/ReactTable";
+import type {
+  ChartRef,
+  ColDef,
+  CreateRangeChartParams,
+  ManagedGridOptions,
+  SideBarDef,
+  ToolPanelDef,
+} from "~/lib/table/types";
 import { cn, isSSRMType } from "~/lib/utils";
-import { getMainMenuItems } from "../AgGrid";
-import { createRangeChart } from "../Chart/AgChartView";
 import { useChartCloseButtonListener } from "../Chart/hooks/useChartOptions";
 import { useCreateChartData } from "../Chart/hooks/useCreateChartData";
-import { useAgThemes } from "../Chart/themes";
+import { createRangeChart } from "../Chart/TableChartView";
+import { useTableChartThemes } from "../Chart/themes";
 import { ActiveFiltersBanner } from "../components/ActiveFiltersBanner";
 import { NoRowsOverlay } from "../components/NoRowsOverlay";
 import { compileExpression } from "../SubMenus/formulaParser";
-import { areTruthy, ensureAgGrid, someTruthy } from "../utils";
+import { getMainMenuItems } from "../TableCells";
+import { areTruthy, ensureTable, someTruthy } from "../utils";
 import type {
-  AgGridContextValue,
-  AgGridElement,
-  AgGridProps,
   GridStateT,
+  TableContextValue,
   TableProps,
+  TableRef,
+  TableViewProps,
 } from "./types";
 import { useCreateChart } from "./useCreateChart";
 import {
@@ -62,18 +58,18 @@ import { useIsFirstRender } from "./utils";
 
 const paginationPageSizeSelector = [100, 200, 500, 1000];
 
-export const AgGridContext = createContext<AgGridContextValue | null>(null);
+export const TableContext = createContext<TableContextValue | null>(null);
 
-export const useAgGridContext = () => {
-  const context = useContext(AgGridContext);
+export const useTableContext = () => {
+  const context = useContext(TableContext);
   if (!context) {
-    throw new Error("useAgGridContext must be used within a AgGridProvider");
+    throw new Error("useTableContext must be used within a TableView");
   }
   return context;
 };
 
 export function useGridSync(rowData: any[], columnDefs: ColDef[]) {
-  const updateAgGrid = useAgGridContext().updateAgGrid;
+  const updateTable = useTableContext().updateTable;
 
   const { formulas, isPivotMode } = useWidgetContext()?.widget?.storage ?? {};
 
@@ -94,12 +90,12 @@ export function useGridSync(rowData: any[], columnDefs: ColDef[]) {
         cellDataType: "number",
         valueGetter,
         headerTooltip: description.trim(),
-        ...(hasAgEnterprise() && {
-          enableValue: true,
-          enablePivot: true,
-          allowedAggFuncs: ["sum", "min", "max", "avg", "count", "first", "last"],
-          defaultAggFunc: "sum",
-        }),
+        formulaTokens: formula.expression,
+        formulaExpression: description.trim(),
+        enableValue: true,
+        enablePivot: true,
+        allowedAggFuncs: ["sum", "min", "max", "avg", "count", "first", "last"],
+        defaultAggFunc: "sum",
       } as ColDef<any, any>;
     });
     return formulaCols;
@@ -114,7 +110,7 @@ export function useGridSync(rowData: any[], columnDefs: ColDef[]) {
   useEffect(() => {
     if (!(columnDefs?.length > 0 && rowData?.length > 0)) return;
 
-    updateAgGrid({
+    updateTable({
       ...cleanState,
       needsUpdate: true,
       dataRevision: (prev) => (prev !== null ? prev + 1 : 0),
@@ -127,7 +123,7 @@ export function useGridSync(rowData: any[], columnDefs: ColDef[]) {
 const Table: FC<TableProps> = memo((props: TableProps) => {
   const childrenMemo = useMemo(() => props.children, [props.children]);
 
-  const gridRef = useRef<AgGridElement | null>(null);
+  const gridRef = useRef<TableRef | null>(null);
   const columnDefsRef = useRef<ColDef<any, any>[]>([]);
   const chartRef = useRef<ChartRef>(null);
   const chartViewElementRef = useRef<HTMLDivElement>(null);
@@ -139,9 +135,6 @@ const Table: FC<TableProps> = memo((props: TableProps) => {
     (chartView) => chartView,
   );
   const flushColumnStateRef = useRef<() => void>(() => {});
-  // Shared across every useApplyColumnState instance — tracks that the chart
-  // view is (or was just) enabled so table restores keep saved column widths
-  const previousChartEnabledRef = useRef<boolean | undefined>(false);
   const isReallyTransposedRef = useRef(false);
 
   const createChartData = useCreateChartData();
@@ -155,7 +148,7 @@ const Table: FC<TableProps> = memo((props: TableProps) => {
     dataRevision: null,
   });
 
-  const updateAgGrid = useCallback(
+  const updateTable = useCallback(
     (options: GridStateT | ((prev: GridStateT) => GridStateT)) => {
       if (typeof options === "function") {
         dispatch((prev) => options(prev));
@@ -176,7 +169,7 @@ const Table: FC<TableProps> = memo((props: TableProps) => {
   const getGridState = useCallback(() => gridState, [gridState]);
 
   return (
-    <AgGridContext.Provider
+    <TableContext.Provider
       value={{
         gridRef,
         chartRef,
@@ -187,27 +180,26 @@ const Table: FC<TableProps> = memo((props: TableProps) => {
         createChartData,
         gridState,
         getGridState,
-        updateAgGrid,
+        updateTable,
         createRangeChartParamsCbRef,
         handleChartViewToggleRef,
         flushColumnStateRef,
-        previousChartEnabledRef,
         isReallyTransposedRef,
       }}
     >
       {childrenMemo}
-    </AgGridContext.Provider>
+    </TableContext.Provider>
   );
 });
 
-Table.displayName = "AgGridProvider";
+Table.displayName = "TableView";
 
 export function useUpdateChartView(
-  chartThemeOverrides: AgChartThemeOverrides,
+  chartThemeOverrides: ChartThemeOverrides,
   chartThemeName: string,
 ) {
-  const { gridState, gridRef, chartRef, ...agGrid } = useAgGridContext();
-  const widget = useWidgetContext()?.widget;
+  const { gridState, gridRef, chartRef, ...table } = useTableContext();
+  const { widget, getWidget } = useWidgetContext();
 
   const applyColumnState = useApplyColumnState();
 
@@ -219,12 +211,12 @@ export function useUpdateChartView(
       chartParams: CreateRangeChartParams,
       isUpdate = false,
     ) => {
-      if (!ensureAgGrid(gridRef.current)) return;
+      if (!ensureTable(gridRef.current)) return;
       if (!options) options = { loading: false };
       if (!isSSRMType(widget?.type)) options.pagination = false;
 
       if (isUpdate) {
-        gridRef.current.api.updateGridOptions(configureAgGrid(options));
+        gridRef.current.api.updateGridOptions(options);
         const { chartContainer, ...rest } = chartParams;
         if (options.rowData) applyColumnState(gridRef.current, true);
 
@@ -236,23 +228,18 @@ export function useUpdateChartView(
       }
 
       if (Object.keys(options).length > 0)
-        gridRef.current.api.updateGridOptions(configureAgGrid(options));
+        gridRef.current.api.updateGridOptions(options);
 
       chartRef.current = gridRef.current.api.createRangeChart(chartParams);
       if (options.rowData) applyColumnState(gridRef.current, true);
 
       const chartSettingsOpen = !!widget?.storage?.chartSettingsOpen;
       if (chartSettingsOpen) {
-        gridRef.current.api.openChartToolPanel({ chartId: chartRef?.current?.chartId });
+        gridRef.current.api.openChartToolPanel({
+          chartId: chartRef?.current?.chartId,
+        });
         setTimeout(() => setCloseButtonListener(), 300);
       }
-
-      // for some reason zoom buttons have wrong transform style on first render
-      // even though `--hidden` class is added
-      const zoomButtons = chartRef?.current?.chartElement?.getElementsByClassName(
-        "ag-charts-toolbar ag-charts-toolbar--horizontal ag-charts-zoom-buttons__toolbar--hidden",
-      )?.[0] as HTMLDivElement;
-      if (zoomButtons?.style) zoomButtons.style.transform = "translateY(54px)";
     },
     [gridRef, chartRef, widget, applyColumnState],
   );
@@ -260,134 +247,153 @@ export function useUpdateChartView(
   const setChartUpdate = useDebouncedCallback(setChartUpdateCb, 100);
 
   useEffect(() => {
-    if (!(hasAgEnterprise() && gridState?.gridReady && widget?.storage?.chartView))
-      return;
+    if (!(gridState?.gridReady && widget?.storage?.chartView)) return;
     const { chartView = {} } = widget.storage;
     const { chartView: tableChartView } = widget.data?.table ?? {};
 
     const shouldCreate = areTruthy(
-      ensureAgGrid(gridRef.current),
+      ensureTable(gridRef.current),
       gridState.rowData,
       gridState.columnDefs,
       chartView?.enabled,
     );
 
     if (!shouldCreate) return;
-    const isSSRM = isSSRMType(widget?.type);
-    if (!isSSRM) applyColumnState(gridRef.current, true);
+    let cancelled = false;
+    const update = async () => {
+      const isSSRM = isSSRMType(getWidget()?.type);
+      if (!isSSRM) applyColumnState(gridRef.current, true);
 
-    const gridApi = gridRef.current?.api;
-    const isPivotMode = gridApi?.isPivotMode();
+      const gridApi = gridRef.current?.api;
+      await gridApi.whenReady();
+      if (cancelled || gridApi.isDestroyed()) return;
+      const widget = getWidget();
+      const isPivotMode = gridApi.isPivotMode();
 
-    const { createChartData, getGridState } = agGrid;
+      const { createChartData, getGridState } = table;
 
-    const { stateCellRange, chartType, chartModel } = getCellRangeState(
-      widget,
-      undefined,
-      isPivotMode,
-    );
-
-    const cellRangeColumns =
-      !!stateCellRange?.columns && !widget?.storage?.ignoreCellRange;
-
-    const chartData = createChartData({
-      gridApi,
-      rowData: getGridState().rowData,
-      columnDefs: getGridState().columnDefs,
-      widget,
-      chartType,
-    });
-
-    const { rowData, columnDefs, chartParams } = createRangeChart({
-      chartData,
-      chartModel,
-    });
-
-    const rangeChartParams = agGrid.createRangeChartParamsCbRef.current(chartParams);
-    const columns = rangeChartParams.cellRange.columns || [];
-
-    const defaultColumns = tableChartView?.cellRangeCols?.[chartType]?.filter((col) =>
-      columnDefs.some((def) => def.field === col),
-    );
-
-    const validStateRange = cellRangeColumns && stateCellRange?.columns?.length > 1;
-
-    if (cellRangeColumns && validStateRange) {
-      rangeChartParams.cellRange = stateCellRange;
-    } else if (defaultColumns) {
-      if (defaultColumns.length === 0) {
-        toast.error(
-          `\`cellRangeCols\` is empty for chart type \`${chartType}\` or field names do not match.
-          Please check your widget configuration.`,
-        );
-        defaultColumns.push(...columns);
-      }
-      rangeChartParams.cellRange.columns = defaultColumns;
-    }
-
-    rangeChartParams.cellRange.columns = rangeChartParams.cellRange.columns.filter(
-      (col) => columns.includes(col),
-    );
-
-    columnDefs.sort(
-      (a, b) =>
-        rangeChartParams.cellRange?.columns?.indexOf(a.field) -
-        rangeChartParams.cellRange?.columns?.indexOf(b.field),
-    );
-
-    if (isSSRM && gridApi.getRowGroupColumns().length === 0) {
-      const rowCount = gridApi.paginationGetRowCount();
-      const pageSize = gridApi.paginationGetPageSize();
-      const pageIndex = gridApi.paginationGetCurrentPage();
-
-      Object.assign(rangeChartParams.cellRange, {
-        rowStartIndex: pageIndex * pageSize,
-        rowEndIndex: Math.min((pageIndex + 1) * pageSize, rowCount),
-      });
-    } else if (isPivotMode) {
-      const columnsInPivot = gridApi
-        .getAllDisplayedColumns()
-        .map((col) => col.getColId());
-
-      const filteredColumns = stateCellRange?.columns?.filter((col: string) =>
-        columnsInPivot.includes(col),
+      const { stateCellRange, chartType, chartModel } = getCellRangeState(
+        widget,
+        undefined,
+        isPivotMode,
       );
-      const validStateRange = filteredColumns && filteredColumns.length > 1;
 
-      rangeChartParams.cellRange.columns = validStateRange
-        ? filteredColumns
-        : columnsInPivot;
+      const cellRangeColumns =
+        !!stateCellRange?.columns && !widget?.storage?.ignoreCellRange;
 
-      const rowCount = gridApi.getDisplayedRowCount();
-      Object.assign(rangeChartParams.cellRange, {
-        rowStartIndex: 0,
-        rowEndIndex: rowCount - 1,
+      const chartData = createChartData({
+        gridApi,
+        rowData: getGridState().rowData,
+        columnDefs: getGridState().columnDefs,
+        widget,
+        chartType,
       });
-    }
 
-    const chartIds = gridApi.getChartModels().map((chart) => chart.chartId);
-    const isUpdate = chartIds.includes(chartRef.current?.chartId);
-    rangeChartParams.chartThemeOverrides = chartThemeOverrides;
-    rangeChartParams.chartThemeName = chartThemeName;
+      const { rowData, columnDefs, chartParams } = createRangeChart({
+        chartData,
+        chartModel,
+      });
 
-    const withOptions = chartData.isReallyTransposed && !isPivotMode;
-    agGrid.isReallyTransposedRef.current = chartData.isReallyTransposed && !isPivotMode;
+      const rangeChartParams = table.createRangeChartParamsCbRef.current(chartParams);
+      const columns = rangeChartParams.cellRange.columns || [];
 
-    setChartUpdate(withOptions && { rowData, columnDefs }, rangeChartParams, isUpdate);
+      const defaultColumns = tableChartView?.cellRangeCols?.[chartType]?.filter((col) =>
+        columnDefs.some((def) => def.field === col),
+      );
+
+      const validStateRange = cellRangeColumns && stateCellRange?.columns?.length > 1;
+
+      if (cellRangeColumns && validStateRange) {
+        rangeChartParams.cellRange = stateCellRange;
+      } else if (defaultColumns) {
+        if (defaultColumns.length === 0) {
+          toast.error(
+            `\`cellRangeCols\` is empty for chart type \`${chartType}\` or field names do not match.
+          Please check your widget configuration.`,
+          );
+          defaultColumns.push(...columns);
+        }
+        rangeChartParams.cellRange.columns = defaultColumns;
+      }
+
+      rangeChartParams.cellRange.columns = rangeChartParams.cellRange.columns.filter(
+        (col) => columns.includes(col),
+      );
+
+      columnDefs.sort(
+        (a, b) =>
+          rangeChartParams.cellRange?.columns?.indexOf(a.field) -
+          rangeChartParams.cellRange?.columns?.indexOf(b.field),
+      );
+
+      if (isSSRM && gridApi.getRowGroupColumns().length === 0) {
+        const rowCount = gridApi.paginationGetRowCount();
+        const pageSize = gridApi.paginationGetPageSize();
+        const pageIndex = gridApi.paginationGetCurrentPage();
+
+        Object.assign(rangeChartParams.cellRange, {
+          rowStartIndex: pageIndex * pageSize,
+          rowEndIndex: Math.min((pageIndex + 1) * pageSize, rowCount),
+        });
+      } else if (isPivotMode) {
+        const columnsInPivot = gridApi
+          .getAllDisplayedColumns()
+          .map((col) => col.getColId());
+
+        const filteredColumns = stateCellRange?.columns?.filter((col: string) =>
+          columnsInPivot.includes(col),
+        );
+        const validStateRange = filteredColumns && filteredColumns.length > 1;
+
+        rangeChartParams.cellRange.columns = validStateRange
+          ? filteredColumns
+          : columnsInPivot;
+
+        const rowCount = gridApi.getDisplayedRowCount();
+        Object.assign(rangeChartParams.cellRange, {
+          rowStartIndex: 0,
+          rowEndIndex: rowCount - 1,
+        });
+      }
+
+      const chartIds = gridApi.getChartModels().map((chart) => chart.chartId);
+      const isUpdate = chartIds.includes(chartRef.current?.chartId);
+      rangeChartParams.chartThemeOverrides = chartThemeOverrides;
+      rangeChartParams.chartThemeName = chartThemeName;
+
+      const withOptions = chartData.isReallyTransposed && !isPivotMode;
+      table.isReallyTransposedRef.current =
+        chartData.isReallyTransposed && !isPivotMode;
+
+      setChartUpdate(
+        withOptions && { rowData, columnDefs },
+        rangeChartParams,
+        isUpdate,
+      );
+    };
+    void update().catch((error) => {
+      if (!cancelled)
+        toast.error(error instanceof Error ? error.message : String(error));
+    });
+    return () => {
+      cancelled = true;
+      setChartUpdate.cancel();
+    };
   }, [
     gridState.dataRevision,
     gridState.gridReady,
+    getWidget,
     widget.storage?.chartView?.enabled,
     chartRef,
-    agGrid.createRangeChartParamsCbRef,
-    agGrid.isReallyTransposedRef,
-    agGrid.getGridState,
+    table.createRangeChartParamsCbRef,
+    table.isReallyTransposedRef,
+    table.getGridState,
   ]);
 
   // Apply theme override changes (e.g. navigator toggle) to existing charts
   useEffect(() => {
     const chartId = chartRef.current?.chartId;
-    if (!(chartId && ensureAgGrid(gridRef.current))) return;
+    if (!(chartId && ensureTable(gridRef.current))) return;
     const chartNavigatorEnabled = widget?.storage?.chartNavigatorEnabled;
     const chartMiniChartEnabled = widget?.storage?.chartMiniChartEnabled;
 
@@ -415,7 +421,7 @@ export function useUpdateChartView(
 type GridOptions = Partial<ManagedGridOptions>;
 
 export function useSyncTableData(gridOptions: GridOptions) {
-  const { chartRef, gridRef, columnDefsRef, gridState, ...agGrid } = useAgGridContext();
+  const { chartRef, gridRef, columnDefsRef, gridState, ...table } = useTableContext();
 
   const tablePagination = useShallowThemeStore((state) => state.tablePagination);
   const {
@@ -435,9 +441,10 @@ export function useSyncTableData(gridOptions: GridOptions) {
   const setPendingUpdate = useCallback(
     async (options: GridOptions, chartViewEnabled?: boolean) => {
       if (isFirstRender) return;
-      if (!ensureAgGrid(gridRef.current)) return;
-      if (hasAgEnterprise()) gridRef.current.api.clearCellSelection();
-      gridRef.current.api.updateGridOptions(configureAgGrid(options));
+      if (!ensureTable(gridRef.current)) return;
+      if (options.rowData || options.columnDefs)
+        gridRef.current.api.clearCellSelection();
+      gridRef.current.api.updateGridOptions(options);
 
       if (options?.rowData || isServerSide)
         applyColumnState(gridRef.current, chartViewEnabled);
@@ -447,20 +454,20 @@ export function useSyncTableData(gridOptions: GridOptions) {
 
   const handleChartViewToggle = useCallback(
     (chartViewEnabled: boolean) => {
-      if (!ensureAgGrid(gridRef.current)) return;
+      if (!ensureTable(gridRef.current)) return;
       const { rowData, columnDefs } = gridState;
       const pagination = isServerSide || (rowData?.length > 100 && enablePagination);
-      const isReallyTransposed = agGrid.isReallyTransposedRef.current;
+      const isReallyTransposed = table.isReallyTransposedRef.current;
 
       const updateState = { pagination, loading: false } as GridStateT;
       if (chartViewEnabled && chartRef.current) {
         if (!isServerSide) gridRef.current?.api?.updateGridOptions({ loading: true });
-        if (!ensureAgGrid(gridRef.current)) return;
+        if (!ensureTable(gridRef.current)) return;
         if (!isServerSide) Object.assign(updateState, { rowData, columnDefs });
 
         if (!isServerSide) setPendingUpdate(updateState, chartViewEnabled);
         if (isReallyTransposed)
-          queueMicrotask(() => agGrid.updateAgGrid({ needsUpdate: true }));
+          queueMicrotask(() => table.updateTable({ needsUpdate: true }));
         chartRef.current?.destroyChart();
         chartRef.current = null;
       }
@@ -473,14 +480,14 @@ export function useSyncTableData(gridOptions: GridOptions) {
       gridState.rowData,
       gridState.columnDefs,
       chartRef,
-      agGrid.updateAgGrid,
+      table.updateTable,
       setPendingUpdate,
-      agGrid.isReallyTransposedRef,
+      table.isReallyTransposedRef,
     ],
   );
 
   useEffect(() => {
-    agGrid.handleChartViewToggleRef.current = handleChartViewToggle;
+    table.handleChartViewToggleRef.current = handleChartViewToggle;
   }, [handleChartViewToggle]);
 
   const setPendingDebounce = useDebouncedCallback(setPendingUpdate, 300, {
@@ -522,7 +529,7 @@ export function useSyncTableData(gridOptions: GridOptions) {
 
     const updateState = { loading: false } as GridStateT;
 
-    if (!ensureAgGrid(gridRef?.current)) return;
+    if (!ensureTable(gridRef?.current)) return;
 
     const pageSize = gridRef.current?.api.paginationGetPageSize();
 
@@ -534,24 +541,29 @@ export function useSyncTableData(gridOptions: GridOptions) {
       updateState.paginationPageSize = gridOptions?.paginationPageSize ?? pageSize;
     }
 
-    const newGridOptions = configureAgGrid(gridOptions || {});
+    const newGridOptions = { ...(gridOptions || {}) };
 
     if (!enableStats) newGridOptions.statusBar = undefined;
     if (isServerSide) updateState.rowData = undefined;
 
-    setPendingDebounce({ rowData, columnDefs, ...newGridOptions, ...updateState });
+    setPendingDebounce({
+      rowData,
+      columnDefs,
+      ...newGridOptions,
+      ...updateState,
+    });
     lastDataRevisionRef.current = dataRevision;
   }, [gridState?.dataRevision, isFirstServerSideRenderRef, lastDataRevisionRef]);
 
   useLayoutEffect(() => {
     if (isFirstRender) return;
-    if (!ensureAgGrid(gridRef.current)) return;
+    if (!ensureTable(gridRef.current)) return;
 
     if (isServerSide && isFirstServerSideRenderRef.current) {
       isFirstServerSideRenderRef.current = false;
       return;
     }
-    const newGridOptions = configureAgGrid(gridOptions || {});
+    const newGridOptions = { ...(gridOptions || {}) };
 
     const rowData = gridState.rowData;
     const pageSize = gridRef.current?.api.paginationGetPageSize();
@@ -569,8 +581,8 @@ export function useSyncTableData(gridOptions: GridOptions) {
   }, [gridOptions, enableStats, enablePagination, isFirstServerSideRenderRef]);
 }
 
-const AgGridProvider = memo(
-  forwardRef<AgGridElement, AgGridProps>((props, ref) => {
+const TableView = memo(
+  forwardRef<TableRef, TableViewProps>((props, ref) => {
     const {
       extraClassName,
       className = extraClassName,
@@ -579,12 +591,7 @@ const AgGridProvider = memo(
       ...rest
     } = props;
 
-    const registryRevision = useSyncExternalStore(
-      widgetRegistry.subscribe,
-      widgetRegistry.getSnapshot,
-    );
-
-    const gridRef = useAgGridContext()?.gridRef;
+    const gridRef = useTableContext()?.gridRef;
 
     const composeRefs = useComposeRefs(gridRef, ref);
 
@@ -596,13 +603,10 @@ const AgGridProvider = memo(
     const enablePagination =
       useWidgetContext()?.widgetRef?.current?.storage?.enablePagination;
 
-    const { agTheme, chartThemes, customChartThemes } = useAgThemes(theme);
+    const { tableTheme, chartThemes, customChartThemes } = useTableChartThemes(theme);
 
     const createChartContainer = useCreateChart();
-    const gridOptions = useMemo(
-      () => callerGridOptions ?? {},
-      [callerGridOptions, registryRevision],
-    );
+    const gridOptions = useMemo(() => callerGridOptions ?? {}, [callerGridOptions]);
 
     const columnDefs = useGridSync(rest?.rowData, rest?.columnDefs);
 
@@ -619,7 +623,7 @@ const AgGridProvider = memo(
 
     const callerOnModelUpdated = rest?.onModelUpdated;
     const onModelUpdated = useCallback(
-      (event: Parameters<NonNullable<AgGridProps["onModelUpdated"]>>[0]) => {
+      (event: import("~/lib/table/types").TableEvent) => {
         callerOnModelUpdated?.(event);
         const api = event.api;
         if (!api || api.isDestroyed()) return;
@@ -632,15 +636,16 @@ const AgGridProvider = memo(
 
     const Table = useMemo(
       () => (
-        <AgGridReact
+        <PerspectiveTable
           className={cn(
-            "relative ag-grid h-full w-full",
+            "relative workspace-table h-full w-full",
             {
               "hide-grid-header": hideHeader,
             },
             className,
           )}
-          theme={agTheme}
+          theme={tableTheme}
+          cellSelection={true}
           ref={composeRefs}
           pagination={
             rest?.rowModelType === "serverSide" ||
@@ -655,17 +660,12 @@ const AgGridProvider = memo(
             rest?.rowModelType === "serverSide" ? rest?.paginationPageSize : undefined
           }
           noRowsOverlayComponent={NoRowsOverlay}
-          {...configureAgGrid(
-            {
-              ...gridOptions,
-              ...rest,
-              createChartContainer,
-              getMainMenuItems,
-              customChartThemes,
-              chartThemes,
-            },
-            true,
-          )}
+          {...gridOptions}
+          {...rest}
+          createChartContainer={createChartContainer}
+          getMainMenuItems={getMainMenuItems}
+          customChartThemes={customChartThemes}
+          chartThemes={chartThemes}
           popupParent={rest?.popupParent ?? document.body}
           rowData={rest?.rowModelType !== "serverSide" ? rest?.rowData : undefined}
           columnDefs={columnDefs}
@@ -683,7 +683,7 @@ const AgGridProvider = memo(
       ),
       [
         theme,
-        agTheme,
+        tableTheme,
         columnDefs?.length < 10,
         rest?.serverSideDatasource,
         customChartThemes,
@@ -699,7 +699,6 @@ const AgGridProvider = memo(
         onModelUpdated,
         createChartContainer,
         gridOptions,
-        registryRevision,
       ],
     );
 
@@ -707,20 +706,20 @@ const AgGridProvider = memo(
     useUpdateChartView(rest?.chartThemeOverrides, chartThemes[0]);
 
     return (
-      <AgGridSetLoadingOnResize>
-        <div className="ag-grid-stack flex flex-col h-full w-full">
+      <TableSetLoadingOnResize>
+        <div className="workspace-table-stack flex flex-col h-full w-full">
           <ActiveFiltersBanner />
           <div className="flex-1 min-h-0">{Table}</div>
         </div>
-      </AgGridSetLoadingOnResize>
+      </TableSetLoadingOnResize>
     );
   }),
 );
 
-export { AgGridProvider, Table };
+export { Table, TableView };
 
-export function useAgExportFuncs() {
-  const gridRef = useAgGridContext()?.gridRef;
+export function useTableExports() {
+  const gridRef = useTableContext()?.gridRef;
 
   return useMemo(
     () => ({
@@ -728,30 +727,7 @@ export function useAgExportFuncs() {
         gridRef.current?.api.exportDataAsCsv({ fileName: `${title}.csv` });
       },
       excelFunction: (title = "report") => {
-        if (hasAgEnterprise()) {
-          gridRef.current?.api.exportDataAsExcel({ fileName: `${title}.xlsx` });
-          return;
-        }
-        const api = gridRef.current?.api;
-        if (!api) return;
-        const columns = api.getAllDisplayedColumns();
-        const headers = columns.map((column) =>
-          api.getDisplayNameForColumn(column, "csv"),
-        );
-        const rows = [];
-        api.forEachNodeAfterFilterAndSort((node) => {
-          if (!node.data) return;
-          rows.push(
-            columns.map((column) =>
-              api.getCellValue({
-                rowNode: node,
-                colKey: column,
-                useFormatter: column.getColDef().useValueFormatterForExport !== false,
-              }),
-            ),
-          );
-        });
-        downloadTableData({ columns: headers, data: rows }, title, "excel");
+        gridRef.current?.api.exportDataAsExcel({ fileName: `${title}.xlsx` });
       },
     }),
     [gridRef],
@@ -759,7 +735,7 @@ export function useAgExportFuncs() {
 }
 
 export function useQuickActionsSettings(transpose?: boolean | undefined) {
-  const { gridRef } = useAgGridContext();
+  const { gridRef } = useTableContext();
   const { updateWidget } = useWidgetContext();
 
   const memoizedQuickActions = useMemo<ExtraActionT>(() => {
@@ -811,7 +787,6 @@ export function useQuickActionsSettings(transpose?: boolean | undefined) {
 export function getSideBarOptions(storage: WidgetT["storage"]): SideBarDef | undefined {
   const isPivotMode = storage?.isPivotMode;
   const openedToolPanel = storage?.openedToolPanel;
-  if (!hasAgEnterprise()) return undefined;
   const sideBarToolPanels: ToolPanelDef[] = [];
 
   if (storage?.enableAdvanced) {

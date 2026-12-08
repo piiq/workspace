@@ -6,7 +6,7 @@
  *
  * Mock files:
  * - jsdom-polyfills.ts  - Browser API polyfills (ResizeObserver, matchMedia, etc.)
- * - ag-grid.ts          - AG Grid component and hook mocks
+ * - table.ts            - Table component and hook mocks
  * - components.ts       - Common component mocks (Icon, etc.)
  * - constants.ts        - Environment constants and feature flags
  * - api-client.ts       - Axios API client mock
@@ -24,7 +24,7 @@ import "./tests/mocks/jsdom-polyfills";
 import "./tests/mocks/constants";
 import "./tests/mocks/runtimeConfig";
 import "./tests/mocks/components";
-import "./tests/mocks/ag-grid";
+import "./tests/mocks/table";
 import "./tests/mocks/api-client";
 
 // CSS modules mock

@@ -5,6 +5,7 @@ import {
   type SnowflakeDatabase,
   useDataConnectorStore,
 } from "~/lib/state/dataConnector";
+import type { ServerSideRequest } from "~/lib/table/types";
 
 export interface SQLDatabase {
   name: string;
@@ -341,18 +342,6 @@ export async function snowflakeWarehousesExisting(
     return errorResponse("warehouses");
   }
 }
-interface AgGridOptions {
-  startRow: number;
-  endRow: number;
-  rowGroupCols: any[];
-  valueCols: any[];
-  pivotCols: any[];
-  pivotMode: boolean;
-  groupKeys: any[];
-  filterModel: any;
-  sortModel: any[];
-}
-
 export interface DataConnectorResponse {
   rows: number;
   data: object[];
@@ -362,7 +351,7 @@ export interface DataConnectorResponse {
 
 export async function getDatabaseRows(
   url: URL,
-  request?: undefined | AgGridOptions,
+  request?: undefined | ServerSideRequest,
   signal?: AbortSignal,
 ): Promise<null | DataConnectorResponse> {
   const { user } = useAuthStore.getState();

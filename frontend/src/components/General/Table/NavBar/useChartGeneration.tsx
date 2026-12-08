@@ -1,9 +1,9 @@
-import type { CellSelectionChangedEvent } from "ag-grid-community";
 import { type JSX, useCallback, useEffect, useMemo, useState } from "react";
 import { useWidgetContext } from "~/components/Widget.context";
 import { getConfig } from "~/lib/runtimeConfig";
 import { useShallowThemeStore } from "~/lib/state/theme";
-import { useAgGridContext } from "../hooks";
+import type { CellSelectionChangedEvent } from "~/lib/table/types";
+import { useTableContext } from "../hooks";
 
 const showChartGenerationFF = getConfig().ui.showChartGeneration;
 
@@ -18,7 +18,7 @@ export function useChartGeneration(props?: {
 } {
   const { effectOnMount } = props || {};
   const { widget, widgetFromJSON } = useWidgetContext();
-  const gridRef = useAgGridContext()?.gridRef;
+  const gridRef = useTableContext()?.gridRef;
   const showChartGeneration = useShallowThemeStore(
     (state) => state.showChartGeneration,
   );

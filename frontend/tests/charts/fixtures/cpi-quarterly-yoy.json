@@ -1,0 +1,612 @@
+[
+  {
+    "date": "2010-01-01",
+    "country": "australia",
+    "value": 2.918919
+  },
+  {
+    "date": "2010-01-01",
+    "country": "denmark",
+    "value": 2.096359
+  },
+  {
+    "date": "2010-04-01",
+    "country": "australia",
+    "value": 3.121636
+  },
+  {
+    "date": "2010-04-01",
+    "country": "denmark",
+    "value": 2.1889819999999998
+  },
+  {
+    "date": "2010-07-01",
+    "country": "australia",
+    "value": 2.8784650000000003
+  },
+  {
+    "date": "2010-07-01",
+    "country": "denmark",
+    "value": 2.370533
+  },
+  {
+    "date": "2010-10-01",
+    "country": "australia",
+    "value": 2.757158
+  },
+  {
+    "date": "2010-10-01",
+    "country": "denmark",
+    "value": 2.585579
+  },
+  {
+    "date": "2011-01-01",
+    "country": "australia",
+    "value": 3.256303
+  },
+  {
+    "date": "2011-01-01",
+    "country": "denmark",
+    "value": 2.7017290000000003
+  },
+  {
+    "date": "2011-04-01",
+    "country": "australia",
+    "value": 3.549061
+  },
+  {
+    "date": "2011-04-01",
+    "country": "denmark",
+    "value": 3.034631
+  },
+  {
+    "date": "2011-07-01",
+    "country": "australia",
+    "value": 3.419689
+  },
+  {
+    "date": "2011-07-01",
+    "country": "denmark",
+    "value": 2.7075169999999997
+  },
+  {
+    "date": "2011-10-01",
+    "country": "australia",
+    "value": 2.9927759999999997
+  },
+  {
+    "date": "2011-10-01",
+    "country": "denmark",
+    "value": 2.591409
+  },
+  {
+    "date": "2012-01-01",
+    "country": "australia",
+    "value": 1.6276700000000002
+  },
+  {
+    "date": "2012-01-01",
+    "country": "denmark",
+    "value": 2.700807
+  },
+  {
+    "date": "2012-04-01",
+    "country": "australia",
+    "value": 1.2096770000000001
+  },
+  {
+    "date": "2012-04-01",
+    "country": "denmark",
+    "value": 2.1829520000000002
+  },
+  {
+    "date": "2012-07-01",
+    "country": "australia",
+    "value": 2.0040080000000002
+  },
+  {
+    "date": "2012-07-01",
+    "country": "denmark",
+    "value": 2.462713
+  },
+  {
+    "date": "2012-10-01",
+    "country": "australia",
+    "value": 2.204409
+  },
+  {
+    "date": "2012-10-01",
+    "country": "denmark",
+    "value": 2.249135
+  },
+  {
+    "date": "2013-01-01",
+    "country": "australia",
+    "value": 2.5025020000000002
+  },
+  {
+    "date": "2013-01-01",
+    "country": "denmark",
+    "value": 1.161202
+  },
+  {
+    "date": "2013-04-01",
+    "country": "australia",
+    "value": 2.390438
+  },
+  {
+    "date": "2013-04-01",
+    "country": "denmark",
+    "value": 0.8477450000000001
+  },
+  {
+    "date": "2013-07-01",
+    "country": "australia",
+    "value": 2.1611
+  },
+  {
+    "date": "2013-07-01",
+    "country": "denmark",
+    "value": 0.507786
+  },
+  {
+    "date": "2013-10-01",
+    "country": "australia",
+    "value": 2.745098
+  },
+  {
+    "date": "2013-10-01",
+    "country": "denmark",
+    "value": 0.6429779999999999
+  },
+  {
+    "date": "2014-01-01",
+    "country": "australia",
+    "value": 2.929688
+  },
+  {
+    "date": "2014-01-01",
+    "country": "denmark",
+    "value": 0.6076975
+  },
+  {
+    "date": "2014-04-01",
+    "country": "australia",
+    "value": 3.015564
+  },
+  {
+    "date": "2014-04-01",
+    "country": "denmark",
+    "value": 0.6052455
+  },
+  {
+    "date": "2014-07-01",
+    "country": "australia",
+    "value": 2.307692
+  },
+  {
+    "date": "2014-07-01",
+    "country": "denmark",
+    "value": 0.5725834
+  },
+  {
+    "date": "2014-10-01",
+    "country": "australia",
+    "value": 1.717557
+  },
+  {
+    "date": "2014-10-01",
+    "country": "denmark",
+    "value": 0.4707465
+  },
+  {
+    "date": "2015-01-01",
+    "country": "australia",
+    "value": 1.328273
+  },
+  {
+    "date": "2015-01-01",
+    "country": "denmark",
+    "value": 0.26845640000000004
+  },
+  {
+    "date": "2015-04-01",
+    "country": "australia",
+    "value": 1.510859
+  },
+  {
+    "date": "2015-04-01",
+    "country": "denmark",
+    "value": 0.6016043000000001
+  },
+  {
+    "date": "2015-07-01",
+    "country": "australia",
+    "value": 1.503759
+  },
+  {
+    "date": "2015-07-01",
+    "country": "denmark",
+    "value": 0.6028131
+  },
+  {
+    "date": "2015-10-01",
+    "country": "australia",
+    "value": 1.688555
+  },
+  {
+    "date": "2015-10-01",
+    "country": "denmark",
+    "value": 0.33467199999999997
+  },
+  {
+    "date": "2016-01-01",
+    "country": "australia",
+    "value": 1.310861
+  },
+  {
+    "date": "2016-01-01",
+    "country": "denmark",
+    "value": 0.3012048
+  },
+  {
+    "date": "2016-04-01",
+    "country": "australia",
+    "value": 1.023256
+  },
+  {
+    "date": "2016-04-01",
+    "country": "denmark",
+    "value": 0.1328904
+  },
+  {
+    "date": "2016-07-01",
+    "country": "australia",
+    "value": 1.296296
+  },
+  {
+    "date": "2016-07-01",
+    "country": "denmark",
+    "value": 0.1664447
+  },
+  {
+    "date": "2016-10-01",
+    "country": "australia",
+    "value": 1.4760149999999999
+  },
+  {
+    "date": "2016-10-01",
+    "country": "denmark",
+    "value": 0.40026690000000004
+  },
+  {
+    "date": "2017-01-01",
+    "country": "australia",
+    "value": 2.125693
+  },
+  {
+    "date": "2017-01-01",
+    "country": "denmark",
+    "value": 0.9676343000000001
+  },
+  {
+    "date": "2017-04-01",
+    "country": "australia",
+    "value": 1.933702
+  },
+  {
+    "date": "2017-04-01",
+    "country": "denmark",
+    "value": 0.8294625
+  },
+  {
+    "date": "2017-07-01",
+    "country": "australia",
+    "value": 1.828154
+  },
+  {
+    "date": "2017-07-01",
+    "country": "denmark",
+    "value": 1.5287469999999999
+  },
+  {
+    "date": "2017-10-01",
+    "country": "australia",
+    "value": 1.909091
+  },
+  {
+    "date": "2017-10-01",
+    "country": "denmark",
+    "value": 1.262458
+  },
+  {
+    "date": "2018-01-01",
+    "country": "australia",
+    "value": 1.900452
+  },
+  {
+    "date": "2018-01-01",
+    "country": "denmark",
+    "value": 0.5948446999999999
+  },
+  {
+    "date": "2018-04-01",
+    "country": "australia",
+    "value": 2.077688
+  },
+  {
+    "date": "2018-04-01",
+    "country": "denmark",
+    "value": 0.9871668
+  },
+  {
+    "date": "2018-07-01",
+    "country": "australia",
+    "value": 1.885099
+  },
+  {
+    "date": "2018-07-01",
+    "country": "denmark",
+    "value": 0.8837969999999999
+  },
+  {
+    "date": "2018-10-01",
+    "country": "australia",
+    "value": 1.7841209999999998
+  },
+  {
+    "date": "2018-10-01",
+    "country": "denmark",
+    "value": 0.7874015999999999
+  },
+  {
+    "date": "2019-01-01",
+    "country": "australia",
+    "value": 1.332149
+  },
+  {
+    "date": "2019-01-01",
+    "country": "denmark",
+    "value": 1.182654
+  },
+  {
+    "date": "2019-04-01",
+    "country": "australia",
+    "value": 1.5929200000000001
+  },
+  {
+    "date": "2019-04-01",
+    "country": "denmark",
+    "value": 0.7494298
+  },
+  {
+    "date": "2019-07-01",
+    "country": "australia",
+    "value": 1.674009
+  },
+  {
+    "date": "2019-07-01",
+    "country": "denmark",
+    "value": 0.421804
+  },
+  {
+    "date": "2019-10-01",
+    "country": "australia",
+    "value": 1.8404909999999999
+  },
+  {
+    "date": "2019-10-01",
+    "country": "denmark",
+    "value": 0.6835938
+  },
+  {
+    "date": "2020-01-01",
+    "country": "australia",
+    "value": 2.191061
+  },
+  {
+    "date": "2020-01-01",
+    "country": "denmark",
+    "value": 0.6168831
+  },
+  {
+    "date": "2020-04-01",
+    "country": "australia",
+    "value": -0.34843209999999997
+  },
+  {
+    "date": "2020-04-01",
+    "country": "denmark",
+    "value": 0.09702458
+  },
+  {
+    "date": "2020-07-01",
+    "country": "australia",
+    "value": 0.6932409
+  },
+  {
+    "date": "2020-07-01",
+    "country": "denmark",
+    "value": 0.5169628
+  },
+  {
+    "date": "2020-10-01",
+    "country": "australia",
+    "value": 0.8605851999999999
+  },
+  {
+    "date": "2020-10-01",
+    "country": "denmark",
+    "value": 0.452635
+  },
+  {
+    "date": "2021-01-01",
+    "country": "australia",
+    "value": 1.1149229999999999
+  },
+  {
+    "date": "2021-01-01",
+    "country": "denmark",
+    "value": 0.7099064
+  },
+  {
+    "date": "2021-04-01",
+    "country": "australia",
+    "value": 3.8461540000000003
+  },
+  {
+    "date": "2021-04-01",
+    "country": "denmark",
+    "value": 1.647819
+  },
+  {
+    "date": "2021-07-01",
+    "country": "australia",
+    "value": 3.012048
+  },
+  {
+    "date": "2021-07-01",
+    "country": "denmark",
+    "value": 1.896496
+  },
+  {
+    "date": "2021-10-01",
+    "country": "australia",
+    "value": 3.498293
+  },
+  {
+    "date": "2021-10-01",
+    "country": "denmark",
+    "value": 3.154168
+  },
+  {
+    "date": "2022-01-01",
+    "country": "australia",
+    "value": 5.0890580000000005
+  },
+  {
+    "date": "2022-01-01",
+    "country": "denmark",
+    "value": 4.838193
+  },
+  {
+    "date": "2022-04-01",
+    "country": "australia",
+    "value": 6.144781
+  },
+  {
+    "date": "2022-04-01",
+    "country": "denmark",
+    "value": 7.438016
+  },
+  {
+    "date": "2022-07-01",
+    "country": "australia",
+    "value": 7.26817
+  },
+  {
+    "date": "2022-07-01",
+    "country": "denmark",
+    "value": 9.211356
+  },
+  {
+    "date": "2022-10-01",
+    "country": "australia",
+    "value": 7.831822
+  },
+  {
+    "date": "2022-10-01",
+    "country": "denmark",
+    "value": 9.235569
+  },
+  {
+    "date": "2023-01-01",
+    "country": "australia",
+    "value": 7.021792
+  },
+  {
+    "date": "2023-01-01",
+    "country": "denmark",
+    "value": 7.334963
+  },
+  {
+    "date": "2023-04-01",
+    "country": "australia",
+    "value": 6.026962999999999
+  },
+  {
+    "date": "2023-04-01",
+    "country": "denmark",
+    "value": 3.550296
+  },
+  {
+    "date": "2023-07-01",
+    "country": "australia",
+    "value": 5.373832
+  },
+  {
+    "date": "2023-07-01",
+    "country": "denmark",
+    "value": 2.137493
+  },
+  {
+    "date": "2023-10-01",
+    "country": "australia",
+    "value": 4.051988
+  },
+  {
+    "date": "2023-10-01",
+    "country": "denmark",
+    "value": 0.4570123
+  },
+  {
+    "date": "2024-01-01",
+    "country": "australia",
+    "value": 3.61991
+  },
+  {
+    "date": "2024-01-01",
+    "country": "denmark",
+    "value": 0.9681093000000001
+  },
+  {
+    "date": "2024-04-01",
+    "country": "australia",
+    "value": 3.81451
+  },
+  {
+    "date": "2024-04-01",
+    "country": "denmark",
+    "value": 1.5714290000000002
+  },
+  {
+    "date": "2024-07-01",
+    "country": "australia",
+    "value": 2.808573
+  },
+  {
+    "date": "2024-07-01",
+    "country": "denmark",
+    "value": 1.2443440000000001
+  },
+  {
+    "date": "2024-10-01",
+    "country": "australia",
+    "value": 2.424688
+  },
+  {
+    "date": "2024-10-01",
+    "country": "denmark",
+    "value": 1.7059990000000003
+  },
+  {
+    "date": "2025-01-01",
+    "country": "australia",
+    "value": 2.4017470000000003
+  },
+  {
+    "date": "2025-01-01",
+    "country": "denmark",
+    "value": 1.692047
+  }
+]

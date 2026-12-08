@@ -1,13 +1,3 @@
-import type { ColDef, Part, ThemeDefaultParams } from "ag-grid-community";
-import {
-  colorSchemeDark,
-  colorSchemeLight,
-  iconSetAlpine,
-  iconSetMaterial,
-  iconSetQuartz,
-  themeAlpine,
-} from "ag-grid-community";
-import { AgGridReact } from "ag-grid-react";
 import cloneDeep from "lodash/cloneDeep";
 import isEqual from "lodash.isequal";
 import { useCallback, useEffect, useMemo } from "react";
@@ -20,7 +10,6 @@ import { Select } from "~/components/ds/atoms/Select";
 import { SpacingInput } from "~/components/ds/atoms/SpacingInput";
 import { ColorPicker } from "~/components/ds/molecules/ColorPicker";
 import { useStateReducer } from "~/hooks/useStateReducer";
-import { configureAgGrid, useAgEnterprise } from "~/lib/plugins/agGrid";
 import {
   type EntityThemeSettings,
   type ThemeDefaultParamsT,
@@ -28,23 +17,25 @@ import {
   useTableChartThemesStore,
 } from "~/lib/state/tableChartThemes";
 import { useShallowThemeStore } from "~/lib/state/theme";
-import SettingsMenu from "../ds/molecules/SettingsMenu";
+import { PerspectiveTable } from "~/lib/table/ReactTable";
 import {
-  customCssPart,
-  getDefaultAgGridThemeParams,
-} from "../General/Table/hooks/constants";
+  getDefaultTableThemeParams,
+  type TableTheme,
+  type TableThemeParams,
+} from "~/lib/table/theme";
+import type { ColumnDefinition as ColDef } from "~/lib/table/types";
+import SettingsMenu from "../ds/molecules/SettingsMenu";
 import { THEME_MODES, ThemeSettingsLayout } from "./ThemeSettingsLayout";
 
 interface IconSetOption {
   id: "iconSetQuartz" | "iconSetAlpine" | "iconSetMaterial";
   label: string;
-  themePart: Part<unknown>;
 }
 
 const iconSets: IconSetOption[] = [
-  { id: "iconSetAlpine", label: "Alpine", themePart: iconSetAlpine },
-  { id: "iconSetQuartz", label: "Quartz", themePart: iconSetQuartz() },
-  { id: "iconSetMaterial", label: "Material", themePart: iconSetMaterial },
+  { id: "iconSetAlpine", label: "Alpine" },
+  { id: "iconSetQuartz", label: "Quartz" },
+  { id: "iconSetMaterial", label: "Material" },
 ];
 
 const sampleData = (() => {
@@ -143,7 +134,7 @@ const defaultGridProps = {
         labelDefault: "Columns",
         labelKey: "columns",
         iconKey: "columns",
-        toolPanel: "agColumnsToolPanel",
+        toolPanel: "columns",
       },
     ],
     // delete this or set to null to not show it by default
@@ -151,7 +142,32 @@ const defaultGridProps = {
   },
 };
 
-interface TableThemeState extends Partial<ThemeDefaultParamsT> {
+type EditableThemeParams = Pick<
+  TableThemeParams,
+  | "fontFamily"
+  | "fontSize"
+  | "backgroundColor"
+  | "chromeBackgroundColor"
+  | "headerBackgroundColor"
+  | "accentColor"
+  | "borderColor"
+  | "spacing"
+  | "wrapperBorderRadius"
+  | "borderRadius"
+  | "altHeaderBackgroundColor"
+  | "headerTextColor"
+  | "headerFontFamily"
+  | "headerFontSize"
+  | "headerVerticalPaddingScale"
+  | "cellTextColor"
+  | "evenRowBackgroundColor"
+  | "oddRowBackgroundColor"
+  | "rowVerticalPaddingScale"
+  | "cellHorizontalPadding"
+  | "iconSize"
+  | "cellHorizontalPaddingScale"
+>;
+interface TableThemeState extends Partial<EditableThemeParams> {
   selectedIconSet: (typeof iconSets)[0];
   isReset?: boolean;
 }
@@ -171,11 +187,11 @@ type TableSettingsState = {
 const STATE_DEFAULT: TableSettingsState = {
   light: {
     ...THEME_DEFAULT,
-    ...getDefaultAgGridThemeParams("light"),
+    ...getDefaultTableThemeParams("light"),
   },
   dark: {
     ...THEME_DEFAULT,
-    ...getDefaultAgGridThemeParams("dark"),
+    ...getDefaultTableThemeParams("dark"),
   },
 };
 
@@ -263,17 +279,17 @@ export function TableSettings() {
     let hasChanges = false;
     const updatedState = {} as EntityThemeSettings;
     for await (const mode of THEME_MODES) {
-      const { isReset, ...agTheme } = themesState[mode];
-      const { selectedIconSet, ...rest } = agTheme;
+      const { isReset, ...tableTheme } = themesState[mode];
+      const { selectedIconSet, ...rest } = tableTheme;
       const iconSet = selectedIconSet.id;
 
       const params = Object.fromEntries(
         Object.entries(rest).filter(
           ([, value]) => ![undefined, null, ""].some((v) => v === value),
         ),
-      ) as ThemeDefaultParams;
+      ) as TableThemeParams;
 
-      if (!isReset && isEqual(agTheme, STATE_DEFAULT[mode])) {
+      if (!isReset && isEqual(tableTheme, STATE_DEFAULT[mode])) {
         console.log(`No changes detected for ${mode} theme, skipping save.`);
         continue;
       }
@@ -321,17 +337,14 @@ export function TableSettings() {
       ),
     );
 
-    const gridTheme = themeAlpine
-      .withPart(themesState.themeMode === "dark" ? colorSchemeDark : colorSchemeLight)
-      .withPart(selectedIconSet.themePart)
-      .withPart(customCssPart)
-      .withParams(filteredThemeParams);
-
-    return gridTheme;
+    return {
+      mode: themesState.themeMode,
+      iconSet: selectedIconSet.id,
+      params: filteredThemeParams,
+    } as TableTheme;
   }, [state, themesState.themeMode]);
 
   const [debouncedGridTheme] = useDebounceValue(gridTheme, 300);
-  const enterprise = useAgEnterprise();
 
   const controls = (
     <div className="flex flex-col gap-6">
@@ -373,18 +386,14 @@ export function TableSettings() {
             onChange={handleInputChange("chromeBackgroundColor")}
             className="w-full"
           />
-          {enterprise && (
-            <>
-              <Label htmlFor="header-background-color" className="justify-self-start">
-                Row Group Panel Background Color:
-              </Label>
-              <ColorPicker
-                value={state.headerBackgroundColor}
-                onChange={handleInputChange("headerBackgroundColor")}
-                className="w-full"
-              />
-            </>
-          )}
+          <Label htmlFor="header-background-color" className="justify-self-start">
+            Row Group Panel Background Color:
+          </Label>
+          <ColorPicker
+            value={state.headerBackgroundColor}
+            onChange={handleInputChange("headerBackgroundColor")}
+            className="w-full"
+          />
           {/* <Label htmlFor="side-bar-bg-color" className="justify-self-start">
             Side Bar Background Color:
           </Label>
@@ -587,13 +596,13 @@ export function TableSettings() {
   );
 
   const preview = (
-    <AgGridReact
-      className="ag-grid h-full w-full"
-      debug={true}
+    <PerspectiveTable
+      className="workspace-table h-full w-full"
       theme={debouncedGridTheme}
       columnDefs={columnDefs}
       rowData={sampleData}
-      {...configureAgGrid({ ...defaultGridProps, rowGroupPanelShow: "always" }, true)}
+      {...defaultGridProps}
+      rowGroupPanelShow="always"
     />
   );
 

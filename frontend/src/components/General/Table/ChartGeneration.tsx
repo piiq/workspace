@@ -1,17 +1,17 @@
-import type {
-  CellSelectionChangedEvent,
-  GetContextMenuItemsParams,
-} from "ag-grid-community";
 import { type MouseEvent as ReactMouseEvent, useCallback, useRef } from "react";
 import { toast } from "sonner";
 import Icon from "~/components/Icon";
 import Tooltip from "~/components/Tooltip";
 import { useWidgetContext } from "~/components/Widget.context";
 import { useShallowThemeStore } from "~/lib/state/theme";
+import type {
+  CellSelectionChangedEvent,
+  GetContextMenuItemsParams,
+} from "~/lib/table/types";
 
 import { cn } from "~/lib/utils";
-import { checkCellRange, getContextMenuItems } from "./AgGridUtils";
-import { ensureAgGrid, useAgGridContext } from "./hooks";
+import { ensureTable, useTableContext } from "./hooks";
+import { checkCellRange, getContextMenuItems } from "./TableUtils";
 
 const chartCellLimit =
   Number(import.meta.env.VITE_CHART_FROM_TABLE_CELL_LIMIT) || 200000;
@@ -22,7 +22,7 @@ export default function ChartGeneration({
   params?: CellSelectionChangedEvent;
 }) {
   const { isPreview } = useWidgetContext();
-  const { gridRef } = useAgGridContext();
+  const { gridRef } = useTableContext();
 
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -38,7 +38,6 @@ export default function ChartGeneration({
 
       let rowNode = params.api.getRowNode(endRow.rowIndex.toString())?.data || null;
 
-      // @ts-expect-error
       if (startColumn?.colId === columns[0]?.colId) {
         column = columns[columns.length - 1];
       } else {
@@ -105,7 +104,7 @@ export default function ChartGeneration({
   }));
 
   const checkIfParamsValid = useCallback(() => {
-    if (!ensureAgGrid(params)) return false;
+    if (!ensureTable(params)) return false;
     if (!params?.api?.getCellRanges?.()?.length) return false;
     const { totalSeries } = checkCellRange(params);
     if (totalSeries === 0) return false;

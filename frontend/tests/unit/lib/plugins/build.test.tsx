@@ -252,18 +252,8 @@ for (const { outdir, key } of ${JSON.stringify(builds)}) {
     );
   });
 
-  it("shares React, JSX, ReactDOM, and AG modules and resolves emitted assets beside entry.js", async () => {
+  it("shares React, JSX, and ReactDOM and resolves emitted assets beside entry.js", async () => {
     const directory = await createProject();
-    for (const dependency of [
-      "ag-grid-community",
-      "ag-charts-community",
-      "ag-charts-core",
-    ]) {
-      await symlink(
-        join(root, "frontend/node_modules", dependency),
-        join(directory, "node_modules", dependency),
-      );
-    }
     await writeFile(
       join(directory, "assets/mark.svg"),
       '<svg xmlns="http://www.w3.org/2000/svg"/>',
@@ -276,9 +266,6 @@ import * as React from "react";
 import * as ReactDOM from "react-dom";
 import * as Client from "react-dom/client";
 import * as JSX from "react/jsx-runtime";
-import * as AG from "ag-grid-community";
-import * as Charts from "ag-charts-community";
-import * as ChartsCore from "ag-charts-core";
 import image from "../assets/mark.svg";
 import packageJson from "../package.json";
 const context = React.createContext(null);
@@ -288,10 +275,7 @@ export default definePlugin(packageJson, {
       React.createContext !== host.react.createContext ||
       ReactDOM.createPortal !== host.reactDom.createPortal ||
       Client.createRoot !== host.reactDomClient.createRoot ||
-      JSX.jsx !== host.jsxRuntime.jsx ||
-      AG.ModuleRegistry !== host.agGrid.ModuleRegistry ||
-      Charts.AgCharts !== host.agCharts.AgCharts ||
-      ChartsCore.EventEmitter !== host.agChartsCore.EventEmitter
+      JSX.jsx !== host.jsxRuntime.jsx
     ) throw new Error("Host dependency instances differ");
   },
   renderers: [{ name: "image", title: "Image", Component: () => JSX.jsx(context.Provider, { value: null, children: JSX.jsx("img", { src: new URL(image, import.meta.url).href }) }) }],
@@ -301,11 +285,7 @@ export default definePlugin(packageJson, {
     const { descriptor, register } = await compile(directory);
     const { host } = createHost();
     const registry = new PluginRegistry();
-    const agGrid = await import("ag-grid-community");
-    const agCharts = await import("ag-charts-community");
-    const agChartsCore = await import("ag-charts-core");
-    const gridHost = { ...host, agGrid, agCharts, agChartsCore };
-    await register(createPluginApi(gridHost, registry));
+    await register(createPluginApi(host, registry));
     const state = registry.getRendererState("@example/basic-widget/image");
     if (state.status !== "ready") throw new Error("Image renderer was not registered.");
     const html = renderToStaticMarkup(React.createElement(state.renderer.Component));
@@ -320,6 +300,21 @@ export default definePlugin(packageJson, {
     expect(await readFile(join(directory, "dist", imagePath!), "utf8")).toContain(
       "<svg",
     );
+  }, 15000);
+
+  it.each([
+    "ag-grid-community", "ag-grid-enterprise", "ag-grid-react",
+    "ag-charts-community", "ag-charts-enterprise", "ag-charts-react",
+    "ag-charts-core", "@ag-grid-community/core", "@ag-charts-community/core",
+  ])("rejects unavailable AG library %s", async (dependency) => {
+    const directory = await createProject();
+    await writeFile(join(directory, "src/index.tsx"), `
+import * as dependency from "${dependency}";
+export default { name: "@example/basic-widget", version: "0.1.0", apiVersion: 1,
+  setup() { console.log(dependency); }, renderers: [] };
+`);
+    await expect(compile(directory)).rejects.toThrow("AG libraries are unavailable in Workspace");
+    await expect(readFile(join(directory, "dist/plugin.json"))).rejects.toThrow();
   }, 15000);
 
   it.each([

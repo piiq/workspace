@@ -1,11 +1,10 @@
 {
   "name": "@piiq/workspace-plugin-sdk",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "license": "Apache-2.0",
   "exports": {
     ".": "./src/index.ts",
-    "./ag-grid": "./src/ag-grid.ts",
     "./build": "./src/build.ts"
   },
   "files": ["src", "LICENSE", "NOTICE"],
@@ -13,21 +12,7 @@
     "zod": "4.6.7"
   },
   "peerDependencies": {
-    "ag-charts-community": "12.1.1",
-    "ag-charts-core": "12.1.1",
-    "ag-grid-community": "34.1.1",
     "react": "^18.2.0",
     "react-dom": "^18.3.1"
-  },
-  "peerDependenciesMeta": {
-    "ag-grid-community": {
-      "optional": true
-    },
-    "ag-charts-community": {
-      "optional": true
-    },
-    "ag-charts-core": {
-      "optional": true
-    }
   }
 }

@@ -1,21 +1,21 @@
 import { act, renderHook } from "@testing-library/react";
-import type { IServerSideGetRowsParams } from "ag-grid-community";
 import type { PropsWithChildren } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { WidgetT } from "~/components/types";
 import { WidgetContext } from "~/components/Widget.context";
-import { useServerSideContext } from "~/lib/plugins/serverSideTable";
 import { useCopilotDataStore } from "~/lib/state/copilotData";
+import { useServerSideContext } from "~/lib/table/serverSideContext";
+import type { IServerSideGetRowsParams } from "~/lib/table/types";
 import { getWidgetData } from "~/lib/widgetData";
 
-vi.mock("~/components/General/Table/AgGridSSRM", () => ({
-  AgGridSSRTable: () => null,
+vi.mock("~/components/General/Table/ServerSideTableView", () => ({
+  ServerSideTableView: () => null,
 }));
-vi.mock("~/components/General/Table/AgGridSSRMAdvanced", () => ({
+vi.mock("~/components/General/Table/AdvancedServerSideTableView", () => ({
   default: () => null,
 }));
 vi.mock("~/components/General/Table/hooks", () => ({
-  useAgGridContext: () => ({ gridRef: { current: null } }),
+  useTableContext: () => ({ gridRef: { current: null } }),
 }));
 
 afterEach(() => {
@@ -25,7 +25,9 @@ afterEach(() => {
 
 function fixture(widget: WidgetT, updateWidget = vi.fn()) {
   return ({ children }: PropsWithChildren) => (
-    <WidgetContext.Provider value={{ widget, getWidget: () => widget, updateWidget }}>
+    <WidgetContext.Provider
+      value={{ widget, getWidget: () => widget, updateWidget }}
+    >
       {children}
     </WidgetContext.Provider>
   );
@@ -56,7 +58,9 @@ describe("server-side table host adapter", () => {
     expect(result.current.queryParameters).toEqual(widget.storage.sqlParamDefs);
     expect(result.current.pageSize).toBe(1000);
     expect(
-      result.current.resolveQuery(widget.storage.params.query, { symbol: "MSFT" }),
+      result.current.resolveQuery(widget.storage.params.query, {
+        symbol: "MSFT",
+      }),
     ).toBe("select * from prices where symbol = 'MSFT'");
 
     const request = { startRow: 1000, endRow: 2000 };
@@ -88,14 +92,17 @@ describe("server-side table host adapter", () => {
     });
     const body = { startRow: 0, endRow: 500, query: "select * from prices" };
 
-    await expect(result.current.fetchRows({ region: "us" }, body)).resolves.toEqual(
-      response,
-    );
+    await expect(
+      result.current.fetchRows({ region: "us" }, body),
+    ).resolves.toEqual(response);
     expect(fetchRows).toHaveBeenCalledWith(
       "https://data.example/rows?region=us",
       expect.objectContaining({
         method: "POST",
-        headers: { "Content-Type": "application/json", "X-Data-Key": "test-key" },
+        headers: {
+          "Content-Type": "application/json",
+          "X-Data-Key": "test-key",
+        },
         body: JSON.stringify(body),
       }),
     );
@@ -114,10 +121,15 @@ describe("server-side table host adapter", () => {
       wrapper: fixture(widget),
     });
     const request = { startRow: 0, endRow: 500, groupKeys: ["technology"] };
+    let finishRender!: () => void;
+    const renderComplete = new Promise<void>((resolve) => {
+      finishRender = resolve;
+    });
     const params = {
       request,
       api: {
         isDestroyed: () => false,
+        whenReady: () => renderComplete,
         getState: () => ({ columnVisibility: { hiddenColIds: ["secret"] } }),
         forEachNode: (callback) =>
           callback({
@@ -128,10 +140,15 @@ describe("server-side table host adapter", () => {
       },
     } as unknown as IServerSideGetRowsParams;
 
+    const publication = result.current.publishData(params, true);
+    expect(getWidgetData(widget.id)).toBeUndefined();
     await act(async () => {
-      await result.current.publishData(params, true);
+      finishRender();
+      await publication;
     });
-    expect(getWidgetData(widget.id)?.data).toEqual([{ symbol: "AAPL", price: 42 }]);
+    expect(getWidgetData(widget.id)?.data).toEqual([
+      { symbol: "AAPL", price: 42 },
+    ]);
     expect(getWidgetData(widget.id)?.metadata.ssmRequest).toEqual({
       ...request,
       groupKeys: [],

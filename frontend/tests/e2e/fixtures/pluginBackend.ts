@@ -1,10 +1,19 @@
-import { randomUUID } from "node:crypto";
 import { expect, type Page } from "@playwright/test";
+import { randomUUID } from "node:crypto";
 import { saveDashboard, waitForWorkspace } from "../helpers";
 
 export async function connectPluginBackend(
   page: Page,
-  options: { plugin?: boolean; app?: boolean } = {},
+  options: {
+    plugin?: boolean;
+    app?: boolean;
+    live?: boolean;
+    liveRowIds?: boolean;
+    cellActions?: "legacy" | "nested";
+    tableArtifact?: boolean;
+    tableLayout?: boolean;
+    tableOverlay?: boolean;
+  } = {},
 ) {
   const withPlugin = options.plugin ?? true;
   const name = `Plugin data ${randomUUID().slice(0, 8)}`;
@@ -25,12 +34,108 @@ export async function connectPluginBackend(
   const widget = {
     name: "Plugin prices",
     description: "Prices from the browser fixture",
-    type: withPlugin ? "@example/basic-widget/table" : "table",
+    type: options.live
+      ? "live_grid"
+      : withPlugin
+        ? "@example/basic-widget/table"
+        : "table",
     endpoint: "prices",
+    ...(options.live
+      ? {
+          wsEndpoint: "stream",
+          data: {
+            ...(options.liveRowIds !== false
+              ? { wsRowIdColumns: ["symbol"] }
+              : {}),
+            table: {
+              showAll: true,
+              columnsDefs: [
+                { field: "symbol", headerName: "Symbol" },
+                {
+                  field: "price",
+                  headerName: "Price",
+                  enableCellChangeWs: true,
+                },
+                {
+                  field: "frozen",
+                  headerName: "Frozen",
+                  enableCellChangeWs: false,
+                },
+              ],
+            },
+          },
+        }
+      : {}),
+    ...(options.cellActions
+      ? {
+          data: {
+            table: {
+              showAll: true,
+              columnsDefs: [
+                { field: "symbol", headerName: "Symbol" },
+                { field: "price", headerName: "Price" },
+                {
+                  field: "choice",
+                  headerName: "Choose",
+                  renderFn:
+                    options.cellActions === "legacy"
+                      ? "cellOnClick"
+                      : ["cellOnClick"],
+                  renderFnParams:
+                    options.cellActions === "legacy"
+                      ? { actionType: "groupBy", groupByParamName: "symbol" }
+                      : {
+                          actionType: "groupBy",
+                          groupBy: { paramName: "symbol", forceUpdate: false },
+                        },
+                },
+                {
+                  field: "details",
+                  headerName: "Details",
+                  renderFn: ["hoverCard"],
+                  renderFnParams: {
+                    hoverCard: {
+                      cellField: "label",
+                      title: "Instrument details",
+                      markdown: "Issuer: {issuer}",
+                    },
+                  },
+                },
+              ],
+            },
+          },
+        }
+      : {}),
+    ...(options.tableLayout || options.tableOverlay
+      ? {
+          data: {
+            table: {
+              enableAdvanced: true,
+              showAll: true,
+              columnsDefs: [
+                {
+                  field: "symbol",
+                  headerName: "Instrument description ".repeat(12),
+                  headerTooltip: "Instrument description column",
+                  width: 180,
+                },
+                { field: "price", headerName: "Price", width: 160 },
+                ...(options.tableOverlay
+                  ? Array.from({ length: 6 }, (_, index) => ({
+                      field: `detail_${index}`,
+                      headerName: `Market detail ${index + 1}`,
+                      width: 180,
+                    }))
+                  : []),
+              ],
+            },
+          },
+        }
+      : {}),
     params: [
       {
         paramName: "symbol",
-        type: withPlugin ? "text" : "ticker",
+        type: withPlugin || options.cellActions ? "text" : "ticker",
         label: "Symbol",
         value: "AAPL",
       },
@@ -104,6 +209,21 @@ export async function connectPluginBackend(
           {
             symbol: new URL(request.url()).searchParams.get("symbol") ?? "AAPL",
             price,
+            ...(options.tableOverlay
+              ? Object.fromEntries(
+                  Array.from({ length: 6 }, (_, index) => [
+                    `detail_${index}`,
+                    `Market data ${index + 1}: 123456789`,
+                  ]),
+                )
+              : {}),
+            ...(options.live ? { frozen: 100 } : {}),
+            ...(options.cellActions
+              ? {
+                  choice: "MSFT",
+                  details: { label: "Company details", issuer: "Acme Inc" },
+                }
+              : {}),
           },
         ],
       });
@@ -132,9 +252,30 @@ export async function connectPluginBackend(
         response =
           event("copilotMessageChunk", { delta: "Fixture request complete" }) +
           event("done", {});
+      } else if (
+        options.tableArtifact &&
+        last.content.includes("Show table artifact")
+      ) {
+        response =
+          event("copilotMessageChunk", {
+            delta: "Local streamed table follows.\n\n",
+          }) +
+          event("copilotMessageArtifact", {
+            uuid: "local-table-artifact",
+            name: "Local streamed prices",
+            description: "Deterministic streamed table for browser acceptance",
+            type: "table",
+            content: [
+              { symbol: "AAPL", market_cap: 1234.5678, active: true },
+              { symbol: "MSFT", market_cap: 2345.6789, active: false },
+              { symbol: "NVDA", market_cap: 3456.789, active: null },
+            ],
+          }) +
+          event("done", {});
       } else if (last.content.includes("Update price")) {
-        const tool = body.tools?.find((tool: { name?: string; tool_name?: string }) =>
-          (tool.name ?? tool.tool_name ?? "").includes("update-price"),
+        const tool = body.tools?.find(
+          (tool: { name?: string; tool_name?: string }) =>
+            (tool.name ?? tool.tool_name ?? "").includes("update-price"),
         );
         response = event("copilotFunctionCall", {
           function: "execute_agent_tool",
@@ -144,7 +285,9 @@ export async function connectPluginBackend(
             parameters: {},
           },
           extra_state: {
-            copilot_function_call_arguments: { summary: "Update the fixture price" },
+            copilot_function_call_arguments: {
+              summary: "Update the fixture price",
+            },
           },
         });
       } else {
@@ -209,9 +352,13 @@ export async function connectPluginBackend(
   await dialog.getByLabel("Name", { exact: true }).fill(name);
   await dialog.getByLabel("URL", { exact: true }).fill(url);
   await dialog.getByRole("button", { name: "Test", exact: true }).click();
-  await expect(dialog.getByText("2 Widgets found", { exact: false })).toBeVisible();
+  await expect(
+    dialog.getByText("2 Widgets found", { exact: false }),
+  ).toBeVisible();
   await dialog.getByRole("button", { name: "Add", exact: true }).click();
-  await page.getByRole("button", { name: "Add to new dashboard", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Add to new dashboard", exact: true })
+    .click();
   await page.waitForURL(/\/app\/[a-f0-9-]+$/);
   const dashboardUrl = page.url();
   const plugin = page

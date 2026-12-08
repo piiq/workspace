@@ -2,6 +2,8 @@
 
 Compiled plugins contain `plugin.json`, `entry.js`, and assets in an output directory, commonly `dist/`. Obtain these files or build them using the plugin repository's instructions. See each plugin's README for library keys and datafeed requirements, and [plugin development](plugins.md) for plugin SDK interfaces and the basic widget example.
 
+Tables, server-side tables and table charts are included in Workspace. They require no plugin selection or separate table service. Optional plugins provide other renderers, such as TradingView and Highcharts.
+
 | Loading mode | Installation | Applying plugin changes |
 | --- | --- | --- |
 | Runtime | Serve compiled plugins and select their descriptors in a manifest. | Replace the files or edit the manifest, then reload Workspace. |

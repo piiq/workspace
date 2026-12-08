@@ -30,7 +30,8 @@ The shape Workspace expects is determined by the widget's `type`:
 
 | Widget `type` | Endpoint should return |
 |---------------|-------------------------|
-| `table`, `table_ssrm` | JSON array of row objects |
+| `table` | JSON array of row objects |
+| `ssrm_table`, `ssrm_advanced` | JSON object with `rowData` (array of rows) and `rowCount` (total matching rows); optional `schema`, `timestamp`, `pivotFields`, or `error` |
 | `chart` | Plotly figure JSON (or array of rows when `raw=true`) |
 | `metric` | JSON array of `{label, value, ...}` objects |
 | `markdown` | A markdown string |

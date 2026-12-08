@@ -1,0 +1,449 @@
+{
+  "default": {
+    "fills": [
+      "#5090dc",
+      "#ffa03a",
+      "#459d55",
+      "#34bfe1",
+      "#e1cc00",
+      "#9669cb",
+      "#b5b5b5",
+      "#bd5aa7",
+      "#8a6224",
+      "#ef5452"
+    ],
+    "strokes": [
+      "#2b5c95",
+      "#cc6f10",
+      "#1e652e",
+      "#18859e",
+      "#a69400",
+      "#603c88",
+      "#575757",
+      "#7d2f6d",
+      "#4f3508",
+      "#a82529"
+    ],
+    "sequentialColors": [
+      ["#2162aa", "#5090dc", "#7ec0ff"],
+      ["#cc7100", "#ffa03a", "#ffd171"],
+      ["#076f29", "#459d55", "#75cd82"],
+      ["#008fb0", "#34bfe1", "#70f1ff"],
+      ["#b19c00", "#e1cc00", "#fffe5d"],
+      ["#6a3c9a", "#9669cb", "#c597fe"],
+      ["#878787", "#b5b5b5", "#e5e5e5"],
+      ["#8c2c79", "#bd5aa7", "#f088d7"],
+      ["#5d3800", "#8a6224", "#b98f53"],
+      ["#b91926", "#ef5452", "#ff867f"]
+    ],
+    "fillsFallback": [
+      "#5090dc",
+      "#ffa03a",
+      "#459d55",
+      "#34bfe1",
+      "#e1cc00",
+      "#9669cb",
+      "#b5b5b5",
+      "#bd5aa7",
+      "#8a6224",
+      "#ef5452"
+    ],
+    "divergingColors": ["#ffa03a", "#e1cc00", "#459d55"],
+    "hierarchyColors": ["#fff", "#e0e5ea", "#c1ccd5", "#a3b4c1", "#859cad"],
+    "secondSequentialColors": [
+      "#5090dc",
+      "#629be0",
+      "#74a7e4",
+      "#85b2e8",
+      "#97bdeb",
+      "#a8c8ef",
+      "#b9d3f2",
+      "#cbdef5"
+    ],
+    "secondDivergingColors": ["#459d55", "#e1cc00", "#ef5452"],
+    "secondHierarchyColors": ["#fff", "#c5cbd1", "#a4b1bd", "#8498a9", "#648096"],
+    "up": {
+      "fill": "#459d55",
+      "stroke": "#1e652e"
+    },
+    "down": {
+      "fill": "#ef5452",
+      "stroke": "#a82529"
+    },
+    "neutral": {
+      "fill": "#b5b5b5",
+      "stroke": "#575757"
+    },
+    "altUp": {
+      "fill": "#5090dc",
+      "stroke": "#2b5c95"
+    },
+    "altDown": {
+      "fill": "#ffa03a",
+      "stroke": "#cc6f10"
+    },
+    "altNeutral": {
+      "fill": "#b5b5b5",
+      "stroke": "#575757"
+    }
+  },
+  "material": {
+    "fills": [
+      "#2196F3",
+      "#FF9800",
+      "#4CAF50",
+      "#00BCD4",
+      "#FFEB3B",
+      "#7E57C2",
+      "#9E9E9E",
+      "#F06292",
+      "#795548",
+      "#F44336"
+    ],
+    "strokes": [
+      "#1565C0",
+      "#E65100",
+      "#2E7D32",
+      "#00838F",
+      "#F9A825",
+      "#4527A0",
+      "#616161",
+      "#C2185B",
+      "#4E342E",
+      "#B71C1C"
+    ],
+    "sequentialColors": [
+      ["#0067c0", "#2196F3", "#5cc7ff"],
+      ["#cb6900", "#FF9800", "#ffc956"],
+      ["#0f801f", "#4CAF50", "#7de07f"],
+      ["#008da4", "#00BCD4", "#5dedff"],
+      ["#ceb900", "#FFEB3B", "#ffff5b"],
+      ["#542991", "#7E57C2", "#ab85f5"],
+      ["#717171", "#9E9E9E", "#cdcdcd"],
+      ["#bb3066", "#F06292", "#ff93c1"],
+      ["#4d2d21", "#795548", "#a78072"],
+      ["#bd0000", "#F44336", "#ff7966"]
+    ],
+    "fillsFallback": [
+      "#2196F3",
+      "#FF9800",
+      "#4CAF50",
+      "#00BCD4",
+      "#FFEB3B",
+      "#7E57C2",
+      "#9E9E9E",
+      "#F06292",
+      "#795548",
+      "#F44336"
+    ],
+    "divergingColors": ["#FF9800", "#FFEB3B", "#4CAF50"],
+    "hierarchyColors": ["#fff", "#e0e5ea", "#c1ccd5", "#a3b4c1", "#859cad"],
+    "secondSequentialColors": [
+      "#2196f3",
+      "#329EF4",
+      "#42a5f5",
+      "#53ADF6",
+      "#64b5f6",
+      "#7AC0F8",
+      "#90caf9"
+    ],
+    "secondDivergingColors": ["#4CAF50", "#FFEB3B", "#F44336"],
+    "secondHierarchyColors": ["#fff", "#c5cbd1", "#a4b1bd", "#8498a9", "#648096"],
+    "up": {
+      "fill": "#4CAF50",
+      "stroke": "#2E7D32"
+    },
+    "down": {
+      "fill": "#F44336",
+      "stroke": "#B71C1C"
+    },
+    "neutral": {
+      "fill": "#9E9E9E",
+      "stroke": "#616161"
+    },
+    "altUp": {
+      "fill": "#2196F3",
+      "stroke": "#1565C0"
+    },
+    "altDown": {
+      "fill": "#F44336",
+      "stroke": "#B71C1C"
+    },
+    "altNeutral": {
+      "fill": "#9E9E9E",
+      "stroke": "#616161"
+    }
+  },
+  "sheets": {
+    "fills": [
+      "#5281d5",
+      "#ff8d44",
+      "#b5b5b5",
+      "#ffd02f",
+      "#6aabe6",
+      "#7fbd57",
+      "#8a8a8a",
+      "#335287",
+      "#717171",
+      "#a98220",
+      "#ff8d44"
+    ],
+    "strokes": [
+      "#214d9b",
+      "#c25600",
+      "#7f7f7f",
+      "#d59800",
+      "#3575ac",
+      "#4b861a",
+      "#575757",
+      "#062253",
+      "#414141",
+      "#734f00",
+      "#c25600"
+    ],
+    "sequentialColors": [
+      ["#2854a4", "#5281d5", "#7eb0ff"],
+      ["#cb5e00", "#ff8d44", "#ffbe77"],
+      ["#878787", "#b5b5b5", "#e5e5e5"],
+      ["#cd9f00", "#ffd02f", "#fffa66"],
+      ["#3c7db5", "#6aabe6", "#99dcff"],
+      ["#528e24", "#7fbd57", "#aeee87"],
+      ["#5e5e5e", "#8a8a8a", "#b8b8b8"],
+      ["#0c295a", "#335287", "#5c7eb6"],
+      ["#474747", "#717171", "#9e9e9e"],
+      ["#7b5600", "#a98220", "#d9b156"],
+      ["#cb5e00", "#ff8d44", "#ffbe77"]
+    ],
+    "fillsFallback": [
+      "#5281d5",
+      "#ff8d44",
+      "#b5b5b5",
+      "#ffd02f",
+      "#6aabe6",
+      "#7fbd57",
+      "#8a8a8a",
+      "#335287",
+      "#717171",
+      "#a98220",
+      "#ff8d44"
+    ],
+    "divergingColors": ["#ff8d44", "#ffd02f", "#7fbd57"],
+    "hierarchyColors": ["#fff", "#e0e5ea", "#c1ccd5", "#a3b4c1", "#859cad"],
+    "secondSequentialColors": [
+      "#5090dc",
+      "#629be0",
+      "#73a6e3",
+      "#85b1e7",
+      "#96bcea",
+      "#a8c8ee",
+      "#b9d3f1",
+      "#cbdef5"
+    ],
+    "secondDivergingColors": ["#7fbd57", "#ffd02f", "#ff8d44"],
+    "secondHierarchyColors": [],
+    "up": {
+      "fill": "#7fbd57",
+      "stroke": "#4b861a"
+    },
+    "down": {
+      "fill": "#ff8d44",
+      "stroke": "#c25600"
+    },
+    "neutral": {
+      "fill": "#7f7f7f",
+      "stroke": "#7f7f7f"
+    },
+    "altUp": {
+      "fill": "#5281d5",
+      "stroke": "#214d9b"
+    },
+    "altDown": {
+      "fill": "#ff8d44",
+      "stroke": "#c25600"
+    },
+    "altNeutral": {
+      "fill": "#b5b5b5",
+      "stroke": "#7f7f7f"
+    }
+  },
+  "polychroma": {
+    "fills": [
+      "#436ff4",
+      "#9a7bff",
+      "#d165d2",
+      "#f0598b",
+      "#f47348",
+      "#f2a602",
+      "#e9e201",
+      "#21b448",
+      "#00b9a2",
+      "#00aee4",
+      "#bbbbbb"
+    ],
+    "strokes": [
+      "#2346c9",
+      "#7653d4",
+      "#a73da9",
+      "#c32d66",
+      "#c84b1c",
+      "#c87f00",
+      "#c1b900",
+      "#008c1c",
+      "#00927c",
+      "#0087bb",
+      "#888888"
+    ],
+    "sequentialColors": [
+      ["#1e3ec0", "#436ff4", "#6da0ff"],
+      ["#6f4bcb", "#9a7bff", "#c8abff"],
+      ["#9f34a1", "#d165d2", "#ff95ff"],
+      ["#bb235f", "#f0598b", "#ff8ab9"],
+      ["#bf4311", "#f47348", "#ffa378"],
+      ["#c07700", "#f2a602", "#ffd758"],
+      ["#b9b100", "#e9e201", "#ffff51"],
+      ["#008410", "#21b448", "#61e578"],
+      ["#008a75", "#00b9a2", "#5bead2"],
+      ["#007fb3", "#00aee4", "#59dfff"],
+      ["#8d8d8d", "#bbbbbb", "#ececec"]
+    ],
+    "fillsFallback": [
+      "#436ff4",
+      "#9a7bff",
+      "#d165d2",
+      "#f0598b",
+      "#f47348",
+      "#f2a602",
+      "#e9e201",
+      "#21b448",
+      "#00b9a2",
+      "#00aee4",
+      "#bbbbbb"
+    ],
+    "divergingColors": ["#436ff4", "#f47348"],
+    "hierarchyColors": [],
+    "secondSequentialColors": [
+      "#436ff4",
+      "#9a7bff",
+      "#d165d2",
+      "#f0598b",
+      "#f47348",
+      "#f2a602",
+      "#e9e201",
+      "#21b448"
+    ],
+    "secondDivergingColors": ["#436ff4", "#f47348"],
+    "secondHierarchyColors": [],
+    "up": {
+      "fill": "#21b448",
+      "stroke": "#008c1c"
+    },
+    "down": {
+      "fill": "#f47348",
+      "stroke": "#c84b1c"
+    },
+    "neutral": {
+      "fill": "#bbbbbb",
+      "stroke": "#888888"
+    },
+    "altUp": {
+      "fill": "#436ff4",
+      "stroke": "#2346c9"
+    },
+    "altDown": {
+      "fill": "#f47348",
+      "stroke": "#c84b1c"
+    },
+    "altNeutral": {
+      "fill": "#bbbbbb",
+      "stroke": "#888888"
+    }
+  },
+  "vivid": {
+    "fills": [
+      "#0083ff",
+      "#ff6600",
+      "#00af00",
+      "#00ccff",
+      "#f7c700",
+      "#ac26ff",
+      "#a7a7b7",
+      "#e800c5",
+      "#b54300",
+      "#ff0000"
+    ],
+    "strokes": [
+      "#0f68c0",
+      "#d47100",
+      "#007922",
+      "#009ac2",
+      "#bca400",
+      "#753cac",
+      "#646464",
+      "#9b2685",
+      "#6c3b00",
+      "#cb0021"
+    ],
+    "sequentialColors": [
+      ["#0052cb", "#0083ff", "#4bb4ff"],
+      ["#c93000", "#ff6600", "#ff984f"],
+      ["#007f00", "#00af00", "#55e14e"],
+      ["#009ccd", "#00ccff", "#61feff"],
+      ["#c69700", "#f7c700", "#fff95e"],
+      ["#7e00ca", "#ac26ff", "#dc66ff"],
+      ["#7a7a89", "#a7a7b7", "#d7d7e8"],
+      ["#b20095", "#e800c5", "#ff59f7"],
+      ["#820a00", "#b54300", "#e97240"],
+      ["#c60000", "#ff0000", "#ff5b48"]
+    ],
+    "fillsFallback": [
+      "#0083ff",
+      "#ff6600",
+      "#00af00",
+      "#00ccff",
+      "#f7c700",
+      "#ac26ff",
+      "#a7a7b7",
+      "#e800c5",
+      "#b54300",
+      "#ff0000"
+    ],
+    "divergingColors": ["#ff6600", "#f7c700", "#00af00"],
+    "hierarchyColors": [],
+    "secondSequentialColors": [
+      "#0083ff",
+      "#1a8fff",
+      "#339cff",
+      "#4da8ff",
+      "#66b5ff",
+      "#80c1ff",
+      "#99cdff",
+      "#b3daff"
+    ],
+    "secondDivergingColors": ["#00af00", "#f7c700", "#ff0000"],
+    "secondHierarchyColors": [],
+    "up": {
+      "fill": "#00af00",
+      "stroke": "#007922"
+    },
+    "down": {
+      "fill": "#ff0000",
+      "stroke": "#cb0021"
+    },
+    "neutral": {
+      "fill": "#a7a7b7",
+      "stroke": "#646464"
+    },
+    "altUp": {
+      "fill": "#0083ff",
+      "stroke": "#0f68c0"
+    },
+    "altDown": {
+      "fill": "#ff6600",
+      "stroke": "#d47100"
+    },
+    "altNeutral": {
+      "fill": "#a7a7b7",
+      "stroke": "#646464"
+    }
+  }
+}

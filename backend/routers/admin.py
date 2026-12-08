@@ -1101,7 +1101,7 @@ async def patch_ag_grid_theme_settings(
     db: AsyncSession = Depends(aget_write_db),
     admin: User = Depends(auth_helpers.get_current_admin),
 ):
-    """Update the ag-grid theme settings for the entity"""
+    """Update the entity's Workspace table and chart theme settings."""
     entity_uuid = await pro_helpers.get_entity_uuid(db, admin.uuid)
     existing = (
         await db.execute(

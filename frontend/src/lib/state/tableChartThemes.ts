@@ -1,11 +1,3 @@
-import type { AgChartThemeName } from "ag-charts-community";
-import type {
-  ColorValue,
-  FontFamilyValue,
-  LengthValue,
-  ScaleValue,
-  ThemeDefaultParams,
-} from "ag-grid-community";
 import isEqual from "lodash.isequal";
 import { toast } from "sonner";
 import { subscribeWithSelector } from "zustand/middleware";
@@ -14,19 +6,11 @@ import { createWithEqualityFn } from "zustand/traditional";
 import { shallow } from "zustand/vanilla/shallow";
 import { updateEntityThemeSettings } from "~/api/admin.api";
 import { getEntityThemeSettings } from "~/api/auth.api";
+import type { ChartThemeName } from "~/lib/charts/types";
+import { registerTableThemeStore, type TableThemeParams } from "~/lib/table/theme";
 import type { Selector } from "./app";
 
-type NonString<T> = T extends string
-  ? string
-  : T extends ScaleValue
-    ? number
-    : T extends ColorValue | FontFamilyValue | LengthValue
-      ? string
-      : T;
-
-export type ThemeDefaultParamsT = {
-  [K in keyof ThemeDefaultParams]: NonString<ThemeDefaultParams[K]>;
-} & {
+export type ThemeDefaultParamsT = TableThemeParams & {
   altHeaderBackgroundColor: string;
   evenRowBackgroundColor: string;
 };
@@ -77,11 +61,11 @@ export type ChartThemePalette = {
 
 type TableTheme = {
   iconSet?: "iconSetQuartz" | "iconSetAlpine" | "iconSetMaterial";
-  params: ThemeDefaultParams;
+  params: TableThemeParams;
 };
 
 type ChartTheme = {
-  baseTheme: AgChartThemeName;
+  baseTheme: ChartThemeName;
   palette: ChartThemePalette;
   params: ChartThemeParams;
   backgroundImage?: {
@@ -183,6 +167,8 @@ export const useTableChartThemesStore = createWithEqualityFn<TableChartThemesSta
   })),
   shallow,
 );
+
+registerTableThemeStore(useTableChartThemesStore);
 
 export function useShallowTableChartThemesStore<S extends TableChartThemesState, T>(
   selector: Selector<S, T>,

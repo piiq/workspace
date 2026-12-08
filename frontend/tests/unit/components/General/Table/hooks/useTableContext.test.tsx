@@ -1,27 +1,33 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, render, renderHook, screen, waitFor } from "@testing-library/react";
-import type { ReactNode } from "react";
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { downloadTableData } from "~/components/Charting/utils";
 import {
-  AgGridContext,
-  AgGridProvider,
+  act,
+  render,
+  renderHook,
+  screen,
+  waitFor,
+} from "@testing-library/react";
+import type { ReactNode } from "react";
+import { toast } from "sonner";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  TableContext,
+  TableView,
   Table,
-  useAgExportFuncs,
-  useAgGridContext,
+  useTableExports,
+  useTableContext,
   useGridSync,
+  useSyncTableData,
   useUpdateChartView,
 } from "~/components/General/Table/hooks/useTableContext";
 import { WidgetContext } from "~/components/Widget.context";
-import { widgetRegistry } from "~/lib/plugins/registry";
 
 const gridProps = vi.hoisted(() => vi.fn());
 afterEach(() => vi.restoreAllMocks());
 
 // Mock dependencies
 vi.mock("~/components/Charting/utils", () => ({ downloadTableData: vi.fn() }));
-vi.mock("ag-grid-react", () => ({
-  AgGridReact: (props: any) => {
+vi.mock("~/lib/table/ReactTable", () => ({
+  PerspectiveTable: (props: any) => {
     gridProps(props);
     const { rowData, columnDefs, onGridReady } = props;
     // Simulate calling onGridReady after mount
@@ -45,16 +51,18 @@ vi.mock("ag-grid-react", () => ({
     }, 0);
 
     return (
-      <div data-testid="ag-grid-react">
+      <div data-testid="perspective-table">
         <span data-testid="row-count">{rowData?.length || 0} rows</span>
-        <span data-testid="column-count">{columnDefs?.length || 0} columns</span>
+        <span data-testid="column-count">
+          {columnDefs?.length || 0} columns
+        </span>
       </div>
     );
   },
 }));
 
 vi.mock("~/components/DraggableCard/SetLoadingOnResize", () => ({
-  AgGridSetLoadingOnResize: ({ children }: any) => <>{children}</>,
+  TableSetLoadingOnResize: ({ children }: any) => <>{children}</>,
 }));
 
 vi.mock("~/lib/state/theme", () => ({
@@ -65,8 +73,8 @@ vi.mock("~/lib/state/theme", () => ({
 }));
 
 vi.mock("~/components/General/Table/Chart/themes", () => ({
-  useAgThemes: () => ({
-    agTheme: {},
+  useTableChartThemes: () => ({
+    tableTheme: {},
     chartThemes: [],
     customChartThemes: {},
   }),
@@ -87,7 +95,7 @@ vi.mock("~/components/General/Table/hooks/useUpdateColumnState", () => ({
     vi.fn(), // onChartDestroyed
     {}, // initialState
   ]),
-  useApplyColumnState: () => ({ applyColumnState: vi.fn() }),
+  useApplyColumnState: () => vi.fn(),
   getCellRangeState: () => ({
     stateCellRange: null,
     chartType: "line",
@@ -108,7 +116,7 @@ vi.mock("~/components/General/Table/Chart/hooks/useChartOptions", () => ({
   useChartCloseButtonListener: () => vi.fn(),
 }));
 
-vi.mock("~/components/General/Table/Chart/AgChartView", () => ({
+vi.mock("~/components/General/Table/Chart/TableChartView", () => ({
   createRangeChart: vi.fn(() => ({
     rowData: [],
     columnDefs: [],
@@ -158,8 +166,9 @@ vi.mock("~/hooks/useStateReducer", () => ({
 }));
 
 vi.mock("use-debounce", () => ({
-  useDebouncedCallback: (fn: any) => fn,
+  useDebouncedCallback: (fn: any) => Object.assign(fn, { cancel: vi.fn() }),
 }));
+vi.mock("sonner", () => ({ toast: { error: vi.fn() } }));
 
 const createMockWidget = (overrides = {}) => ({
   uuid: "test-uuid",
@@ -178,7 +187,7 @@ const createMockWidget = (overrides = {}) => ({
 });
 
 const createTestContext = (
-  value: Partial<ReturnType<typeof useAgGridContext>> = {},
+  value: Partial<ReturnType<typeof useTableContext>> = {},
 ) => ({
   gridRef: { current: null },
   chartRef: { current: null },
@@ -196,7 +205,7 @@ const createTestContext = (
     dataRevision: null,
   },
   getGridState: vi.fn(),
-  updateAgGrid: vi.fn(),
+  updateTable: vi.fn(),
   createRangeChartParamsCbRef: { current: vi.fn() },
   handleChartViewToggleRef: { current: vi.fn() },
   isReallyTransposedRef: { current: false },
@@ -238,37 +247,37 @@ const renderWithProviders = (ui: ReactNode, widgetOverrides = {}) => {
   );
 };
 
-describe("useAgGridContext", () => {
-  it("throws error when used outside AgGridContext", () => {
+describe("useTableContext", () => {
+  it("throws error when used outside TableContext", () => {
     const TestComponent = () => {
-      useAgGridContext();
+      useTableContext();
       return null;
     };
 
     expect(() => render(<TestComponent />)).toThrow(
-      "useAgGridContext must be used within a AgGridProvider",
+      "useTableContext must be used within a TableView",
     );
   });
 
-  it("returns context value when used inside AgGridContext", () => {
+  it("returns context value when used inside TableContext", () => {
     const testContext = createTestContext();
     let result: any;
 
     const TestComponent = () => {
-      result = useAgGridContext();
+      result = useTableContext();
       return null;
     };
 
     render(
-      <AgGridContext.Provider value={testContext as any}>
+      <TableContext.Provider value={testContext as any}>
         <TestComponent />
-      </AgGridContext.Provider>,
+      </TableContext.Provider>,
     );
 
     expect(result).toBeDefined();
     expect(result.gridRef).toBeDefined();
     expect(result.gridState).toBeDefined();
-    expect(result.updateAgGrid).toBeDefined();
+    expect(result.updateTable).toBeDefined();
   });
 });
 
@@ -283,11 +292,11 @@ describe("Table Component", () => {
     expect(screen.getByTestId("child")).toBeInTheDocument();
   });
 
-  it("provides AgGridContext to children", () => {
+  it("provides TableContext to children", () => {
     let contextValue: any;
 
     const TestChild = () => {
-      contextValue = useAgGridContext();
+      contextValue = useTableContext();
       return <div data-testid="context-test">Has Context</div>;
     };
 
@@ -306,7 +315,7 @@ describe("Table Component", () => {
     let gridState: any;
 
     const TestChild = () => {
-      const ctx = useAgGridContext();
+      const ctx = useTableContext();
       gridState = ctx.gridState;
       return null;
     };
@@ -325,12 +334,12 @@ describe("Table Component", () => {
     });
   });
 
-  it("provides updateAgGrid function", () => {
+  it("provides updateTable function", () => {
     let updateFn: any;
 
     const TestChild = () => {
-      const ctx = useAgGridContext();
-      updateFn = ctx.updateAgGrid;
+      const ctx = useTableContext();
+      updateFn = ctx.updateTable;
       return null;
     };
 
@@ -344,12 +353,11 @@ describe("Table Component", () => {
   });
 });
 
-describe("AgGridProvider Component", () => {
-  it("removes Enterprise direct props and gridOptions when the capability is absent", () => {
-    vi.spyOn(widgetRegistry, "hasAgGridCapability").mockReturnValue(false);
+describe("TableView Component", () => {
+  it("preserves built-in chart, sidebar, and status options", () => {
     renderWithProviders(
       <Table>
-        <AgGridProvider
+        <TableView
           rowData={[{ price: 42 }]}
           columnDefs={[{ field: "price" }]}
           enableCharts
@@ -359,20 +367,16 @@ describe("AgGridProvider Component", () => {
       </Table>,
     );
     const props = gridProps.mock.lastCall[0];
-    expect(props.enableCharts).toBeUndefined();
-    expect(props.sideBar).toBeUndefined();
-    expect(props.statusBar).toBeUndefined();
+    expect(props.enableCharts).toBe(true);
+    expect(props.sideBar).toBe(true);
+    expect(props.statusBar).toEqual({ statusPanels: [] });
     expect(props.pagination).toBe(true);
   });
 
-  it("configures the merged direct props and gridOptions through the capability", () => {
-    vi.spyOn(widgetRegistry, "hasAgGridCapability").mockReturnValue(true);
-    const configure = vi
-      .spyOn(widgetRegistry, "configureGrid")
-      .mockImplementation((options) => ({ cellSelection: true, ...options }));
+  it("merges direct props over gridOptions", () => {
     renderWithProviders(
       <Table>
-        <AgGridProvider
+        <TableView
           rowData={[{ price: 42 }]}
           columnDefs={[{ field: "price" }]}
           enableCharts={false}
@@ -381,17 +385,14 @@ describe("AgGridProvider Component", () => {
         />
       </Table>,
     );
-    expect(configure).toHaveBeenCalledWith(
-      expect.objectContaining({
-        enableCharts: false,
-        sideBar: true,
-        pagination: true,
-      }),
-    );
-    expect(gridProps.mock.lastCall[0].cellSelection).toBe(true);
+    expect(gridProps.mock.lastCall[0]).toMatchObject({
+      enableCharts: false,
+      sideBar: true,
+      pagination: true,
+    });
   });
 
-  it("renders AgGridReact with row data", async () => {
+  it("renders TableRef with row data", async () => {
     const rowData = [
       { id: 1, name: "Test 1" },
       { id: 2, name: "Test 2" },
@@ -400,12 +401,12 @@ describe("AgGridProvider Component", () => {
 
     renderWithProviders(
       <Table>
-        <AgGridProvider rowData={rowData} columnDefs={columnDefs} />
+        <TableView rowData={rowData} columnDefs={columnDefs} />
       </Table>,
     );
 
     await waitFor(() => {
-      expect(screen.getByTestId("ag-grid-react")).toBeInTheDocument();
+      expect(screen.getByTestId("perspective-table")).toBeInTheDocument();
     });
   });
 
@@ -419,7 +420,7 @@ describe("AgGridProvider Component", () => {
 
     renderWithProviders(
       <Table>
-        <AgGridProvider rowData={rowData} columnDefs={columnDefs} />
+        <TableView rowData={rowData} columnDefs={columnDefs} />
       </Table>,
     );
 
@@ -434,7 +435,7 @@ describe("AgGridProvider Component", () => {
 
     renderWithProviders(
       <Table>
-        <AgGridProvider rowData={rowData} columnDefs={columnDefs} />
+        <TableView rowData={rowData} columnDefs={columnDefs} />
       </Table>,
     );
 
@@ -446,7 +447,7 @@ describe("AgGridProvider Component", () => {
   it("handles empty data", async () => {
     renderWithProviders(
       <Table>
-        <AgGridProvider rowData={[]} columnDefs={[]} />
+        <TableView rowData={[]} columnDefs={[]} />
       </Table>,
     );
 
@@ -461,7 +462,7 @@ describe("AgGridProvider Component", () => {
 
     renderWithProviders(
       <Table>
-        <AgGridProvider
+        <TableView
           rowData={rowData}
           columnDefs={columnDefs}
           extraClassName="custom-class"
@@ -470,15 +471,15 @@ describe("AgGridProvider Component", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByTestId("ag-grid-react")).toBeInTheDocument();
+      expect(screen.getByTestId("perspective-table")).toBeInTheDocument();
     });
   });
 });
 
 describe("useGridSync Hook", () => {
-  it("calls updateAgGrid when data changes", async () => {
-    const mockUpdateAgGrid = vi.fn();
-    const testContext = createTestContext({ updateAgGrid: mockUpdateAgGrid });
+  it("calls updateTable when data changes", async () => {
+    const mockUpdateTable = vi.fn();
+    const testContext = createTestContext({ updateTable: mockUpdateTable });
 
     const TestComponent = ({ rowData, columnDefs }: any) => {
       useGridSync(rowData, columnDefs);
@@ -486,26 +487,26 @@ describe("useGridSync Hook", () => {
     };
 
     const { rerender } = render(
-      <AgGridContext.Provider value={testContext as any}>
+      <TableContext.Provider value={testContext as any}>
         <TestComponent rowData={[]} columnDefs={[]} />
-      </AgGridContext.Provider>,
+      </TableContext.Provider>,
     );
 
     // Rerender with actual data
     rerender(
-      <AgGridContext.Provider value={testContext as any}>
+      <TableContext.Provider value={testContext as any}>
         <TestComponent rowData={[{ id: 1 }]} columnDefs={[{ field: "id" }]} />
-      </AgGridContext.Provider>,
+      </TableContext.Provider>,
     );
 
     await waitFor(() => {
-      expect(mockUpdateAgGrid).toHaveBeenCalled();
+      expect(mockUpdateTable).toHaveBeenCalled();
     });
   });
 
-  it("does not call updateAgGrid for empty data", async () => {
-    const mockUpdateAgGrid = vi.fn();
-    const testContext = createTestContext({ updateAgGrid: mockUpdateAgGrid });
+  it("does not call updateTable for empty data", async () => {
+    const mockUpdateTable = vi.fn();
+    const testContext = createTestContext({ updateTable: mockUpdateTable });
 
     const TestComponent = () => {
       useGridSync([], []);
@@ -513,13 +514,13 @@ describe("useGridSync Hook", () => {
     };
 
     render(
-      <AgGridContext.Provider value={testContext as any}>
+      <TableContext.Provider value={testContext as any}>
         <TestComponent />
-      </AgGridContext.Provider>,
+      </TableContext.Provider>,
     );
 
     // Should not be called for empty data
-    expect(mockUpdateAgGrid).not.toHaveBeenCalled();
+    expect(mockUpdateTable).not.toHaveBeenCalled();
   });
 });
 
@@ -529,7 +530,7 @@ describe("Context Value Management", () => {
     let columnVisibility: any;
 
     const TestChild = () => {
-      const ctx = useAgGridContext();
+      const ctx = useTableContext();
       setColumnVisibility = ctx.setColumnVisibility;
       columnVisibility = ctx.columnVisibility;
       return null;
@@ -556,7 +557,7 @@ describe("Context Value Management", () => {
     let chartViewElementRef: any;
 
     const TestChild = () => {
-      const ctx = useAgGridContext();
+      const ctx = useTableContext();
       chartRef = ctx.chartRef;
       chartViewElementRef = ctx.chartViewElementRef;
       return null;
@@ -573,82 +574,24 @@ describe("Context Value Management", () => {
     expect(chartViewElementRef).toBeDefined();
   });
 
-  it("provides a shared previousChartEnabledRef", () => {
-    let previousChartEnabledRef: any;
 
-    const TestChild = () => {
-      previousChartEnabledRef = useAgGridContext().previousChartEnabledRef;
-      return null;
-    };
-
-    renderWithProviders(
-      <Table>
-        <TestChild />
-      </Table>,
-    );
-
-    expect(previousChartEnabledRef).toBeDefined();
-    expect(previousChartEnabledRef.current).toBe(false);
-  });
 });
 
-describe("Community Excel export", () => {
-  it.each([
-    ["Double", "Price"],
-    ["Price", "Price"],
-    ["2024", "2023"],
-  ])("exports displayed columns %s and %s in display order", (formulaHeader, priceHeader) => {
-    vi.spyOn(widgetRegistry, "hasAgGridCapability").mockReturnValue(false);
-    const rowNode = { data: { price: 42, secret: "hidden" } };
-    const formulaColumn = {
-      getColDef: () => ({
-        headerName: formulaHeader,
-        valueGetter: ({ data }: { data: { price: number } }) => data.price * 2,
-        useValueFormatterForExport: false,
-      }),
-    };
-    const priceColumn = {
-      getColDef: () => ({ headerName: priceHeader, field: "price" }),
-    };
-    const columns = [formulaColumn, priceColumn];
-    const getCellValue = vi.fn(({ rowNode, colKey, useFormatter }) => {
-      const definition = colKey.getColDef();
-      if (definition.valueGetter) return definition.valueGetter(rowNode);
-      return useFormatter ? "$42.00" : rowNode.data[definition.field];
+describe("Excel export", () => {
+  it("exports through the built-in table with the selected filename", () => {
+    const exportDataAsExcel = vi.fn();
+    const context = createTestContext({
+      gridRef: { current: { api: { exportDataAsExcel } } as any },
     });
-    const api = {
-      getAllDisplayedColumns: () => columns,
-      getDisplayNameForColumn: vi.fn((column) => column.getColDef().headerName),
-      getCellValue,
-      forEachNodeAfterFilterAndSort: (callback) => callback(rowNode),
-    };
-    const context = createTestContext({ gridRef: { current: { api } as any } });
-    const { result } = renderHook(useAgExportFuncs, {
+    const { result } = renderHook(useTableExports, {
       wrapper: ({ children }) => (
-        <AgGridContext.Provider value={context as any}>
+        <TableContext.Provider value={context as any}>
           {children}
-        </AgGridContext.Provider>
+        </TableContext.Provider>
       ),
     });
-
     result.current.excelFunction("Prices");
-
-    expect(downloadTableData).toHaveBeenCalledWith(
-      { columns: [formulaHeader, priceHeader], data: [[84, "$42.00"]] },
-      "Prices",
-      "excel",
-    );
-    expect(getCellValue).toHaveBeenNthCalledWith(1, {
-      rowNode,
-      colKey: formulaColumn,
-      useFormatter: false,
-    });
-    expect(getCellValue).toHaveBeenNthCalledWith(2, {
-      rowNode,
-      colKey: priceColumn,
-      useFormatter: true,
-    });
-    expect(api.getDisplayNameForColumn).toHaveBeenCalledWith(formulaColumn, "csv");
+    expect(exportDataAsExcel).toHaveBeenCalledWith({ fileName: "Prices.xlsx" });
   });
 });
 
@@ -656,19 +599,24 @@ describe("integrated chart theme updates", () => {
   it("updates an existing chart with the active theme name when the mode changes", () => {
     const updateChart = vi.fn();
     const context = createTestContext({
-      gridRef: { current: { api: { updateChart, isDestroyed: () => false } } as any },
+      gridRef: {
+        current: { api: { updateChart, isDestroyed: () => false } } as any,
+      },
       chartRef: { current: { chartId: "chart-1" } as any },
     });
-    const { rerender } = renderHook(({ name }) => useUpdateChartView({}, name), {
-      initialProps: { name: "openbb-dark" },
-      wrapper: ({ children }) => (
-        <WidgetContext.Provider value={{ widget: { storage: {} } } as any}>
-          <AgGridContext.Provider value={context as any}>
-            {children}
-          </AgGridContext.Provider>
-        </WidgetContext.Provider>
-      ),
-    });
+    const { rerender } = renderHook(
+      ({ name }) => useUpdateChartView({}, name),
+      {
+        initialProps: { name: "openbb-dark" },
+        wrapper: ({ children }) => (
+          <WidgetContext.Provider value={{ widget: { storage: {} } } as any}>
+            <TableContext.Provider value={context as any}>
+              {children}
+            </TableContext.Provider>
+          </WidgetContext.Provider>
+        ),
+      },
+    );
     expect(updateChart).toHaveBeenLastCalledWith(
       expect.objectContaining({
         chartId: "chart-1",
@@ -684,5 +632,190 @@ describe("integrated chart theme updates", () => {
         chartThemeName: "openbb-light",
       }),
     );
+  });
+});
+
+describe("chart creation readiness", () => {
+  it("reads generated pivot columns after queued model work completes", async () => {
+    let release!: () => void;
+    const pending = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const createChartData = vi.fn(() => ({
+      rowData: [{ popularity: 146 }],
+      columnDefs: [{ field: "popularity" }],
+      columns: ["popularity"],
+      widgetId: "fred-search",
+      transpose: false,
+      period: "annual",
+      isReallyTransposed: false,
+    }));
+    const createRangeChart = vi.fn((_options: Record<string, any>) => ({
+      chartId: "pivot-chart",
+    }));
+    const widget = {
+      type: "table",
+      storage: { chartView: { enabled: true } },
+      data: { table: {} },
+    };
+    const api = {
+      isDestroyed: () => false,
+      whenReady: () => pending,
+      isPivotMode: () => true,
+      getAllDisplayedColumns: () =>
+        ["ag-Grid-AutoColumn", "pivot_NSA", "pivot_SA"].map((id) => ({
+          getColId: () => id,
+        })),
+      getDisplayedRowCount: () => 3,
+      getChartModels: () => [],
+      updateGridOptions: vi.fn(),
+      createRangeChart,
+    };
+    const context = createTestContext({
+      gridRef: { current: { api } as any },
+      gridState: {
+        columnDefs: [{ field: "popularity" }],
+        rowData: [{ popularity: 146 }],
+        gridReady: true,
+      } as any,
+      getGridState: () => ({
+        columnDefs: [{ field: "popularity" }],
+        rowData: [{ popularity: 146 }],
+      }),
+      createChartData,
+      createRangeChartParamsCbRef: { current: (params) => params },
+    });
+    renderHook(() => useUpdateChartView({}, "openbb-dark"), {
+      wrapper: ({ children }) => (
+        <WidgetContext.Provider
+          value={{ widget, getWidget: () => widget } as any}
+        >
+          <TableContext.Provider value={context as any}>
+            {children}
+          </TableContext.Provider>
+        </WidgetContext.Provider>
+      ),
+    });
+    expect(createChartData).not.toHaveBeenCalled();
+    expect(createRangeChart).not.toHaveBeenCalled();
+    await act(async () => {
+      release();
+      await pending;
+    });
+    await waitFor(() => {
+      expect(toast.error).not.toHaveBeenCalled();
+      expect(createRangeChart).toHaveBeenCalled();
+    });
+    expect(createRangeChart.mock.calls[0][0].cellRange).toEqual({
+      columns: ["ag-Grid-AutoColumn", "pivot_NSA", "pivot_SA"],
+      rowStartIndex: 0,
+      rowEndIndex: 2,
+    });
+  });
+});
+
+it("cancels a chart request while its table model is still updating", async () => {
+  let release!: () => void;
+  const pending = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const widget = { type: "table", storage: { chartView: { enabled: true } } };
+  const getWidget = vi.fn(() => widget);
+  const createChartData = vi.fn();
+  const context = createTestContext({
+    gridRef: {
+      current: {
+        api: { whenReady: () => pending, isDestroyed: () => false },
+      } as any,
+    },
+    gridState: {
+      columnDefs: [{ field: "popularity" }],
+      rowData: [{ popularity: 146 }],
+      gridReady: true,
+    } as any,
+    createChartData,
+  });
+  const { unmount } = renderHook(() => useUpdateChartView({}, "openbb-dark"), {
+    wrapper: ({ children }) => (
+      <WidgetContext.Provider value={{ widget, getWidget } as any}>
+        <TableContext.Provider value={context as any}>
+          {children}
+        </TableContext.Provider>
+      </WidgetContext.Provider>
+    ),
+  });
+  unmount();
+  await act(async () => {
+    release();
+    await pending;
+  });
+  expect(getWidget).toHaveBeenCalledTimes(1);
+  expect(createChartData).not.toHaveBeenCalled();
+});
+
+describe("selection during delayed table updates", () => {
+  afterEach(() => vi.useRealTimers());
+
+  const mountSync = () => {
+    const api = {
+      isDestroyed: () => false,
+      clearCellSelection: vi.fn(),
+      updateGridOptions: vi.fn(),
+      paginationGetPageSize: () => 100,
+    };
+    const widget = createMockWidget({ type: "table", storage: {} });
+    const context = createTestContext({
+      gridRef: { current: { api } as any },
+      gridState: {
+        columnDefs: [{ field: "price" }],
+        rowData: [{ price: 42 }],
+        gridReady: true,
+        needsUpdate: false,
+        dataRevision: 1,
+      } as any,
+    });
+    const hook = renderHook(({ options }) => useSyncTableData(options), {
+      initialProps: { options: {} as Record<string, unknown> },
+      wrapper: ({ children }) => (
+        <WidgetContext.Provider
+          value={{ widget, widgetRef: { current: widget } } as any}
+        >
+          <TableContext.Provider value={context as any}>
+            {children}
+          </TableContext.Provider>
+        </WidgetContext.Provider>
+      ),
+    });
+    return { api, context, ...hook };
+  };
+
+  it("keeps a range when delayed sidebar or status options are applied", async () => {
+    vi.useFakeTimers();
+    const { api, rerender } = mountSync();
+    rerender({ options: { statusBar: { statusPanels: [] } } });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(350);
+    });
+    expect(api.updateGridOptions).toHaveBeenCalled();
+    expect(api.clearCellSelection).not.toHaveBeenCalled();
+  });
+
+  it("clears the old range when row data is replaced", async () => {
+    vi.useFakeTimers();
+    const { api, context, rerender } = mountSync();
+    context.gridState = {
+      ...context.gridState,
+      rowData: [{ price: 456 }],
+      dataRevision: 2,
+      needsUpdate: true,
+    };
+    rerender({ options: {} });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(350);
+    });
+    expect(api.updateGridOptions).toHaveBeenCalledWith(
+      expect.objectContaining({ rowData: [{ price: 456 }] }),
+    );
+    expect(api.clearCellSelection).toHaveBeenCalledOnce();
   });
 });

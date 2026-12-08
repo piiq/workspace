@@ -1,0 +1,121 @@
+.popup-menu.openbb-context-menu {
+  position: fixed;
+  z-index: 99999;
+}
+
+.popup-menu.openbb-context-menu,
+.grid-column-popup.openbb-context-menu,
+.openbb-context-menu .openbb-context-submenu {
+  width: max-content;
+  min-width: 0;
+}
+.openbb-context-menu .menu-item-wrap {
+  position: relative;
+}
+.openbb-context-menu .grid-popup-body[role="menu"] {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+}
+.openbb-context-menu .grid-popup-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--dropdown-border);
+}
+.openbb-context-menu .grid-popup-tabs button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  height: 2rem;
+  border-bottom: 2px solid transparent;
+  color: inherit;
+}
+.openbb-context-menu .grid-popup-tabs button[aria-selected="true"] {
+  border-bottom-color: var(--link-color);
+  color: var(--link-color);
+}
+.openbb-context-menu .grid-popup-tabs svg {
+  width: 1rem;
+  height: 1rem;
+}
+.openbb-context-menu .menu-item-wrap > button {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  outline: 0;
+}
+.openbb-context-menu .menu-item-wrap > button:focus-visible,
+.openbb-context-menu .menu-item-wrap.submenu-open > button {
+  background: var(--general-bg-secondary-hover);
+}
+.openbb-context-menu .menu-item-wrap > button:disabled {
+  opacity: 0.5;
+  cursor: default;
+  background: transparent;
+}
+.openbb-context-menu .check,
+.openbb-context-menu .submenu-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+.openbb-context-menu .check svg,
+.openbb-context-menu .submenu-arrow svg {
+  width: 100%;
+  height: 100%;
+}
+.openbb-context-menu .menu-label {
+  flex: 1;
+}
+.openbb-context-menu .menu-shortcut:empty,
+.openbb-context-menu .submenu-arrow:empty {
+  display: none;
+}
+.openbb-context-menu .menu-item-wrap > .submenu {
+  display: none;
+  position: absolute;
+  left: calc(100% - 2px);
+  top: 0;
+  max-height: calc(100vh - 8px);
+  overflow: visible;
+  z-index: 1;
+}
+.openbb-context-menu .menu-item-wrap.submenu-open > .submenu {
+  display: flex;
+}
+
+.openbb-grid-tooltip-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99999;
+  font-family: var(--table-font-family);
+  font-size: var(--table-font-size);
+  font-weight: 400;
+  line-height: normal;
+  background: transparent;
+}
+.openbb-grid-tooltip-layer.workspace-table-theme {
+  background: transparent;
+}
+.openbb-grid-tooltip-layer .table-tooltip {
+  background-color: var(--table-tooltip-background-color);
+  border: var(--table-tooltip-border);
+  border-radius: var(--table-border-radius);
+  color: var(--table-tooltip-text-color);
+  padding: var(--table-widget-container-vertical-padding)
+    var(--table-widget-container-horizontal-padding);
+  position: absolute;
+  white-space: normal;
+  z-index: 99999;
+  pointer-events: none;
+}
+.openbb-grid-tooltip-layer .table-tooltip-animate {
+  transition: opacity 1s;
+}
+.openbb-grid-tooltip-layer .table-tooltip-hiding {
+  opacity: 0;
+}

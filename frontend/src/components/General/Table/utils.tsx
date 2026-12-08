@@ -1,14 +1,17 @@
-import type { ServerSideRunComplete } from "@piiq/workspace-plugin-sdk/ag-grid";
-import type { IHeaderParams, WithoutGridCommon } from "ag-grid-community";
-import type { AgGridReact } from "ag-grid-react";
 import dayjs from "dayjs";
-import type { AgGridSSRMOptions, WidgetColumnDefT, WidgetT } from "~/components/types";
+import type { WidgetColumnDefT, WidgetT } from "~/components/types";
 import { cleanSearchParams, convertHeadersToRecord } from "~/lib/api";
-import { hasAgEnterprise } from "~/lib/plugins/agGrid";
 import type { Widget } from "~/lib/state/app";
+import type { ServerSideRunComplete } from "~/lib/table/server-types";
+import type {
+  IHeaderParams,
+  ServerSideRequest,
+  TableRef,
+  WithoutGridCommon,
+} from "~/lib/table/types";
 import { parseValue } from "~/lib/utils";
-import { convertToReadableLabel } from "./AgGridUtils";
-import type { AgGridElement, AgGridEvents } from "./hooks/types";
+import type { TableEvents } from "./hooks/types";
+import { convertToReadableLabel } from "./TableUtils";
 
 export type Data = {
   [key: string]: any;
@@ -229,32 +232,30 @@ export function getTop5KeysByCount(countsByKeys) {
     .slice(0, 5);
 }
 
-export function ensureAgGrid<T extends AgGridElement | AgGridReact | AgGridEvents>(
-  agGrid: T | IHeaderParams<WithoutGridCommon<T> | T>,
+export function ensureTable<T extends TableRef | TableEvents>(
+  table: T | IHeaderParams<WithoutGridCommon<T> | T>,
   runIfValid?: () => void,
 ) {
-  if (!agGrid) return false;
-  if (!agGrid?.api) return false;
-  if (agGrid?.api?.isDestroyed()) return false;
+  if (!table) return false;
+  if (!table?.api) return false;
+  if (table?.api?.isDestroyed()) return false;
 
   runIfValid?.();
   return true;
 }
 
-export function clearCellSelection(agGrid: AgGridElement | AgGridReact | AgGridEvents) {
-  if (!hasAgEnterprise() || !ensureAgGrid(agGrid)) return;
-  agGrid.api.clearCellSelection();
+export function clearCellSelection(table: TableRef | TableEvents) {
+  if (!ensureTable(table)) return;
+  table.api.clearCellSelection();
 }
 
-export function agFlushAsyncTransactions(
-  agGrid: AgGridElement | AgGridReact | AgGridEvents,
-) {
-  if (!ensureAgGrid(agGrid)) return;
-  const rowModelType = agGrid?.api.getGridOption("rowModelType");
+export function flushTableTransactions(table: TableRef | TableEvents) {
+  if (!ensureTable(table)) return;
+  const rowModelType = table?.api.getGridOption("rowModelType");
   if (rowModelType === "serverSide")
-    return agGrid.api.flushServerSideAsyncTransactions();
+    return table.api.flushServerSideAsyncTransactions();
 
-  agGrid.api.flushAsyncTransactions();
+  table.api.flushAsyncTransactions();
 }
 
 function validateValue(value: unknown, checkValues = false): boolean {
@@ -330,7 +331,7 @@ export type SSRMRunCompleteDetail = ServerSideRunComplete;
 export async function getSSRRows(
   endpoint: WidgetT["endpoint"],
   params: Record<string, string>,
-  request?: undefined | Partial<AgGridSSRMOptions>,
+  request?: undefined | Partial<ServerSideRequest>,
   signal?: AbortSignal,
 ): Promise<null | SSRResponse> {
   if (request)

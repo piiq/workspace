@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 import type { WidgetT } from "~/components/types";
 import { WidgetComponent } from "~/components/Widget";
-import { isAgGridWidget, type WidgetId } from "~/components/Widgets";
+import { isTableWidget, type WidgetId } from "~/components/Widgets";
 import { useCallbackRef } from "~/hooks/useRefHooks";
 import { TabProvider } from "~/lib/contexts/TabContext";
 import { uuidv4 } from "~/lib/utils";
@@ -20,7 +20,7 @@ function createWidget(
   const widgetId = (
     config.type === "table" ? "ag_grid_table" : config.type
   ) as WidgetId;
-  const isTableWidget = isAgGridWidget(widgetId);
+  const tableWidget = isTableWidget(widgetId);
 
   const isLiveGrid = config.type === "live_grid";
 
@@ -55,7 +55,7 @@ function createWidget(
           },
           {} as Record<string, any>,
         ) || {},
-      ...(isTableWidget && config.enableCharts && { chartView }),
+      ...(tableWidget && config.enableCharts && { chartView }),
     },
 
     data: {
@@ -63,7 +63,7 @@ function createWidget(
       ...(isLiveGrid && config.wsEndpoint && { wsEndpoint: config.wsEndpoint }),
       ...(isLiveGrid &&
         config.wsRowIdColumn && { wsRowIdColumn: config.wsRowIdColumn }),
-      ...(isTableWidget && {
+      ...(tableWidget && {
         table: {
           enableCharts: config.enableCharts,
           showAll: config.showAll,

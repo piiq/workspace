@@ -15,7 +15,7 @@ import Tooltip from "~/components/Tooltip";
 import { useWidgetContext } from "~/components/Widget.context";
 import { useShallowBackendConnectorStore } from "~/lib/state/backendConnector";
 import { useCodeGeneration } from "../hooks/useCodeGeneration";
-import { AgGridContext } from "../hooks/useTableContext";
+import { TableContext } from "../hooks/useTableContext";
 
 const ALL_SCHEMAS_NAME = "ALL_DATABASES_ALL_SCHEMAS_ALL_TABLES";
 
@@ -62,7 +62,7 @@ export const PromptGeneratorOverlay = memo<PromptGeneratorOverlayProps>(
     );
 
     // Try to access grid context for column definitions (may be null if not in a table context)
-    const agGridContext = useContext(AgGridContext);
+    const tableContext = useContext(TableContext);
 
     const sqlSchema = useMemo(() => {
       if (generationLanguage !== "sql" || !backendSchemas) return;
@@ -85,7 +85,7 @@ export const PromptGeneratorOverlay = memo<PromptGeneratorOverlayProps>(
       if (generationLanguage !== "sql") return null;
 
       // Try grid context first (most reliable source for row data)
-      const gridRowData = agGridContext?.gridState?.rowData;
+      const gridRowData = tableContext?.gridState?.rowData;
       if (gridRowData?.length) {
         // Take first 5 rows as sample
         return gridRowData.slice(0, 5) as Record<string, unknown>[];
@@ -100,11 +100,7 @@ export const PromptGeneratorOverlay = memo<PromptGeneratorOverlayProps>(
       }
 
       return null;
-    }, [
-      generationLanguage,
-      agGridContext?.gridState?.rowData,
-      widget.storage?.rowData,
-    ]);
+    }, [generationLanguage, tableContext?.gridState?.rowData, widget.storage?.rowData]);
 
     const [promptInput, setPromptInput] = useState("");
     const inputRef = useRef<HTMLTextAreaElement>(null);

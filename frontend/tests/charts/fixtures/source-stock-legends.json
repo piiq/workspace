@@ -1,0 +1,1901 @@
+{
+  "groupedColumn": {
+    "legend": {
+      "size": [
+        560,
+        68
+      ],
+      "fill": "transparent",
+      "fillOpacity": 1,
+      "visible": true,
+      "enabled": true,
+      "spacing": 30,
+      "position": "bottom"
+    },
+    "item": {
+      "paddingX": 16,
+      "paddingY": 8
+    },
+    "label": {
+      "fontFamily": "Verdana, sans-serif",
+      "fontSize": 12,
+      "fontWeight": 400,
+      "color": "#181d1f"
+    },
+    "marker": {
+      "size": 15
+    },
+    "line": {},
+    "nodes": [
+      {
+        "marker": {
+          "x": 7.5,
+          "y": 0,
+          "size": 15,
+          "shape": "square",
+          "fill": "#5090dc",
+          "stroke": "#2b5c95",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "line": {
+          "strokeWidth": 1,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": false
+        },
+        "label": {
+          "x": 23,
+          "y": 1,
+          "fill": "#181d1f",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": 400
+        },
+        "markerClass": "Marker"
+      },
+      {
+        "marker": {
+          "x": 7.5,
+          "y": 0,
+          "size": 15,
+          "shape": "square",
+          "fill": "#ffa03a",
+          "stroke": "#cc6f10",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "line": {
+          "strokeWidth": 1,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": false
+        },
+        "label": {
+          "x": 23,
+          "y": 1,
+          "fill": "#181d1f",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": 400
+        },
+        "markerClass": "Marker"
+      },
+      {
+        "marker": {
+          "x": 7.5,
+          "y": 0,
+          "size": 15,
+          "shape": "square",
+          "fill": "#459d55",
+          "stroke": "#1e652e",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "line": {
+          "strokeWidth": 1,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": false
+        },
+        "label": {
+          "x": 23,
+          "y": 1,
+          "fill": "#181d1f",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": 400
+        },
+        "markerClass": "Marker"
+      }
+    ],
+    "data": [
+      {
+        "legendType": "category",
+        "id": "BarSeries-1",
+        "itemId": "price",
+        "seriesId": "BarSeries-1",
+        "enabled": true,
+        "label": {
+          "text": "Price"
+        },
+        "symbol": {
+          "marker": {
+            "fill": "#5090dc",
+            "stroke": "#2b5c95",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "legendType": "category",
+        "id": "BarSeries-2",
+        "itemId": "volume",
+        "seriesId": "BarSeries-2",
+        "enabled": true,
+        "label": {
+          "text": "Volume"
+        },
+        "symbol": {
+          "marker": {
+            "fill": "#ffa03a",
+            "stroke": "#cc6f10",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "legendType": "category",
+        "id": "BarSeries-3",
+        "itemId": "change",
+        "seriesId": "BarSeries-3",
+        "enabled": true,
+        "label": {
+          "text": "Change"
+        },
+        "symbol": {
+          "marker": {
+            "fill": "#459d55",
+            "stroke": "#1e652e",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      }
+    ]
+  },
+  "editor": {
+    "tabs": [],
+    "buttons": []
+  },
+  "line": {
+    "legend": {
+      "size": [
+        560,
+        68
+      ],
+      "fill": "transparent",
+      "fillOpacity": 1,
+      "visible": true,
+      "enabled": true,
+      "spacing": 30,
+      "position": "bottom"
+    },
+    "item": {
+      "paddingX": 16,
+      "paddingY": 8
+    },
+    "label": {
+      "fontFamily": "Verdana, sans-serif",
+      "fontSize": 12,
+      "fontWeight": 400,
+      "color": "#181d1f"
+    },
+    "marker": {
+      "size": 15
+    },
+    "line": {},
+    "nodes": [
+      {
+        "marker": {
+          "x": 12.5,
+          "y": 0,
+          "size": 15,
+          "shape": "circle",
+          "fill": "#5090dc",
+          "stroke": "#2b5c95",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "line": {
+          "stroke": "#5090dc",
+          "strokeWidth": 2,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "label": {
+          "x": 33,
+          "y": 1,
+          "fill": "#181d1f",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": 400
+        },
+        "markerClass": "Marker"
+      },
+      {
+        "marker": {
+          "x": 12.5,
+          "y": 0,
+          "size": 15,
+          "shape": "circle",
+          "fill": "#ffa03a",
+          "stroke": "#cc6f10",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "line": {
+          "stroke": "#ffa03a",
+          "strokeWidth": 2,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "label": {
+          "x": 33,
+          "y": 1,
+          "fill": "#181d1f",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": 400
+        },
+        "markerClass": "Marker"
+      },
+      {
+        "marker": {
+          "x": 12.5,
+          "y": 0,
+          "size": 15,
+          "shape": "circle",
+          "fill": "#459d55",
+          "stroke": "#1e652e",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "line": {
+          "stroke": "#459d55",
+          "strokeWidth": 2,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "label": {
+          "x": 33,
+          "y": 1,
+          "fill": "#181d1f",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": 400
+        },
+        "markerClass": "Marker"
+      }
+    ],
+    "data": [
+      {
+        "legendType": "category",
+        "id": "LineSeries-1",
+        "itemId": "price",
+        "seriesId": "LineSeries-1",
+        "enabled": true,
+        "label": {
+          "text": "Price"
+        },
+        "symbol": {
+          "marker": {
+            "size": 7,
+            "fill": "#5090dc",
+            "stroke": "#2b5c95",
+            "shape": "circle",
+            "fillOpacity": 1,
+            "strokeWidth": 0,
+            "strokeOpacity": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0,
+            "enabled": true
+          },
+          "line": {
+            "stroke": "#5090dc",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "legendType": "category",
+        "id": "LineSeries-2",
+        "itemId": "volume",
+        "seriesId": "LineSeries-2",
+        "enabled": true,
+        "label": {
+          "text": "Volume"
+        },
+        "symbol": {
+          "marker": {
+            "size": 7,
+            "fill": "#ffa03a",
+            "stroke": "#cc6f10",
+            "shape": "circle",
+            "fillOpacity": 1,
+            "strokeWidth": 0,
+            "strokeOpacity": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0,
+            "enabled": true
+          },
+          "line": {
+            "stroke": "#ffa03a",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "legendType": "category",
+        "id": "LineSeries-3",
+        "itemId": "change",
+        "seriesId": "LineSeries-3",
+        "enabled": true,
+        "label": {
+          "text": "Change"
+        },
+        "symbol": {
+          "marker": {
+            "size": 7,
+            "fill": "#459d55",
+            "stroke": "#1e652e",
+            "shape": "circle",
+            "fillOpacity": 1,
+            "strokeWidth": 0,
+            "strokeOpacity": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0,
+            "enabled": true
+          },
+          "line": {
+            "stroke": "#459d55",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      }
+    ]
+  },
+  "area": {
+    "legend": {
+      "size": [
+        560,
+        68
+      ],
+      "fill": "transparent",
+      "fillOpacity": 1,
+      "visible": true,
+      "enabled": true,
+      "spacing": 30,
+      "position": "bottom"
+    },
+    "item": {
+      "paddingX": 16,
+      "paddingY": 8
+    },
+    "label": {
+      "fontFamily": "Verdana, sans-serif",
+      "fontSize": 12,
+      "fontWeight": 400,
+      "color": "#181d1f"
+    },
+    "marker": {
+      "size": 15
+    },
+    "line": {},
+    "nodes": [
+      {
+        "marker": {
+          "x": 12.5,
+          "y": 0,
+          "size": 15,
+          "shape": "circle",
+          "fill": "#5090dc",
+          "stroke": "#2b5c95",
+          "strokeWidth": 0,
+          "fillOpacity": 0.8,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "line": {
+          "stroke": "#2b5c95",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "label": {
+          "x": 33,
+          "y": 1,
+          "fill": "#181d1f",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": 400
+        },
+        "markerClass": "Marker"
+      },
+      {
+        "marker": {
+          "x": 12.5,
+          "y": 0,
+          "size": 15,
+          "shape": "circle",
+          "fill": "#ffa03a",
+          "stroke": "#cc6f10",
+          "strokeWidth": 0,
+          "fillOpacity": 0.8,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "line": {
+          "stroke": "#cc6f10",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "label": {
+          "x": 33,
+          "y": 1,
+          "fill": "#181d1f",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": 400
+        },
+        "markerClass": "Marker"
+      },
+      {
+        "marker": {
+          "x": 12.5,
+          "y": 0,
+          "size": 15,
+          "shape": "circle",
+          "fill": "#459d55",
+          "stroke": "#1e652e",
+          "strokeWidth": 0,
+          "fillOpacity": 0.8,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "line": {
+          "stroke": "#1e652e",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "label": {
+          "x": 33,
+          "y": 1,
+          "fill": "#181d1f",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": 400
+        },
+        "markerClass": "Marker"
+      }
+    ],
+    "data": [
+      {
+        "legendType": "category",
+        "id": "AreaSeries-1",
+        "itemId": "price",
+        "seriesId": "AreaSeries-1",
+        "enabled": true,
+        "label": {
+          "text": "Price"
+        },
+        "symbol": {
+          "marker": {
+            "size": 7,
+            "fill": "#5090dc",
+            "fillOpacity": 0.8,
+            "shape": "circle",
+            "stroke": "#2b5c95",
+            "strokeWidth": 0,
+            "strokeOpacity": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0,
+            "enabled": true
+          },
+          "line": {
+            "stroke": "#2b5c95",
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "legendType": "category",
+        "id": "AreaSeries-2",
+        "itemId": "volume",
+        "seriesId": "AreaSeries-2",
+        "enabled": true,
+        "label": {
+          "text": "Volume"
+        },
+        "symbol": {
+          "marker": {
+            "size": 7,
+            "fill": "#ffa03a",
+            "fillOpacity": 0.8,
+            "shape": "circle",
+            "stroke": "#cc6f10",
+            "strokeWidth": 0,
+            "strokeOpacity": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0,
+            "enabled": true
+          },
+          "line": {
+            "stroke": "#cc6f10",
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "legendType": "category",
+        "id": "AreaSeries-3",
+        "itemId": "change",
+        "seriesId": "AreaSeries-3",
+        "enabled": true,
+        "label": {
+          "text": "Change"
+        },
+        "symbol": {
+          "marker": {
+            "size": 7,
+            "fill": "#459d55",
+            "fillOpacity": 0.8,
+            "shape": "circle",
+            "stroke": "#1e652e",
+            "strokeWidth": 0,
+            "strokeOpacity": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0,
+            "enabled": true
+          },
+          "line": {
+            "stroke": "#1e652e",
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      }
+    ]
+  },
+  "scatter": {
+    "legend": {
+      "size": [
+        0,
+        0
+      ],
+      "fill": "transparent",
+      "fillOpacity": 1,
+      "visible": true,
+      "enabled": false,
+      "spacing": 30,
+      "position": "bottom"
+    },
+    "item": {
+      "paddingX": 16,
+      "paddingY": 8
+    },
+    "label": {
+      "fontFamily": "Verdana, sans-serif",
+      "fontSize": 12,
+      "fontWeight": 400,
+      "color": "#181d1f"
+    },
+    "marker": {
+      "size": 15
+    },
+    "line": {},
+    "nodes": [],
+    "data": [
+      {
+        "legendType": "category",
+        "id": "ScatterSeries-1",
+        "itemId": "volume",
+        "seriesId": "ScatterSeries-1",
+        "enabled": true,
+        "label": {
+          "text": "Volume vs Price"
+        },
+        "symbol": {
+          "marker": {
+            "size": 7,
+            "shape": "circle",
+            "fill": "#5090dc",
+            "fillOpacity": 0.8,
+            "stroke": "#2b5c95",
+            "strokeWidth": 1,
+            "strokeOpacity": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        }
+      }
+    ]
+  },
+  "radarLine": {
+    "legend": {
+      "size": [
+        560,
+        68
+      ],
+      "fill": "transparent",
+      "fillOpacity": 1,
+      "visible": true,
+      "enabled": true,
+      "spacing": 30,
+      "position": "bottom"
+    },
+    "item": {
+      "paddingX": 16,
+      "paddingY": 8
+    },
+    "label": {
+      "fontFamily": "Verdana, sans-serif",
+      "fontSize": 12,
+      "fontWeight": 400,
+      "color": "#181d1f"
+    },
+    "marker": {
+      "size": 15
+    },
+    "line": {},
+    "nodes": [
+      {
+        "marker": {
+          "x": 12.5,
+          "y": 0,
+          "size": 15,
+          "shape": "circle",
+          "fill": "#5090dc",
+          "stroke": "#2b5c95",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "line": {
+          "stroke": "#5090dc",
+          "strokeWidth": 2,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "label": {
+          "x": 33,
+          "y": 1,
+          "fill": "#181d1f",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": 400
+        },
+        "markerClass": "Marker"
+      },
+      {
+        "marker": {
+          "x": 12.5,
+          "y": 0,
+          "size": 15,
+          "shape": "circle",
+          "fill": "#ffa03a",
+          "stroke": "#cc6f10",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "line": {
+          "stroke": "#ffa03a",
+          "strokeWidth": 2,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "label": {
+          "x": 33,
+          "y": 1,
+          "fill": "#181d1f",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": 400
+        },
+        "markerClass": "Marker"
+      },
+      {
+        "marker": {
+          "x": 12.5,
+          "y": 0,
+          "size": 15,
+          "shape": "circle",
+          "fill": "#459d55",
+          "stroke": "#1e652e",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "line": {
+          "stroke": "#459d55",
+          "strokeWidth": 2,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "label": {
+          "x": 33,
+          "y": 1,
+          "fill": "#181d1f",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": 400
+        },
+        "markerClass": "Marker"
+      }
+    ],
+    "data": [
+      {
+        "legendType": "category",
+        "id": "RadarLineSeries-1",
+        "itemId": "price",
+        "seriesId": "RadarLineSeries-1",
+        "enabled": true,
+        "label": {
+          "text": "Price"
+        },
+        "symbol": {
+          "marker": {
+            "shape": "circle",
+            "enabled": true,
+            "fill": "#5090dc",
+            "stroke": "#2b5c95",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          },
+          "line": {
+            "stroke": "#5090dc",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "legendType": "category",
+        "id": "RadarLineSeries-2",
+        "itemId": "volume",
+        "seriesId": "RadarLineSeries-2",
+        "enabled": true,
+        "label": {
+          "text": "Volume"
+        },
+        "symbol": {
+          "marker": {
+            "shape": "circle",
+            "enabled": true,
+            "fill": "#ffa03a",
+            "stroke": "#cc6f10",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          },
+          "line": {
+            "stroke": "#ffa03a",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "legendType": "category",
+        "id": "RadarLineSeries-3",
+        "itemId": "change",
+        "seriesId": "RadarLineSeries-3",
+        "enabled": true,
+        "label": {
+          "text": "Change"
+        },
+        "symbol": {
+          "marker": {
+            "shape": "circle",
+            "enabled": true,
+            "fill": "#459d55",
+            "stroke": "#1e652e",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          },
+          "line": {
+            "stroke": "#459d55",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      }
+    ]
+  },
+  "radarArea": {
+    "legend": {
+      "size": [
+        560,
+        68
+      ],
+      "fill": "transparent",
+      "fillOpacity": 1,
+      "visible": true,
+      "enabled": true,
+      "spacing": 30,
+      "position": "bottom"
+    },
+    "item": {
+      "paddingX": 16,
+      "paddingY": 8
+    },
+    "label": {
+      "fontFamily": "Verdana, sans-serif",
+      "fontSize": 12,
+      "fontWeight": 400,
+      "color": "#181d1f"
+    },
+    "marker": {
+      "size": 15
+    },
+    "line": {},
+    "nodes": [
+      {
+        "marker": {
+          "x": 0,
+          "y": 0,
+          "size": 12,
+          "shape": "square",
+          "fill": "black",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": false
+        },
+        "line": {
+          "stroke": "#2b5c95",
+          "strokeWidth": 2,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "label": {
+          "x": 33,
+          "y": 1,
+          "fill": "#181d1f",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": 400
+        },
+        "markerClass": "Marker"
+      },
+      {
+        "marker": {
+          "x": 0,
+          "y": 0,
+          "size": 12,
+          "shape": "square",
+          "fill": "black",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": false
+        },
+        "line": {
+          "stroke": "#cc6f10",
+          "strokeWidth": 2,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "label": {
+          "x": 33,
+          "y": 1,
+          "fill": "#181d1f",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": 400
+        },
+        "markerClass": "Marker"
+      },
+      {
+        "marker": {
+          "x": 0,
+          "y": 0,
+          "size": 12,
+          "shape": "square",
+          "fill": "black",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": false
+        },
+        "line": {
+          "stroke": "#1e652e",
+          "strokeWidth": 2,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "label": {
+          "x": 33,
+          "y": 1,
+          "fill": "#181d1f",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": 400
+        },
+        "markerClass": "Marker"
+      }
+    ],
+    "data": [
+      {
+        "legendType": "category",
+        "id": "RadarAreaSeries-1",
+        "itemId": "price",
+        "seriesId": "RadarAreaSeries-1",
+        "enabled": true,
+        "label": {
+          "text": "Price"
+        },
+        "symbol": {
+          "marker": {
+            "shape": "circle",
+            "enabled": false,
+            "fill": "#5090dc",
+            "stroke": "#2b5c95",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          },
+          "line": {
+            "stroke": "#2b5c95",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "legendType": "category",
+        "id": "RadarAreaSeries-2",
+        "itemId": "volume",
+        "seriesId": "RadarAreaSeries-2",
+        "enabled": true,
+        "label": {
+          "text": "Volume"
+        },
+        "symbol": {
+          "marker": {
+            "shape": "circle",
+            "enabled": false,
+            "fill": "#ffa03a",
+            "stroke": "#cc6f10",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          },
+          "line": {
+            "stroke": "#cc6f10",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "legendType": "category",
+        "id": "RadarAreaSeries-3",
+        "itemId": "change",
+        "seriesId": "RadarAreaSeries-3",
+        "enabled": true,
+        "label": {
+          "text": "Change"
+        },
+        "symbol": {
+          "marker": {
+            "shape": "circle",
+            "enabled": false,
+            "fill": "#459d55",
+            "stroke": "#1e652e",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          },
+          "line": {
+            "stroke": "#1e652e",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      }
+    ]
+  },
+  "boxPlot": {
+    "legend": {
+      "size": [
+        560,
+        68
+      ],
+      "fill": "transparent",
+      "fillOpacity": 1,
+      "visible": true,
+      "enabled": true,
+      "spacing": 30,
+      "position": "bottom"
+    },
+    "item": {
+      "paddingX": 16,
+      "paddingY": 8
+    },
+    "label": {
+      "fontFamily": "Verdana, sans-serif",
+      "fontSize": 12,
+      "fontWeight": 400,
+      "color": "#181d1f"
+    },
+    "marker": {
+      "size": 15
+    },
+    "line": {},
+    "nodes": [
+      {
+        "marker": {
+          "x": 7.5,
+          "y": 0,
+          "size": 15,
+          "shape": "square",
+          "fill": "#cbdef4",
+          "stroke": "#2b5c95",
+          "strokeWidth": 2,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "line": {
+          "strokeWidth": 1,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": false
+        },
+        "label": {
+          "x": 23,
+          "y": 1,
+          "fill": "#181d1f",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": 400
+        },
+        "markerClass": "Marker"
+      },
+      {
+        "marker": {
+          "x": 7.5,
+          "y": 0,
+          "size": 15,
+          "shape": "square",
+          "fill": "#ffe3c4",
+          "stroke": "#cc6f10",
+          "strokeWidth": 2,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "line": {
+          "strokeWidth": 1,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": false
+        },
+        "label": {
+          "x": 23,
+          "y": 1,
+          "fill": "#181d1f",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": 400
+        },
+        "markerClass": "Marker"
+      },
+      {
+        "marker": {
+          "x": 7.5,
+          "y": 0,
+          "size": 15,
+          "shape": "square",
+          "fill": "#c7e2cc",
+          "stroke": "#1e652e",
+          "strokeWidth": 2,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "line": {
+          "strokeWidth": 1,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": false
+        },
+        "label": {
+          "x": 23,
+          "y": 1,
+          "fill": "#181d1f",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": 400
+        },
+        "markerClass": "Marker"
+      }
+    ],
+    "data": [
+      {
+        "legendType": "category",
+        "id": "BoxPlotSeries-1",
+        "itemId": "BoxPlotSeries-1",
+        "seriesId": "BoxPlotSeries-1",
+        "enabled": true,
+        "label": {
+          "text": "Price"
+        },
+        "symbol": {
+          "marker": {
+            "fill": "#cbdef4",
+            "fillOpacity": 1,
+            "stroke": "#2b5c95",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "legendType": "category",
+        "id": "BoxPlotSeries-2",
+        "itemId": "BoxPlotSeries-2",
+        "seriesId": "BoxPlotSeries-2",
+        "enabled": true,
+        "label": {
+          "text": "Volume"
+        },
+        "symbol": {
+          "marker": {
+            "fill": "#ffe3c4",
+            "fillOpacity": 1,
+            "stroke": "#cc6f10",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "legendType": "category",
+        "id": "BoxPlotSeries-3",
+        "itemId": "BoxPlotSeries-3",
+        "seriesId": "BoxPlotSeries-3",
+        "enabled": true,
+        "label": {
+          "text": "Change"
+        },
+        "symbol": {
+          "marker": {
+            "fill": "#c7e2cc",
+            "fillOpacity": 1,
+            "stroke": "#1e652e",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      }
+    ]
+  },
+  "rangeArea": {
+    "legend": {
+      "size": [
+        560,
+        68
+      ],
+      "fill": "transparent",
+      "fillOpacity": 1,
+      "visible": true,
+      "enabled": true,
+      "spacing": 30,
+      "position": "bottom"
+    },
+    "item": {
+      "paddingX": 16,
+      "paddingY": 8
+    },
+    "label": {
+      "fontFamily": "Verdana, sans-serif",
+      "fontSize": 12,
+      "fontWeight": 400,
+      "color": "#181d1f"
+    },
+    "marker": {
+      "size": 15
+    },
+    "line": {},
+    "nodes": [
+      {
+        "marker": {
+          "x": 12.5,
+          "y": 0,
+          "size": 15,
+          "shape": "circle",
+          "fill": "#5090dc",
+          "stroke": "#2b5c95",
+          "strokeWidth": 2,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "line": {
+          "stroke": "#2b5c95",
+          "strokeWidth": 1,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "label": {
+          "x": 33,
+          "y": 1,
+          "fill": "#181d1f",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": 400
+        },
+        "markerClass": "Marker"
+      },
+      {
+        "marker": {
+          "x": 12.5,
+          "y": 0,
+          "size": 15,
+          "shape": "circle",
+          "fill": "#ffa03a",
+          "stroke": "#cc6f10",
+          "strokeWidth": 2,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "line": {
+          "stroke": "#cc6f10",
+          "strokeWidth": 1,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "label": {
+          "x": 33,
+          "y": 1,
+          "fill": "#181d1f",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": 400
+        },
+        "markerClass": "Marker"
+      },
+      {
+        "marker": {
+          "x": 12.5,
+          "y": 0,
+          "size": 15,
+          "shape": "circle",
+          "fill": "#459d55",
+          "stroke": "#1e652e",
+          "strokeWidth": 2,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "line": {
+          "stroke": "#1e652e",
+          "strokeWidth": 1,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "label": {
+          "x": 33,
+          "y": 1,
+          "fill": "#181d1f",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": 400
+        },
+        "markerClass": "Marker"
+      }
+    ],
+    "data": [
+      {
+        "legendType": "category",
+        "id": "RangeAreaSeries-1",
+        "itemId": "min:0-max:0",
+        "seriesId": "RangeAreaSeries-1",
+        "enabled": true,
+        "label": {
+          "text": "Price"
+        },
+        "symbol": {
+          "marker": {
+            "shape": "circle",
+            "fill": "#5090dc",
+            "stroke": "#2b5c95",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          },
+          "line": {
+            "stroke": "#2b5c95",
+            "strokeOpacity": 1,
+            "strokeWidth": 1,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "legendType": "category",
+        "id": "RangeAreaSeries-2",
+        "itemId": "min:1-max:1",
+        "seriesId": "RangeAreaSeries-2",
+        "enabled": true,
+        "label": {
+          "text": "Volume"
+        },
+        "symbol": {
+          "marker": {
+            "shape": "circle",
+            "fill": "#ffa03a",
+            "stroke": "#cc6f10",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          },
+          "line": {
+            "stroke": "#cc6f10",
+            "strokeOpacity": 1,
+            "strokeWidth": 1,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "legendType": "category",
+        "id": "RangeAreaSeries-3",
+        "itemId": "min:2-max:2",
+        "seriesId": "RangeAreaSeries-3",
+        "enabled": true,
+        "label": {
+          "text": "Change"
+        },
+        "symbol": {
+          "marker": {
+            "shape": "circle",
+            "fill": "#459d55",
+            "stroke": "#1e652e",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          },
+          "line": {
+            "stroke": "#1e652e",
+            "strokeOpacity": 1,
+            "strokeWidth": 1,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      }
+    ]
+  },
+  "waterfall": {
+    "legend": {
+      "size": [
+        560,
+        68
+      ],
+      "fill": "transparent",
+      "fillOpacity": 1,
+      "visible": true,
+      "enabled": true,
+      "spacing": 30,
+      "position": "bottom"
+    },
+    "item": {
+      "paddingX": 16,
+      "paddingY": 8
+    },
+    "label": {
+      "fontFamily": "Verdana, sans-serif",
+      "fontSize": 12,
+      "fontWeight": 400,
+      "color": "#181d1f"
+    },
+    "marker": {
+      "size": 15
+    },
+    "line": {},
+    "nodes": [
+      {
+        "marker": {
+          "x": 7.5,
+          "y": 0,
+          "size": 15,
+          "shape": "square",
+          "fill": "#5090dc",
+          "stroke": "#2b5c95",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "line": {
+          "strokeWidth": 1,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": false
+        },
+        "label": {
+          "x": 23,
+          "y": 1,
+          "fill": "#181d1f",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": 400
+        },
+        "markerClass": "Marker"
+      },
+      {
+        "marker": {
+          "x": 7.5,
+          "y": 0,
+          "size": 15,
+          "shape": "square",
+          "fill": "#ffa03a",
+          "stroke": "#cc6f10",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "lineDash": [
+            0
+          ]
+        },
+        "line": {
+          "strokeWidth": 1,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": false
+        },
+        "label": {
+          "x": 23,
+          "y": 1,
+          "fill": "#181d1f",
+          "strokeWidth": 0,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "visible": true,
+          "fontFamily": "Verdana, sans-serif",
+          "fontSize": 12,
+          "fontWeight": 400
+        },
+        "markerClass": "Marker"
+      }
+    ],
+    "data": [
+      {
+        "legendType": "category",
+        "id": "WaterfallSeries-1",
+        "itemId": "positive",
+        "seriesId": "WaterfallSeries-1",
+        "enabled": true,
+        "label": {
+          "text": "Positive"
+        },
+        "symbol": {
+          "marker": {
+            "fill": "#5090dc",
+            "stroke": "#2b5c95",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false,
+        "isFixed": true
+      },
+      {
+        "legendType": "category",
+        "id": "WaterfallSeries-1",
+        "itemId": "negative",
+        "seriesId": "WaterfallSeries-1",
+        "enabled": true,
+        "label": {
+          "text": "Negative"
+        },
+        "symbol": {
+          "marker": {
+            "fill": "#ffa03a",
+            "stroke": "#cc6f10",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false,
+        "isFixed": true
+      }
+    ]
+  }
+}

@@ -1,19 +1,19 @@
-import type { ColDef } from "ag-grid-community";
 import { useCallback } from "react";
 import { useWidgetContext } from "~/components/Widget.context";
+import type { ColDef } from "~/lib/table/types";
 import type { EnableSettings } from "../SubMenus/TableSettings";
-import { ensureAgGrid } from "../utils";
-import { useAgGridContext } from "./useTableContext";
+import { ensureTable } from "../utils";
+import { useTableContext } from "./useTableContext";
 
 export function useColumnVisibility(
   decimalDigitsSettings: number,
   enableSettings?: EnableSettings,
 ) {
   const { widget, updateWidget } = useWidgetContext();
-  const { gridRef, columnDefsRef, columnVisibility } = useAgGridContext();
+  const { gridRef, columnDefsRef, columnVisibility } = useTableContext();
 
   const handleSave = useCallback(() => {
-    if (!ensureAgGrid(gridRef?.current)) return;
+    if (!ensureTable(gridRef?.current)) return;
 
     const localColDefs = gridRef.current.api.getColumnDefs() as ColDef[];
     if (!localColDefs?.length) return;
@@ -21,9 +21,7 @@ export function useColumnVisibility(
     const updateVisibility = { false: [], true: [] };
 
     for (const col of localColDefs) {
-      // @ts-expect-error
       if (col?.children) {
-        // @ts-expect-error
         for (const child of col.children) {
           if (!(child?.colId && col?.field)) continue;
           child.hide = !columnVisibility[col.field];

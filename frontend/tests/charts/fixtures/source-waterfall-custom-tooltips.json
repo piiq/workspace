@@ -1,0 +1,165 @@
+{
+  "workspace": [
+    {
+      "i": 0,
+      "tooltip": {
+        "type": "structured",
+        "heading": "Alpha",
+        "symbol": {
+          "marker": {
+            "fill": "#5090dc",
+            "stroke": "#74a8e6",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "data": [
+          {
+            "label": "Price",
+            "value": "10"
+          }
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "tooltip": {
+        "type": "structured",
+        "heading": "Beta",
+        "symbol": {
+          "marker": {
+            "fill": "#cc2244",
+            "stroke": "#44aa66",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 3,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "data": [
+          {
+            "label": "Price",
+            "value": "-5"
+          }
+        ]
+      }
+    },
+    {
+      "i": 2,
+      "tooltip": {
+        "type": "structured",
+        "heading": "Gamma",
+        "symbol": {
+          "marker": {
+            "fill": "#5090dc",
+            "stroke": "#74a8e6",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "data": [
+          {
+            "label": "Price",
+            "value": "20"
+          }
+        ]
+      }
+    }
+  ],
+  "stock": [
+    {
+      "i": 0,
+      "tooltip": {
+        "type": "structured",
+        "heading": "Alpha",
+        "symbol": {
+          "marker": {
+            "fill": "#5090dc",
+            "stroke": "#2b5c95",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "data": [
+          {
+            "label": "Price",
+            "fallbackLabel": "price",
+            "value": "10"
+          }
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "tooltip": {
+        "type": "structured",
+        "heading": "Beta",
+        "symbol": {
+          "marker": {
+            "fill": "#cc2244",
+            "stroke": "#44aa66",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 3,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "data": [
+          {
+            "label": "Price",
+            "fallbackLabel": "price",
+            "value": "-5"
+          }
+        ]
+      }
+    },
+    {
+      "i": 2,
+      "tooltip": {
+        "type": "structured",
+        "heading": "Gamma",
+        "symbol": {
+          "marker": {
+            "fill": "#5090dc",
+            "stroke": "#2b5c95",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "data": [
+          {
+            "label": "Price",
+            "fallbackLabel": "price",
+            "value": "20"
+          }
+        ]
+      }
+    }
+  ]
+}

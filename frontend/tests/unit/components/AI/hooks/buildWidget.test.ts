@@ -15,7 +15,7 @@ vi.mock("uuid", () => ({
   v4: vi.fn(() => "test-uuid"),
 }));
 
-vi.mock("~/components/General/Table/AgGridUtils", () => ({
+vi.mock("~/components/General/Table/TableUtils", () => ({
   convertToReadableLabel: (label: string) =>
     label.charAt(0).toUpperCase() + label.slice(1).replace(/_/g, " "),
   isDate: (_value: any) => false,
@@ -70,7 +70,7 @@ describe("buildChartWidget", () => {
     ]);
   });
 
-  it("remaps bar to column chart type", () => {
+  it("remaps bar to grouped column chart type", () => {
     const data = [{ x: 1, y: 2 }];
     const widget = buildChartWidget(data, {
       uuid: "bar-uuid",
@@ -80,8 +80,8 @@ describe("buildChartWidget", () => {
       yKey: ["y"],
     });
 
-    expect(widget.storage?.chartView?.chartType).toBe("column");
-    expect(widget.data?.table?.chartView?.chartType).toBe("column");
+    expect(widget.storage?.chartView?.chartType).toBe("groupedColumn");
+    expect(widget.data?.table?.chartView?.chartType).toBe("groupedColumn");
   });
 
   it("builds pie chart with angleKey and calloutLabelKey columnDefs", () => {

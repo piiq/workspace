@@ -1,16 +1,16 @@
+import { useCallback, useEffect, useMemo } from "react";
+import { useWidgetContext } from "~/components/Widget.context";
+import { useShallowCopilotDataStore } from "~/lib/state/copilotData";
 import type {
   ColumnVisibleEvent,
   FilterChangedEvent,
   FirstDataRenderedEvent,
   RowDataUpdatedEvent,
-} from "ag-grid-community";
-import { useCallback, useEffect, useMemo } from "react";
-import { useWidgetContext } from "~/components/Widget.context";
-import { useShallowCopilotDataStore } from "~/lib/state/copilotData";
+} from "~/lib/table/types";
 import { extractColumns, useWidgetDataSource } from "~/lib/utils";
 import { handleWidgetMetadata } from "~/utils/dataConnectorsHelpers";
-import { ensureAgGrid } from "../utils";
-import { useAgGridContext } from "./useTableContext";
+import { ensureTable } from "../utils";
+import { useTableContext } from "./useTableContext";
 
 type RowDataEvent =
   | FilterChangedEvent
@@ -61,7 +61,7 @@ export function useCopilotFilteredWidgetData(
   const widgetSource = useWidgetDataSource();
   const widgetMetadata = handleWidgetMetadata(widget);
 
-  const gridRef = useAgGridContext()?.gridRef;
+  const gridRef = useTableContext()?.gridRef;
 
   const widgetInfo = useMemo(() => {
     const name = widget?.name || widgetFromJSON?.name;
@@ -127,7 +127,7 @@ export function useCopilotFilteredWidgetData(
 
   const onColumnVisible = useCallback(
     (params: RowDataEvent) => {
-      if (!ensureAgGrid(params as any)) return;
+      if (!ensureTable(params as any)) return;
 
       const { filterModel, rowNodes } = getGridData(params);
 
@@ -137,15 +137,20 @@ export function useCopilotFilteredWidgetData(
   );
 
   useEffect(() => {
-    if (!ensureAgGrid(gridRef?.current)) return;
+    if (!ensureTable(gridRef?.current)) return;
 
     onColumnVisible(gridRef.current as any);
-    gridRef.current.api.addEventListener("filterChanged", onColumnVisible);
-    gridRef.current.api.addEventListener("columnVisible", onColumnVisible);
+    const api = gridRef.current.api;
+    const events = [
+      "firstDataRendered",
+      "rowDataUpdated",
+      "filterChanged",
+      "sortChanged",
+      "columnVisible",
+    ];
+    for (const event of events) api.addEventListener(event, onColumnVisible);
     return () => {
-      if (!ensureAgGrid(gridRef?.current)) return;
-      gridRef.current.api.removeEventListener("filterChanged", onColumnVisible);
-      gridRef.current.api.removeEventListener("columnVisible", onColumnVisible);
+      for (const event of events) api.removeEventListener(event, onColumnVisible);
     };
   }, [gridRef?.current, onColumnVisible]);
 
@@ -155,4 +160,5 @@ export function useCopilotFilteredWidgetData(
       return removeDataFromDashboardWidget(widget.id);
     }
   }, [aiData, widgetInfo]);
+  return onColumnVisible;
 }

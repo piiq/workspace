@@ -8,9 +8,8 @@ import Icon from "~/components/Icon";
 import Tooltip from "~/components/Tooltip";
 import { useWidgetContext } from "~/components/Widget.context";
 import { useStateReducer } from "~/hooks/useStateReducer";
-import { useAgEnterprise } from "~/lib/plugins/agGrid";
 import { useShallowThemeStore } from "~/lib/state/theme";
-import { ensureAgGrid, getWidgetStorage, useAgGridContext } from "../hooks";
+import { ensureTable, getWidgetStorage, useTableContext } from "../hooks";
 
 export type EnableSettings = {
   enableStats?: boolean;
@@ -26,7 +25,6 @@ const TableSettings = memo(
     enableSettings?: EnableSettings;
     setEnableSettings?: (props: EnableSettings) => void;
   }) => {
-    const enterprise = useAgEnterprise();
     const tablePagination = useShallowThemeStore((state) => state.tablePagination);
     const { decimalDigitsSettings, setDecimalDigitsSettings, setEnableSettings } =
       props;
@@ -44,16 +42,14 @@ const TableSettings = memo(
 
               <div className="-ml-0.5 grid grid-cols-3 gap-2 overflow-auto p-0.5">
                 <div className="flex items-center gap-2">
-                  {enterprise && (
-                    <Checkbox
-                      id="enable-advanced"
-                      label="Advanced"
-                      checked={props.enableSettings?.enableAdvanced}
-                      onCheckedChange={(enableAdvanced: boolean) =>
-                        setEnableSettings?.({ enableAdvanced })
-                      }
-                    />
-                  )}
+                  <Checkbox
+                    id="enable-advanced"
+                    label="Advanced"
+                    checked={props.enableSettings?.enableAdvanced}
+                    onCheckedChange={(enableAdvanced: boolean) =>
+                      setEnableSettings?.({ enableAdvanced })
+                    }
+                  />
                   <Checkbox
                     id="enable-pagination"
                     label="Pagination"
@@ -62,35 +58,31 @@ const TableSettings = memo(
                       setEnableSettings?.({ enablePagination })
                     }
                   />
-                  {enterprise && (
-                    <Checkbox
-                      id="enable-stats"
-                      label="Stats"
-                      checked={props.enableSettings?.enableStats}
-                      onCheckedChange={(enableStats: boolean) =>
-                        setEnableSettings?.({ enableStats })
-                      }
-                    />
-                  )}
-                  {enterprise && (
-                    <Tooltip
-                      message="Formulas are not supported in Pivot Mode."
-                      position="top"
-                      hide={!isPivotMode}
-                    >
-                      <span className="flex items-center">
-                        <Checkbox
-                          id="enable-formulas"
-                          label="Formulas"
-                          disabled={isPivotMode}
-                          checked={props.enableSettings?.enableFormulas}
-                          onCheckedChange={(enableFormulas: boolean) =>
-                            setEnableSettings?.({ enableFormulas })
-                          }
-                        />
-                      </span>
-                    </Tooltip>
-                  )}
+                  <Checkbox
+                    id="enable-stats"
+                    label="Stats"
+                    checked={props.enableSettings?.enableStats}
+                    onCheckedChange={(enableStats: boolean) =>
+                      setEnableSettings?.({ enableStats })
+                    }
+                  />
+                  <Tooltip
+                    message="Formulas are not supported in Pivot Mode."
+                    position="top"
+                    hide={!isPivotMode}
+                  >
+                    <span className="flex items-center">
+                      <Checkbox
+                        id="enable-formulas"
+                        label="Formulas"
+                        disabled={isPivotMode}
+                        checked={props.enableSettings?.enableFormulas}
+                        onCheckedChange={(enableFormulas: boolean) =>
+                          setEnableSettings?.({ enableFormulas })
+                        }
+                      />
+                    </span>
+                  </Tooltip>
                 </div>
               </div>
             </div>
@@ -113,11 +105,11 @@ const TableSettings = memo(
 function TableColumnSettings() {
   const widget = useWidgetContext().widget;
   const { gridRef, columnDefsRef, columnVisibility, setColumnVisibility } =
-    useAgGridContext();
+    useTableContext();
 
   const [state, dispatch] = useStateReducer({
     search: "",
-    isLoading: !ensureAgGrid(gridRef.current) || columnDefsRef.current?.length === 0,
+    isLoading: !ensureTable(gridRef.current) || columnDefsRef.current?.length === 0,
     errorMessage: "",
   });
   const [debouncedSearch] = useDebounceValue(state.search, 300);
@@ -129,12 +121,10 @@ function TableColumnSettings() {
   }, [widget]);
 
   useEffect(() => {
-    if (ensureAgGrid(gridRef.current)) {
+    if (ensureTable(gridRef.current)) {
       const visibility = {};
       for (const col of columnDefsRef.current) {
-        // @ts-expect-error
         if (col?.children) {
-          // @ts-expect-error
           visibility[col.field] = col.children.some((child) =>
             gridRef.current?.api?.getColumn(child.field)?.isVisible(),
           );
@@ -181,7 +171,7 @@ function TableColumnSettings() {
 
   useEffect(() => {
     const isLoading =
-      !ensureAgGrid(gridRef.current) || columnDefsRef.current?.length === 0;
+      !ensureTable(gridRef.current) || columnDefsRef.current?.length === 0;
     const getErrorMessage = () => {
       return document.getElementById(`widget-error-${widget.id}`)?.textContent;
     };
@@ -265,9 +255,7 @@ function TableColumnSettings() {
                 id={col.field + widget.id}
                 checked={columnVisibility[col.field]}
                 onCheckedChange={(val) => {
-                  // @ts-expect-error
                   if (col?.children?.length > 0) {
-                    // @ts-expect-error
                     for (const child of col.children) {
                       setColumnVisibilityCallback(child.field, Boolean(val));
                     }

@@ -171,7 +171,8 @@ export const useWidgetContext = (
 export function WidgetProvider(props: PropsWithChildren<WidgetProps>) {
   const { children, ...rest } = props;
   const { activeDashboardId, isShared, isPreview, uuid } = rest;
-  const [updateWidget, widget, widgetFromJSON] = useWidgetSync(rest);
+  const [updateWidget, widget, widgetFromJSON, snapshotTableStateRef] =
+    useWidgetSync(rest);
 
   const widgetRef = useCreateRef(widget);
 
@@ -191,6 +192,7 @@ export function WidgetProvider(props: PropsWithChildren<WidgetProps>) {
         uuid,
         updateWidget,
         getWidget,
+        snapshotTableStateRef,
       }}
     >
       {childrenMemo}

@@ -1,10 +1,10 @@
 import get from "lodash/get";
-import { getColumnDefs } from "~/components/General/Table/AgGridUtils";
+import { getColumnDefs } from "~/components/General/Table/TableUtils";
 import { getTableData } from "~/components/General/Table/utils";
 import type { WidgetT } from "~/components/types";
 import { getWidgetColumnDefs, getWidgetDefinition } from "~/lib/utils";
 
-export function processAgGridTableData(
+export function processTableData(
   queryData: any,
   widget: WidgetT,
   decimalDigitsToUse: number,

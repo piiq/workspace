@@ -29,9 +29,6 @@ const hostModules = {
   "react-dom": "reactDom",
   "react-dom/client": "reactDomClient",
   "react/jsx-runtime": "jsxRuntime",
-  "ag-grid-community": "agGrid",
-  "ag-charts-community": "agCharts",
-  "ag-charts-core": "agChartsCore",
 } as const;
 
 async function listFiles(directory: string): Promise<string[]> {
@@ -74,16 +71,6 @@ export async function buildPlugin(
     return { source, path };
   });
   const packageJson = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
-  const plugin: PluginDefinition = (await import(pathToFileURL(entry).href)).default;
-  if (!plugin || typeof plugin !== "object") {
-    throw new Error(`${options.entry} must default-export a PluginDefinition.`);
-  }
-  if (plugin.name !== packageJson.name || plugin.version !== packageJson.version) {
-    throw new Error(
-      "Plugin name and version must match its package.json. Use definePlugin(packageJson, declarations).",
-    );
-  }
-  createPluginDescriptor(plugin, { entry: "entry.js" });
 
   // Each registration evaluates the bundle against that host's dependency instances.
   const result = await build({
@@ -97,6 +84,14 @@ export async function buildPlugin(
         name: "browser-plugin-imports",
         setup(builder) {
           builder.onResolve({ filter: /.*/ }, ({ path }) => {
+            if (
+              /^(?:ag-(?:grid|charts)(?:-|$)|@ag-(?:grid|charts)(?:-[^/]+)?\/)/.test(
+                path,
+              )
+            )
+              throw new Error(
+                `AG libraries are unavailable in Workspace. Use the built-in table and chart interfaces instead: ${path}`,
+              );
             if (isBuiltin(path))
               throw new Error(
                 `Node builtin modules are unavailable in browser plugins: ${path}`,
@@ -118,6 +113,17 @@ export async function buildPlugin(
       `Failed to build ${packageJson.name}:\n${result.logs.map(String).join("\n")}`,
     );
   }
+  const plugin: PluginDefinition = (await import(pathToFileURL(entry).href)).default;
+  if (!plugin || typeof plugin !== "object") {
+    throw new Error(`${options.entry} must default-export a PluginDefinition.`);
+  }
+  if (plugin.name !== packageJson.name || plugin.version !== packageJson.version) {
+    throw new Error(
+      "Plugin name and version must match its package.json. Use definePlugin(packageJson, declarations).",
+    );
+  }
+  createPluginDescriptor(plugin, { entry: "entry.js" });
+
   const bundle = result.outputs.find((artifact) => artifact.kind === "entry-point");
   if (!bundle)
     throw new Error(`Build produced no entry module for ${packageJson.name}.`);

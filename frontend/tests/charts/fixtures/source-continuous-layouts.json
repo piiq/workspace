@@ -1,0 +1,1033 @@
+{
+  "rangeArea:number": {
+    "main": {
+      "plot": {
+        "x": 45,
+        "y": 20,
+        "width": 535,
+        "height": 295
+      },
+      "axes": [
+        {
+          "type": "number",
+          "position": "bottom",
+          "domain": [
+            0,
+            100
+          ],
+          "labels": [
+            {
+              "text": "0",
+              "x": 0,
+              "y": 11
+            },
+            {
+              "text": "20",
+              "x": 107,
+              "y": 11
+            },
+            {
+              "text": "40",
+              "x": 214,
+              "y": 11
+            },
+            {
+              "text": "60",
+              "x": 321,
+              "y": 11
+            },
+            {
+              "text": "80",
+              "x": 428,
+              "y": 11
+            },
+            {
+              "text": "100",
+              "x": 535,
+              "y": 11
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "position": "left",
+          "domain": [
+            5,
+            20
+          ],
+          "labels": [
+            {
+              "text": "5",
+              "x": -11,
+              "y": 295
+            },
+            {
+              "text": "10",
+              "x": -11,
+              "y": 196
+            },
+            {
+              "text": "15",
+              "x": -11,
+              "y": 98
+            },
+            {
+              "text": "20",
+              "x": -11,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "series": [
+        {
+          "nodes": [
+            {
+              "itemId": "high",
+              "midPoint": {
+                "x": 5.3500000000000005,
+                "y": 196.66666666666669
+              },
+              "point": {
+                "x": 5.3500000000000005,
+                "y": 196.66666666666669,
+                "size": 6
+              }
+            },
+            {
+              "itemId": "low",
+              "midPoint": {
+                "x": 5.3500000000000005,
+                "y": 196.66666666666669
+              },
+              "point": {
+                "x": 5.3500000000000005,
+                "y": 196.66666666666669,
+                "size": 6
+              }
+            },
+            {
+              "itemId": "high",
+              "midPoint": {
+                "x": 10.700000000000001,
+                "y": 295
+              },
+              "point": {
+                "x": 10.700000000000001,
+                "y": 295,
+                "size": 6
+              }
+            },
+            {
+              "itemId": "low",
+              "midPoint": {
+                "x": 10.700000000000001,
+                "y": 295
+              },
+              "point": {
+                "x": 10.700000000000001,
+                "y": 295,
+                "size": 6
+              }
+            },
+            {
+              "itemId": "high",
+              "midPoint": {
+                "x": 535,
+                "y": 0
+              },
+              "point": {
+                "x": 535,
+                "y": 0,
+                "size": 6
+              }
+            },
+            {
+              "itemId": "low",
+              "midPoint": {
+                "x": 535,
+                "y": 0
+              },
+              "point": {
+                "x": 535,
+                "y": 0,
+                "size": 6
+              }
+            }
+          ],
+          "paint": []
+        }
+      ]
+    },
+    "mini": {
+      "plot": {
+        "x": 0,
+        "y": 0,
+        "width": 535,
+        "height": 18
+      },
+      "axes": [
+        {
+          "type": "number",
+          "position": "bottom",
+          "domain": [
+            1,
+            100
+          ],
+          "labels": [
+            {
+              "text": "40",
+              "x": 210,
+              "y": 5
+            },
+            {
+              "text": "60",
+              "x": 318,
+              "y": 5
+            },
+            {
+              "text": "80",
+              "x": 426,
+              "y": 5
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "position": "left",
+          "domain": [
+            5,
+            20
+          ],
+          "labels": []
+        }
+      ],
+      "series": [
+        {
+          "nodes": [
+            {
+              "itemId": "high",
+              "midPoint": {
+                "x": 0,
+                "y": 12
+              },
+              "point": {
+                "x": 0,
+                "y": 12,
+                "size": 6
+              }
+            },
+            {
+              "itemId": "low",
+              "midPoint": {
+                "x": 0,
+                "y": 12
+              },
+              "point": {
+                "x": 0,
+                "y": 12,
+                "size": 6
+              }
+            },
+            {
+              "itemId": "high",
+              "midPoint": {
+                "x": 5.404040404040405,
+                "y": 18
+              },
+              "point": {
+                "x": 5.404040404040405,
+                "y": 18,
+                "size": 6
+              }
+            },
+            {
+              "itemId": "low",
+              "midPoint": {
+                "x": 5.404040404040405,
+                "y": 18
+              },
+              "point": {
+                "x": 5.404040404040405,
+                "y": 18,
+                "size": 6
+              }
+            },
+            {
+              "itemId": "high",
+              "midPoint": {
+                "x": 535,
+                "y": 0
+              },
+              "point": {
+                "x": 535,
+                "y": 0,
+                "size": 6
+              }
+            },
+            {
+              "itemId": "low",
+              "midPoint": {
+                "x": 535,
+                "y": 0
+              },
+              "point": {
+                "x": 535,
+                "y": 0,
+                "size": 6
+              }
+            }
+          ],
+          "paint": []
+        }
+      ]
+    }
+  },
+  "rangeBar:number": {
+    "main": {
+      "plot": {
+        "x": 45,
+        "y": 20,
+        "width": 535,
+        "height": 295
+      },
+      "axes": [
+        {
+          "type": "number",
+          "position": "bottom",
+          "domain": [
+            0,
+            120
+          ],
+          "labels": [
+            {
+              "text": "0",
+              "x": 0,
+              "y": 11
+            },
+            {
+              "text": "20",
+              "x": 89,
+              "y": 11
+            },
+            {
+              "text": "40",
+              "x": 178,
+              "y": 11
+            },
+            {
+              "text": "60",
+              "x": 267,
+              "y": 11
+            },
+            {
+              "text": "80",
+              "x": 356,
+              "y": 11
+            },
+            {
+              "text": "100",
+              "x": 445,
+              "y": 11
+            },
+            {
+              "text": "120",
+              "x": 535,
+              "y": 11
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "position": "left",
+          "domain": [
+            5,
+            25
+          ],
+          "labels": [
+            {
+              "text": "5",
+              "x": -11,
+              "y": 295
+            },
+            {
+              "text": "10",
+              "x": -11,
+              "y": 221
+            },
+            {
+              "text": "15",
+              "x": -11,
+              "y": 147
+            },
+            {
+              "text": "20",
+              "x": -11,
+              "y": 73
+            },
+            {
+              "text": "25",
+              "x": -11,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "series": [
+        {
+          "nodes": [
+            {
+              "itemId": "min:0-max:0",
+              "x": 2,
+              "y": 74,
+              "width": 4,
+              "height": 147,
+              "midPoint": {
+                "x": 4,
+                "y": 147.5
+              }
+            },
+            {
+              "itemId": "min:0-max:0",
+              "x": 7,
+              "y": 148,
+              "width": 4,
+              "height": 147,
+              "midPoint": {
+                "x": 9,
+                "y": 221.5
+              }
+            },
+            {
+              "itemId": "min:0-max:0",
+              "x": 444,
+              "y": 0,
+              "width": 4,
+              "height": 74,
+              "midPoint": {
+                "x": 446,
+                "y": 37
+              }
+            }
+          ],
+          "paint": [
+            {
+              "x": 47,
+              "y": 94,
+              "width": 4,
+              "height": 147
+            },
+            {
+              "x": 52,
+              "y": 168,
+              "width": 4,
+              "height": 147
+            },
+            {
+              "x": 489,
+              "y": 20,
+              "width": 4,
+              "height": 74
+            }
+          ]
+        }
+      ]
+    },
+    "mini": {
+      "plot": {
+        "x": 0,
+        "y": 0,
+        "width": 535,
+        "height": 18
+      },
+      "axes": [
+        {
+          "type": "number",
+          "position": "bottom",
+          "domain": [
+            0.5,
+            100.5
+          ],
+          "labels": [
+            {
+              "text": "40",
+              "x": 211,
+              "y": 5
+            },
+            {
+              "text": "60",
+              "x": 318,
+              "y": 5
+            },
+            {
+              "text": "80",
+              "x": 425,
+              "y": 5
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "position": "left",
+          "domain": [
+            5,
+            25
+          ],
+          "labels": []
+        }
+      ],
+      "series": [
+        {
+          "nodes": [
+            {
+              "itemId": "min:0-max:0",
+              "x": 0.35148514851485135,
+              "y": 5,
+              "width": 5.297029702970297,
+              "height": 9,
+              "midPoint": {
+                "x": 3,
+                "y": 9.5
+              }
+            },
+            {
+              "itemId": "min:0-max:0",
+              "x": 5.351485148514851,
+              "y": 9,
+              "width": 5.297029702970297,
+              "height": 9,
+              "midPoint": {
+                "x": 8,
+                "y": 13.5
+              }
+            },
+            {
+              "itemId": "min:0-max:0",
+              "x": 529.3514851485148,
+              "y": 0,
+              "width": 5.297029702970297,
+              "height": 5,
+              "midPoint": {
+                "x": 532,
+                "y": 2.5
+              }
+            }
+          ],
+          "paint": [
+            {
+              "x": 0,
+              "y": 5,
+              "width": 6,
+              "height": 9
+            },
+            {
+              "x": 5,
+              "y": 9,
+              "width": 6,
+              "height": 9
+            },
+            {
+              "x": 529,
+              "y": 0,
+              "width": 6,
+              "height": 5
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "waterfall:number": {
+    "main": {
+      "plot": {
+        "x": 45,
+        "y": 20,
+        "width": 535,
+        "height": 295
+      },
+      "axes": [
+        {
+          "type": "number",
+          "position": "bottom",
+          "domain": [
+            0,
+            120
+          ],
+          "labels": [
+            {
+              "text": "0",
+              "x": 0,
+              "y": 11
+            },
+            {
+              "text": "20",
+              "x": 89,
+              "y": 11
+            },
+            {
+              "text": "40",
+              "x": 178,
+              "y": 11
+            },
+            {
+              "text": "60",
+              "x": 267,
+              "y": 11
+            },
+            {
+              "text": "80",
+              "x": 356,
+              "y": 11
+            },
+            {
+              "text": "100",
+              "x": 445,
+              "y": 11
+            },
+            {
+              "text": "120",
+              "x": 535,
+              "y": 11
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "position": "left",
+          "domain": [
+            0,
+            40
+          ],
+          "labels": [
+            {
+              "text": "0",
+              "x": -11,
+              "y": 295
+            },
+            {
+              "text": "10",
+              "x": -11,
+              "y": 221
+            },
+            {
+              "text": "20",
+              "x": -11,
+              "y": 147
+            },
+            {
+              "text": "30",
+              "x": -11,
+              "y": 73
+            },
+            {
+              "text": "40",
+              "x": -11,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "series": [
+        {
+          "nodes": [
+            {
+              "itemId": "positive",
+              "x": 4,
+              "y": 221,
+              "width": 4.421487603305785,
+              "height": 74,
+              "midPoint": {
+                "x": 6.210743801652892,
+                "y": 258
+              }
+            },
+            {
+              "itemId": "positive",
+              "x": 9,
+              "y": 184,
+              "width": 4.421487603305785,
+              "height": 37,
+              "midPoint": {
+                "x": 11.210743801652892,
+                "y": 202.5
+              }
+            },
+            {
+              "itemId": "positive",
+              "x": 446,
+              "y": 37,
+              "width": 4.421487603305785,
+              "height": 147,
+              "midPoint": {
+                "x": 448.2107438016529,
+                "y": 110.5
+              }
+            }
+          ],
+          "paint": [
+            {
+              "x": 49,
+              "y": 241,
+              "width": 4,
+              "height": 74
+            },
+            {
+              "x": 54,
+              "y": 204,
+              "width": 4,
+              "height": 37
+            },
+            {
+              "x": 491,
+              "y": 57,
+              "width": 4,
+              "height": 147
+            }
+          ]
+        }
+      ]
+    },
+    "mini": {
+      "plot": {
+        "x": 0,
+        "y": 0,
+        "width": 535,
+        "height": 18
+      },
+      "axes": [
+        {
+          "type": "number",
+          "position": "bottom",
+          "domain": [
+            1,
+            100
+          ],
+          "labels": [
+            {
+              "text": "40",
+              "x": 210,
+              "y": 5
+            },
+            {
+              "text": "60",
+              "x": 318,
+              "y": 5
+            },
+            {
+              "text": "80",
+              "x": 426,
+              "y": 5
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "position": "left",
+          "domain": [
+            0,
+            35
+          ],
+          "labels": []
+        }
+      ],
+      "series": [
+        {
+          "nodes": [
+            {
+              "itemId": "positive",
+              "x": 0,
+              "y": 13,
+              "width": 535,
+              "height": 5,
+              "midPoint": {
+                "x": 267.5,
+                "y": 15.5
+              }
+            },
+            {
+              "itemId": "positive",
+              "x": 5,
+              "y": 10,
+              "width": 535,
+              "height": 3,
+              "midPoint": {
+                "x": 272.5,
+                "y": 11.5
+              }
+            },
+            {
+              "itemId": "positive",
+              "x": 535,
+              "y": 0,
+              "width": 535,
+              "height": 10,
+              "midPoint": {
+                "x": 802.5,
+                "y": 5
+              }
+            }
+          ],
+          "paint": [
+            {
+              "x": 0,
+              "y": 13,
+              "width": 535,
+              "height": 5
+            },
+            {
+              "x": 5,
+              "y": 10,
+              "width": 535,
+              "height": 3
+            },
+            {
+              "x": 535,
+              "y": 0,
+              "width": 535,
+              "height": 10
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "waterfall:time": {
+    "main": {
+      "plot": {
+        "x": 45,
+        "y": 20,
+        "width": 535,
+        "height": 295
+      },
+      "axes": [
+        {
+          "type": "time",
+          "position": "bottom",
+          "domain": [
+            "2025-12-31T21:00:00.000Z",
+            "2026-04-30T21:00:00.000Z"
+          ],
+          "labels": [
+            {
+              "text": "2025-12-31 21:00:00",
+              "x": 0,
+              "y": 11
+            },
+            {
+              "text": "2026-04-30 21:00:00",
+              "x": 535,
+              "y": 11
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "position": "left",
+          "domain": [
+            0,
+            40
+          ],
+          "labels": [
+            {
+              "text": "0",
+              "x": -11,
+              "y": 295
+            },
+            {
+              "text": "10",
+              "x": -11,
+              "y": 221
+            },
+            {
+              "text": "20",
+              "x": -11,
+              "y": 147
+            },
+            {
+              "text": "30",
+              "x": -11,
+              "y": 73
+            },
+            {
+              "text": "40",
+              "x": -11,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "series": [
+        {
+          "nodes": [
+            {
+              "itemId": "positive",
+              "x": 1,
+              "y": 221,
+              "width": 4.421487603305785,
+              "height": 74,
+              "midPoint": {
+                "x": 3.2107438016528924,
+                "y": 258
+              }
+            },
+            {
+              "itemId": "positive",
+              "x": 5,
+              "y": 184,
+              "width": 4.421487603305785,
+              "height": 37,
+              "midPoint": {
+                "x": 7.210743801652892,
+                "y": 202.5
+              }
+            },
+            {
+              "itemId": "positive",
+              "x": 442,
+              "y": 37,
+              "width": 4.421487603305785,
+              "height": 147,
+              "midPoint": {
+                "x": 444.2107438016529,
+                "y": 110.5
+              }
+            }
+          ],
+          "paint": [
+            {
+              "x": 46,
+              "y": 241,
+              "width": 4,
+              "height": 74
+            },
+            {
+              "x": 50,
+              "y": 204,
+              "width": 4,
+              "height": 37
+            },
+            {
+              "x": 487,
+              "y": 57,
+              "width": 4,
+              "height": 147
+            }
+          ]
+        }
+      ]
+    },
+    "mini": {
+      "plot": {
+        "x": 0,
+        "y": 0,
+        "width": 535,
+        "height": 18
+      },
+      "axes": [
+        {
+          "type": "time",
+          "position": "bottom",
+          "domain": [
+            "2026-01-01T00:00:00.000Z",
+            "2026-04-10T00:00:00.000Z"
+          ],
+          "labels": [
+            {
+              "text": "Jan  4",
+              "x": 15,
+              "y": 5
+            },
+            {
+              "text": "Jan 25",
+              "x": 129,
+              "y": 5
+            },
+            {
+              "text": "Feb 15",
+              "x": 242,
+              "y": 5
+            },
+            {
+              "text": "Mar  8",
+              "x": 355,
+              "y": 5
+            },
+            {
+              "text": "Mar 29",
+              "x": 469,
+              "y": 5
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "position": "left",
+          "domain": [
+            0,
+            35
+          ],
+          "labels": []
+        }
+      ],
+      "series": [
+        {
+          "nodes": [
+            {
+              "itemId": "positive",
+              "x": 0,
+              "y": 13,
+              "width": 535,
+              "height": 5,
+              "midPoint": {
+                "x": 267.5,
+                "y": 15.5
+              }
+            },
+            {
+              "itemId": "positive",
+              "x": 5,
+              "y": 10,
+              "width": 535,
+              "height": 3,
+              "midPoint": {
+                "x": 272.5,
+                "y": 11.5
+              }
+            },
+            {
+              "itemId": "positive",
+              "x": 535,
+              "y": 0,
+              "width": 535,
+              "height": 10,
+              "midPoint": {
+                "x": 802.5,
+                "y": 5
+              }
+            }
+          ],
+          "paint": [
+            {
+              "x": 0,
+              "y": 13,
+              "width": 535,
+              "height": 5
+            },
+            {
+              "x": 5,
+              "y": 10,
+              "width": 535,
+              "height": 3
+            },
+            {
+              "x": 535,
+              "y": 0,
+              "width": 535,
+              "height": 10
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

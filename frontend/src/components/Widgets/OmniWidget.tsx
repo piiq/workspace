@@ -37,17 +37,20 @@ import { formatZodErrorMessage } from "~/utils/zodErrors";
 import { dispatchCreate } from "../AI/hooks/utils";
 import { Plot } from "../Charting/PlotlyChart";
 import DraggableCard, { LoadingElement } from "../DraggableCard";
-import { getColumnDefs, getContextMenuItems } from "../General/Table/AgGridUtils";
-import { ChartViewButton, ChartViewElement } from "../General/Table/Chart/AgChartView";
 import useChartOptions, {
   useChartToolPanelAction,
 } from "../General/Table/Chart/hooks/useChartOptions";
 import {
+  ChartViewButton,
+  ChartViewElement,
+} from "../General/Table/Chart/TableChartView";
+import {
   GenerateCodeFooter,
   PromptGeneratorOverlay,
 } from "../General/Table/components/PromptGeneratorOverlay";
-import { AgGridProvider } from "../General/Table/hooks";
+import { TableView } from "../General/Table/hooks";
 import { useWidgetParamsPositions } from "../General/Table/NavBar/QueryParams";
+import { getColumnDefs, getContextMenuItems } from "../General/Table/TableUtils";
 import { getTableData } from "../General/Table/utils";
 import { resizeHandle } from "../GridLayout";
 import Icon from "../Icon";
@@ -137,7 +140,7 @@ const ResponseComponent = memo((props: ResponseComponentProps) => {
   const { response, isEditorExpanded } = props;
   const theme = useShallowThemeStore((state) => state.theme);
 
-  const agChartViewProps = useChartOptions();
+  const chartViewProps = useChartOptions();
 
   const widget = useWidgetContext().widget;
   const chartView = widget.storage?.chartView?.enabled;
@@ -259,14 +262,14 @@ const ResponseComponent = memo((props: ResponseComponentProps) => {
         <div
           className={cn("relative flex grow", {
             "min-h-[100px]": !chartView,
-            "h-0 w-0 max-h-0": chartView,
+            "h-0 w-0 max-h-0 overflow-hidden invisible pointer-events-none": chartView,
           })}
         >
-          <AgGridProvider
+          <TableView
             rowData={rowData}
             columnDefs={columnDefs}
             getContextMenuItems={contextMenuItems}
-            {...agChartViewProps}
+            {...chartViewProps}
           />
         </div>
         {showFloatingActions && (

@@ -11,14 +11,15 @@ related:
 
 # Widget Types
 
-`type` in `widgets.json` selects the renderer. Pick the type that matches the shape of the data and the user task, not the type that's easiest to implement.
+`type` in `widgets.json` selects the renderer. Choose it according to the response data and the user's task.
 
 ## Catalog
 
 | Type | Use case | Endpoint returns |
 |------|----------|------------------|
 | `table` | Sortable/filterable rows of structured fields | JSON array of row objects |
-| `table_ssrm` | Large or server-paged table datasets | SSRM-shaped response |
+| `ssrm_table` | Server-paged tables with grouping, filtering and aggregation | JSON object with `rowData` and `rowCount` |
+| `ssrm_advanced` | Server-paged tables with an editable SQL or Python query | JSON object with `rowData` and `rowCount` |
 | `chart` | Plotly visualizations with raw-data toggle | Plotly figure JSON (or rows when `raw=true`) |
 | `metric` | KPI cards with label/value/delta | JSON array of metric objects |
 | `markdown` | Long-form prose, generated commentary | Markdown string |
@@ -30,7 +31,7 @@ related:
 | `multi_file_viewer` | File or document collection viewer | JSON describing the collection |
 | `youtube` | Embedded video content | Video metadata |
 
-> Use the exact widget type string supported by your current Workspace build. Don't invent aliases (`ssrm_table`, `tradingview_chart`, etc.).
+> Use the exact widget type string supported by your current Workspace build. Don't invent aliases (`table_ssrm`, `tradingview_chart`, etc.).
 
 ## Choose a widget type
 
@@ -48,26 +49,31 @@ Walk this list before defaulting to `table`:
 | Live ticker / order book / streaming | `live_grid` |
 | Static instructions or disclaimers | `note` |
 
-## Choose this, not that
+## Renderer guidance
 
-- Simple visualizations on tabular data: `table` with sparkline cells or `chartView`, not `chart`. AG Grid supports `line`, `bar`, `area`, `column`, `pie`/`donut`, `scatter`/`bubble`, `histogram`, `heatmap`, `treemap`, `waterfall`, `radar*`, `boxPlot`, `range*` (full list at https://docs.openbb.co/workspace/developers/widget-types/aggrid-table-charts) as both per-cell sparklines (`type`: `line`/`bar`/`area`) and as a table-wide chart toggle. Reach for `chart` (Plotly) only when (a) AG Grid lacks the type (commonly candlesticks/OHLC), (b) you need annotations, technical indicators, or custom subplot layouts, or (c) the data isn't naturally row-shaped. A simple "show me a line of values per row" is almost always better as a table sparkline or aggrid chartview than a separate Plotly widget.
-- News and articles: `newsfeed`, not `table`. The default reflex is `table`, but `newsfeed` renders title/excerpt/body/date layout natively. The wrong choice ends with rich article content jammed into table cells with no formatting.
-- Long-form commentary: `markdown`, not `table`. Tables are not designed for prose.
-- Document collections where viewing the file is the core UX: `multi_file_viewer`, not links in a table.
-- Boolean toggles, dates, numeric inputs: use the right param `type`, not a `text` dropdown. That belongs in `openbb://workspace/specs/widget-parameters`, not here, but the same rule applies: pick the renderer that fits the shape.
+- Use `table` with `sparkline` cells for per-row trends, or `data.table.chartView` for a chart over table rows. Sparklines support `line`, `bar`/`column`, and `area`. Table charts include line, bar, column, area, pie, scatter, statistical, polar and hierarchy views. Use `chart` for candlestick/OHLC figures, annotated or custom subplot layouts, or data that is not naturally row-shaped.
+- Use `newsfeed` for articles with titles, excerpts, bodies and dates.
+- Use `markdown` for long-form commentary.
+- Use `multi_file_viewer` for document collections that users need to open and read.
+- Set each parameter's `type` according to its value, such as a boolean, date or number. See `openbb://workspace/specs/widget-parameters`.
 
 ## `advanced_charting` and parameter sync
 
-`advanced_charting` (TradingView-style) can join a symbol group, but the wiring is non-obvious:
+`advanced_charting` (TradingView-style) joins a symbol group through these declarations:
 
 1. The widget exposes a hidden grouped param like:
+
    ```json
    { "paramName": "symbol", "type": "endpoint", "label": "Symbol",
      "optionsEndpoint": "/search_tickers", "value": "AAPL", "show": false }
    ```
+
 2. The app-level group uses matching identity: `paramName: "symbol"`, `type: "endpointParam"`.
+
 3. Other grouped widgets share the same `paramName` + `optionsEndpoint`.
+
 4. The chart keeps `data.defaultSymbol` as its startup fallback.
+
 5. The frontend bridges the group's value into TradingView's `setSymbol(...)`, which then triggers `/udf/symbols` and `/udf/history?symbol=...` on the backend.
 
 If those conditions can't be met, prefer a regular `chart` widget.

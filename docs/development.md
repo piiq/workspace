@@ -9,6 +9,22 @@ Source development uses Bun and the Node version specified in [frontend/package.
 - [Backend tests](../backend/tests/README.md): pytest fixtures and database migrations.
 - [Plugin development](plugins.md): SDK interfaces and plugin builds.
 
+## Tables and table charts
+
+Client-side tables use Perspective workers for sorting, filtering, grouping, pivots and expressions. Server-side tables request row windows from their backend, which handles the requested queries. Workspace provides the table controls and saved settings for both modes.
+
+Table charts use Plotly and Canvas. The implementation is in:
+
+- `frontend/src/lib/table/`: data engines, virtualized cells and table controls.
+- `frontend/src/lib/charts/`: chart rendering and settings.
+- `frontend/src/components/General/Table/`: widget requests, saved state and exports.
+
+Table context menus use the shared Workspace dropdown classes in `frontend/src/index.css`.
+
+Tables and table charts are built into the application. Their dependencies are installed and bundled with the frontend. Backend connections use `widgets.json`, `apps.json` and `agents.json`.
+
+Run the isolated renderer suites with `bun run test:table` and `bun run test:charts` from `frontend/`. The [browser test guide](../frontend/tests/e2e/README.md#table-and-chart-renderers) describes their fixtures, external reference comparisons and full application scenarios.
+
 ## Container images
 
 Run the build script from your checkout. Use `./scripts/build-images.sh -h` to list its options:

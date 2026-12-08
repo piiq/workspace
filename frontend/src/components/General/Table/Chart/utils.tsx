@@ -1,46 +1,16 @@
-import type {
-  AgAxisCaptionOptions,
-  AgAxisLabelFormatterParams,
-  AgBubbleSeriesTooltipRendererParams,
-  AgCartesianSeriesTooltipRendererParams,
-  AgCategoryAxisThemeOptions,
-  AgDonutSeriesTooltipRendererParams,
-  AgGroupedCategoryAxisThemeOptions,
-  AgNumberAxisOptions,
-  AgPyramidSeriesTooltipRendererParams,
-  AgRadarSeriesTooltipRendererParams,
-  AgRadialSeriesTooltipRendererParams,
-  AgTimeAxisOptions,
-  AgTooltipRendererResult,
-  AgTreemapSeriesTooltipRendererParams,
-} from "ag-charts-community";
-import type {
-  ChartType,
-  ChartTypeExCombo,
-  ColDef,
-  Column,
-  GridChartContext,
-} from "ag-grid-community";
 import dayjs from "dayjs";
 import type { WidgetColumnDefT, WidgetT } from "~/components/types";
+import type { ChartType, ChartTypeExCombo } from "~/lib/charts/types";
 import { CHART_TYPE_TO_SERIES_TYPE } from "~/lib/constants";
+import type { ColDef, Column } from "~/lib/table/types";
 import { formatNumber, formatNumberMagnitude } from "~/lib/utils";
-import { colDefFormatter } from "../AgGrid";
-import { getColumnDefs, isDate, isDateTime } from "../AgGridUtils";
 import { getWidgetStorage } from "../hooks";
-import type { AgGridElement, ChartDataT } from "../hooks/types";
+import type { ChartDataT, TableRef } from "../hooks/types";
 import { getSelectedRangeData } from "../hooks/useCreateChart";
+import { colDefFormatter } from "../TableCells";
+import { getColumnDefs, isDate, isDateTime } from "../TableUtils";
 
-type ToolTipRendererParams<
-  T = any,
-  CTX = GridChartContext,
-> = AgCartesianSeriesTooltipRendererParams<T, CTX> &
-  AgRadarSeriesTooltipRendererParams<T, CTX> &
-  AgRadialSeriesTooltipRendererParams<T, CTX> &
-  AgBubbleSeriesTooltipRendererParams<T, CTX> &
-  AgTreemapSeriesTooltipRendererParams<T, CTX> &
-  AgDonutSeriesTooltipRendererParams<T, CTX> &
-  AgPyramidSeriesTooltipRendererParams<T, CTX>;
+type ToolTipRendererParams = Record<string, any>;
 
 type CreateDefaultProps = {
   chartType: string;
@@ -95,7 +65,7 @@ export function createDefaultSeries(props: CreateDefaultProps) {
   return {
     label: {
       enabled: false,
-      formatter: (params) => {
+      formatter: (params: Record<string, any>) => {
         if (typeof params.value === "number") {
           return formatNumber(params.value, 0);
         }
@@ -114,7 +84,7 @@ export function createDefaultSeries(props: CreateDefaultProps) {
     },
     tooltip: {
       enabled: true,
-      renderer: (params: ToolTipRendererParams): AgTooltipRendererResult => {
+      renderer: (params: ToolTipRendererParams): Record<string, any> => {
         const { xKey, yKey, seriesId, context, stageKey, valueKey, ...rest } = params;
         const {
           datum,
@@ -139,7 +109,6 @@ export function createDefaultSeries(props: CreateDefaultProps) {
         let headerName: string | undefined;
 
         if (indexColDef) {
-          // @ts-expect-error
           headerName = indexColDef?.valueFormatter({
             value: dateString?.toString(),
             colDef: indexColDef,
@@ -243,14 +212,13 @@ export function createDefaultAxis(props: CreateDefaultProps) {
 
   const defaultTitle = { fontSize: 12, spacing: 10, enabled: true };
 
-  const formatter = (params: AgAxisLabelFormatterParams<GridChartContext>) => {
+  const formatter = (params: Record<string, any>) => {
     const { context, boundSeries } = params;
     const colId = boundSeries?.find((series) => series.key)?.key;
     const indexColDef = context?.api.getColumnDef("Index");
     let headerName: string | undefined;
 
     if (indexColDef) {
-      // @ts-expect-error
       headerName = indexColDef?.valueFormatter({
         value: params.value,
         colDef: indexColDef,
@@ -276,7 +244,7 @@ export function createDefaultAxis(props: CreateDefaultProps) {
       minSpacing: 5,
       formatter,
     },
-  } as AgCategoryAxisThemeOptions<any, GridChartContext>;
+  } as Record<string, any>;
 
   return {
     category: {
@@ -289,13 +257,13 @@ export function createDefaultAxis(props: CreateDefaultProps) {
     "grouped-category": {
       ...category,
       label: { ...category.label, rotation: 0 },
-    } as AgGroupedCategoryAxisThemeOptions,
+    } as Record<string, any>,
     number: {
       position: "left",
       ...(yLabel && { title: { ...defaultTitle, text: yLabel } }),
       crosshair: {
         label: {
-          renderer: (params) => {
+          renderer: (params: Record<string, any>) => {
             if (typeof params.value === "number")
               return { text: formatNumberMagnitude(params.value, 0) };
 
@@ -307,7 +275,7 @@ export function createDefaultAxis(props: CreateDefaultProps) {
         fontSize: 11,
         autoRotate: false,
         avoidCollisions: true,
-        formatter: (params) => {
+        formatter: (params: Record<string, any>) => {
           if (typeof params.value === "number") {
             if (params.value > 1000000 || params.value < -1000000)
               return formatNumberMagnitude(params.value, 2);
@@ -316,7 +284,7 @@ export function createDefaultAxis(props: CreateDefaultProps) {
           return params.value;
         },
       },
-    } as AgNumberAxisOptions,
+    } as Record<string, any>,
     time: {
       position: "bottom",
       ...(xLabel && { title: { ...defaultTitle, text: xLabel } }),
@@ -326,7 +294,7 @@ export function createDefaultAxis(props: CreateDefaultProps) {
         rotation: 0,
         formatter,
       },
-    } as AgTimeAxisOptions,
+    } as Record<string, any>,
   };
 }
 
@@ -335,14 +303,14 @@ export function createChartArtifactAxes(chartType: string) {
     enabled: true,
     fontSize: 11,
     spacing: 10,
-    formatter: (params) => {
+    formatter: (params: Record<string, any>) => {
       const { boundSeries } = params;
 
       const title = new Set(boundSeries?.map((series) => series?.name));
 
       return Array.from(title).join(", ");
     },
-  } as AgAxisCaptionOptions;
+  } as Record<string, any>;
 
   return {
     category: {
@@ -350,7 +318,7 @@ export function createChartArtifactAxes(chartType: string) {
         avoidCollisions: true,
         fontSize: 11,
         autoRotate: false,
-        formatter: (params) => {
+        formatter: (params: Record<string, any>) => {
           if (
             dayjs(params.value).startOf("day").format("MMM DD\n YYYY") ===
             "Invalid Date"
@@ -371,11 +339,11 @@ export function createChartArtifactAxes(chartType: string) {
         },
       },
       title: titleOptions,
-    } as AgCategoryAxisThemeOptions,
+    } as Record<string, any>,
     number: {
       label: {
         fontSize: 11,
-        formatter: (params) => {
+        formatter: (params: Record<string, any>) => {
           if (typeof params.value === "number") {
             return formatNumberMagnitude(params.value, 0).replace(/,/g, "");
           }
@@ -387,7 +355,7 @@ export function createChartArtifactAxes(chartType: string) {
         ...titleOptions,
         enabled: chartType === "scatter",
       },
-    } as AgNumberAxisOptions,
+    } as Record<string, any>,
   };
 }
 
@@ -396,7 +364,7 @@ type ProcessSelectedNodeParams = {
   widgetDefs: { [field: string]: WidgetColumnDefT };
   dates: string[];
   dateField: string;
-  columns: (string | Column<any>)[];
+  columns: (string | Column)[];
   rawRowData: Record<string, any>[];
   rawColumns: string[];
   isReallyTransposed: boolean;
@@ -486,11 +454,11 @@ export function processSelectedNode(params: ProcessSelectedNodeParams) {
 }
 
 export type GetChartDataProps = {
-  gridApi?: AgGridElement["api"];
+  gridApi?: TableRef["api"];
   selectedRowNodes?: any[];
   columnDefs: ColDef[];
   chartType?: string;
-  columns: (string | Column<any>)[];
+  columns: (string | Column)[];
   widget: WidgetT;
   isChartView?: boolean;
 };
@@ -664,7 +632,7 @@ export function getChartData(params: GetChartDataProps) {
         } as WidgetT)
       : columnDefs
     )
-      .filter((col) => rawRowData[0]?.[col.field] !== undefined)
+      .filter((col) => rawRowData.some((row) => row[col.field] !== undefined))
       .sort((a, b) => {
         if (a.cellDataType === "date") return -1;
         if (b.cellDataType === "date") return 1;

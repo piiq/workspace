@@ -1,0 +1,131 @@
+.active-filters.native-filter-banner,
+.native-filter-banner {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  min-height: 32px;
+  border-bottom: 1px solid var(--general-border-secondary, #212127);
+  background: var(--general-bg-secondary, #212127);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  font:
+    12px Inter,
+    system-ui,
+    sans-serif;
+}
+.native-filter-banner .native-filters-icon {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--ds-text-caption, #8a8a90);
+}
+.native-filter-banner .native-filters-icon svg {
+  width: 14px;
+  height: 14px;
+}
+.native-filter-banner .native-filter-chips {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  gap: 4px;
+  scrollbar-width: none;
+}
+.native-filter-banner .native-filter-chips::-webkit-scrollbar {
+  display: none;
+}
+.native-filter-banner .native-filter-chip {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  max-width: 280px;
+  border-radius: 9999px;
+  padding: 2px 2px 2px 8px;
+  background: var(--tag-grey-bg, #4c525d80);
+  color: var(--tag-grey-label, #d9dee7);
+  font-size: 12px;
+  line-height: 18px;
+}
+.native-filter-banner .native-filter-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.native-filter-banner .native-filter-name {
+  font-weight: 500;
+}
+.native-filter-banner .native-filter-chip button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+}
+.native-filter-banner .native-filter-chip button svg {
+  width: 12px;
+  height: 12px;
+}
+.native-filter-banner .native-filter-clear-all {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ds-text-caption, #8a8a90);
+}
+.native-filter-banner .native-filter-clear-all svg {
+  width: 14px;
+  height: 14px;
+}
+.native-filter-banner button:hover {
+  background: var(--general-bg-secondary-hover, #24242a);
+}
+.native-filter-banner button:focus-visible {
+  outline: 1px solid var(--link-color, #33bbff);
+  outline-offset: 0;
+}
+.native-filter-tooltip {
+  position: fixed;
+  z-index: 9999;
+  max-width: 400px;
+  padding: 8px;
+  border-radius: 4px;
+  background: var(--tooltip-bg, #303038);
+  color: var(--general-label, #d9dee7);
+  box-shadow: 0 2px 10px #0006;
+  font:
+    12px / 18px Inter,
+    system-ui,
+    sans-serif;
+}
+:root[data-theme="light"] .native-filter-banner {
+  background: var(--general-bg-secondary, #f3f4f7);
+  border-bottom-color: var(--general-border-secondary, #f3f4f7);
+}
+:root[data-theme="light"] .native-filter-banner .native-filter-chip {
+  background: var(--tag-grey-bg, #d9dee780);
+  color: var(--tag-grey-label, #5c6370);
+}
+:root[data-theme="light"] .native-filter-banner button:hover {
+  background: var(--general-bg-secondary-hover, #ebecf0);
+}
+:root[data-theme="light"] .native-filter-tooltip {
+  background: var(--tooltip-bg, #f7f8f9);
+  color: var(--general-label, #485468);
+  box-shadow: 0 2px 10px #0003;
+}

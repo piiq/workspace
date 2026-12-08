@@ -1,4 +1,3 @@
-import type { ColDef } from "ag-grid-community";
 import dayjs from "dayjs";
 import isoWeek from "dayjs/plugin/isoWeek";
 import isSameOrAfter from "dayjs/plugin/isSameOrAfter";
@@ -15,9 +14,10 @@ import { round } from "lodash";
 import { useCallback, useEffect } from "react";
 import { v4 as uuidLibv4 } from "uuid";
 import type { CreateWidgetParams } from "~/components/AI/hooks/useCreateWidgetFromArtifact";
-import { isDate } from "~/components/General/Table/AgGridUtils";
+import { isDate } from "~/components/General/Table/TableUtils";
 import { areTruthy } from "~/components/General/Table/utils";
 import type { NewWidgetT } from "~/components/types";
+import type { ColumnDefinition } from "~/lib/table/types";
 import { butterflyTypes, MAX_SKILL_SLUG_LENGTH } from "../constants";
 import { useAppStore } from "../state/app";
 import { useAuthStore } from "../state/auth";
@@ -647,7 +647,7 @@ export const magnitudeRegex = /^[+-]?\d+(\.\d+)?([eE][+-]?\d+)?[KMBT]$/;
 
 export function parseValue(
   value: string | number,
-  chartDataType: ColDef["chartDataType"] = "series",
+  chartDataType: ColumnDefinition["chartDataType"] = "series",
 ): number | string {
   try {
     if (isDate(value) || typeof value !== "string" || chartDataType !== "series")

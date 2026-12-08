@@ -13,12 +13,12 @@ vi.mock("~/components/General/Table/hooks", () => ({
   Table: ({ children }: { children: ReactNode }) => (
     <div data-testid="_raw-table">{children}</div>
   ),
-  AgGridProvider: ({ rowData }: { rowData: unknown[] }) => (
+  TableView: ({ rowData }: { rowData: unknown[] }) => (
     <div data-testid="_ag-grid" data-rows={JSON.stringify(rowData)} />
   ),
 }));
 
-vi.mock("~/components/General/Table/AgGridUtils", () => ({
+vi.mock("~/components/General/Table/TableUtils", () => ({
   getColumnDefs: vi.fn(() => []),
   isDate: (_value: any) => false,
 }));

@@ -1,7 +1,9 @@
 import { expect, test } from "@playwright/test";
+import { waitForWorkspace } from "./helpers";
 
 test("help opens without a walkthrough or a generated dashboard", async ({ page }) => {
   await page.goto("/app/help-documentation");
+  await waitForWorkspace(page);
   await expect(page.getByText("Help and Documentation", { exact: true })).toBeVisible();
   await expect(page.getByText("Interactive Walkthrough", { exact: true })).toHaveCount(0);
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -10,6 +12,7 @@ test("help opens without a walkthrough or a generated dashboard", async ({ page 
 
 test("members can configure security", async ({ page }) => {
   await page.goto("/app/settings");
+  await waitForWorkspace(page);
   await page.getByRole("tab", { name: "Security", exact: true }).click();
   await expect(page.getByLabel("Enable 2FA", { exact: true })).toBeEnabled();
   await page.getByLabel("Enable 2FA", { exact: true }).click();
@@ -37,6 +40,7 @@ test("organization policy prevents personal backend connections", async ({ page,
   expect(restricted.ok()).toBeTruthy();
   try {
     await page.goto("/app/connections?modal=connect-backend");
+    await waitForWorkspace(page);
     const dialog = page.getByRole("dialog");
     await expect(dialog.getByRole("status")).toHaveText("Your organization requires backends configured by an administrator.");
     await expect(dialog.getByRole("textbox")).toHaveCount(0);

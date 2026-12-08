@@ -40,7 +40,7 @@ const INITIAL_WIDGET_CONFIG: WidgetConfiguration = {
   enableCharts: false,
   showAll: false,
   chartViewEnabled: false,
-  chartType: "column",
+  chartType: "groupedColumn",
   columnsDefs: [],
   refetchInterval: 900000,
   dataUpdateDisplay: "",

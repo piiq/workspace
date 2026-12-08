@@ -23,6 +23,9 @@ vi.mock("~/components/Widgets/Metric", () => ({
   },
 }));
 
+vi.mock("~/components/General/Table/DataTable", () => ({ default: () => <span>Table content</span> }));
+vi.mock("~/components/General/Table/SQLTable", () => ({ default: () => <span>SQL content</span> }));
+
 function renderWidget(
   type: string,
   widgetId = "example-data",
@@ -223,13 +226,10 @@ describe("widget parameter selection", () => {
 });
 
 describe("widget renderer availability", () => {
-  it("reports the Enterprise requirement for a direct database SQL table", () => {
-    renderWidget("custom", "ag_grid_sql");
-    expect(screen.getByText("Widget renderer unavailable")).toBeInTheDocument();
-    expect(
-      screen.getByText(/Install a compatible @piiq\/ag-enterprise plugin/),
-    ).toBeInTheDocument();
-    expect(screen.queryByTestId("ag-grid-wrapper")).not.toBeInTheDocument();
+  it("renders a built-in database SQL table", async () => {
+    renderWidget("custom", "ag_grid_sql", { connectionType: "sqlite" });
+    expect(screen.queryByText("Widget renderer unavailable")).not.toBeInTheDocument();
+    expect(await screen.findByTestId("ag-grid-wrapper")).toBeInTheDocument();
   });
 
   it.each([
@@ -245,13 +245,10 @@ describe("widget renderer availability", () => {
         table: { columnsDefs: [{ field: "price", sparkline: { type: "line" } }] },
       },
     },
-  ])("keeps an Enterprise-dependent table unavailable without changing its state", (overrides) => {
+  ])("renders charts, pivots, groups, and sparklines without a plugin", async (overrides) => {
     renderWidget("table", "saved-table", overrides);
-    expect(screen.getByText("Widget renderer unavailable")).toBeInTheDocument();
-    expect(
-      screen.getByText(/Install a compatible @piiq\/ag-enterprise plugin/),
-    ).toBeInTheDocument();
-    expect(screen.queryByTestId("ag-grid-wrapper")).not.toBeInTheDocument();
+    expect(screen.queryByText("Widget renderer unavailable")).not.toBeInTheDocument();
+    expect(await screen.findByTestId("ag-grid-wrapper")).toBeInTheDocument();
   });
 
   it("does not treat a chart saved in another table state as an active Enterprise view", async () => {

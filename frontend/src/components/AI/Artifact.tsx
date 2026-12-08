@@ -1,6 +1,3 @@
-import type { AgChartOptions, AgChartTheme } from "ag-charts-community";
-import { AgCharts } from "ag-charts-react";
-import { AgGridReact } from "ag-grid-react";
 import DOMPurify from "dompurify";
 import Markdown from "markdown-to-jsx";
 import {
@@ -18,6 +15,8 @@ import { toast } from "sonner";
 import { Button } from "~/components/ds/atoms/Button";
 import { BaseDialog } from "~/components/ds/dialogs/BaseDialog";
 import { DialogTitle } from "~/components/ds/dialogs/Dialog";
+import type { ChartRenderOptions, ChartTheme } from "~/lib/charts/types";
+import { ChartOptionsView } from "~/lib/charts/WorkspaceChart";
 import { IFRAME_SRCDOC_SANDBOX_ATTRIBUTES } from "~/lib/constants";
 import { getConfig } from "~/lib/runtimeConfig";
 import { useShallowAppStore } from "~/lib/state/app";
@@ -33,17 +32,20 @@ import {
   useShallowCopilotStore,
 } from "~/lib/state/copilot";
 import { useShallowSidebarStore } from "~/lib/state/sidebar";
+import { useTableChartThemesStore } from "~/lib/state/tableChartThemes";
 import { useShallowThemeStore } from "~/lib/state/theme";
+import { PerspectiveTable } from "~/lib/table/ReactTable";
+import { savedTableTheme } from "~/lib/table/theme";
 import { createCustomTemplateTab } from "~/lib/utils/createTemplates";
 import { HTML_SANITIZE_CONFIG } from "~/lib/utils/sanitize";
 import { ConfirmDialog } from "../ds/dialogs/ConfirmDialog";
 import { cn } from "../ds/utils";
-import { convertToReadableLabel, getColumnDefs } from "../General/Table/AgGridUtils";
-import { useAgThemes } from "../General/Table/Chart/themes";
+import { useTableChartThemes } from "../General/Table/Chart/themes";
 import {
   createChartArtifactAxes,
   createDefaultSeries,
 } from "../General/Table/Chart/utils";
+import { convertToReadableLabel, getColumnDefs } from "../General/Table/TableUtils";
 import Icon from "../Icon";
 import Tooltip from "../Tooltip";
 import type { WidgetT } from "../types";
@@ -392,7 +394,8 @@ const defaultColDef = {
 const TableArtifact = memo<ArtifactProps<"table">>(({ artifact, inAiMessage }) => {
   const theme = useShallowThemeStore((state) => state.theme);
   const decimalDigits = useShallowThemeStore((state) => state.decimalDigits);
-  const agTheme = useAgThemes(theme)?.agTheme;
+  const savedTheme = useTableChartThemesStore((state) => state[theme]?.tableTheme);
+  const tableTheme = useMemo(() => savedTableTheme(theme), [theme, savedTheme]);
 
   const isHighlighted = useShallowCopilotStore(
     (s) => s.hoveredCitationWidgetId === artifact.name,
@@ -428,9 +431,9 @@ const TableArtifact = memo<ArtifactProps<"table">>(({ artifact, inAiMessage }) =
           height: `${Math.min(totalHeight, heights.max) + 5}px`,
         }}
       >
-        <AgGridReact
-          className="_ag-grid-artifact"
-          theme={agTheme}
+        <PerspectiveTable
+          className="workspace-table-artifact"
+          theme={tableTheme}
           domLayout="normal"
           headerHeight={heights.header}
           rowHeight={heights.row}
@@ -479,7 +482,7 @@ export const ChartArtifact = memo<ArtifactProps<"chart">>(
   ({ artifact, inAiMessage }) => {
     const theme = useShallowThemeStore((state) => state.theme);
     const decimalPlaces = useShallowThemeStore((state) => state.decimalDigits);
-    const { customChartThemes, chartThemes } = useAgThemes(theme);
+    const { customChartThemes, chartThemes } = useTableChartThemes(theme);
 
     const isHighlighted = useShallowCopilotStore(
       (s) => s.hoveredCitationWidgetId === artifact.name,
@@ -570,10 +573,10 @@ export const ChartArtifact = memo<ArtifactProps<"chart">>(
               axes: createChartArtifactAxes(chartType),
             },
           },
-        } as unknown as AgChartTheme<any, unknown>,
+        } as unknown as ChartTheme,
         animation: { enabled: false },
         keyboard: { enabled: false },
-      } as unknown as AgChartOptions;
+      } as unknown as ChartRenderOptions;
     }, [artifact, chartThemes, customChartThemes]);
 
     const handleCopy = useCallback(() => {
@@ -612,7 +615,11 @@ export const ChartArtifact = memo<ArtifactProps<"chart">>(
       >
         <div className="relative mt-1">
           <div className="grid min-h-[300]">
-            <AgCharts className="h-full w-full" options={chartOptions} />
+            <ChartOptionsView
+              className="h-full w-full"
+              options={chartOptions}
+              presentation="artifact"
+            />
           </div>
           <ArtifactActions
             copyTooltip="Copy chart data"

@@ -1,0 +1,5342 @@
+{
+  "groupedColumn": {
+    "data": [
+      {
+        "label": {
+          "text": "Price"
+        },
+        "enabled": true,
+        "itemId": "price",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#5090dc",
+            "stroke": "#74a8e6",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Volume"
+        },
+        "enabled": true,
+        "itemId": "volume",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#ffa03a",
+            "stroke": "#ffbe70",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Change"
+        },
+        "enabled": true,
+        "itemId": "change",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#459d55",
+            "stroke": "#6cb176",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      }
+    ],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 189,
+      "y": 25
+    },
+    "bbox": {
+      "x": 189,
+      "y": 19.5,
+      "width": 221.615234375,
+      "height": 13
+    },
+    "pagination": {
+      "pages": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "size": [
+        222,
+        12
+      ],
+      "bbox": {
+        "x": 230,
+        "y": -6.5,
+        "width": 69.14453125,
+        "height": 14
+      },
+      "x": 236,
+      "y": -0.5,
+      "marker": 12,
+      "label": {
+        "x": 14,
+        "y": 1,
+        "text": "1 / 1"
+      },
+      "next": 57.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": [
+      {
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 42.6298828125,
+          "height": 11
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Price",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 75,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 56.89013671875,
+          "height": 11
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Volume",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 164,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 57.615234375,
+          "height": 11.92822265625
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Change",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      }
+    ]
+  },
+  "stackedColumn": {
+    "data": [
+      {
+        "label": {
+          "text": "Price"
+        },
+        "enabled": true,
+        "itemId": "price",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#5090dc",
+            "stroke": "#74a8e6",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Volume"
+        },
+        "enabled": true,
+        "itemId": "volume",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#ffa03a",
+            "stroke": "#ffbe70",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Change"
+        },
+        "enabled": true,
+        "itemId": "change",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#459d55",
+            "stroke": "#6cb176",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      }
+    ],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 189,
+      "y": 25
+    },
+    "bbox": {
+      "x": 189,
+      "y": 19.5,
+      "width": 221.615234375,
+      "height": 13
+    },
+    "pagination": {
+      "pages": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "size": [
+        222,
+        12
+      ],
+      "bbox": {
+        "x": 230,
+        "y": -6.5,
+        "width": 69.14453125,
+        "height": 14
+      },
+      "x": 236,
+      "y": -0.5,
+      "marker": 12,
+      "label": {
+        "x": 14,
+        "y": 1,
+        "text": "1 / 1"
+      },
+      "next": 57.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": [
+      {
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 42.6298828125,
+          "height": 11
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Price",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 75,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 56.89013671875,
+          "height": 11
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Volume",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 164,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 57.615234375,
+          "height": 11.92822265625
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Change",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      }
+    ]
+  },
+  "normalizedColumn": {
+    "data": [
+      {
+        "label": {
+          "text": "Price"
+        },
+        "enabled": true,
+        "itemId": "price",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#5090dc",
+            "stroke": "#74a8e6",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Volume"
+        },
+        "enabled": true,
+        "itemId": "volume",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#ffa03a",
+            "stroke": "#ffbe70",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Change"
+        },
+        "enabled": true,
+        "itemId": "change",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#459d55",
+            "stroke": "#6cb176",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      }
+    ],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 189,
+      "y": 25
+    },
+    "bbox": {
+      "x": 189,
+      "y": 19.5,
+      "width": 221.615234375,
+      "height": 13
+    },
+    "pagination": {
+      "pages": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "size": [
+        222,
+        12
+      ],
+      "bbox": {
+        "x": 230,
+        "y": -6.5,
+        "width": 69.14453125,
+        "height": 14
+      },
+      "x": 236,
+      "y": -0.5,
+      "marker": 12,
+      "label": {
+        "x": 14,
+        "y": 1,
+        "text": "1 / 1"
+      },
+      "next": 57.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": [
+      {
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 42.6298828125,
+          "height": 11
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Price",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 75,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 56.89013671875,
+          "height": 11
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Volume",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 164,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 57.615234375,
+          "height": 11.92822265625
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Change",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      }
+    ]
+  },
+  "groupedBar": {
+    "data": [
+      {
+        "label": {
+          "text": "Price"
+        },
+        "enabled": true,
+        "itemId": "price",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#5090dc",
+            "stroke": "#74a8e6",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Volume"
+        },
+        "enabled": true,
+        "itemId": "volume",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#ffa03a",
+            "stroke": "#ffbe70",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Change"
+        },
+        "enabled": true,
+        "itemId": "change",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#459d55",
+            "stroke": "#6cb176",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      }
+    ],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 189,
+      "y": 25
+    },
+    "bbox": {
+      "x": 189,
+      "y": 19.5,
+      "width": 221.615234375,
+      "height": 13
+    },
+    "pagination": {
+      "pages": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "size": [
+        222,
+        12
+      ],
+      "bbox": {
+        "x": 230,
+        "y": -6.5,
+        "width": 69.14453125,
+        "height": 14
+      },
+      "x": 236,
+      "y": -0.5,
+      "marker": 12,
+      "label": {
+        "x": 14,
+        "y": 1,
+        "text": "1 / 1"
+      },
+      "next": 57.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": [
+      {
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 42.6298828125,
+          "height": 11
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Price",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 75,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 56.89013671875,
+          "height": 11
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Volume",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 164,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 57.615234375,
+          "height": 11.92822265625
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Change",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      }
+    ]
+  },
+  "stackedBar": {
+    "data": [
+      {
+        "label": {
+          "text": "Price"
+        },
+        "enabled": true,
+        "itemId": "price",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#5090dc",
+            "stroke": "#74a8e6",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Volume"
+        },
+        "enabled": true,
+        "itemId": "volume",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#ffa03a",
+            "stroke": "#ffbe70",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Change"
+        },
+        "enabled": true,
+        "itemId": "change",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#459d55",
+            "stroke": "#6cb176",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      }
+    ],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 189,
+      "y": 25
+    },
+    "bbox": {
+      "x": 189,
+      "y": 19.5,
+      "width": 221.615234375,
+      "height": 13
+    },
+    "pagination": {
+      "pages": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "size": [
+        222,
+        12
+      ],
+      "bbox": {
+        "x": 230,
+        "y": -6.5,
+        "width": 69.14453125,
+        "height": 14
+      },
+      "x": 236,
+      "y": -0.5,
+      "marker": 12,
+      "label": {
+        "x": 14,
+        "y": 1,
+        "text": "1 / 1"
+      },
+      "next": 57.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": [
+      {
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 42.6298828125,
+          "height": 11
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Price",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 75,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 56.89013671875,
+          "height": 11
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Volume",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 164,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 57.615234375,
+          "height": 11.92822265625
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Change",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      }
+    ]
+  },
+  "normalizedBar": {
+    "data": [
+      {
+        "label": {
+          "text": "Price"
+        },
+        "enabled": true,
+        "itemId": "price",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#5090dc",
+            "stroke": "#74a8e6",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Volume"
+        },
+        "enabled": true,
+        "itemId": "volume",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#ffa03a",
+            "stroke": "#ffbe70",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Change"
+        },
+        "enabled": true,
+        "itemId": "change",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#459d55",
+            "stroke": "#6cb176",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      }
+    ],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 189,
+      "y": 25
+    },
+    "bbox": {
+      "x": 189,
+      "y": 19.5,
+      "width": 221.615234375,
+      "height": 13
+    },
+    "pagination": {
+      "pages": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "size": [
+        222,
+        12
+      ],
+      "bbox": {
+        "x": 230,
+        "y": -6.5,
+        "width": 69.14453125,
+        "height": 14
+      },
+      "x": 236,
+      "y": -0.5,
+      "marker": 12,
+      "label": {
+        "x": 14,
+        "y": 1,
+        "text": "1 / 1"
+      },
+      "next": 57.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": [
+      {
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 42.6298828125,
+          "height": 11
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Price",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 75,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 56.89013671875,
+          "height": 11
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Volume",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 164,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 57.615234375,
+          "height": 11.92822265625
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Change",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      }
+    ]
+  },
+  "line": {
+    "data": [
+      {
+        "label": {
+          "text": "Price"
+        },
+        "enabled": true,
+        "itemId": "price",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "size": 7,
+            "fill": "#5090dc",
+            "stroke": "#74a8e6",
+            "shape": "circle",
+            "fillOpacity": 1,
+            "strokeWidth": 0,
+            "strokeOpacity": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0,
+            "enabled": false
+          },
+          "line": {
+            "stroke": "#5090dc",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Volume"
+        },
+        "enabled": true,
+        "itemId": "volume",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "size": 7,
+            "fill": "#ffa03a",
+            "stroke": "#ffbe70",
+            "shape": "circle",
+            "fillOpacity": 1,
+            "strokeWidth": 0,
+            "strokeOpacity": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0,
+            "enabled": false
+          },
+          "line": {
+            "stroke": "#ffa03a",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Change"
+        },
+        "enabled": true,
+        "itemId": "change",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "size": 7,
+            "fill": "#459d55",
+            "stroke": "#6cb176",
+            "shape": "circle",
+            "fillOpacity": 1,
+            "strokeWidth": 0,
+            "strokeOpacity": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0,
+            "enabled": false
+          },
+          "line": {
+            "stroke": "#459d55",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      }
+    ],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 168,
+      "y": 25
+    },
+    "bbox": {
+      "x": 168,
+      "y": 19.5,
+      "width": 263.615234375,
+      "height": 13
+    },
+    "pagination": {
+      "pages": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "size": [
+        264,
+        11
+      ],
+      "bbox": {
+        "x": 272,
+        "y": -7,
+        "width": 69.14453125,
+        "height": 14
+      },
+      "x": 278,
+      "y": -1,
+      "marker": 12,
+      "label": {
+        "x": 14,
+        "y": 1,
+        "text": "1 / 1"
+      },
+      "next": 57.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": [
+      {
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -3.89501953125,
+          "width": 56.6298828125,
+          "height": 8.19091796875
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Price",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": false
+      },
+      {
+        "visible": true,
+        "x": 89,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -4.201171875,
+          "width": 70.89013671875,
+          "height": 8.52392578125
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Volume",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": false
+      },
+      {
+        "visible": true,
+        "x": 192,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -4.201171875,
+          "width": 71.615234375,
+          "height": 10.62939453125
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Change",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": false
+      }
+    ]
+  },
+  "stackedLine": {
+    "data": [
+      {
+        "label": {
+          "text": "Price"
+        },
+        "enabled": true,
+        "itemId": "price",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "size": 7,
+            "fill": "#5090dc",
+            "stroke": "#74a8e6",
+            "shape": "circle",
+            "fillOpacity": 1,
+            "strokeWidth": 0,
+            "strokeOpacity": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0,
+            "enabled": false
+          },
+          "line": {
+            "stroke": "#5090dc",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Volume"
+        },
+        "enabled": true,
+        "itemId": "volume",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "size": 7,
+            "fill": "#ffa03a",
+            "stroke": "#ffbe70",
+            "shape": "circle",
+            "fillOpacity": 1,
+            "strokeWidth": 0,
+            "strokeOpacity": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0,
+            "enabled": false
+          },
+          "line": {
+            "stroke": "#ffa03a",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Change"
+        },
+        "enabled": true,
+        "itemId": "change",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "size": 7,
+            "fill": "#459d55",
+            "stroke": "#6cb176",
+            "shape": "circle",
+            "fillOpacity": 1,
+            "strokeWidth": 0,
+            "strokeOpacity": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0,
+            "enabled": false
+          },
+          "line": {
+            "stroke": "#459d55",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      }
+    ],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 168,
+      "y": 25
+    },
+    "bbox": {
+      "x": 168,
+      "y": 19.5,
+      "width": 263.615234375,
+      "height": 13
+    },
+    "pagination": {
+      "pages": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "size": [
+        264,
+        11
+      ],
+      "bbox": {
+        "x": 272,
+        "y": -7,
+        "width": 69.14453125,
+        "height": 14
+      },
+      "x": 278,
+      "y": -1,
+      "marker": 12,
+      "label": {
+        "x": 14,
+        "y": 1,
+        "text": "1 / 1"
+      },
+      "next": 57.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": [
+      {
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -3.89501953125,
+          "width": 56.6298828125,
+          "height": 8.19091796875
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Price",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": false
+      },
+      {
+        "visible": true,
+        "x": 89,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -4.201171875,
+          "width": 70.89013671875,
+          "height": 8.52392578125
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Volume",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": false
+      },
+      {
+        "visible": true,
+        "x": 192,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -4.201171875,
+          "width": 71.615234375,
+          "height": 10.62939453125
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Change",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": false
+      }
+    ]
+  },
+  "normalizedLine": {
+    "data": [
+      {
+        "label": {
+          "text": "Price"
+        },
+        "enabled": true,
+        "itemId": "price",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "size": 7,
+            "fill": "#5090dc",
+            "stroke": "#74a8e6",
+            "shape": "circle",
+            "fillOpacity": 1,
+            "strokeWidth": 0,
+            "strokeOpacity": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0,
+            "enabled": false
+          },
+          "line": {
+            "stroke": "#5090dc",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Volume"
+        },
+        "enabled": true,
+        "itemId": "volume",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "size": 7,
+            "fill": "#ffa03a",
+            "stroke": "#ffbe70",
+            "shape": "circle",
+            "fillOpacity": 1,
+            "strokeWidth": 0,
+            "strokeOpacity": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0,
+            "enabled": false
+          },
+          "line": {
+            "stroke": "#ffa03a",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Change"
+        },
+        "enabled": true,
+        "itemId": "change",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "size": 7,
+            "fill": "#459d55",
+            "stroke": "#6cb176",
+            "shape": "circle",
+            "fillOpacity": 1,
+            "strokeWidth": 0,
+            "strokeOpacity": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0,
+            "enabled": false
+          },
+          "line": {
+            "stroke": "#459d55",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      }
+    ],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 168,
+      "y": 25
+    },
+    "bbox": {
+      "x": 168,
+      "y": 19.5,
+      "width": 263.615234375,
+      "height": 13
+    },
+    "pagination": {
+      "pages": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "size": [
+        264,
+        11
+      ],
+      "bbox": {
+        "x": 272,
+        "y": -7,
+        "width": 69.14453125,
+        "height": 14
+      },
+      "x": 278,
+      "y": -1,
+      "marker": 12,
+      "label": {
+        "x": 14,
+        "y": 1,
+        "text": "1 / 1"
+      },
+      "next": 57.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": [
+      {
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -3.89501953125,
+          "width": 56.6298828125,
+          "height": 8.19091796875
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Price",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": false
+      },
+      {
+        "visible": true,
+        "x": 89,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -4.201171875,
+          "width": 70.89013671875,
+          "height": 8.52392578125
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Volume",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": false
+      },
+      {
+        "visible": true,
+        "x": 192,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -4.201171875,
+          "width": 71.615234375,
+          "height": 10.62939453125
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Change",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": false
+      }
+    ]
+  },
+  "area": {
+    "data": [
+      {
+        "label": {
+          "text": "Price"
+        },
+        "enabled": true,
+        "itemId": "price",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "size": 7,
+            "fill": "#5090dc",
+            "fillOpacity": 0.8,
+            "shape": "circle",
+            "stroke": "#74a8e6",
+            "strokeWidth": 0,
+            "strokeOpacity": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0,
+            "enabled": true
+          },
+          "line": {
+            "stroke": "#74a8e6",
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Volume"
+        },
+        "enabled": true,
+        "itemId": "volume",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "size": 7,
+            "fill": "#ffa03a",
+            "fillOpacity": 0.8,
+            "shape": "circle",
+            "stroke": "#ffbe70",
+            "strokeWidth": 0,
+            "strokeOpacity": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0,
+            "enabled": true
+          },
+          "line": {
+            "stroke": "#ffbe70",
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Change"
+        },
+        "enabled": true,
+        "itemId": "change",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "size": 7,
+            "fill": "#459d55",
+            "fillOpacity": 0.8,
+            "shape": "circle",
+            "stroke": "#6cb176",
+            "strokeWidth": 0,
+            "strokeOpacity": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0,
+            "enabled": true
+          },
+          "line": {
+            "stroke": "#6cb176",
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      }
+    ],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 168,
+      "y": 25
+    },
+    "bbox": {
+      "x": 168,
+      "y": 19.5,
+      "width": 263.615234375,
+      "height": 13
+    },
+    "pagination": {
+      "pages": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "size": [
+        264,
+        12
+      ],
+      "bbox": {
+        "x": 272,
+        "y": -6.5,
+        "width": 69.14453125,
+        "height": 14
+      },
+      "x": 278,
+      "y": -0.5,
+      "marker": 12,
+      "label": {
+        "x": 14,
+        "y": 1,
+        "text": "1 / 1"
+      },
+      "next": 57.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": [
+      {
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 56.6298828125,
+          "height": 11
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Price",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 89,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 70.89013671875,
+          "height": 11
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Volume",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 192,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 71.615234375,
+          "height": 11.92822265625
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Change",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": true
+      }
+    ]
+  },
+  "stackedArea": {
+    "data": [
+      {
+        "label": {
+          "text": "Price"
+        },
+        "enabled": true,
+        "itemId": "price",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "size": 7,
+            "fill": "#5090dc",
+            "fillOpacity": 0.8,
+            "shape": "circle",
+            "stroke": "#74a8e6",
+            "strokeWidth": 0,
+            "strokeOpacity": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0,
+            "enabled": true
+          },
+          "line": {
+            "stroke": "#74a8e6",
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Volume"
+        },
+        "enabled": true,
+        "itemId": "volume",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "size": 7,
+            "fill": "#ffa03a",
+            "fillOpacity": 0.8,
+            "shape": "circle",
+            "stroke": "#ffbe70",
+            "strokeWidth": 0,
+            "strokeOpacity": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0,
+            "enabled": true
+          },
+          "line": {
+            "stroke": "#ffbe70",
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Change"
+        },
+        "enabled": true,
+        "itemId": "change",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "size": 7,
+            "fill": "#459d55",
+            "fillOpacity": 0.8,
+            "shape": "circle",
+            "stroke": "#6cb176",
+            "strokeWidth": 0,
+            "strokeOpacity": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0,
+            "enabled": true
+          },
+          "line": {
+            "stroke": "#6cb176",
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      }
+    ],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 168,
+      "y": 25
+    },
+    "bbox": {
+      "x": 168,
+      "y": 19.5,
+      "width": 263.615234375,
+      "height": 13
+    },
+    "pagination": {
+      "pages": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "size": [
+        264,
+        12
+      ],
+      "bbox": {
+        "x": 272,
+        "y": -6.5,
+        "width": 69.14453125,
+        "height": 14
+      },
+      "x": 278,
+      "y": -0.5,
+      "marker": 12,
+      "label": {
+        "x": 14,
+        "y": 1,
+        "text": "1 / 1"
+      },
+      "next": 57.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": [
+      {
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 56.6298828125,
+          "height": 11
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Price",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 89,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 70.89013671875,
+          "height": 11
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Volume",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 192,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 71.615234375,
+          "height": 11.92822265625
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Change",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": true
+      }
+    ]
+  },
+  "normalizedArea": {
+    "data": [
+      {
+        "label": {
+          "text": "Price"
+        },
+        "enabled": true,
+        "itemId": "price",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "size": 7,
+            "fill": "#5090dc",
+            "fillOpacity": 0.8,
+            "shape": "circle",
+            "stroke": "#74a8e6",
+            "strokeWidth": 0,
+            "strokeOpacity": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0,
+            "enabled": true
+          },
+          "line": {
+            "stroke": "#74a8e6",
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Volume"
+        },
+        "enabled": true,
+        "itemId": "volume",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "size": 7,
+            "fill": "#ffa03a",
+            "fillOpacity": 0.8,
+            "shape": "circle",
+            "stroke": "#ffbe70",
+            "strokeWidth": 0,
+            "strokeOpacity": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0,
+            "enabled": true
+          },
+          "line": {
+            "stroke": "#ffbe70",
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Change"
+        },
+        "enabled": true,
+        "itemId": "change",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "size": 7,
+            "fill": "#459d55",
+            "fillOpacity": 0.8,
+            "shape": "circle",
+            "stroke": "#6cb176",
+            "strokeWidth": 0,
+            "strokeOpacity": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0,
+            "enabled": true
+          },
+          "line": {
+            "stroke": "#6cb176",
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      }
+    ],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 168,
+      "y": 25
+    },
+    "bbox": {
+      "x": 168,
+      "y": 19.5,
+      "width": 263.615234375,
+      "height": 13
+    },
+    "pagination": {
+      "pages": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "size": [
+        264,
+        12
+      ],
+      "bbox": {
+        "x": 272,
+        "y": -6.5,
+        "width": 69.14453125,
+        "height": 14
+      },
+      "x": 278,
+      "y": -0.5,
+      "marker": 12,
+      "label": {
+        "x": 14,
+        "y": 1,
+        "text": "1 / 1"
+      },
+      "next": 57.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": [
+      {
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 56.6298828125,
+          "height": 11
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Price",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 89,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 70.89013671875,
+          "height": 11
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Volume",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 192,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 71.615234375,
+          "height": 11.92822265625
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Change",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": true
+      }
+    ]
+  },
+  "pie": {
+    "data": [
+      {
+        "label": {
+          "text": "Alpha"
+        },
+        "enabled": true,
+        "itemId": 0,
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#5090dc",
+            "stroke": "#74a8e6",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Beta"
+        },
+        "enabled": true,
+        "itemId": 1,
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#ffa03a",
+            "stroke": "#ffbe70",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Gamma"
+        },
+        "enabled": true,
+        "itemId": 2,
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#459d55",
+            "stroke": "#6cb176",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      }
+    ],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 193,
+      "y": 25
+    },
+    "bbox": {
+      "x": 193,
+      "y": 19.5,
+      "width": 212.140625,
+      "height": 13
+    },
+    "pagination": {
+      "pages": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "size": [
+        213,
+        12
+      ],
+      "bbox": {
+        "x": 221,
+        "y": -6.5,
+        "width": 69.14453125,
+        "height": 14
+      },
+      "x": 227,
+      "y": -0.5,
+      "marker": 12,
+      "label": {
+        "x": 14,
+        "y": 1,
+        "text": "1 / 1"
+      },
+      "next": 57.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": [
+      {
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 46.958984375,
+          "height": 11.869140625
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Alpha",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 79,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 41.03466796875,
+          "height": 11
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Beta",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 153,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 59.140625,
+          "height": 11
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Gamma",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      }
+    ]
+  },
+  "donut": {
+    "data": [
+      {
+        "label": {
+          "text": "Price - Alpha"
+        },
+        "enabled": true,
+        "itemId": 0,
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#5090dc",
+            "stroke": "#74a8e6",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Price - Beta"
+        },
+        "enabled": true,
+        "itemId": 1,
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#ffa03a",
+            "stroke": "#ffbe70",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Price - Gamma"
+        },
+        "enabled": true,
+        "itemId": 2,
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#459d55",
+            "stroke": "#6cb176",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Volume - Alpha"
+        },
+        "enabled": true,
+        "itemId": 0,
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#5090dc",
+            "stroke": "#74a8e6",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Volume - Beta"
+        },
+        "enabled": true,
+        "itemId": 1,
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#ffa03a",
+            "stroke": "#ffbe70",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Volume - Gamma"
+        },
+        "enabled": true,
+        "itemId": 2,
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#459d55",
+            "stroke": "#6cb176",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Change - Alpha"
+        },
+        "enabled": true,
+        "itemId": 0,
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#5090dc",
+            "stroke": "#74a8e6",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Change - Beta"
+        },
+        "enabled": true,
+        "itemId": 1,
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#ffa03a",
+            "stroke": "#ffbe70",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Change - Gamma"
+        },
+        "enabled": true,
+        "itemId": 2,
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#459d55",
+            "stroke": "#6cb176",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      }
+    ],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 73,
+      "y": 25
+    },
+    "bbox": {
+      "x": 73,
+      "y": 19.5,
+      "width": 453.14453125,
+      "height": 32
+    },
+    "pagination": {
+      "pages": [
+        {
+          "start": 0,
+          "end": 5
+        },
+        {
+          "start": 6,
+          "end": 8
+        }
+      ],
+      "size": [
+        376,
+        32
+      ],
+      "bbox": {
+        "x": 384,
+        "y": 3.5,
+        "width": 69.14453125,
+        "height": 14
+      },
+      "x": 390,
+      "y": 9.5,
+      "marker": 12,
+      "label": {
+        "x": 14,
+        "y": 1,
+        "text": "1 / 2"
+      },
+      "next": 57.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": [
+      {
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 86.318359375,
+          "height": 11.869140625
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Price - Alpha",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 133,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 80.39404296875,
+          "height": 11
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Price - Beta",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 260,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 98.5,
+          "height": 11
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Price - Gamma",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 0,
+        "y": 19,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 100.57861328125,
+          "height": 11.869140625
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Volume - Alpha",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 133,
+        "y": 19,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 94.654296875,
+          "height": 11
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Volume - Beta",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 260,
+        "y": 19,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 112.76025390625,
+          "height": 11
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Volume - Gamma",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": false,
+        "x": 0,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 101.3037109375,
+          "height": 11.92822265625
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Change - Alpha",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": false,
+        "x": 0,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 95.37939453125,
+          "height": 11.92822265625
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Change - Beta",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": false,
+        "x": 0,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 113.4853515625,
+          "height": 11.92822265625
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Change - Gamma",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      }
+    ]
+  },
+  "scatter": {
+    "data": [],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 0,
+      "y": 0
+    },
+    "bbox": {
+      "x": -7.5,
+      "y": -7.5,
+      "width": 75.14453125,
+      "height": 17.5
+    },
+    "pagination": {
+      "pages": [],
+      "size": [
+        0,
+        0
+      ],
+      "bbox": {
+        "x": -7.5,
+        "y": -7.5,
+        "width": 75.14453125,
+        "height": 15.5
+      },
+      "x": 0,
+      "y": 0,
+      "marker": 12,
+      "label": {
+        "x": 15.5,
+        "y": 1,
+        "text": "1 / 0"
+      },
+      "next": 60.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": []
+  },
+  "bubble": {
+    "data": [],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 0,
+      "y": 0
+    },
+    "bbox": {
+      "x": -7.5,
+      "y": -7.5,
+      "width": 75.14453125,
+      "height": 17.5
+    },
+    "pagination": {
+      "pages": [],
+      "size": [
+        0,
+        0
+      ],
+      "bbox": {
+        "x": -7.5,
+        "y": -7.5,
+        "width": 75.14453125,
+        "height": 15.5
+      },
+      "x": 0,
+      "y": 0,
+      "marker": 12,
+      "label": {
+        "x": 15.5,
+        "y": 1,
+        "text": "1 / 0"
+      },
+      "next": 60.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": []
+  },
+  "histogram": {
+    "data": [],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 0,
+      "y": 0
+    },
+    "bbox": {
+      "x": -7.5,
+      "y": -7.5,
+      "width": 75.14453125,
+      "height": 17.5
+    },
+    "pagination": {
+      "pages": [],
+      "size": [
+        0,
+        0
+      ],
+      "bbox": {
+        "x": -7.5,
+        "y": -7.5,
+        "width": 75.14453125,
+        "height": 15.5
+      },
+      "x": 0,
+      "y": 0,
+      "marker": 12,
+      "label": {
+        "x": 15.5,
+        "y": 1,
+        "text": "1 / 0"
+      },
+      "next": 60.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": []
+  },
+  "radarLine": {
+    "data": [
+      {
+        "label": {
+          "text": "Price"
+        },
+        "enabled": true,
+        "itemId": "price",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "shape": "circle",
+            "enabled": true,
+            "fill": "#5090dc",
+            "stroke": "#74a8e6",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          },
+          "line": {
+            "stroke": "#5090dc",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Volume"
+        },
+        "enabled": true,
+        "itemId": "volume",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "shape": "circle",
+            "enabled": true,
+            "fill": "#ffa03a",
+            "stroke": "#ffbe70",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          },
+          "line": {
+            "stroke": "#ffa03a",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Change"
+        },
+        "enabled": true,
+        "itemId": "change",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "shape": "circle",
+            "enabled": true,
+            "fill": "#459d55",
+            "stroke": "#6cb176",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          },
+          "line": {
+            "stroke": "#459d55",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      }
+    ],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 168,
+      "y": 25
+    },
+    "bbox": {
+      "x": 168,
+      "y": 19.5,
+      "width": 263.615234375,
+      "height": 13
+    },
+    "pagination": {
+      "pages": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "size": [
+        264,
+        12
+      ],
+      "bbox": {
+        "x": 272,
+        "y": -6.5,
+        "width": 69.14453125,
+        "height": 14
+      },
+      "x": 278,
+      "y": -0.5,
+      "marker": 12,
+      "label": {
+        "x": 14,
+        "y": 1,
+        "text": "1 / 1"
+      },
+      "next": 57.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": [
+      {
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 56.6298828125,
+          "height": 11
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Price",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 89,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 70.89013671875,
+          "height": 11
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Volume",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 192,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 71.615234375,
+          "height": 11.92822265625
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Change",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": true
+      }
+    ]
+  },
+  "radarArea": {
+    "data": [
+      {
+        "label": {
+          "text": "Price"
+        },
+        "enabled": true,
+        "itemId": "price",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "shape": "circle",
+            "enabled": false,
+            "fill": "#5090dc",
+            "stroke": "#74a8e6",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          },
+          "line": {
+            "stroke": "#74a8e6",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Volume"
+        },
+        "enabled": true,
+        "itemId": "volume",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "shape": "circle",
+            "enabled": false,
+            "fill": "#ffa03a",
+            "stroke": "#ffbe70",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          },
+          "line": {
+            "stroke": "#ffbe70",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Change"
+        },
+        "enabled": true,
+        "itemId": "change",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "shape": "circle",
+            "enabled": false,
+            "fill": "#459d55",
+            "stroke": "#6cb176",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          },
+          "line": {
+            "stroke": "#6cb176",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      }
+    ],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 168,
+      "y": 25
+    },
+    "bbox": {
+      "x": 168,
+      "y": 19.5,
+      "width": 263.615234375,
+      "height": 13
+    },
+    "pagination": {
+      "pages": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "size": [
+        264,
+        11
+      ],
+      "bbox": {
+        "x": 272,
+        "y": -7,
+        "width": 69.14453125,
+        "height": 14
+      },
+      "x": 278,
+      "y": -1,
+      "marker": 12,
+      "label": {
+        "x": 14,
+        "y": 1,
+        "text": "1 / 1"
+      },
+      "next": 57.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": [
+      {
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -3.89501953125,
+          "width": 56.6298828125,
+          "height": 8.19091796875
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Price",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": false
+      },
+      {
+        "visible": true,
+        "x": 89,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -4.201171875,
+          "width": 70.89013671875,
+          "height": 8.52392578125
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Volume",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": false
+      },
+      {
+        "visible": true,
+        "x": 192,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -4.201171875,
+          "width": 71.615234375,
+          "height": 10.62939453125
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Change",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": false
+      }
+    ]
+  },
+  "radialColumn": {
+    "data": [
+      {
+        "label": {
+          "text": "Price"
+        },
+        "enabled": true,
+        "itemId": "price",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#5090dc",
+            "stroke": "#74a8e6",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Volume"
+        },
+        "enabled": true,
+        "itemId": "volume",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#ffa03a",
+            "stroke": "#ffbe70",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Change"
+        },
+        "enabled": true,
+        "itemId": "change",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#459d55",
+            "stroke": "#6cb176",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      }
+    ],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 189,
+      "y": 25
+    },
+    "bbox": {
+      "x": 189,
+      "y": 19.5,
+      "width": 221.615234375,
+      "height": 13
+    },
+    "pagination": {
+      "pages": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "size": [
+        222,
+        12
+      ],
+      "bbox": {
+        "x": 230,
+        "y": -6.5,
+        "width": 69.14453125,
+        "height": 14
+      },
+      "x": 236,
+      "y": -0.5,
+      "marker": 12,
+      "label": {
+        "x": 14,
+        "y": 1,
+        "text": "1 / 1"
+      },
+      "next": 57.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": [
+      {
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 42.6298828125,
+          "height": 11
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Price",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 75,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 56.89013671875,
+          "height": 11
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Volume",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 164,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 57.615234375,
+          "height": 11.92822265625
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Change",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      }
+    ]
+  },
+  "radialBar": {
+    "data": [
+      {
+        "label": {
+          "text": "Price"
+        },
+        "enabled": true,
+        "itemId": "price",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#5090dc",
+            "stroke": "#74a8e6",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Volume"
+        },
+        "enabled": true,
+        "itemId": "volume",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#ffa03a",
+            "stroke": "#ffbe70",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Change"
+        },
+        "enabled": true,
+        "itemId": "change",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#459d55",
+            "stroke": "#6cb176",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      }
+    ],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 189,
+      "y": 25
+    },
+    "bbox": {
+      "x": 189,
+      "y": 19.5,
+      "width": 221.615234375,
+      "height": 13
+    },
+    "pagination": {
+      "pages": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "size": [
+        222,
+        12
+      ],
+      "bbox": {
+        "x": 230,
+        "y": -6.5,
+        "width": 69.14453125,
+        "height": 14
+      },
+      "x": 236,
+      "y": -0.5,
+      "marker": 12,
+      "label": {
+        "x": 14,
+        "y": 1,
+        "text": "1 / 1"
+      },
+      "next": 57.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": [
+      {
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 42.6298828125,
+          "height": 11
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Price",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 75,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 56.89013671875,
+          "height": 11
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Volume",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 164,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 57.615234375,
+          "height": 11.92822265625
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Change",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      }
+    ]
+  },
+  "nightingale": {
+    "data": [
+      {
+        "label": {
+          "text": "Price"
+        },
+        "enabled": true,
+        "itemId": "price",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#5090dc",
+            "stroke": "#151518",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Volume"
+        },
+        "enabled": true,
+        "itemId": "volume",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#ffa03a",
+            "stroke": "#151518",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Change"
+        },
+        "enabled": true,
+        "itemId": "change",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#459d55",
+            "stroke": "#151518",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      }
+    ],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 189,
+      "y": 25
+    },
+    "bbox": {
+      "x": 189,
+      "y": 19.5,
+      "width": 221.615234375,
+      "height": 13
+    },
+    "pagination": {
+      "pages": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "size": [
+        222,
+        12
+      ],
+      "bbox": {
+        "x": 230,
+        "y": -6.5,
+        "width": 69.14453125,
+        "height": 14
+      },
+      "x": 236,
+      "y": -0.5,
+      "marker": 12,
+      "label": {
+        "x": 14,
+        "y": 1,
+        "text": "1 / 1"
+      },
+      "next": 57.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": [
+      {
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 42.6298828125,
+          "height": 11
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Price",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 75,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 56.89013671875,
+          "height": 11
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Volume",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 164,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 57.615234375,
+          "height": 11.92822265625
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Change",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      }
+    ]
+  },
+  "rangeBar": {
+    "data": [
+      {
+        "label": {
+          "text": "Price"
+        },
+        "enabled": true,
+        "itemId": "min:0-max:0",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#5090dc",
+            "stroke": "#74a8e6",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Volume"
+        },
+        "enabled": true,
+        "itemId": "min:1-max:1",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#ffa03a",
+            "stroke": "#ffbe70",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Change"
+        },
+        "enabled": true,
+        "itemId": "min:2-max:2",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#459d55",
+            "stroke": "#6cb176",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      }
+    ],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 189,
+      "y": 25
+    },
+    "bbox": {
+      "x": 189,
+      "y": 19.5,
+      "width": 221.615234375,
+      "height": 13
+    },
+    "pagination": {
+      "pages": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "size": [
+        222,
+        12
+      ],
+      "bbox": {
+        "x": 230,
+        "y": -6.5,
+        "width": 69.14453125,
+        "height": 14
+      },
+      "x": 236,
+      "y": -0.5,
+      "marker": 12,
+      "label": {
+        "x": 14,
+        "y": 1,
+        "text": "1 / 1"
+      },
+      "next": 57.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": [
+      {
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 42.6298828125,
+          "height": 11
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Price",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 75,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 56.89013671875,
+          "height": 11
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Volume",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 164,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 57.615234375,
+          "height": 11.92822265625
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Change",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      }
+    ]
+  },
+  "rangeArea": {
+    "data": [
+      {
+        "label": {
+          "text": "Price"
+        },
+        "enabled": true,
+        "itemId": "min:0-max:0",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "shape": "circle",
+            "fill": "#5090dc",
+            "stroke": "#74a8e6",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          },
+          "line": {
+            "stroke": "#74a8e6",
+            "strokeOpacity": 1,
+            "strokeWidth": 1,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Volume"
+        },
+        "enabled": true,
+        "itemId": "min:1-max:1",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "shape": "circle",
+            "fill": "#ffa03a",
+            "stroke": "#ffbe70",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          },
+          "line": {
+            "stroke": "#ffbe70",
+            "strokeOpacity": 1,
+            "strokeWidth": 1,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Change"
+        },
+        "enabled": true,
+        "itemId": "min:2-max:2",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "shape": "circle",
+            "fill": "#459d55",
+            "stroke": "#6cb176",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          },
+          "line": {
+            "stroke": "#6cb176",
+            "strokeOpacity": 1,
+            "strokeWidth": 1,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      }
+    ],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 168,
+      "y": 25
+    },
+    "bbox": {
+      "x": 168,
+      "y": 19.5,
+      "width": 263.615234375,
+      "height": 13
+    },
+    "pagination": {
+      "pages": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "size": [
+        264,
+        12
+      ],
+      "bbox": {
+        "x": 272,
+        "y": -6.5,
+        "width": 69.14453125,
+        "height": 14
+      },
+      "x": 278,
+      "y": -0.5,
+      "marker": 12,
+      "label": {
+        "x": 14,
+        "y": 1,
+        "text": "1 / 1"
+      },
+      "next": 57.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": [
+      {
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 56.6298828125,
+          "height": 11
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Price",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 89,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 70.89013671875,
+          "height": 11
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Volume",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 192,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 71.615234375,
+          "height": 11.92822265625
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Change",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": true
+      }
+    ]
+  },
+  "boxPlot": {
+    "data": [
+      {
+        "label": {
+          "text": "Price"
+        },
+        "enabled": true,
+        "itemId": "BoxPlotSeries-1",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#273a53",
+            "fillOpacity": 1,
+            "stroke": "#74a8e6",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Volume"
+        },
+        "enabled": true,
+        "itemId": "BoxPlotSeries-2",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#5b3f22",
+            "fillOpacity": 1,
+            "stroke": "#ffbe70",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Change"
+        },
+        "enabled": true,
+        "itemId": "BoxPlotSeries-3",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#233e2a",
+            "fillOpacity": 1,
+            "stroke": "#6cb176",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      }
+    ],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 189,
+      "y": 25
+    },
+    "bbox": {
+      "x": 189,
+      "y": 19.5,
+      "width": 221.615234375,
+      "height": 13
+    },
+    "pagination": {
+      "pages": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "size": [
+        222,
+        12
+      ],
+      "bbox": {
+        "x": 230,
+        "y": -6.5,
+        "width": 69.14453125,
+        "height": 14
+      },
+      "x": 236,
+      "y": -0.5,
+      "marker": 12,
+      "label": {
+        "x": 14,
+        "y": 1,
+        "text": "1 / 1"
+      },
+      "next": 57.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": [
+      {
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 42.6298828125,
+          "height": 11
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Price",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 75,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 56.89013671875,
+          "height": 11
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Volume",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 164,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 57.615234375,
+          "height": 11.92822265625
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Change",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      }
+    ]
+  },
+  "waterfall": {
+    "data": [
+      {
+        "label": {
+          "text": "Positive"
+        },
+        "enabled": true,
+        "itemId": "positive",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#5090dc",
+            "stroke": "#74a8e6",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Negative"
+        },
+        "enabled": true,
+        "itemId": "negative",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#ffa03a",
+            "stroke": "#ffbe70",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      }
+    ],
+    "toggleSeries": false,
+    "visible": true,
+    "group": {
+      "x": 222,
+      "y": 25
+    },
+    "bbox": {
+      "x": 222,
+      "y": 19.5,
+      "width": 155.56005859375,
+      "height": 13
+    },
+    "pagination": {
+      "pages": [
+        {
+          "start": 0,
+          "end": 1
+        }
+      ],
+      "size": [
+        156,
+        12
+      ],
+      "bbox": {
+        "x": 164,
+        "y": -6.5,
+        "width": 69.14453125,
+        "height": 14
+      },
+      "x": 170,
+      "y": -0.5,
+      "marker": 12,
+      "label": {
+        "x": 14,
+        "y": 1,
+        "text": "1 / 1"
+      },
+      "next": 57.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": [
+      {
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 58.109375,
+          "height": 11
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Positive",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 91,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 64.56005859375,
+          "height": 11.92822265625
+        },
+        "label": {
+          "x": 16,
+          "y": 1,
+          "text": "Negative",
+          "baseline": "middle"
+        },
+        "lineVisible": false,
+        "markerVisible": true
+      }
+    ]
+  },
+  "treemap": {
+    "data": [],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 0,
+      "y": 0
+    },
+    "bbox": {
+      "x": -7.5,
+      "y": -7.5,
+      "width": 75.14453125,
+      "height": 17.5
+    },
+    "pagination": {
+      "pages": [],
+      "size": [
+        0,
+        0
+      ],
+      "bbox": {
+        "x": -7.5,
+        "y": -7.5,
+        "width": 75.14453125,
+        "height": 15.5
+      },
+      "x": 0,
+      "y": 0,
+      "marker": 12,
+      "label": {
+        "x": 15.5,
+        "y": 1,
+        "text": "1 / 0"
+      },
+      "next": 60.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": []
+  },
+  "sunburst": {
+    "data": [],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 0,
+      "y": 0
+    },
+    "bbox": {
+      "x": -7.5,
+      "y": -7.5,
+      "width": 75.14453125,
+      "height": 17.5
+    },
+    "pagination": {
+      "pages": [],
+      "size": [
+        0,
+        0
+      ],
+      "bbox": {
+        "x": -7.5,
+        "y": -7.5,
+        "width": 75.14453125,
+        "height": 15.5
+      },
+      "x": 0,
+      "y": 0,
+      "marker": 12,
+      "label": {
+        "x": 15.5,
+        "y": 1,
+        "text": "1 / 0"
+      },
+      "next": 60.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": []
+  },
+  "heatmap": {
+    "data": [],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 0,
+      "y": 0
+    },
+    "bbox": {
+      "x": -7.5,
+      "y": -7.5,
+      "width": 75.14453125,
+      "height": 17.5
+    },
+    "pagination": {
+      "pages": [],
+      "size": [
+        0,
+        0
+      ],
+      "bbox": {
+        "x": -7.5,
+        "y": -7.5,
+        "width": 75.14453125,
+        "height": 15.5
+      },
+      "x": 0,
+      "y": 0,
+      "marker": 12,
+      "label": {
+        "x": 15.5,
+        "y": 1,
+        "text": "1 / 0"
+      },
+      "next": 60.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": []
+  },
+  "funnel": {
+    "data": [],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 0,
+      "y": 0
+    },
+    "bbox": {
+      "x": -7.5,
+      "y": -7.5,
+      "width": 75.14453125,
+      "height": 17.5
+    },
+    "pagination": {
+      "pages": [],
+      "size": [
+        0,
+        0
+      ],
+      "bbox": {
+        "x": -7.5,
+        "y": -7.5,
+        "width": 75.14453125,
+        "height": 15.5
+      },
+      "x": 0,
+      "y": 0,
+      "marker": 12,
+      "label": {
+        "x": 15.5,
+        "y": 1,
+        "text": "1 / 0"
+      },
+      "next": 60.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": []
+  },
+  "coneFunnel": {
+    "data": [],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 0,
+      "y": 0
+    },
+    "bbox": {
+      "x": -7.5,
+      "y": -7.5,
+      "width": 75.14453125,
+      "height": 17.5
+    },
+    "pagination": {
+      "pages": [],
+      "size": [
+        0,
+        0
+      ],
+      "bbox": {
+        "x": -7.5,
+        "y": -7.5,
+        "width": 75.14453125,
+        "height": 15.5
+      },
+      "x": 0,
+      "y": 0,
+      "marker": 12,
+      "label": {
+        "x": 15.5,
+        "y": 1,
+        "text": "1 / 0"
+      },
+      "next": 60.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": []
+  },
+  "pyramid": {
+    "data": [],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 0,
+      "y": 0
+    },
+    "bbox": {
+      "x": -7.5,
+      "y": -7.5,
+      "width": 75.14453125,
+      "height": 17.5
+    },
+    "pagination": {
+      "pages": [],
+      "size": [
+        0,
+        0
+      ],
+      "bbox": {
+        "x": -7.5,
+        "y": -7.5,
+        "width": 75.14453125,
+        "height": 15.5
+      },
+      "x": 0,
+      "y": 0,
+      "marker": 12,
+      "label": {
+        "x": 15.5,
+        "y": 1,
+        "text": "1 / 0"
+      },
+      "next": 60.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": []
+  },
+  "columnLineCombo": {
+    "data": [
+      {
+        "label": {
+          "text": "Price"
+        },
+        "enabled": true,
+        "itemId": "price",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#5090dc",
+            "stroke": "#74a8e6",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Volume"
+        },
+        "enabled": true,
+        "itemId": "volume",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#ffa03a",
+            "stroke": "#ffbe70",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Change"
+        },
+        "enabled": true,
+        "itemId": "change",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "size": 7,
+            "fill": "#459d55",
+            "stroke": "#6cb176",
+            "shape": "circle",
+            "fillOpacity": 1,
+            "strokeWidth": 0,
+            "strokeOpacity": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0,
+            "enabled": false
+          },
+          "line": {
+            "stroke": "#459d55",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      }
+    ],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 168,
+      "y": 25
+    },
+    "bbox": {
+      "x": 168,
+      "y": 19.5,
+      "width": 263.615234375,
+      "height": 13
+    },
+    "pagination": {
+      "pages": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "size": [
+        264,
+        11
+      ],
+      "bbox": {
+        "x": 272,
+        "y": -7,
+        "width": 69.14453125,
+        "height": 14
+      },
+      "x": 278,
+      "y": -1,
+      "marker": 12,
+      "label": {
+        "x": 14,
+        "y": 1,
+        "text": "1 / 1"
+      },
+      "next": 57.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": [
+      {
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 56.6298828125,
+          "height": 11
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Price",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 89,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 70.89013671875,
+          "height": 11
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Volume",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 192,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -4.201171875,
+          "width": 71.615234375,
+          "height": 10.62939453125
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Change",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": false
+      }
+    ]
+  },
+  "areaColumnCombo": {
+    "data": [
+      {
+        "label": {
+          "text": "Price"
+        },
+        "enabled": true,
+        "itemId": "price",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "size": 7,
+            "fill": "#5090dc",
+            "fillOpacity": 0.8,
+            "shape": "circle",
+            "stroke": "#74a8e6",
+            "strokeWidth": 0,
+            "strokeOpacity": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0,
+            "enabled": true
+          },
+          "line": {
+            "stroke": "#74a8e6",
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Volume"
+        },
+        "enabled": true,
+        "itemId": "volume",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "size": 7,
+            "fill": "#ffa03a",
+            "fillOpacity": 0.8,
+            "shape": "circle",
+            "stroke": "#ffbe70",
+            "strokeWidth": 0,
+            "strokeOpacity": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0,
+            "enabled": true
+          },
+          "line": {
+            "stroke": "#ffbe70",
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Change"
+        },
+        "enabled": true,
+        "itemId": "change",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "fill": "#459d55",
+            "stroke": "#6cb176",
+            "fillOpacity": 1,
+            "strokeOpacity": 1,
+            "strokeWidth": 0,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0
+          }
+        },
+        "hideInLegend": false
+      }
+    ],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 168,
+      "y": 25
+    },
+    "bbox": {
+      "x": 168,
+      "y": 19.5,
+      "width": 263.615234375,
+      "height": 13
+    },
+    "pagination": {
+      "pages": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "size": [
+        264,
+        12
+      ],
+      "bbox": {
+        "x": 272,
+        "y": -6.5,
+        "width": 69.14453125,
+        "height": 14
+      },
+      "x": 278,
+      "y": -0.5,
+      "marker": 12,
+      "label": {
+        "x": 14,
+        "y": 1,
+        "text": "1 / 1"
+      },
+      "next": 57.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": [
+      {
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 56.6298828125,
+          "height": 11
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Price",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 89,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 70.89013671875,
+          "height": 11
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Volume",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": true
+      },
+      {
+        "visible": true,
+        "x": 192,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -5.5,
+          "width": 71.615234375,
+          "height": 11.92822265625
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Change",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": true
+      }
+    ]
+  },
+  "customCombo": {
+    "data": [
+      {
+        "label": {
+          "text": "Price"
+        },
+        "enabled": true,
+        "itemId": "price",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "size": 7,
+            "fill": "#5090dc",
+            "stroke": "#74a8e6",
+            "shape": "circle",
+            "fillOpacity": 1,
+            "strokeWidth": 0,
+            "strokeOpacity": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0,
+            "enabled": false
+          },
+          "line": {
+            "stroke": "#5090dc",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Volume"
+        },
+        "enabled": true,
+        "itemId": "volume",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "size": 7,
+            "fill": "#ffa03a",
+            "stroke": "#ffbe70",
+            "shape": "circle",
+            "fillOpacity": 1,
+            "strokeWidth": 0,
+            "strokeOpacity": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0,
+            "enabled": false
+          },
+          "line": {
+            "stroke": "#ffa03a",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      },
+      {
+        "label": {
+          "text": "Change"
+        },
+        "enabled": true,
+        "itemId": "change",
+        "legendType": "category",
+        "symbol": {
+          "marker": {
+            "size": 7,
+            "fill": "#459d55",
+            "stroke": "#6cb176",
+            "shape": "circle",
+            "fillOpacity": 1,
+            "strokeWidth": 0,
+            "strokeOpacity": 1,
+            "lineDash": [
+              0
+            ],
+            "lineDashOffset": 0,
+            "enabled": false
+          },
+          "line": {
+            "stroke": "#459d55",
+            "strokeOpacity": 1,
+            "strokeWidth": 2,
+            "lineDash": [
+              0
+            ]
+          }
+        },
+        "hideInLegend": false
+      }
+    ],
+    "toggleSeries": true,
+    "visible": true,
+    "group": {
+      "x": 168,
+      "y": 25
+    },
+    "bbox": {
+      "x": 168,
+      "y": 19.5,
+      "width": 263.615234375,
+      "height": 13
+    },
+    "pagination": {
+      "pages": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "size": [
+        264,
+        11
+      ],
+      "bbox": {
+        "x": 272,
+        "y": -7,
+        "width": 69.14453125,
+        "height": 14
+      },
+      "x": 278,
+      "y": -1,
+      "marker": 12,
+      "label": {
+        "x": 14,
+        "y": 1,
+        "text": "1 / 1"
+      },
+      "next": 57.14453125,
+      "fill": "#fff",
+      "disabledFill": "#7a7a7b"
+    },
+    "items": [
+      {
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -3.89501953125,
+          "width": 56.6298828125,
+          "height": 8.19091796875
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Price",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": false
+      },
+      {
+        "visible": true,
+        "x": 89,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -4.201171875,
+          "width": 70.89013671875,
+          "height": 8.52392578125
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Volume",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": false
+      },
+      {
+        "visible": true,
+        "x": 192,
+        "y": 0,
+        "bbox": {
+          "x": 0,
+          "y": -4.201171875,
+          "width": 71.615234375,
+          "height": 10.62939453125
+        },
+        "label": {
+          "x": 30,
+          "y": 1,
+          "text": "Change",
+          "baseline": "middle"
+        },
+        "lineVisible": true,
+        "markerVisible": false
+      }
+    ]
+  }
+}

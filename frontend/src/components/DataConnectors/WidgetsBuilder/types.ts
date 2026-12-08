@@ -1,6 +1,6 @@
-import type { ChartType } from "ag-grid-community";
 import type { ParamDef, WidgetColumnDefT } from "~/components/types";
 import type { WidgetId } from "~/components/Widgets";
+import type { ChartType } from "~/lib/charts/types";
 import type { WidgetVizType } from "~/lib/types/app";
 import type { IconId } from "../../Icon.types";
 

@@ -1,7 +1,7 @@
 import type { Extension } from "~/lib/constants";
 import { useAppStore } from "~/lib/state/app";
 import { NotificationId, showNotificationWithRememberMe } from "~/lib/utils/toast";
-import { convertToReadableLabel } from "../General/Table/AgGridUtils";
+import { convertToReadableLabel } from "../General/Table/TableUtils";
 import type { WidgetT } from "../types";
 import type { MoveToOnSelectProps } from "./types";
 

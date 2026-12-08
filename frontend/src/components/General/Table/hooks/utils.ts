@@ -1,5 +1,5 @@
-import type { ColumnState, GridState } from "ag-grid-community";
 import { useEffect, useRef } from "react";
+import type { ColumnState, GridState } from "~/lib/table/types";
 import type { SavedState } from "./types";
 
 export function isColumnState(obj: any): obj is ColumnState[] {

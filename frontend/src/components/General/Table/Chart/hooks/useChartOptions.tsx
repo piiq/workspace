@@ -1,517 +1,252 @@
-import type {
-  AgBaseAxisOptions,
-  AgBaseSeriesOptions,
-  AgChartThemeOverrides,
-} from "ag-charts-community";
-import type { AgChartProps } from "ag-charts-react";
-import type {
-  CellRangeParams,
-  ChartModel,
-  ChartOptionsChangedEvent,
-} from "ag-grid-community";
-import cloneDeep from "lodash/cloneDeep";
-import isEqual from "lodash.isequal";
 import merge from "lodash.merge";
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import { useCallback, useContext, useMemo } from "react";
 import type { ExtraAction, ExtraActionT } from "~/components/DraggableCard/NavBar";
-import type { WidgetT } from "~/components/types";
 import { useWidgetContext } from "~/components/Widget.context";
-import { useCallbackRef } from "~/hooks/useRefHooks";
+import { normalizeChartType } from "~/lib/charts/model";
+import type { ChartModel, ChartThemeOverrides, ChartType } from "~/lib/charts/types";
 import { useShallowThemeStore } from "~/lib/state/theme";
-import { useAgGridContext } from "../../hooks";
-import {
-  getCellRangeState,
-  getStateKey,
-  getStateStorage,
-  getWidgetStorage,
-} from "../../hooks/useUpdateColumnState";
+import { useTableContext } from "../../hooks";
+import { TableContext } from "../../hooks/useTableContext";
+import { getCellRangeState, getStateKey } from "../../hooks/useUpdateColumnState";
 import { getOpenBBChartTheme } from "../themes";
-import {
-  createDefaultAxis,
-  createDefaultSeries,
-  getFiscalPeriodString,
-  getSeriesType,
-} from "../utils";
+import { createDefaultAxis, createDefaultSeries, getSeriesType } from "../utils";
 
 export function getDefaultChartOptions(
-  chartOptions: AgChartProps["options"] | any,
-  chartType: ChartModel["chartType"],
-) {
-  const { axes, ...options } = chartOptions;
-  const { connectMissingData, ...newSeries } = options.series ?? {};
-  const { label, calloutLabel, marker, ...series } = newSeries;
-  const pieTypes = {
-    ...options,
-    series: {
-      ...series,
-      calloutLabel: { ...label, enabled: true },
-      sectorLabel: { ...label, enabled: true },
-    },
+  options: Record<string, any>,
+  chartType: ChartType,
+): ChartThemeOverrides {
+  const family = getSeriesType(chartType);
+  return {
+    common: { axes: options.axes, padding: options.padding },
+    [family]: { ...options, series: options.series },
   };
-
-  const defaultOptions = {
-    common: { axes },
-    line: options,
-    pie: pieTypes,
-    donut: pieTypes,
-    area: { ...options, series: newSeries },
-    bubble: { ...options, series: newSeries },
-    histogram: { ...options, series: { ...series, label } },
-    bar: {
-      ...options,
-      series: {
-        ...series,
-        label: { ...label, placement: "outside-end" },
-      },
-    },
-    scatter: {
-      ...options,
-      series: { ...series, label: { ...label, placement: "top" } },
-    },
-    treemap: {
-      series: {
-        group: {
-          label: { ...label, enabled: true },
-        },
-        tile: {
-          label: { ...label, enabled: true },
-        },
-        tooltip: series.tooltip,
-      },
-      padding: {
-        bottom: 10,
-      },
-    },
-    sunburst: {
-      series: {
-        tooltip: {
-          ...series?.tooltip,
-          position: { anchorTo: "pointer" },
-          interaction: { enabled: true },
-        },
-        label: { ...label, enabled: true },
-      },
-      padding: {
-        bottom: 10,
-      },
-    },
-    heatmap: {
-      series: {
-        tooltip: series?.tooltip,
-        label: { ...label, enabled: true },
-      },
-      padding: {
-        bottom: 10,
-      },
-    },
-    waterfall: { series },
-  } as AgChartThemeOverrides;
-
-  const polars = [
-    "radar-line",
-    "radar-area",
-    "radial-bar",
-    "radial-column",
-    "nightingale",
-  ];
-
-  for (const type of polars) {
-    defaultOptions[type] = {
-      series: { ...series, label },
-    };
-  }
-
-  const seriesType = getSeriesType(chartType);
-
-  if (!defaultOptions[seriesType]) {
-    defaultOptions[seriesType] = { ...options, series: { ...series, label } };
-  }
-
-  return defaultOptions as AgChartThemeOverrides;
 }
-
 export function useChartCloseButtonListener() {
-  const updateWidget = useWidgetContext().updateWidget;
-  const chartRef = useAgGridContext()?.chartRef;
-
-  const setCloseButtonListener = useCallback(() => {
+  const { updateWidget } = useWidgetContext();
+  const chartRef = useContext(TableContext)?.chartRef;
+  return useCallback(() => {
     const element = chartRef?.current?.chartElement;
-    const closeButton = element?.getElementsByClassName(
-      "ag-tabs-close-button ag-chart-tabbed-menu-close-button",
-    )?.[0];
-    if (!closeButton) return;
-    closeButton?.addEventListener("click", () => {
-      updateWidget((prev) => ({
-        ...prev,
-        storage: {
-          ...prev.storage,
-          chartSettingsOpen: false,
-        },
-      }));
-    });
-  }, [updateWidget, chartRef]);
-
-  return setCloseButtonListener;
-}
-
-export function useChartToolPanelAction() {
-  const { gridRef, chartRef, chartViewElementRef } = useAgGridContext();
-
-  const updateWidget = useWidgetContext().updateWidget;
-  const setCloseButtonListener = useChartCloseButtonListener();
-
-  const ChartToolPanelActions = useMemo(() => {
-    const actions: ExtraActionT[] = [
-      {
-        icon: "chart-rounded",
-        id: "open-chart-settings-button",
-        label: "Chart settings",
-        onClick: () => {
-          const agChartMenuVisible =
-            chartViewElementRef?.current?.getElementsByClassName(
-              "ag-chart-menu-visible",
-            )?.[0];
-
-          const params = { chartId: chartRef.current?.chartId };
-
-          if (agChartMenuVisible) {
-            gridRef.current.api.closeChartToolPanel(params);
-          } else {
-            gridRef.current.api.openChartToolPanel(params);
-            setTimeout(() => setCloseButtonListener(), 300);
-          }
-
-          updateWidget((prev) => ({
-            ...prev,
-            storage: {
-              ...prev.storage,
-              chartSettingsOpen: agChartMenuVisible === undefined,
-            },
-          }));
-        },
-      },
-    ];
-
-    return actions;
-  }, [chartRef, chartViewElementRef, gridRef, updateWidget, setCloseButtonListener]);
-
-  return ChartToolPanelActions;
-}
-
-export function useChartBarFillQuickAction() {
-  const updateWidget = useWidgetContext().updateWidget;
-  const { chartView, totalSeries, chartType, chartBarFillEnabled } =
-    useWidgetContext().widget?.storage || {};
-
-  const isBarOrColumnChart = useMemo(() => {
-    if (!chartType) return false;
-    const seriesType = getSeriesType(chartType);
-    return seriesType === "bar";
-  }, [chartType]);
-
-  const quickAction = useMemo<ExtraAction>(() => {
-    const label = chartBarFillEnabled ? "Single bar color" : "Distinct bar colors";
-    const disabled = totalSeries > 1;
-    return {
-      icon: "chart-icon",
-      id: "distinct-bar-colors",
-      label,
-      disabled,
-      tooltipMessage:
-        disabled && "Cannot toggle bar colors with multiple series present.",
-      onClick: () => {
-        updateWidget((prev) => ({
-          ...prev,
+    if (!element || element.dataset.settingsListener) return;
+    element.dataset.settingsListener = "true";
+    element.addEventListener(
+      "workspace-chart-settings",
+      (event: CustomEvent<{ open: boolean }>) =>
+        updateWidget((previous) => ({
+          ...previous,
           storage: {
-            ...prev.storage,
-            chartBarFillEnabled: !chartBarFillEnabled,
+            ...previous.storage,
+            chartSettingsOpen: event.detail.open,
           },
-        }));
-      },
-    };
-  }, [totalSeries > 1, chartBarFillEnabled]);
-
-  return isBarOrColumnChart && chartView?.enabled ? quickAction : undefined;
-}
-
-export function useChartQuickActions() {
-  const updateWidget = useWidgetContext().updateWidget;
-  const {
-    chartView,
-    chartNavigatorEnabled = false,
-    chartMiniChartEnabled = false,
-  } = useWidgetContext().widget?.storage || {};
-
-  const quickActions = useMemo<ExtraAction[]>(() => {
-    return [
-      {
-        icon: "chart-icon",
-        id: "toggle-chart-navigator",
-        label: `${chartNavigatorEnabled ? "Hide" : "Show"} navigator`,
-        onClick: () => {
-          updateWidget((prev) => ({
-            ...prev,
-            storage: {
-              ...prev.storage,
-              chartNavigatorEnabled: !chartNavigatorEnabled,
-              ...(!chartNavigatorEnabled && { chartMiniChartEnabled: false }),
-            },
-          }));
-        },
-      },
-      {
-        icon: "mini-chart-icon",
-        id: "toggle-chart-mini-chart",
-        label: `${chartMiniChartEnabled ? "Hide" : "Show"} mini chart`,
-        onClick: () => {
-          updateWidget((prev) => ({
-            ...prev,
-            storage: {
-              ...prev.storage,
-              chartMiniChartEnabled: !chartMiniChartEnabled,
-              ...(!chartMiniChartEnabled && { chartNavigatorEnabled: false }),
-            },
-          }));
-        },
-      },
-    ];
-  }, [chartNavigatorEnabled, chartMiniChartEnabled, updateWidget]);
-
-  return chartView?.enabled ? quickActions : [];
-}
-
-const getChartType = (widget: WidgetT, widgetFromJSON: Partial<WidgetT>) => {
-  const stateStorage = getStateStorage(widget);
-  const chartModel = stateStorage?.chartModel || widget?.storage?.chartModel;
-
-  return chartModel?.chartType || widgetFromJSON?.data?.table?.chartView?.chartType;
-};
-
-type UseChartOptionsProps = {
-  chartSeries?: AgBaseSeriesOptions<any>;
-  chartAxis?: { [key: string]: AgBaseAxisOptions };
-};
-
-export default function useChartOptions(props: UseChartOptionsProps = {}) {
-  const { chartSeries = {}, chartAxis = {} } = useMemo(
-    () => props,
-    Object.values(props),
-  );
-
-  const { widget, getWidget, widgetFromJSON, updateWidget } = useWidgetContext();
-
-  const theme = useShallowThemeStore((s) => s.theme);
-  const globalDecimalDigits = useShallowThemeStore((s) => s.decimalDigits);
-
-  const stateStorage = getStateStorage(widget);
-  const chartOptionsRef = useRef<Partial<ChartModel["chartOptions"]>>(
-    stateStorage?.chartModel?.chartOptions ?? widget?.storage?.chartOptions ?? {},
-  );
-  const chartModelRef = useRef<Partial<ChartModel>>(
-    stateStorage?.chartModel ?? widget?.storage?.chartModel ?? {},
-  );
-  const navigatorRef = useRef({
-    navigatorEnabled: widget?.storage?.chartNavigatorEnabled,
-    miniChartEnabled: widget?.storage?.chartMiniChartEnabled,
-  });
-
-  const chartTypeRef = useRef<ChartModel["chartType"]>(
-    getChartType(widget, widgetFromJSON),
-  );
-
-  // need this to avoid re-rendering when storage changes
-  useEffect(() => {
-    const chartModel = stateStorage?.chartModel;
-    const hasChartModel = Object.keys(chartModel ?? {}).length > 0;
-    if (hasChartModel && !isEqual(chartOptionsRef.current, chartModel?.chartOptions)) {
-      chartOptionsRef.current = chartModel?.chartOptions ?? {};
-    }
-    if (hasChartModel && !isEqual(chartModelRef.current, chartModel)) {
-      chartModelRef.current = chartModel ?? {};
-    }
-    const newChartType = chartModel?.chartType;
-    if (newChartType && newChartType !== chartTypeRef.current) {
-      chartTypeRef.current = newChartType;
-    }
-
-    navigatorRef.current = {
-      navigatorEnabled: widget?.storage?.chartNavigatorEnabled,
-      miniChartEnabled: widget?.storage?.chartMiniChartEnabled,
-    };
-  }, [
-    stateStorage?.chartModel,
-    chartOptionsRef,
-    chartTypeRef,
-    chartModelRef,
-    widget?.storage?.chartNavigatorEnabled,
-    widget?.storage?.chartMiniChartEnabled,
-  ]);
-
-  const getParsedPeriod = useCallbackRef(() => {
-    const widget = getWidget();
-
-    const storage = getWidgetStorage(widget);
-    const period = storage?.period?.toLowerCase();
-    const isQuarterly = period?.replace("ly", "") === "quarter";
-    const isAnnual = period === "annual";
-
-    return { isQuarterly, isAnnual };
-  });
-
-  const getDecimalPlaces = useCallbackRef(() => {
-    const widget = getWidget();
-    const storage = getWidgetStorage(widget);
-    return storage?.decimalDigits ?? globalDecimalDigits;
-  });
-
-  const options = useMemo(() => {
-    const chartType = chartTypeRef?.current || "line";
-
-    const { xLabel, yLabel } = widgetFromJSON?.data?.table?.chartView ?? {};
-    const createProps = {
-      chartType,
-      getParsedPeriod,
-      title: { xLabel, yLabel },
-      getDecimalPlaces,
-    };
-
-    const series = createDefaultSeries(createProps);
-    const axes = createDefaultAxis(createProps);
-
-    const mainTheme = getOpenBBChartTheme(theme);
-    const legend = mainTheme.overrides.common.legend;
-    legend.item.label.formatter = (params) => {
-      return getFiscalPeriodString(params.value, getParsedPeriod);
-    };
-
-    const defaultOptions = getDefaultChartOptions(
-      {
-        series: merge(series, chartSeries),
-        axes: merge(axes, chartAxis),
-      },
-      chartType,
+        })),
     );
-    const navigatorEnabled = navigatorRef.current.navigatorEnabled;
-    const miniChartEnabled = navigatorRef.current.miniChartEnabled;
-
-    defaultOptions.common.legend = legend;
-    defaultOptions.common.navigator = {
-      enabled: Boolean(navigatorEnabled || miniChartEnabled),
-      miniChart: { enabled: Boolean(miniChartEnabled) },
-    };
-
-    return defaultOptions;
-  }, [theme, chartTypeRef, getParsedPeriod, chartSeries, chartAxis, navigatorRef]);
-
-  const chartThemeOverrides = useMemo(() => {
-    const chartOptions = chartOptionsRef?.current ?? {};
-
-    const cellRange = chartModelRef.current?.cellRange;
-
-    if (chartOptions?.scatter?.axes?.number && cellRange) {
-      const enabled = cellRange?.columns?.length <= 5;
-      const numberAxis = chartOptions.scatter.axes.number;
-      const hasTitleText = ["top", "right", "left", "bottom"].some(
-        (key) => numberAxis?.[key]?.title?.text,
-      );
-
-      if (!hasTitleText) {
-        const titleOptions = { enabled, spacing: 10, fontSize: 11 };
-
-        chartOptions.scatter.axes.number = {
-          ...numberAxis,
-          top: { ...numberAxis.top, title: titleOptions },
-          right: { ...numberAxis.right, title: titleOptions },
-          left: { ...numberAxis.left, title: titleOptions },
-          bottom: { ...numberAxis.bottom, title: titleOptions },
-        };
-      }
-    }
-
-    chartOptions.common = options.common;
-
-    return merge(options, chartOptions) as AgChartThemeOverrides;
-  }, [options, chartOptionsRef, chartModelRef]);
-
-  const onChartOptionsChanged = useCallback(
-    (params: ChartOptionsChangedEvent) => {
-      const { chartType, chartOptions = {} } = params;
-
-      const chartModel = params.api
-        .getChartModels()
-        .find((model) => model.chartId === params.chartId);
-
-      const stateChartOptions = cloneDeep(chartOptionsRef.current || {});
-      const isPivotMode = params.api.isPivotMode();
-
-      updateWidget((prev) => {
-        const stateKey = getStateKey(prev, isPivotMode);
-        const {
-          chartModel: prevChartModel,
-          stateCellRange = prevChartModel?.cellRange,
-        } = getCellRangeState(prev, chartType, isPivotMode);
-
-        const prevChartType = prevChartModel?.chartType || chartType;
-
-        if (prevChartType !== chartType && stateCellRange?.columns) {
-          params.api.updateChart({
-            type: "rangeChartUpdate",
-            chartId: params.chartId,
-            chartType,
-            cellRange: stateCellRange,
-            switchCategorySeries: chartModel?.switchCategorySeries,
-          });
-          if (chartModel) chartModel.cellRange = stateCellRange;
-        }
-
-        // @ts-expect-error
-        const { theme, ...newChartOptions } = merge(stateChartOptions, chartOptions);
-
-        const totalSeries = getTotalSeries(params, chartModel?.cellRange);
-
-        return {
-          ...prev,
-          storage: {
-            ...prev.storage,
-            totalSeries,
-            chartType,
-            isPivotMode,
-            [stateKey]: {
-              ...(prev.storage?.[stateKey] ?? {}),
-              chartModel: {
-                ...(prev.storage?.[stateKey]?.chartModel ?? {}),
-                ...(chartModel ?? {}),
-                chartOptions: newChartOptions,
-                chartType,
+  }, [chartRef, updateWidget]);
+}
+export function useChartToolPanelAction() {
+  const { widget, updateWidget } = useWidgetContext();
+  const chartRef = useContext(TableContext)?.chartRef;
+  const listen = useChartCloseButtonListener();
+  return useMemo<ExtraActionT[]>(
+    () =>
+      chartRef
+        ? [
+            {
+              icon: "chart-rounded",
+              id: "open-chart-settings-button",
+              label: "Chart settings",
+              onClick: () => {
+                const open = !widget.storage?.chartSettingsOpen;
+                listen();
+                chartRef?.current?.openSettings(open);
+                updateWidget((previous) => ({
+                  ...previous,
+                  storage: { ...previous.storage, chartSettingsOpen: open },
+                }));
               },
             },
-          },
-        };
-      });
-    },
-    [updateWidget, chartOptionsRef],
+          ]
+        : [],
+    [widget.storage?.chartSettingsOpen, chartRef, updateWidget, listen],
   );
-
-  return { onChartOptionsChanged, chartThemeOverrides };
 }
-
-export function getTotalSeries(
-  params: ChartOptionsChangedEvent,
-  cellRange?: Partial<CellRangeParams>,
+export function useChartBarFillQuickAction() {
+  const { widget, updateWidget } = useWidgetContext();
+  const chartRef = useContext(TableContext)?.chartRef;
+  const storage = widget.storage ?? {};
+  const type = normalizeChartType(
+    getCellRangeState(widget).chartType ?? storage.chartType,
+  );
+  return useMemo<ExtraAction | undefined>(
+    () =>
+      chartRef && storage.chartView?.enabled && getSeriesType(type) === "bar"
+        ? {
+            icon: "chart-icon",
+            id: "distinct-bar-colors",
+            label: storage.chartBarFillEnabled
+              ? "Single bar color"
+              : "Distinct bar colors",
+            disabled: storage.totalSeries > 1,
+            onClick: () => {
+              const enabled = !storage.chartBarFillEnabled;
+              const ref = chartRef?.current;
+              if (ref)
+                ref.update({
+                  options: {
+                    ...ref.getModel().options!,
+                    distinctBars: enabled,
+                  },
+                });
+              updateWidget((previous) => ({
+                ...previous,
+                storage: { ...previous.storage, chartBarFillEnabled: enabled },
+              }));
+            },
+          }
+        : undefined,
+    [
+      storage.chartView?.enabled,
+      storage.chartBarFillEnabled,
+      storage.totalSeries,
+      type,
+      chartRef,
+      updateWidget,
+    ],
+  );
+}
+export function useChartQuickActions() {
+  const { widget, updateWidget } = useWidgetContext();
+  const chartRef = useContext(TableContext)?.chartRef;
+  const storage = widget.storage ?? {};
+  return useMemo<ExtraAction[]>(
+    () =>
+      chartRef && storage.chartView?.enabled
+        ? (
+            [
+              ["chart-icon", "chartNavigatorEnabled", "navigator"],
+              ["mini-chart-icon", "chartMiniChartEnabled", "mini chart"],
+            ] as const
+          ).map(([icon, key, label]) => ({
+            icon,
+            id: `toggle-${key}`,
+            label: `${storage[key] ? "Hide" : "Show"} ${label}`,
+            onClick: () => {
+              const enabled = !storage[key];
+              const ref = chartRef?.current;
+              if (ref) {
+                const model = ref.getModel();
+                ref.update({
+                  options: {
+                    ...model.options!,
+                    navigator: {
+                      ...model.options!.navigator,
+                      enabled: key === "chartNavigatorEnabled" ? enabled : true,
+                      miniChart: key === "chartMiniChartEnabled" ? enabled : false,
+                    },
+                  },
+                });
+              }
+              updateWidget((previous) => ({
+                ...previous,
+                storage: {
+                  ...previous.storage,
+                  [key]: enabled,
+                  ...(key === "chartMiniChartEnabled" && enabled
+                    ? { chartNavigatorEnabled: true }
+                    : {}),
+                  ...(key === "chartNavigatorEnabled" && !enabled
+                    ? { chartMiniChartEnabled: false }
+                    : {}),
+                },
+              }));
+            },
+          }))
+        : [],
+    [
+      storage.chartView?.enabled,
+      storage.chartNavigatorEnabled,
+      storage.chartMiniChartEnabled,
+      chartRef,
+      updateWidget,
+    ],
+  );
+}
+export default function useChartOptions(
+  props: { chartSeries?: Record<string, any>; chartAxis?: Record<string, any> } = {},
 ) {
-  const { columns = [] } = cellRange ?? {};
-
-  const selectedColumns = columns.map((col) => {
-    if (typeof col === "string") return col;
-    const showRowGroup = col.getColDef()?.showRowGroup;
-    if (typeof showRowGroup === "string") return showRowGroup;
-    return col.getColId();
-  });
-
-  const totalSeries = selectedColumns.filter((colId) => {
-    const colDef = params?.api?.getColumn(colId)?.getColDef();
-    return colDef?.chartDataType === "series" && colDef?.cellDataType === "number";
+  const { widget, widgetFromJSON, updateWidget, getWidget } = useWidgetContext();
+  const theme = useShallowThemeStore((state) => state.theme);
+  const decimalDigits = useShallowThemeStore((state) => state.decimalDigits);
+  const { chartRef } = useTableContext();
+  const type = normalizeChartType(
+    getCellRangeState(widget).chartType ??
+      widgetFromJSON?.data?.table?.chartView?.chartType,
+  );
+  const chartThemeOverrides = useMemo(
+    () =>
+      merge(
+        {},
+        getOpenBBChartTheme(theme).overrides,
+        getDefaultChartOptions(
+          {
+            axes: {
+              ...createDefaultAxis({ chartType: type }),
+              ...props.chartAxis,
+            },
+            series: {
+              ...createDefaultSeries({
+                chartType: type,
+                getDecimalPlaces: () => decimalDigits,
+              }),
+              ...props.chartSeries,
+            },
+          },
+          type,
+        ),
+      ),
+    [type, theme, decimalDigits, props.chartSeries, props.chartAxis],
+  );
+  const onChartOptionsChanged = useCallback(
+    (event: Record<string, any>) => {
+      const model: ChartModel =
+        event.model ??
+        event.api
+          ?.getChartModels?.()
+          .find((item: ChartModel) => item.chartId === event.chartId) ??
+        chartRef?.current?.getModel();
+      if (!model) return;
+      const current = getWidget();
+      const pivotMode = !!event.api?.getGridOption?.("pivotMode");
+      const key = getStateKey(current, pivotMode);
+      updateWidget((previous) => ({
+        ...previous,
+        storage: {
+          ...previous.storage,
+          ...(!pivotMode ? { chartType: model.chartType, chartModel: model } : {}),
+          totalSeries: model.series?.length ?? getTotalSeries(event, model.cellRange),
+          [key]: {
+            ...previous.storage?.[key],
+            chartModel: model,
+            chartType: model.chartType,
+          },
+        },
+      }));
+    },
+    [chartRef, getWidget, updateWidget],
+  );
+  return { chartThemeOverrides, onChartOptionsChanged };
+}
+export function getTotalSeries(
+  event: Record<string, any>,
+  range?: { columns?: unknown[] },
+) {
+  return (range?.columns ?? []).filter((column) => {
+    const key =
+      typeof column === "string"
+        ? column
+        : (column as { getColId?: () => string }).getColId?.();
+    const definition = event.api?.getColumn?.(key)?.getColDef?.();
+    return (
+      definition?.chartDataType === "series" &&
+      (definition.cellDataType === "number" || !definition.cellDataType)
+    );
   }).length;
-
-  return totalSeries;
 }

@@ -3,6 +3,7 @@ import isEqual from "lodash.isequal";
 import { v4 as uuidv4 } from "uuid";
 import { deleteApiSource, patchWidgetMetadata } from "~/api/auth.api";
 import type { ParamDef, WidgetT } from "~/components/types";
+import { normalizeChartType } from "~/lib/charts/model";
 import { inSnowflakeNativeApp } from "~/lib/constants";
 import { useAppStore, type Widget } from "~/lib/state/app";
 import type { Source } from "~/lib/state/backendConnector";
@@ -265,7 +266,12 @@ export function updateWidgetEndpoints(
       const wTable = widgetJson?.data?.table;
 
       const columnsDefs = TableColumnDefsSchema.safeParse(wTable?.columnsDefs)?.data;
-      const chartView = wTable?.chartView;
+      const chartView = wTable?.chartView && {
+        ...wTable.chartView,
+        chartType: wTable.chartView.chartType
+          ? normalizeChartType(wTable.chartView.chartType)
+          : undefined,
+      };
 
       const newEndpoint = createWidgetEndpoint(
         createURLString(widgetJson.endpoint, source.url),

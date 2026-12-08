@@ -847,6 +847,7 @@ const WidgetCard = memo(
       <LibraryItem
         variant="row"
         className={cn(LIBRARY_CARD_CLASS, "flex h-10 items-center w-full")}
+        data-widget-id={item.widgetId ?? item.id ?? item.uuid}
         leftSection={
           <Checkbox
             checked={isSelected(selectionId)}

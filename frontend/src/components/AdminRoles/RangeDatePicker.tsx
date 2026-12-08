@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import type { DateRange } from "react-day-picker";
 import { Button } from "../ds/atoms/Button";
 import { cn } from "../ds/utils";
-import { formatDate } from "../General/Table/AgGridUtils";
+import { formatDate } from "../General/Table/TableUtils";
 import { Calendar } from "../ui/Calendar";
 
 interface RangeDatePickerProps {

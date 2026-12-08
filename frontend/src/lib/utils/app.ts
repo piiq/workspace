@@ -4,8 +4,8 @@ import isEqual from "lodash.isequal";
 import { toast } from "sonner";
 import { v4 as uuidv4 } from "uuid";
 import { isTableWidgetType } from "~/components/DataConnectors/WidgetsBuilder/utils";
-import { convertToReadableLabel } from "~/components/General/Table/AgGridUtils";
 import { getStateKey } from "~/components/General/Table/hooks/useUpdateColumnState";
+import { convertToReadableLabel } from "~/components/General/Table/TableUtils";
 import { getNewQuery, isTruthy } from "~/components/General/Table/utils";
 import type {
   GridData,

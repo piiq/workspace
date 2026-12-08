@@ -1,4 +1,3 @@
-import type { CellClickedEvent } from "ag-grid-community";
 import { useCallback, useMemo } from "react";
 import { dispatchCopilotCommand } from "~/components/AI/hooks/utils";
 import type { CellOnClickedProps } from "~/components/General/Table/hooks/types";
@@ -6,13 +5,14 @@ import { useWidgetContext } from "~/components/Widget.context";
 import { getGroupParamName } from "~/components/Widgets/Helpers/useParamGroupBindings";
 import { useShallowAppStore } from "~/lib/state/app";
 import { useShallowCopilotStore } from "~/lib/state/copilot";
+import type { CellClickedEvent } from "~/lib/table/types";
 import {
   getEndpointParams,
   getTickerParamName,
   parseMarkdownParams,
 } from "~/lib/utils";
 
-export function getCellOnClickActionParamsFromAgGrid(
+export function getCellOnClickActionParamsFromTable(
   params: CellClickedEvent,
 ): CellOnClickedProps | null {
   const target = params.event?.target as Element | null;

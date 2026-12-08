@@ -14,7 +14,7 @@ import { cn } from "~/lib/utils";
 import { useShallowStreamingStore } from "../AI/hooks/useStreaming";
 import BrandedLogo from "../General/BrandedLogo";
 import SearchResultsNotFound from "../General/SearchResultsNotFound";
-import { ensureAgGrid, useAgGridContext } from "../General/Table/hooks";
+import { ensureTable, useTableContext } from "../General/Table/hooks";
 import { useSizeColumns } from "../General/Table/hooks/useUpdateColumnState";
 import { useIsFirstRender } from "../General/Table/hooks/utils";
 import Icon from "../Icon";
@@ -167,14 +167,14 @@ export function HideOnResize({ children }: { children: ReactNode }) {
   return isResizingGridElement === widgetRef?.current?.id ? null : children;
 }
 
-export const AgGridSetLoadingOnResize = forwardRef<HTMLElement, ChildrenProps>(
+export const TableSetLoadingOnResize = forwardRef<HTMLElement, ChildrenProps>(
   ({ children }, _ref) => {
     const isResizingGridElement = useShallowThemeStore(
       (state) => state.isResizingGridElement,
     );
     const { widgetRef, activeDashboardId } = useWidgetContext();
-    const { gridRef, updateAgGrid } = useAgGridContext();
-    const resizedData = useAgGridContext()?.gridState?.resized;
+    const { gridRef, updateTable } = useTableContext();
+    const resizedData = useTableContext()?.gridState?.resized;
 
     const sizeColumns = useSizeColumns();
 
@@ -196,17 +196,17 @@ export const AgGridSetLoadingOnResize = forwardRef<HTMLElement, ChildrenProps>(
     );
 
     useEffect(() => {
-      if (isFirstRender) return updateAgGrid({ resized: resizedCb });
+      if (isFirstRender) return updateTable({ resized: resizedCb });
 
-      if (ensureAgGrid(gridRef.current) && !(isResizing || chartView)) {
-        updateAgGrid({ resized: resizedCb });
+      if (ensureTable(gridRef.current) && !(isResizing || chartView)) {
+        updateTable({ resized: resizedCb });
       }
     }, [isResizing]);
 
     useEffect(() => {
       const { from, to } = resizedData ?? {};
       const wasResized = (from < to || from > to) && resizedData;
-      if (ensureAgGrid(gridRef.current) && !(isResizing || chartView) && wasResized) {
+      if (ensureTable(gridRef.current) && !(isResizing || chartView) && wasResized) {
         sizeColumns(gridRef.current, resizedData);
       }
     }, [gridRef, resizedData]);
@@ -222,7 +222,7 @@ export const AgGridSetLoadingOnResize = forwardRef<HTMLElement, ChildrenProps>(
   },
 );
 
-AgGridSetLoadingOnResize.displayName = "AgGridOnResize";
+TableSetLoadingOnResize.displayName = "TableOnResize";
 
 interface CopilotOnResizeProps extends ChildrenProps {
   as?: "div" | "main";

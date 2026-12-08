@@ -1,0 +1,26 @@
+.workspace-table-theme {
+  color-scheme: var(--table-browser-color-scheme);
+  color: var(--table-foreground-color);
+  background: var(--table-background-color);
+  font-family: var(--table-font-family);
+  font-size: var(--table-font-size);
+  --table-cell-font-family: var(--table-font-family);
+  --table-cell-text-color: var(--table-text-color);
+  --table-header-background: var(
+    --table-alt-header-background-color,
+    var(--table-header-background-color)
+  );
+}
+.workspace-table-theme .grid-header,
+.workspace-table-theme .grid-header-cell {
+  background: var(
+    --table-alt-header-background-color,
+    var(--table-header-background-color)
+  );
+}
+.workspace-table-theme .grid-row.even {
+  background: var(--table-even-row-background-color, var(--table-background-color));
+}
+.workspace-table-theme .widget-status {
+  background: var(--table-background-color);
+}

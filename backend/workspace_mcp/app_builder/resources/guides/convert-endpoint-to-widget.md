@@ -16,7 +16,7 @@ Define widget metadata for an existing backend endpoint.
 
 ## 1. Inspect a sample response
 
-Hit the endpoint with realistic params and read the JSON. Note:
+Call the endpoint with representative parameters and inspect the JSON:
 
 - Top-level shape: array of objects, single object, string, Plotly figure?
 - Field names and value types.
@@ -31,6 +31,7 @@ Match the response shape to a widget type. See `openbb://workspace/specs/widget-
 | Sample response shape | Widget type |
 |------------------------|-------------|
 | Array of row objects with `symbol`, `price`, ... | `table` |
+| Object with `rowData` and `rowCount` for server-paged rows | `ssrm_table` or `ssrm_advanced` |
 | Plotly figure JSON (`{data, layout}`) | `chart` |
 | Array of `{label, value, delta, ...}` cards | `metric` |
 | Long markdown string | `markdown` |
@@ -99,13 +100,13 @@ To let users flip the whole table into a chart, set `data.table.chartView`:
 }
 ```
 
-Supported `chartType`s include `line`, `bar`/`groupedBar`/`stackedBar`, `column`/`groupedColumn`/`stackedColumn`, `area`/`stackedArea`, `pie`, `donut`, `scatter`, `bubble`, `histogram`, `heatmap`, `treemap`, `waterfall`, `radarLine`/`radarArea`, `boxPlot`, `rangeBar`/`rangeArea` (see the [chart type reference](https://docs.openbb.co/workspace/developers/widget-types/aggrid-table-charts)).
+Supported `chartType`s include `line`, `groupedBar`/`stackedBar`, `groupedColumn`/`stackedColumn`, `area`/`stackedArea`, `pie`, `donut`, `scatter`, `bubble`, `histogram`, `heatmap`, `treemap`, `sunburst`, `waterfall`, `radarLine`/`radarArea`, `boxPlot`, and `rangeBar`/`rangeArea`.
 
-For `chart`: have the endpoint return a Plotly figure (no title, because the widget supplies it). Add a `raw=true` query param so AI agents and table conversions can read the underlying rows. Before reaching here, confirm a `table` with sparklines or `chartView` won't do the job. Pick `chart` when AG Grid lacks the type (candlesticks/OHLC, custom subplots) or you need annotations / technical indicators / non-row-shaped data.
+For `chart`, return a Plotly figure without a title. The widget supplies it. Add a `raw=true` query parameter so AI agents and table conversions can read the underlying rows. Use this type for candlestick/OHLC figures, annotations, technical indicators, custom subplots, or data that is not naturally row-shaped. Use table sparklines and `chartView` for charts over table rows.
 
 ## 6. Add descriptions
 
-Every widget should have a `description`. Every param should have a `description`. They drive tooltips and hover help. Skipping them is an easy way to ship a widget that no one understands.
+Add a `description` to each widget and parameter. Workspace uses these descriptions in tooltips and to help agents select the right data.
 
 ## 7. Produce the widget draft
 
@@ -137,7 +138,7 @@ Combine the above into a `widgets.json` entry:
 
 ## 8. Validate
 
-- Confirm `widgets.json` is still a JSON object (not an array) after adding the entry.
+- Confirm `widgets.json` is a JSON object keyed by widget ID.
 - Confirm the `endpoint` path exists and returns the shape the widget type expects with the default params.
 - If you're also adding the widget to an `apps.json` template, confirm the layout's `i` matches the new widget id.
 

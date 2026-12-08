@@ -1,4 +1,3 @@
-import type { ChartType } from "ag-grid-community";
 import cloneDeep from "lodash/cloneDeep";
 import isEqual from "lodash.isequal";
 import { v4 as uuidv4 } from "uuid";
@@ -13,6 +12,7 @@ import {
   getExternalCopilotHolders,
 } from "~/api/auth.api";
 import { showDeprecatedFlagsToast } from "~/components/AI/hooks/utils";
+import type { ChartType } from "~/lib/charts/types";
 import { getConfig } from "~/lib/runtimeConfig";
 import {
   AI_SUPPORTED_FILE_TYPES,
