@@ -56,6 +56,11 @@ export async function createDashboard(page: Page, prefix: string) {
 }
 
 export async function saveDashboard(page: Page) {
+  const previous = page.getByRole("listitem").filter({
+    has: page.getByText("Dashboards saved", { exact: true }),
+  });
+  for (const notification of await previous.all())
+    await notification.getByRole("button", { name: "Close toast" }).click();
   // Saving an unchanged dashboard acknowledges completion without a sync request.
   await page.keyboard.press("Control+Shift+S");
   await expect(page.getByText("Dashboards saved", { exact: true })).toBeVisible();

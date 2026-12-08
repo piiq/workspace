@@ -5,7 +5,7 @@ import { saveDashboard, waitForWorkspace } from "./helpers";
 
 test("built-in server-side tables preserve requests, exports, Markdown results, and saved charts", async ({
   page,
-}) => {
+}, info) => {
   test.setTimeout(180_000);
   const server = await serveTableBackend();
   const editorWorkerFailures: string[] = [];
@@ -105,9 +105,9 @@ test("built-in server-side tables preserve requests, exports, Markdown results, 
       .getByRole("button", { name: "Export", exact: true })
       .click();
     const downloaded = await downloading;
-    expect(await readFile((await downloaded.path())!, "utf8")).toContain(
-      "AAPL",
-    );
+    const exportPath = info.outputPath("prices.csv");
+    await downloaded.saveAs(exportPath);
+    expect(await readFile(exportPath, "utf8")).toContain("AAPL");
     const advancedId = (await advanced.getAttribute("id"))!;
     server.state.commentary =
       "Quarterly commentary describes the local price dataset. "
@@ -151,6 +151,9 @@ test("built-in server-side tables preserve requests, exports, Markdown results, 
     await saveDashboard(page);
     await page.reload();
     await waitForWorkspace(page);
+    await expect(
+      ssrm.getByRole("gridcell", { name: "AAPL", exact: true }),
+    ).toBeVisible({ timeout: 15_000 });
     await expect(
       core.getByRole("img", { name: "groupedColumn chart", exact: true }),
     ).toBeVisible();

@@ -77,11 +77,14 @@ test("current FMP parameter links and FRED sparklines retain their owning contro
       .click();
     await page.waitForURL(/\/app\/[a-f0-9-]+$/);
     await saveDashboard(page);
-    const id = new URL(page.url()).pathname.split("/").at(-1)!,
+    const dashboardUrl = page.url();
+    const id = new URL(dashboardUrl).pathname.split("/").at(-1)!,
       headers = {
         authorization: sync!.headers().authorization,
         origin: new URL(page.url()).origin,
       };
+    // Leave the app before seeding so its unload save cannot replace the fixture.
+    await page.goto("about:blank");
     const saved = await page.request.get(sync!.url(), { headers });
     expect(saved.ok()).toBe(true);
     const dashboard = (await saved.json()).owned[id].content;
@@ -129,7 +132,7 @@ test("current FMP parameter links and FRED sparklines retain their owning contro
         })
       ).ok(),
     ).toBe(true);
-    await page.reload();
+    await page.goto(dashboardUrl);
     await waitForWorkspace(page);
     const showWidget = async (widgetId: string) => {
       const savedWidget = dashboard.data.widgets.find(
@@ -248,6 +251,9 @@ test("current FMP parameter links and FRED sparklines retain their owning contro
       const card = await showWidget(widgetId);
       if (widgetId.includes("performance")) await assertPinnedPerformance(card);
       await expect(card.locator("._group-dropdown-trigger")).toHaveCount(1);
+      await expect(
+        card.locator('[data-widget-param-row="0"]'),
+      ).toContainText("FRHC");
       await expect(
         card.getByPlaceholder("provider", { exact: true }),
       ).toHaveCount(0);

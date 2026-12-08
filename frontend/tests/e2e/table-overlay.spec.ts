@@ -168,20 +168,20 @@ for (const scale of [1, 1.25])
       clip,
       path: info.outputPath("pinned-before-scroll.png"),
     });
+    // An integer CSS scroll must also span whole physical pixels at both scales.
     await scroll.evaluate((element) => {
-      element.scrollLeft = 250;
+      element.scrollLeft = 252;
     });
     await expect
       .poll(() => scroll.evaluate((element) => element.scrollLeft))
-      .toBeGreaterThan(0);
+      .toBe(252);
     await expect(cell).toHaveText("AAPL");
     expect(await cell.boundingBox()).toEqual(pinnedBounds);
     const after = await page.screenshot({
       clip,
       path: info.outputPath("pinned-after-scroll.png"),
     });
-    // Fractional physical scroll can shift Chromium sticky text's raster phase;
-    // the opaque pinned background must not reveal any neighboring text.
+    // The opaque pinned background must not reveal any neighboring text.
     const paint = pinnedPaint(before, after);
     expect(paint.minimumAlpha).toBe(255);
     expect(paint.backgroundDifference).toBe(0);
