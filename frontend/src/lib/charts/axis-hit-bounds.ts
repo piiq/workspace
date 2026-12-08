@@ -1,5 +1,7 @@
+import DOMPurify from "dompurify";
 import type { Box, Primitive } from "./scene";
 import type { ChartModel } from "./types";
+
 let canvas: CanvasRenderingContext2D | undefined;
 export function axisHitBounds(
   nodes: Primitive[],
@@ -14,8 +16,8 @@ export function axisHitBounds(
       result[axis] = box;
       return;
     }
-    const x = Math.min(a.x, box.x),
-      y = Math.min(a.y, box.y);
+    const x = Math.min(a.x, box.x);
+    const y = Math.min(a.y, box.y);
     result[axis] = {
       x,
       y,
@@ -56,39 +58,37 @@ export function axisHitBounds(
     if (!axis || !model.options!.axes[axis].enabled) continue;
     canvas.font = `${node.font.fontStyle ?? "normal"} ${node.font.fontWeight ?? 400} ${node.font.fontSize}px ${node.font.fontFamily}`;
     const metrics = canvas.measureText(node.text) as TextMetrics & {
-        emHeightAscent?: number;
-        emHeightDescent?: number;
-      },
-      height =
-        (metrics.fontBoundingBoxAscent ??
-          metrics.emHeightAscent ??
-          node.font.fontSize) +
-        (metrics.fontBoundingBoxDescent ?? metrics.emHeightDescent ?? 0),
-      width = metrics.width,
-      x =
-        node.align === "center"
-          ? -width / 2
-          : node.align === "right" || node.align === "end"
-            ? -width
-            : 0,
-      y =
-        node.baseline === "middle"
-          ? -height / 2
-          : node.baseline === "bottom"
-            ? -height
-            : 0,
-      a = ((node.rotation ?? 0) * Math.PI) / 180,
-      corners = [
-        [x, y],
-        [x + width, y],
-        [x, y + height],
-        [x + width, y + height],
-      ].map(([px, py]) => ({
-        x: node.x + px * Math.cos(a) - py * Math.sin(a),
-        y: node.y + px * Math.sin(a) + py * Math.cos(a),
-      })),
-      left = Math.min(...corners.map((p) => p.x)),
-      top = Math.min(...corners.map((p) => p.y));
+      emHeightAscent?: number;
+      emHeightDescent?: number;
+    };
+    const height =
+      (metrics.fontBoundingBoxAscent ?? metrics.emHeightAscent ?? node.font.fontSize) +
+      (metrics.fontBoundingBoxDescent ?? metrics.emHeightDescent ?? 0);
+    const width = metrics.width;
+    const x =
+      node.align === "center"
+        ? -width / 2
+        : node.align === "right" || node.align === "end"
+          ? -width
+          : 0;
+    const y =
+      node.baseline === "middle"
+        ? -height / 2
+        : node.baseline === "bottom"
+          ? -height
+          : 0;
+    const a = ((node.rotation ?? 0) * Math.PI) / 180;
+    const corners = [
+      [x, y],
+      [x + width, y],
+      [x, y + height],
+      [x + width, y + height],
+    ].map(([px, py]) => ({
+      x: node.x + px * Math.cos(a) - py * Math.sin(a),
+      y: node.y + px * Math.sin(a) + py * Math.cos(a),
+    }));
+    const left = Math.min(...corners.map((p) => p.x));
+    const top = Math.min(...corners.map((p) => p.y));
     add(axis, {
       x: left,
       y: top,
@@ -105,21 +105,24 @@ export function plotAxisHitBounds(
   const full = (element as any)._fullLayout;
   if (!full?.xaxis || !full?.yaxis) return {};
   const p = {
-      x: full.xaxis._offset,
-      y: full.yaxis._offset,
-      width: full.xaxis._length,
-      height: full.yaxis._length,
-    },
-    nodes: Primitive[] = [];
+    x: full.xaxis._offset,
+    y: full.yaxis._offset,
+    width: full.xaxis._length,
+    height: full.yaxis._length,
+  };
+  const nodes: Primitive[] = [];
   for (const direction of ["x", "y"] as const) {
-    const axis = full[`${direction}axis`],
-      style = model.options!.axes[direction];
+    const axis = full[`${direction}axis`];
+    const style = model.options!.axes[direction];
     for (const tick of axis._vals ?? []) {
-      const coordinate =
-        Math.floor(axis.l2p(tick.x)) + (direction === "x" ? p.x : p.y);
+      const coordinate = Math.floor(axis.l2p(tick.x)) + (direction === "x" ? p.x : p.y);
       nodes.push({
         kind: "text",
-        text: String(tick.text).replace(/<[^>]+>/g, ""),
+        text:
+          DOMPurify.sanitize(String(tick.text), {
+            ALLOWED_TAGS: [],
+            RETURN_DOM_FRAGMENT: true,
+          }).textContent ?? "",
         font: style.font,
         x:
           direction === "x"
@@ -134,17 +137,9 @@ export function plotAxisHitBounds(
               ? p.y - style.labelSpacing
               : p.y + p.height + style.labelSpacing,
         align:
-          direction === "x"
-            ? "center"
-            : style.position === "right"
-              ? "left"
-              : "right",
+          direction === "x" ? "center" : style.position === "right" ? "left" : "right",
         baseline:
-          direction === "y"
-            ? "middle"
-            : style.position === "top"
-              ? "bottom"
-              : "top",
+          direction === "y" ? "middle" : style.position === "top" ? "bottom" : "top",
         rotation: style.rotation,
       });
     }
