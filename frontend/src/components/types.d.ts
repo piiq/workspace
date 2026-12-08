@@ -754,6 +754,7 @@ export type WidgetContextType = {
   uuid?: string;
   updateWidget?: (newWidget: NewWidgetT, forceStoreUpdate?: boolean) => void;
   getWidget?: () => WidgetT;
+  snapshotTableStateRef?: MutableRefObject<((widget: WidgetT) => WidgetT) | null>;
 };
 
 export interface WidgetProps {

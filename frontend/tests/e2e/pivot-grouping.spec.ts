@@ -87,6 +87,7 @@ test("FRED pivot and grouping survive sidebar updates, chart toggles, save, and 
       .filter({ hasText: /sum\(Popularity\)|Popularity/ })
       .first(),
   ).toBeVisible();
+  await saveDashboard(page);
   await expect
     .poll(async () => {
       const path = "/src/lib/state/app.ts";
@@ -98,11 +99,14 @@ test("FRED pivot and grouping survive sidebar updates, chart toggles, save, and 
           .items[
             dashboard
           ]?.data?.widgets?.find((value: any) => value.name === "Fred Search");
-        return current?.data?.table?.columnState?.default_pivot?.pivot;
+        const saved = current?.data?.table?.columnState?.default_pivot;
+        return { pivot: saved?.pivot, aggregation: saved?.aggregation };
       }, path);
     })
-    .toEqual({ pivotMode: true, pivotColIds: ["seasonal_adjustment_short"] });
-  await saveDashboard(page);
+    .toEqual({
+      pivot: { pivotMode: true, pivotColIds: ["seasonal_adjustment_short"] },
+      aggregation: { aggregationModel: [{ colId: "popularity", aggFunc: "sum" }] },
+    });
   await page.reload();
   await waitForWorkspace(page);
   await expect(panel).toBeVisible();

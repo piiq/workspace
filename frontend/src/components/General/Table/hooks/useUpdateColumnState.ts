@@ -1,6 +1,7 @@
 import isEqual from "lodash.isequal";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useDebouncedCallback } from "use-debounce";
+import type { WidgetT } from "~/components/types";
 import { useWidgetContext } from "~/components/Widget.context";
 import { useCallbackRef } from "~/hooks/useRefHooks";
 import { useShallowAppStore, type Widget } from "~/lib/state/app";
@@ -139,7 +140,7 @@ export const useUpdateColumnState = (
 ) => {
   const { gridRef, chartRef, updateAgGrid, getGridState, flushColumnStateRef } =
     useAgGridContext();
-  const { widget, getWidget, updateWidget } = useWidgetContext();
+  const { widget, getWidget, updateWidget, snapshotTableStateRef } = useWidgetContext();
 
   const restGridReady = useCallbackRef(gridReady ?? (() => {}));
   const restGridPreDestroyed = useCallbackRef(gridPreDestroyed ?? (() => {}));
@@ -150,12 +151,14 @@ export const useUpdateColumnState = (
   const isFirstRender = useIsFirstRender();
   const isFirstServerSideRender = useRef(true);
   const currentChartEnabledRef = useRef(widget?.storage?.chartView?.enabled);
+  const pendingStateRef = useRef<StateUpdatedEvent | null>(null);
 
   const updateColumnState = useCallback(
-    (params: StateUpdatedEvent) => {
+    (params: StateUpdatedEvent, snapshotWidget?: WidgetT) => {
+      if (pendingStateRef.current === params) pendingStateRef.current = null;
       if (chartRef.current) return;
       const sources = params?.sources || [];
-      const widget = getWidget();
+      const widget = snapshotWidget ?? getWidget();
 
       const isPivotMode = params.api?.isPivotMode();
       const stateKey = getStateKey(widget, isPivotMode);
@@ -236,8 +239,8 @@ export const useUpdateColumnState = (
         }
       }
 
-      updateWidget((prev) => {
-        const newPrev = { ...prev };
+      const applyState = (prev: WidgetT) => {
+        const newPrev = { ...prev, data: { ...prev.data } };
         if (newCellRange && chartType) {
           newPrev.storage = {
             ...newPrev.storage,
@@ -275,7 +278,9 @@ export const useUpdateColumnState = (
             paginationPageSize: pageSize,
           },
         };
-      });
+      };
+      if (snapshotWidget) return applyState(snapshotWidget);
+      updateWidget(applyState);
     },
     [
       getWidget,
@@ -295,6 +300,25 @@ export const useUpdateColumnState = (
   const updatedDebounce = useDebouncedCallback(updateColumnState, 300, {
     trailing: true,
   });
+
+  useEffect(() => {
+    if (!snapshotTableStateRef) return;
+    const snapshot = (widget: WidgetT) => {
+      if (!ensureAgGrid(gridRef.current)) return widget;
+      const pending = pendingStateRef.current;
+      pendingStateRef.current = null;
+      updatedDebounce.cancel();
+      const api = gridRef.current.api;
+      return (
+        updateColumnState({ ...pending, api, state: api.getState() }, widget) ?? widget
+      );
+    };
+    snapshotTableStateRef.current = snapshot;
+    return () => {
+      if (snapshotTableStateRef.current === snapshot)
+        snapshotTableStateRef.current = null;
+    };
+  }, [gridRef, snapshotTableStateRef, updateColumnState, updatedDebounce]);
 
   const currentPixelRatioRef = useRef<number | null>(null);
 
@@ -401,7 +425,10 @@ export const useUpdateColumnState = (
     if (sources.every((source) => ignoreSources.includes(source))) return;
 
     if (chartRef.current) return;
-    queueMicrotask(() => updatedDebounce(params));
+    pendingStateRef.current = params;
+    queueMicrotask(() => {
+      if (pendingStateRef.current === params) updatedDebounce(params);
+    });
   });
 
   const onGridReady = useCallbackRef((params: GridReadyEvent) => {

@@ -129,12 +129,16 @@ export function useWidgetSync(props: Omit<WidgetProps, "children">) {
 
   // Use a ref to keep track of the current providerWidget
   const providerWidgetRef = useCreateRef(providerWidget);
+  const snapshotTableStateRef = useRef<((widget: WidgetT) => WidgetT) | null>(null);
 
   // Use a ref to keep track of the saveToStore callback
   const saveToStoreCb = useCallbackRef(() => {
-    if (needsUpdateRef.current && !props.contextOverride) {
-      storeUpdateWidget(props.activeDashboardId, providerWidget, []);
+    if (props.contextOverride) return;
+    const snapshot = snapshotTableStateRef.current?.(providerWidget) ?? providerWidget;
+    if (needsUpdateRef.current || snapshot !== providerWidget) {
+      storeUpdateWidget(props.activeDashboardId, snapshot, []);
       needsUpdateRef.current = false;
+      if (snapshot !== providerWidget) setProviderWidget(snapshot);
     }
   });
 
@@ -313,5 +317,10 @@ export function useWidgetSync(props: Omit<WidgetProps, "children">) {
   );
   useEventListener(`updateWidget-${props?.uuid}`, updateWidgetCallback);
 
-  return [updateWidgetCallback, providerWidget, widgetFromJSON] as const;
+  return [
+    updateWidgetCallback,
+    providerWidget,
+    widgetFromJSON,
+    snapshotTableStateRef,
+  ] as const;
 }
