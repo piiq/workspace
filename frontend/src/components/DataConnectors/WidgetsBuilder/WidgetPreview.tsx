@@ -3,14 +3,17 @@ import { useEffect, useMemo, useState } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 import type { WidgetT } from "~/components/types";
 import { WidgetComponent } from "~/components/Widget";
-import { isAgGridWidget, type WidgetId } from "~/components/Widgets";
+import { isTableWidget, type WidgetId } from "~/components/Widgets";
 import { useCallbackRef } from "~/hooks/useRefHooks";
 import { TabProvider } from "~/lib/contexts/TabContext";
 import { uuidv4 } from "~/lib/utils";
 import RenderIfVisible from "../../RenderIfVisible";
 import { WidgetProvider } from "../../Widget.context";
 import type { WidgetConfiguration } from "./types";
-import { useWidgetConfigContext, useWidgetConfigStore } from "./WidgetConfigContext";
+import {
+  useWidgetConfigContext,
+  useWidgetConfigStore,
+} from "./WidgetConfigContext";
 
 function createWidget(
   config: WidgetConfiguration,
@@ -20,7 +23,7 @@ function createWidget(
   const widgetId = (
     config.type === "table" ? "ag_grid_table" : config.type
   ) as WidgetId;
-  const isTableWidget = isAgGridWidget(widgetId);
+  const tableWidget = isTableWidget(widgetId);
 
   const isLiveGrid = config.type === "live_grid";
 
@@ -48,14 +51,18 @@ function createWidget(
       params:
         config.params?.reduce(
           (acc, param) => {
-            if (param.paramName && param.value !== undefined && param.value !== null) {
+            if (
+              param.paramName &&
+              param.value !== undefined &&
+              param.value !== null
+            ) {
               acc[param.paramName] = param.value;
             }
             return acc;
           },
           {} as Record<string, any>,
         ) || {},
-      ...(isTableWidget && config.enableCharts && { chartView }),
+      ...(tableWidget && config.enableCharts && { chartView }),
     },
 
     data: {
@@ -63,7 +70,7 @@ function createWidget(
       ...(isLiveGrid && config.wsEndpoint && { wsEndpoint: config.wsEndpoint }),
       ...(isLiveGrid &&
         config.wsRowIdColumn && { wsRowIdColumn: config.wsRowIdColumn }),
-      ...(isTableWidget && {
+      ...(tableWidget && {
         table: {
           enableCharts: config.enableCharts,
           showAll: config.showAll,
@@ -122,7 +129,11 @@ export default function WidgetPreview() {
           prev.endpoint !== next.endpoint ||
           !isEqual(prev.widgetConfig, next.widgetConfig)
         ) {
-          const newWidget = createWidget(next.widgetConfig, next.endpoint, widgetUuid);
+          const newWidget = createWidget(
+            next.widgetConfig,
+            next.endpoint,
+            widgetUuid,
+          );
           setWidget((prevWidget) => {
             const chartViewEnabled = prevWidget?.storage?.chartView?.enabled;
             if (chartViewEnabled === undefined) return newWidget;

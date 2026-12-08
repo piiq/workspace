@@ -1,0 +1,173 @@
+.chart-control-color-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: transparent;
+}
+.chart-control-color-popup {
+  position: absolute;
+  z-index: 1001;
+  width: 190px;
+  height: 250px;
+  padding: 0;
+  border: var(--table-dialog-border);
+  border-radius: var(--table-border-radius);
+  background: var(
+    --table-panel-background-color,
+    var(--table-background-color)
+  );
+  box-shadow: var(--table-dialog-shadow);
+  outline: none;
+}
+.chart-color-panel {
+  display: flex;
+  flex-direction: column;
+  padding: var(--table-spacing);
+  text-align: center;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  color: inherit;
+  border: 0 none currentColor;
+}
+.chart-color-content {
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+.chart-color-panel div {
+  border: 0 none currentColor;
+}
+.chart-color-spectrum {
+  cursor: default;
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+  overflow: visible;
+  border-radius: var(--table-border-radius);
+  outline: none;
+}
+.chart-color-saturation,
+.chart-color-brightness {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--table-border-radius);
+}
+.chart-color-saturation {
+  background-image: linear-gradient(90deg, #fff, hsla(20, 42%, 65%, 0));
+}
+.chart-color-brightness {
+  background-image: linear-gradient(0deg, #000, hsla(20, 42%, 65%, 0));
+  cursor: pointer;
+}
+.chart-color-pointer {
+  position: absolute;
+  display: block;
+  width: var(--table-color-picker-thumb-size);
+  height: var(--table-color-picker-thumb-size);
+  border: var(--table-color-picker-thumb-border-width) solid #fff;
+  border-radius: var(--table-color-picker-thumb-size);
+  box-sizing: border-box;
+  box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.37);
+  outline: none;
+}
+.chart-color-spectrum .chart-color-pointer {
+  box-shadow: 0 0 2px 0 rgba(0, 0, 0, 0.24);
+  pointer-events: none;
+}
+.chart-color-tools {
+  padding-top: 10px;
+}
+.chart-color-track {
+  position: relative;
+  height: var(--table-color-picker-track-size);
+  margin-bottom: 10px;
+  border-radius: var(--table-color-picker-track-border-radius);
+  cursor: pointer;
+}
+.chart-color-track .chart-color-pointer {
+  top: calc(
+    (
+        var(--table-color-picker-track-size) -
+          var(--table-color-picker-thumb-size)
+      ) /
+      2
+  );
+}
+.chart-color-hue {
+  background: linear-gradient(
+    270deg,
+    red 3%,
+    #ff0 17%,
+    #0f0 33%,
+    #0ff 50%,
+    #00f 67%,
+    #f0f 83%,
+    red
+  );
+}
+.chart-color-alpha {
+  background:
+    linear-gradient(to right, var(--chart-alpha-from), var(--chart-alpha-to)),
+    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"><rect x="0" y="0" width="4" height="4" fill="%23fff"/><path d="M0 0H2V4H4V2H0Z" fill="%23b2b2b2"/></svg>')
+      0 0 / 4px 4px;
+}
+.chart-color-input {
+  position: relative;
+  height: var(--table-input-height);
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.chart-color-input input {
+  font: inherit;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  background: var(--table-input-background-color);
+  border: var(--table-input-border);
+  border-radius: var(--table-input-border-radius);
+  color: var(--table-input-text-color);
+  padding: 0 0 0 calc(var(--table-icon-size) + var(--table-spacing) * 2);
+  outline: none;
+}
+.chart-color-input input:focus {
+  box-shadow: var(--table-focus-shadow);
+  border: var(--table-input-focus-border);
+}
+.chart-color-input input:invalid {
+  border: var(--table-input-invalid-border);
+  box-shadow: var(--table-focus-error-shadow);
+}
+.chart-color-input > span {
+  position: absolute;
+  left: var(--table-spacing);
+  height: var(--table-icon-size);
+  width: var(--table-icon-size);
+  border: 1px solid var(--table-border-color);
+  border-radius: var(--table-color-picker-color-border-radius);
+  pointer-events: none;
+  box-sizing: border-box;
+}
+.chart-color-recent {
+  display: flex;
+  gap: 6px;
+  margin: 10px var(--table-spacing) 2px;
+}
+.chart-color-recent button {
+  border: 1px solid var(--table-border-color);
+  border-radius: var(--table-color-picker-color-border-radius);
+  cursor: pointer;
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  flex: none;
+}
+.chart-color-spectrum:focus-visible,
+.chart-color-pointer:focus-visible,
+.chart-color-recent button:focus-visible {
+  box-shadow: var(--table-focus-shadow);
+}

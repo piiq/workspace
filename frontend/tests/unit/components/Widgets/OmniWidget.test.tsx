@@ -87,8 +87,8 @@ vi.mock("~/components/ui/MonacoEditor", () => ({
   ),
 }));
 
-vi.mock("ag-grid-react", () => ({
-  AgGridReact: () => <div data-testid="ag-grid">AG Grid</div>,
+vi.mock("~/lib/table/ReactTable", () => ({
+  PerspectiveTable: () => <div data-testid="perspective-table">Table</div>,
 }));
 
 describe("OmniWidget", () => {

@@ -4,6 +4,7 @@ import { useWidgetContext } from "~/components/Widget.context";
 import { processAgGridTableData } from "~/components/Widgets/dataProcessors";
 import { type StateDispatch, useStateReducer } from "~/hooks/useStateReducer";
 import { useJsonData } from "~/lib/api";
+import { usePluginWidgetLifecycle } from "~/lib/plugins/widgetHooks";
 import { useShallowThemeStore } from "~/lib/state/theme";
 import { cn, getWidgetColumnDefs } from "~/lib/utils";
 import { getContextMenuItems, onPivotModeChanged } from "./AgGridUtils";
@@ -15,6 +16,7 @@ import {
   AgGridProvider,
   getSideBarOptions,
   useAgExportFuncs,
+  useAgGridContext,
   useColumnVisibility,
   useQuickActionsSettings,
 } from "./hooks";
@@ -62,13 +64,18 @@ export function useGetTableData(
         }
       },
     };
-  }, [widget.data?.mainTicker?.symbol, widget?.endpoint, widget?.storage?.params]);
+  }, [
+    widget.data?.mainTicker?.symbol,
+    widget?.endpoint,
+    widget?.storage?.params,
+  ]);
 
   const {
     data: queryData,
     error,
     isLoading,
     dataUpdatedAt,
+    refetch,
   } = useJsonData(options, {
     enabled: true,
     staleTime: widget?.staleTime ?? 1000 * 60 * 15,
@@ -121,7 +128,9 @@ export function useGetTableData(
     return {
       rowHeight: 32,
       headerHeight:
-        period.toLowerCase() === "quarter" && widget?.storage?.transpose ? 22 : 32,
+        period.toLowerCase() === "quarter" && widget?.storage?.transpose
+          ? 22
+          : 32,
       statusBar: widget.storage.enableStats
         ? {
             statusPanels: [
@@ -149,7 +158,26 @@ export function useGetTableData(
     widget.storage.isPivotMode,
   ]);
 
-  useCopilotFilteredWidgetData(rowData, dataUpdatedAt);
+  const publishSnapshot = useCopilotFilteredWidgetData(rowData, dataUpdatedAt);
+  const { gridRef } = useAgGridContext();
+  usePluginWidgetLifecycle({
+    refresh: async () => {
+      const refreshed = await refetch();
+      if (refreshed.error) throw refreshed.error;
+      if (refreshed.data === undefined)
+        throw new Error("The data source did not return table data.");
+      const api = gridRef.current?.api;
+      if (!api || api.isDestroyed())
+        throw new Error("The table was closed before its refresh completed.");
+      const data = processAgGridTableData(
+        refreshed.data,
+        widgetMemo,
+        decimalDigitsToUse,
+      );
+      await api.updateGridOptions(data);
+      publishSnapshot({ api });
+    },
+  });
   return { rowData, columnDefs, gridOptions, dataUpdatedAt, isLoading, error };
 }
 
@@ -202,7 +230,8 @@ export default function AgGridTable() {
 
   const exportFns = useAgExportFuncs();
 
-  const { renderRow0Params, renderBelowNavbarRows } = useWidgetParamsPositions();
+  const { renderRow0Params, renderBelowNavbarRows } =
+    useWidgetParamsPositions();
 
   const onColumnPivotModeChanged = useCallback(
     (event: AgGridEvents) => onPivotModeChanged(event, updateWidget),
@@ -247,7 +276,8 @@ export default function AgGridTable() {
       <div
         className={cn("flex grow h-full", {
           "h-[calc(100%-6px)] min-h-[100px]": !chartView,
-          "h-0 w-0 max-h-0": chartView,
+          "h-0 w-0 max-h-0 overflow-hidden invisible pointer-events-none":
+            chartView,
         })}
       >
         <AgGridProvider

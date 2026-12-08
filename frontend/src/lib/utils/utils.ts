@@ -1,4 +1,4 @@
-import type { ColDef } from "ag-grid-community";
+import type { ColumnDefinition } from "~/lib/table/types";
 import dayjs from "dayjs";
 import isoWeek from "dayjs/plugin/isoWeek";
 import isSameOrAfter from "dayjs/plugin/isSameOrAfter";
@@ -647,7 +647,7 @@ export const magnitudeRegex = /^[+-]?\d+(\.\d+)?([eE][+-]?\d+)?[KMBT]$/;
 
 export function parseValue(
   value: string | number,
-  chartDataType: ColDef["chartDataType"] = "series",
+  chartDataType: ColumnDefinition["chartDataType"] = "series",
 ): number | string {
   try {
     if (isDate(value) || typeof value !== "string" || chartDataType !== "series")

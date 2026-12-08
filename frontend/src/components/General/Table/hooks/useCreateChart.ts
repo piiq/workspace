@@ -1,10 +1,10 @@
-import type { ChartRef, ColDef, IRowNode, RowNode } from "ag-grid-community";
 import { usePostHog } from "posthog-js/react";
 import { useCallback, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useWidgetContext } from "~/components/Widget.context";
 import { useCreateRef } from "~/hooks/useRefHooks";
 import { useAppStore, useShallowAppStore, type Widget } from "~/lib/state/app";
+import type { ChartRef, ColDef, IRowNode, RowNode } from "~/lib/table/types";
 
 import { getWidgetDefinition, uuidv4 } from "~/lib/utils";
 import { getChartData } from "../Chart/utils";
@@ -23,6 +23,7 @@ export function getSelectedRangeData<T = Record<string, any>>(
     rowEndIndex?: number;
     selectedRowNodes?: T[];
     isServerSide?: boolean;
+    isPivotMode?: boolean;
     filterFn?: (key: string, value: any) => boolean;
   } = {},
   processData?: (data: T) => void,
@@ -33,6 +34,7 @@ export function getSelectedRangeData<T = Record<string, any>>(
     rowEndIndex = Number.MAX_SAFE_INTEGER,
     selectedRowNodes = [],
     isServerSide = false,
+    isPivotMode = false,
     filterFn = (_key, value) => typeof value !== "object",
   } = options;
 
@@ -46,7 +48,11 @@ export function getSelectedRangeData<T = Record<string, any>>(
   const processNode = (data: T) => {
     if (processData) return processData(data);
     const nodeData = Object.entries(data).reduce((acc, [key, value]) => {
-      if (filterFn(key, value)) acc[key] = value;
+      const selectedValue =
+        isPivotMode && value && typeof value === "object" && "value" in value
+          ? value.value
+          : value;
+      if (filterFn(key, selectedValue)) acc[key] = selectedValue;
       return acc;
     }, {} as T);
 
@@ -58,7 +64,9 @@ export function getSelectedRangeData<T = Record<string, any>>(
 
   if (isServerSide && node.group && node.expanded) return;
 
-  const hiddenChildren = node.childrenAfterFilter?.some((child) => !child.displayed);
+  const hiddenChildren = node.childrenAfterFilter?.some(
+    (child) => !child.displayed,
+  );
 
   if (node.group && (node.displayed || hiddenChildren)) {
     const baseRow = { ...(isServerSide && node.data) } as T;
@@ -77,7 +85,7 @@ export function getSelectedRangeData<T = Record<string, any>>(
         return acc;
       }, []);
       for (const row of rowData) processNode(row);
-      return;
+      if (rowData.length || !isPivotMode) return;
     }
 
     let parentData = {};
@@ -127,7 +135,7 @@ export function useCreateChart() {
   }, []);
 
   const createChartContainer = useCallback(
-    (chartRef: ChartRef) => {
+    async (chartRef: ChartRef) => {
       const id = uuidv4();
       const { columnDefs: gridColdefs } = getGridState() as RestProps;
 
@@ -142,55 +150,101 @@ export function useCreateChart() {
 
       const columnDefs = gridColdefs?.length > 0 ? gridColdefs : wColumnsDefs;
 
-      const chartModel = gridRef.current.api.getChartModels().find((model) => {
-        return model.chartId === chartRef.chartId;
-      });
-
-      const rowModelType = gridRef.current.api.getGridOption("rowModelType");
-
-      // get raw data from chart model
-      const {
-        rowStartIndex: startRow,
-        rowEndIndex: endRow,
-        columns,
-      } = chartModel.cellRange;
-
-      const hasAutoColumn = columns.some((col) =>
-        col.toString().startsWith("ag-Grid-AutoColumn"),
+      const api = gridRef.current.api;
+      const existing =
+        api
+          .getChartModels()
+          .find((model) => model.chartId === chartRef.chartId) ??
+        chartRef.getModel();
+      const chartModel = {
+        ...existing,
+        cellRange: existing.cellRange && {
+          ...existing.cellRange,
+          columns: [...existing.cellRange.columns],
+        },
+      };
+      const range = chartModel.cellRange ?? api.getCellRanges().at(-1);
+      const columns = (
+        range?.columns ??
+        api.getColumnDefs().map((column) => column.colId ?? column.field)
+      )
+        .map((column) =>
+          typeof column === "string" ? column : column.getColId(),
+        )
+        .filter(Boolean);
+      const selectedRowNodes: Record<string, any>[] = [];
+      const start = range?.rowStartIndex ?? range?.startRow?.rowIndex ?? 0;
+      const end =
+        range?.rowEndIndex ??
+        range?.endRow?.rowIndex ??
+        Number.MAX_SAFE_INTEGER;
+      const options = {
+        rowStartIndex: Math.min(start, end),
+        rowEndIndex: Math.max(start, end),
+        selectedRowNodes,
+        isServerSide: api.getGridOption("rowModelType") === "serverSide",
+        isPivotMode: api.isPivotMode(),
+      };
+      const hasAutoColumn = columns.some((field) =>
+        field.startsWith("ag-Grid-AutoColumn"),
       );
-
-      const rowStartIndex = Math.min(startRow, endRow);
-      const rowEndIndex = Math.max(startRow, endRow);
-
-      chartModel.cellRange.rowStartIndex = rowStartIndex;
-      chartModel.cellRange.rowEndIndex = rowEndIndex;
-
-      const isServerSide = rowModelType === "serverSide";
-      const nodeFunc = isServerSide ? "forEachNode" : "forEachNodeAfterFilterAndSort";
-
-      // Get all the row nodes in the grid
-      const selectedRowNodes = [] as Record<string, any>[];
-      const options = { rowStartIndex, rowEndIndex, selectedRowNodes, isServerSide };
-
-      gridRef.current.api[nodeFunc]((node) => {
+      const visit = (node: IRowNode) => {
         if (hasAutoColumn && node.rowGroupColumn) {
-          const autoColId = node.rowGroupColumn.getColId();
-          if (!columns.includes(autoColId)) columns.splice(node.level, 0, autoColId);
+          const field = node.rowGroupColumn.getColId();
+          if (!columns.includes(field)) columns.splice(node.level, 0, field);
         }
         getSelectedRangeData(node, options);
-      });
-
-      if (hasAutoColumn) {
-        const autoColIdIndexes = columns
-          .map((col, index) =>
-            col.toString().startsWith("ag-Grid-AutoColumn") ? index : -1,
-          )
-          .filter((index) => index !== -1);
-
-        for (const index of autoColIdIndexes) columns.splice(index, 1);
-      }
-
-      // Filter the row nodes based on the start and end index
+      };
+      if (options.isServerSide) api.forEachNode(visit);
+      else api.forEachNodeAfterFilterAndSort(visit);
+      const pivotColumnDefs = options.isPivotMode
+        ? columns
+            .filter((field) => !field.startsWith("ag-Grid-AutoColumn"))
+            .map((field) => {
+              const definition = api.getColumnDef(field);
+              return (
+                definition && {
+                  ...definition,
+                  field,
+                  headerName: [
+                    ...(definition.headerPath ?? definition.pivotPath ?? []),
+                    definition.headerName ?? field,
+                  ].join(" - "),
+                }
+              );
+            })
+            .filter(
+              (definition): definition is NonNullable<typeof definition> =>
+                !!definition,
+            )
+        : undefined;
+      const snapshotPromise = api.getSelectionSnapshot();
+      const snapshot = await snapshotPromise;
+      if (!selectedRowNodes.length && !hasAutoColumn)
+        for (const row of snapshot.rawRows.length
+          ? snapshot.rawRows
+          : snapshot.rows)
+          selectedRowNodes.push(
+            Object.fromEntries(
+              Object.entries(row).filter(
+                ([, value]) => typeof value !== "object",
+              ),
+            ),
+          );
+      const selectedFields = columns.filter(
+        (field) => !field.startsWith("ag-Grid-AutoColumn"),
+      );
+      const selectedColumns =
+        pivotColumnDefs ??
+        (api.getColumnDefs().length ? api.getColumnDefs() : columnDefs);
+      chartModel.cellRange = {
+        rowStartIndex: 0,
+        rowEndIndex: Math.max(0, selectedRowNodes.length - 1),
+        columns: [...selectedFields],
+      };
+      delete chartModel.category;
+      delete chartModel.categories;
+      delete chartModel.series;
 
       const chartData = getChartData({
         widget: {
@@ -202,11 +256,11 @@ export function useCreateChart() {
         },
         selectedRowNodes,
         chartType: chartModel.chartType,
-        columnDefs,
-        columns,
+        columnDefs: selectedColumns,
+        columns: selectedFields,
       });
 
-      gridRef.current.api.clearCellSelection();
+      api.clearCellSelection();
 
       useAppStore.getState().addWidget(activeDashboardId, {
         widgetId: "ag_chart_from_table",

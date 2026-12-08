@@ -1,4 +1,4 @@
-import type { CustomNoRowsOverlayProps } from "ag-grid-react";
+import type { CustomNoRowsOverlayProps } from "~/lib/table/types";
 import { useEffect, useState } from "react";
 import Icon from "~/components/Icon";
 

@@ -1,4 +1,4 @@
-import type { CellSelectionChangedEvent } from "ag-grid-community";
+import type { CellSelectionChangedEvent } from "~/lib/table/types";
 import { type JSX, useCallback, useEffect, useMemo, useState } from "react";
 import { useWidgetContext } from "~/components/Widget.context";
 import { getConfig } from "~/lib/runtimeConfig";

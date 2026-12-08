@@ -1,15 +1,17 @@
+import { useCallback, useEffect, useMemo, useRef } from "react";
+import DraggableCard from "~/components/DraggableCard";
+import { useWidgetContext } from "~/components/Widget.context";
+import { useJsonData } from "~/lib/api";
+import { usePluginWidgetLifecycle } from "~/lib/plugins/widgetHooks";
 import type {
   GetContextMenuItemsParams,
   GetRowIdParams,
   GridReadyEvent,
   RowDataTransaction,
-} from "ag-grid-community";
-import { useCallback, useEffect, useMemo, useRef } from "react";
-import DraggableCard from "~/components/DraggableCard";
-import { useWidgetContext } from "~/components/Widget.context";
-import { useJsonData } from "~/lib/api";
+} from "~/lib/table/types";
 import { getColumnDefs, getContextMenuItems } from "./AgGridUtils";
-import { AgGridProvider, ensureAgGrid } from "./hooks";
+import { AgGridProvider, ensureAgGrid, useAgGridContext } from "./hooks";
+import { useCopilotFilteredWidgetData } from "./hooks/useCopilotFilteredData";
 import { useWidgetParamsPositions } from "./NavBar/QueryParams";
 import { getTableData, someTruthy } from "./utils";
 
@@ -125,29 +127,65 @@ function useWsTableData() {
     };
   }, [endpoint, params]);
 
-  const { data, isLoading, error, dataUpdatedAt, isFetching } = useJsonData(options, {
-    refetchOnWindowFocus: false,
-  });
+  const { data, isLoading, error, dataUpdatedAt, isFetching, refetch } =
+    useJsonData(options, {
+      refetchOnWindowFocus: false,
+    });
 
-  const [rowData, columnDefs] = useMemo(() => {
-    if (!data) return [null, []];
-    const fakeWidget = {
-      external: true,
-      data: { table: { showAll, columnsDefs: columnDefsFromJSON } },
-    };
-    const rowData = getTableData(data, fakeWidget);
-    const colDefs = getColumnDefs(rowData, fakeWidget);
+  const prepareData = useCallback(
+    (data: unknown) => {
+      if (!data) return { rowData: null, columnDefs: [] };
+      const fakeWidget = {
+        external: true,
+        data: { table: { showAll, columnsDefs: columnDefsFromJSON } },
+      };
+      const rowData = getTableData(data, fakeWidget);
+      const colDefs = getColumnDefs(rowData, fakeWidget);
 
-    return [rowData, colDefs];
-  }, [data, columnDefsFromJSON, showAll]);
+      return { rowData, columnDefs: colDefs };
+    },
+    [columnDefsFromJSON, showAll],
+  );
 
-  return { rowData, columnDefs, isLoading, error, dataUpdatedAt, isFetching };
+  const { rowData, columnDefs } = useMemo(
+    () => prepareData(data),
+    [data, prepareData],
+  );
+
+  return {
+    rowData,
+    columnDefs,
+    isLoading,
+    error,
+    dataUpdatedAt,
+    isFetching,
+    refetch,
+    prepareData,
+  };
 }
 
 export default function AgWebSockets() {
   const { id: widgetUuid, data: { wsRowIdColumns } = {} } =
     useWidgetContext()?.widget ?? {};
   const queryData = useWsTableData();
+  const { gridRef } = useAgGridContext();
+  const publishSnapshot = useCopilotFilteredWidgetData(
+    queryData.rowData,
+    queryData.dataUpdatedAt,
+  );
+  usePluginWidgetLifecycle({
+    refresh: async () => {
+      const refreshed = await queryData.refetch();
+      if (refreshed.error) throw refreshed.error;
+      if (refreshed.data === undefined)
+        throw new Error("The data source did not return table data.");
+      const api = gridRef.current?.api;
+      if (!api || api.isDestroyed())
+        throw new Error("The table was closed before its refresh completed.");
+      await api.updateGridOptions(queryData.prepareData(refreshed.data));
+      publishSnapshot({ api });
+    },
+  });
 
   const contextMenuItems = useCallback(
     (params: GetContextMenuItemsParams) =>
@@ -167,7 +205,8 @@ export default function AgWebSockets() {
     [startFeed],
   );
 
-  const { renderRow0Params, renderBelowNavbarRows } = useWidgetParamsPositions();
+  const { renderRow0Params, renderBelowNavbarRows } =
+    useWidgetParamsPositions();
 
   return (
     <DraggableCard

@@ -58,7 +58,7 @@ jobs:
         run: |
           mkdir "$RUNNER_TEMP/sdk-check"
           tar -xzf "$RUNNER_TEMP/workspace-plugin-sdk.tgz" -C "$RUNNER_TEMP/sdk-check"
-          for path in package.json src/index.ts src/ag-grid.ts src/build.ts LICENSE NOTICE; do
+          for path in package.json src/index.ts src/build.ts LICENSE NOTICE; do
             test -f "$RUNNER_TEMP/sdk-check/package/$path"
           done
 

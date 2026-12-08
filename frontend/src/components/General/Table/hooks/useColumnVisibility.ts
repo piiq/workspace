@@ -1,6 +1,6 @@
-import type { ColDef } from "ag-grid-community";
 import { useCallback } from "react";
 import { useWidgetContext } from "~/components/Widget.context";
+import type { ColDef } from "~/lib/table/types";
 import type { EnableSettings } from "../SubMenus/TableSettings";
 import { ensureAgGrid } from "../utils";
 import { useAgGridContext } from "./useTableContext";
@@ -21,9 +21,7 @@ export function useColumnVisibility(
     const updateVisibility = { false: [], true: [] };
 
     for (const col of localColDefs) {
-      // @ts-expect-error
       if (col?.children) {
-        // @ts-expect-error
         for (const child of col.children) {
           if (!(child?.colId && col?.field)) continue;
           child.hide = !columnVisibility[col.field];

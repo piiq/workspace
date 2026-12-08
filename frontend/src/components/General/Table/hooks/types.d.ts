@@ -1,4 +1,4 @@
-import type { AgChartThemeOverrides } from "ag-charts-community";
+import type { ChartThemeOverrides } from "~/lib/charts/types";
 import type {
   GridState as AgGridState,
   CellClickedEvent,
@@ -18,22 +18,20 @@ import type {
   NewColumnsLoadedEvent,
   StateUpdatedEvent,
   VirtualColumnsChangedEvent,
-} from "ag-grid-community";
+} from "~/lib/table/types";
 
 import type {
-  AgGridReact,
-  AgGridReactProps,
-  CustomCellRendererProps,
-} from "ag-grid-react";
-import type {
   Dispatch,
-  ElementRef,
   MutableRefObject,
   ReactNode,
   SetStateAction,
 } from "react";
 import type { WidgetColumnDefT } from "~/components/types";
 import type { DispatchAction } from "~/hooks/useStateReducer";
+import type {
+  AgGridReactProps,
+  CustomCellRendererProps,
+} from "~/lib/table/types";
 import type { CreateChartDataProps } from "../Chart/hooks/useCreateChartData";
 
 type ChartData = {
@@ -68,12 +66,14 @@ export type AgGridEvents =
   | ColumnPivotModeChangedEvent
   | CellClickedEvent;
 
-export interface AgGridElement extends ElementRef<typeof AgGridReact> {}
+export interface AgGridElement {
+  api: import("~/lib/table/types").WorkspaceTableApi;
+}
 export declare type GridStateT = Partial<ManagedGridOptions> & {
   gridReady?: boolean;
   needsUpdate?: boolean;
   resized?: { from?: number; to?: number };
-  chartThemeOverrides?: AgChartThemeOverrides;
+  chartThemeOverrides?: ChartThemeOverrides;
   dataRevision?: number | null;
 };
 
@@ -95,7 +95,6 @@ export declare type AgGridContextValue = {
   >;
   handleChartViewToggleRef?: MutableRefObject<(chartView: boolean) => boolean>;
   flushColumnStateRef?: MutableRefObject<() => void>;
-  previousChartEnabledRef?: MutableRefObject<boolean | undefined>;
   isReallyTransposedRef?: MutableRefObject<boolean>;
 };
 

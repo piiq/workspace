@@ -4,6 +4,7 @@ import { useShallowAppWidgetsStore } from "~/components/AI/hooks/useGetAppWidget
 import { EnhancedSelect } from "~/components/ds/atoms/EnhancedSelect";
 import Icon from "~/components/Icon";
 import type { WidgetT } from "~/components/types";
+import { normalizeChartType } from "~/lib/charts/model";
 import { useBackendSelection } from "../hooks/useBackendSelection";
 import { useWidgetConfigContext } from "../WidgetConfigContext";
 
@@ -34,7 +35,10 @@ export function BackendWidgetSelector() {
 
     const filteredMap = new Map<string, Map<string, WidgetT>>();
 
-    for (const [backendName, widgetMap] of allBackendNameToWidgetMap.entries()) {
+    for (const [
+      backendName,
+      widgetMap,
+    ] of allBackendNameToWidgetMap.entries()) {
       if (!builtInBackends.has(backendName)) {
         filteredMap.set(backendName, widgetMap);
       }
@@ -43,7 +47,9 @@ export function BackendWidgetSelector() {
     return filteredMap;
   }, [allBackendNameToWidgetMap]);
 
-  const { backendOptions, widgetOptions } = useBackendSelection(backendNameToWidgetMap);
+  const { backendOptions, widgetOptions } = useBackendSelection(
+    backendNameToWidgetMap,
+  );
 
   const handleWidgetChange = useCallback(
     (widgetId: string) => {
@@ -123,7 +129,9 @@ export function BackendWidgetSelector() {
           enableCharts: nestedWidget.data?.table?.enableCharts,
           showAll: nestedWidget.data?.table?.showAll !== false,
           chartViewEnabled: nestedWidget.data?.table?.chartView?.enabled,
-          chartType: nestedWidget.data?.table?.chartView?.chartType || "column",
+          chartType: normalizeChartType(
+            nestedWidget.data?.table?.chartView?.chartType,
+          ),
           columnsDefs: (nestedWidget.data?.table?.columnsDefs || []).map(
             (col: any) => ({
               ...col,
@@ -164,7 +172,10 @@ export function BackendWidgetSelector() {
           error: null,
         });
 
-        context.handleTestAndFetchData(widgetConfig.endpoint, widgetConfig.type);
+        context.handleTestAndFetchData(
+          widgetConfig.endpoint,
+          widgetConfig.type,
+        );
         context.dispatch({ isUpdatingPreview: true });
 
         // Small delay to show loading state before updating
@@ -206,7 +217,12 @@ export function BackendWidgetSelector() {
         }
       }
     }
-  }, [backendNameToWidgetMap, selectedBackend, selectedWidget, handleWidgetChange]);
+  }, [
+    backendNameToWidgetMap,
+    selectedBackend,
+    selectedWidget,
+    handleWidgetChange,
+  ]);
 
   return useMemo(() => {
     if (backendOptions.length === 0) {
@@ -222,8 +238,8 @@ export function BackendWidgetSelector() {
                 No backends connected
               </p>
               <p className="body-xs-regular text-light-600 dark:text-dark-50 mt-1">
-                Connect to a backend first to reference existing widgets. You can do
-                this in the{" "}
+                Connect to a backend first to reference existing widgets. You
+                can do this in the{" "}
                 <Link to="/app" className="obb-hyper-link">
                   Apps
                 </Link>{" "}

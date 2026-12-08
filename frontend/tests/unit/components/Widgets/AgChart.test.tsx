@@ -2,10 +2,10 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import AgChart from "~/components/Widgets/AgChart";
 
-vi.mock("ag-charts-react", () => ({
-  AgCharts: ({ options }: any) => (
-    <div data-testid="ag-charts" data-options={JSON.stringify(options)}>
-      AG Charts
+vi.mock("~/lib/charts/WorkspaceChart", () => ({
+  ChartOptionsView: ({ options }: any) => (
+    <div data-testid="workspace-chart" data-options={JSON.stringify(options)}>
+      Workspace Chart
     </div>
   ),
 }));
@@ -35,7 +35,9 @@ vi.mock("~/components/Widget.context", () => ({
 }));
 
 vi.mock("~/components/DraggableCard", () => ({
-  default: ({ children }: any) => <div data-testid="draggable-card">{children}</div>,
+  default: ({ children }: any) => (
+    <div data-testid="draggable-card">{children}</div>
+  ),
   SetLoadingOnResize: ({ children }: any) => (
     <div data-testid="set-loading-on-resize">{children}</div>
   ),
@@ -48,10 +50,10 @@ describe("AgChartWidget", () => {
     expect(screen.getByTestId("draggable-card")).toBeInTheDocument();
   });
 
-  it("renders AG Charts component", () => {
+  it("renders Workspace Chart component", () => {
     render(<AgChart />);
 
-    expect(screen.getByTestId("ag-charts")).toBeInTheDocument();
+    expect(screen.getByTestId("workspace-chart")).toBeInTheDocument();
   });
 
   it("wraps chart in SetLoadingOnResize", () => {
@@ -60,10 +62,10 @@ describe("AgChartWidget", () => {
     expect(screen.getByTestId("set-loading-on-resize")).toBeInTheDocument();
   });
 
-  it("passes options to AG Charts", () => {
+  it("passes options to Workspace Chart", () => {
     render(<AgChart />);
 
-    const chart = screen.getByTestId("ag-charts");
+    const chart = screen.getByTestId("workspace-chart");
     const options = JSON.parse(chart.getAttribute("data-options") || "{}");
 
     expect(options.data).toEqual([
@@ -75,16 +77,16 @@ describe("AgChartWidget", () => {
   it("uses dark theme when theme is dark", () => {
     render(<AgChart />);
 
-    const chart = screen.getByTestId("ag-charts");
+    const chart = screen.getByTestId("workspace-chart");
     const options = JSON.parse(chart.getAttribute("data-options") || "{}");
 
-    expect(options.theme.baseTheme).toBe("ag-default-dark");
+    expect(options.theme.baseTheme).toBe("dark");
   });
 
   it("configures series based on yKey", () => {
     render(<AgChart />);
 
-    const chart = screen.getByTestId("ag-charts");
+    const chart = screen.getByTestId("workspace-chart");
     const options = JSON.parse(chart.getAttribute("data-options") || "{}");
 
     expect(options.series).toHaveLength(1);
@@ -96,7 +98,7 @@ describe("AgChartWidget", () => {
   it("configures legend", () => {
     render(<AgChart />);
 
-    const chart = screen.getByTestId("ag-charts");
+    const chart = screen.getByTestId("workspace-chart");
     const options = JSON.parse(chart.getAttribute("data-options") || "{}");
 
     expect(options.legend.enabled).toBe(true);

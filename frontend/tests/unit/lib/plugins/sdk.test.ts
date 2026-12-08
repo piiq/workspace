@@ -6,7 +6,6 @@ import {
   pluginDescriptorSchema,
   pluginsManifestSchema,
 } from "@piiq/workspace-plugin-sdk";
-import type { AgGridCapabilityDefinition } from "@piiq/workspace-plugin-sdk/ag-grid";
 import { describe, expect, it } from "vitest";
 
 const Component = () => null;
@@ -48,7 +47,6 @@ describe("plugin SDK", () => {
           capabilities: ["data-export", "refresh"],
         },
       ],
-      agGridCapabilities: [],
     });
     expect(JSON.parse(JSON.stringify(descriptor))).toEqual(descriptor);
     expect(getRendererId(plugin.name, "chart")).toBe("@example/price-chart/chart");
@@ -97,32 +95,46 @@ describe("plugin SDK", () => {
     ).toThrow("Duplicate declaration");
     expect(() =>
       createPluginDescriptor(
-        {
-          ...plugin,
-          agGridCapabilities: [
-            { name: "chart", title: "Chart capability", modules: [] },
-          ],
-        },
+        { ...plugin, renderers: [...plugin.renderers, ...plugin.renderers] },
         { entry: "entry.js" },
       ),
     ).toThrow("Duplicate declaration");
   });
 
-  it("preserves AG capability declarations and serializes their metadata", () => {
-    const capability: AgGridCapabilityDefinition = {
-      name: "integrated-charts",
-      title: "Integrated charts",
-      modules: [],
-      configureGrid: (options) => ({ ...options, enableCharts: true }),
-    };
+  it("retains runtime setup and toolbar while descriptors contain serializable renderer metadata", () => {
+    const setup = async () => {};
+    const Toolbar = () => null;
     const plugin = definePlugin(
-      { name: "@example/ag-enterprise", version: "1.0.0" },
-      { renderers: [], agGridCapabilities: [capability] },
+      { name: "@example/table", version: "1.0.0" },
+      {
+        setup,
+        renderers: [
+          {
+            name: "table",
+            title: "Table",
+            kind: "table",
+            capabilities: ["data-export", "refresh"],
+            Component,
+            Toolbar,
+          },
+        ],
+      },
     );
-    expect(plugin.agGridCapabilities[0]).toBe(capability);
-    expect(
-      createPluginDescriptor(plugin, { entry: "entry.js" }).agGridCapabilities,
-    ).toEqual([{ name: "integrated-charts", title: "Integrated charts" }]);
+    const descriptor = createPluginDescriptor(plugin, { entry: "entry.js" });
+    expect(plugin.setup).toBe(setup);
+    expect(plugin.renderers[0].Toolbar).toBe(Toolbar);
+    expect(descriptor.renderers).toEqual([
+      {
+        name: "table",
+        title: "Table",
+        kind: "table",
+        capabilities: ["data-export", "refresh"],
+      },
+    ]);
+    expect(JSON.parse(JSON.stringify(descriptor))).toEqual(descriptor);
+    expect(descriptor).not.toHaveProperty("setup");
+    expect(descriptor.renderers[0]).not.toHaveProperty("Component");
+    expect(descriptor.renderers[0]).not.toHaveProperty("Toolbar");
   });
 
   it("validates build and runtime selections without duplicating metadata", () => {

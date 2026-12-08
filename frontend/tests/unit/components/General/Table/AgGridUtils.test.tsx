@@ -1,5 +1,4 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { widgetRegistry } from "~/lib/plugins/registry";
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -229,9 +228,6 @@ describe("inferChartDataType", () => {
 });
 
 describe("getColumnDefs", () => {
-  beforeEach(() =>
-    vi.spyOn(widgetRegistry, "hasAgGridCapability").mockReturnValue(true),
-  );
   const mockWidget = {
     widgetId: "test-widget",
     external: false,
@@ -290,6 +286,20 @@ describe("getColumnDefs", () => {
 
     const priceCol = result.find((col) => col.field === "price");
     expect(priceCol?.filter).toBe("agNumberColumnFilter");
+  });
+
+  it("keeps change-animation metadata for the table's built-in renderer", () => {
+    const result = getColumnDefs([{ price: 150 }], {
+      ...mockWidget,
+      data: {
+        table: {
+          columnsDefs: [{ field: "price", renderFn: ["showCellChange"] }],
+        },
+      },
+    } as any);
+
+    expect(result[0].workspaceColumn?.renderFn).toEqual(["showCellChange"]);
+    expect(result[0].cellRenderer).toBeUndefined();
   });
 
   it("sets correct filter type for date columns", () => {
@@ -419,76 +429,25 @@ describe("Edge Cases", () => {
   });
 });
 
-describe("getColumnDefs sparkline valueGetter", () => {
-  beforeEach(() =>
-    vi.spyOn(widgetRegistry, "hasAgGridCapability").mockReturnValue(true),
-  );
-  // AG Grid's agSparklineCellRenderer throws on a null cell value (null.length),
-  // which crashes the whole widget via the error boundary. The renderer reads
-  // params.value, which AG Grid computes from the TOP-LEVEL colDef.valueGetter —
-  // a valueGetter inside cellRendererParams is ignored. It must coerce any
-  // non-array value to [] so a row without data renders empty instead.
-  const getSparklineValueGetter = (sparkline: object) => {
+describe("getColumnDefs sparkline metadata", () => {
+  it("retains the manifest sparkline definition for the renderer", () => {
+    const sparkline = { type: "line", dataField: "history" };
     const widget = {
       widgetId: "test-widget",
       external: false,
       storage: { enableAdvanced: false },
-      data: {
-        table: {
-          columnsDefs: [{ field: "weekly_prices", sparkline }],
-        },
-      },
+      data: { table: { columnsDefs: [{ field: "weekly_prices", sparkline }] } },
     };
-    const data = [
-      { symbol: "RS", weekly_prices: [1, 2, 3], history: [1, 2, 3] },
-      { symbol: "NUE", weekly_prices: null, history: null },
-    ];
-
-    const result = getColumnDefs(data, widget as any);
-    const col = result.find((c) => c.field === "weekly_prices");
-    return col?.valueGetter as ((params: any) => unknown) | undefined;
-  };
-
-  it("returns [] when the dataField value is null", () => {
-    const valueGetter = getSparklineValueGetter({
-      type: "line",
-      dataField: "history",
+    const result = getColumnDefs(
+      [{ weekly_prices: null, history: [1, 2, 3] }],
+      widget as any,
+    );
+    const column = result.find((column) => column.field === "weekly_prices");
+    expect(column).toMatchObject({
+      cellRenderer: "workspaceSparkline",
+      workspaceColumn: { sparkline },
     });
-
-    expect(valueGetter?.({ data: { symbol: "NUE", history: null } })).toEqual([]);
-  });
-
-  it("returns [] when the column field value is null and no dataField is set", () => {
-    const valueGetter = getSparklineValueGetter({ type: "line" });
-
-    expect(valueGetter?.({ data: { symbol: "NUE", weekly_prices: null } })).toEqual([]);
-  });
-
-  it("returns [] when row data is missing", () => {
-    const valueGetter = getSparklineValueGetter({
-      type: "line",
-      dataField: "history",
-    });
-
-    expect(valueGetter?.({ data: undefined })).toEqual([]);
-  });
-
-  it("returns [] for non-array values like strings and objects", () => {
-    const valueGetter = getSparklineValueGetter({
-      type: "line",
-      dataField: "history",
-    });
-
-    expect(valueGetter?.({ data: { history: "N/A" } })).toEqual([]);
-    expect(valueGetter?.({ data: { history: { close: 1 } } })).toEqual([]);
-  });
-
-  it("passes through valid array data unchanged", () => {
-    const valueGetter = getSparklineValueGetter({
-      type: "line",
-      dataField: "history",
-    });
-
-    expect(valueGetter?.({ data: { history: [1, 2, 3] } })).toEqual([1, 2, 3]);
+    expect(column?.cellRendererParams).not.toHaveProperty("sparklineOptions");
+    expect(column?.valueGetter).toBeUndefined();
   });
 });

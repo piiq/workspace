@@ -1,0 +1,133 @@
+.workspace-chart-dialog,
+.workspace-chart-dialog * {
+  box-sizing: border-box;
+}
+.workspace-chart-dialog {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  z-index: 1000;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  max-height: none;
+  border: 1px solid
+    color-mix(in srgb, var(--table-foreground-color, #fff) 20%, transparent);
+  border-radius: var(--table-border-radius, 0);
+  background: var(--table-panel-background-color);
+  color: var(--table-foreground-color);
+  box-shadow: 0 0 20px #000a;
+  overflow: hidden;
+  font: var(--table-font-size, 12px) var(--table-font-family);
+  outline: none;
+  -webkit-font-smoothing: antialiased;
+}
+.workspace-chart-dialog > header {
+  height: var(--table-header-height, 48px);
+  flex: none;
+  display: flex;
+  align-items: center;
+  padding: var(--table-spacing, 8px) var(--table-cell-horizontal-padding, 7px);
+  background: var(--table-chrome-background-color);
+  cursor: move;
+  border-bottom: solid var(--table-border-width, 1px) var(--table-border-color);
+  font-weight: var(--table-panel-title-bar-font-weight, 700);
+  user-select: none;
+  touch-action: none;
+}
+.workspace-chart-dialog > header > span {
+  flex: 1;
+  border: 0 none currentColor;
+}
+.chart-dialog-title-buttons {
+  display: flex;
+  align-items: center;
+  border: 0 none currentColor;
+}
+.chart-dialog-title-buttons > button {
+  padding: 0;
+  margin: 0 var(--table-spacing, 8px) 0 calc(var(--table-spacing, 8px) * 2);
+  border: 0;
+  border-radius: 1px;
+  width: var(--table-icon-size, 16px);
+  height: var(--table-icon-size, 16px);
+  box-shadow: 0 0 0 4px transparent;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  display: flex;
+  cursor: pointer;
+}
+.chart-dialog-title-buttons > button:focus-visible {
+  box-shadow: var(--table-focus-shadow);
+  outline: none;
+}
+.chart-dialog-content {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  background: var(--table-background-color);
+  border: 0 none currentColor;
+}
+.chart-dialog-resize {
+  position: absolute;
+  z-index: 3;
+  touch-action: none;
+}
+.chart-dialog-resize.resize-nw {
+  left: 0;
+  top: 0;
+  width: 5px;
+  height: 5px;
+  cursor: nw-resize;
+}
+.chart-dialog-resize.resize-ne {
+  right: 0;
+  top: 0;
+  width: 5px;
+  height: 5px;
+  cursor: ne-resize;
+}
+.chart-dialog-resize.resize-sw {
+  left: 0;
+  bottom: 0;
+  width: 5px;
+  height: 5px;
+  cursor: sw-resize;
+}
+.chart-dialog-resize.resize-se {
+  right: 0;
+  bottom: 0;
+  width: 5px;
+  height: 5px;
+  cursor: se-resize;
+}
+.chart-dialog-resize.resize-n {
+  left: 5px;
+  right: 5px;
+  top: 0;
+  height: 5px;
+  cursor: n-resize;
+}
+.chart-dialog-resize.resize-s {
+  left: 5px;
+  right: 5px;
+  bottom: 0;
+  height: 5px;
+  cursor: s-resize;
+}
+.chart-dialog-resize.resize-e {
+  right: 0;
+  top: 5px;
+  bottom: 5px;
+  width: 5px;
+  cursor: e-resize;
+}
+.chart-dialog-resize.resize-w {
+  left: 0;
+  top: 5px;
+  bottom: 5px;
+  width: 5px;
+  cursor: w-resize;
+}

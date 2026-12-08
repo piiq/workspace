@@ -741,121 +741,27 @@ input[type="color"]::-webkit-color-swatch-wrapper {
   text-transform: capitalize;
 }
 
-.ag-theme-alpine {
-  --ag-font-size: 12px !important;
-  --ag-borders: none !important;
-  --ag-row-border-width: 0.5px !important;
-  --ag-header-column-resize-handle-color: #181d1f !important;
-  --ag-header-column-resize-handle-width: 1px !important;
-  --ag-header-background-color: #f6f6f6 !important;
-  --ag-cell-horizontal-padding: 7px !important;
-  --ag-border-radius: 0px !important;
-  --ag-alpine-active-color: #337dba !important;
-  --ag-control-panel-background-color: #f6f6f6 !important;
-}
-
-.ag-header-cell-resize {
+.workspace-grid .column-resize {
   display: none;
 }
 
-.ag-header:hover .ag-header-cell-resize {
+.workspace-grid .grid-header:hover .column-resize {
   display: flex;
 }
 
-.ag-tool-panel-wrapper .ag-react-container {
+.table-custom-panel {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
   overflow: hidden;
 }
 
-.hide-grid-header .ag-header {
-  display: none; /* This will hide the entire header, including the border */
-}
-
-.hide-grid-header .ag-header-cell {
-  border-top: none !important;
-}
-
-.ag-grid-stack:has([data-testid="_active-filters-banner"]) .ag-root-wrapper {
+.workspace-table-stack:has([data-testid="_active-filters-banner"]) .workspace-grid {
   border-top-left-radius: 0 !important;
   border-top-right-radius: 0 !important;
 }
 
-.ag-theme-alpine .ag-header {
-  background-color: #ebebed !important;
-}
-
-.ag-theme-alpine-dark .ag-header {
-  background-color: #36363f !important;
-}
-
-.ag-status-bar {
-  padding-left: 2px !important;
-}
-
-.ag-side-buttons {
-  overflow-y: hidden !important;
-}
-
-.ag-theme-alpine-dark .ag-status-bar {
-  background-color: #151518 !important;
-}
-
-.ag-theme-alpine .ag-row-odd {
-  background-color: #f6f6f6 !important;
-}
-
-.ag-theme-alpine .ag-row-even {
-  background-color: #fff !important;
-}
-
-.ag-theme-alpine-dark .ag-row-even {
-  background-color: #1f1e23 !important;
-}
-
-.ag-theme-alpine-dark .ag-row-odd {
-  background-color: #2a2a31 !important;
-}
-
-.ag-theme-alpine-dark {
-  --ag-font-size: 12px !important;
-  --ag-borders: none !important;
-  --ag-row-border-width: 0.5px !important;
-  --ag-header-column-resize-handle-color: white !important;
-  --ag-header-column-resize-handle-width: 1px !important;
-  --ag-header-background-color: #24242aff !important;
-  --ag-background-color: #151518ff !important;
-  --ag-cell-horizontal-padding: 7px !important;
-  --ag-border-radius: 0px !important;
-  --ag-alpine-active-color: #337dba !important;
-  --ag-control-panel-background-color: #24242aff !important;
-}
-
-.ag-popup-child {
-  z-index: 9999 !important;
-}
-
-.ag-theme-alpine-dark .ag-popup-child {
-  box-shadow: 0px 2px 10px 0px rgba(0, 0, 0, 0.4) !important;
-  border: 1px solid rgba(54, 54, 63, 1) !important;
-  border-radius: 4px !important;
-}
-
-.ag-theme-alpine .ag-popup-child {
-  border: 1px solid rgba(218, 219, 222, 1) !important;
-  box-shadow: 0px 2px 10px 0px rgba(0, 0, 0, 0.1);
-  border-radius: 4px !important;
-}
-
-.ag-chart-menu-icon {
-  width: 16px !important;
-  height: 16px !important;
-  font-size: 16px !important;
-  line-height: 16px !important;
-}
-
-.ag-paging-panel {
+.table-pagination {
   height: 30px !important;
 }
 
@@ -864,7 +770,7 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 }
 
 @container (min-width: 520px) {
-  .ssrm-advanced-grid-container .ag-paging-panel {
+  .ssrm-advanced-grid-container .table-pagination {
     padding-left: 72px !important;
   }
 
@@ -873,28 +779,25 @@ input[type="color"]::-webkit-color-swatch-wrapper {
   }
 }
 
-.ag-header-cell-text {
+.workspace-grid .column-label {
   font-weight: 500 !important;
 }
 
-.ag-header-group-cell-with-group {
+.workspace-grid .grid-header-group-cell {
   justify-content: center !important;
 }
 
-.ag-row {
+.workspace-grid .grid-row {
   border-bottom: none !important;
 }
 
-.ag-cell {
+.workspace-grid .grid-cell {
   font-size: 12px !important;
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum";
 }
 
-/* _ag-grid-artifact styles */
-/* Font + header bg are intentionally NOT overridden here so artifact tables
-   inherit the admin entity theme (agTheme) like dashboard widget tables do. */
-._ag-grid-artifact .ag-header-cell-comp-wrapper div {
+.workspace-table-artifact .header-label-wrap {
   align-items: center;
 }
 
@@ -921,14 +824,6 @@ input[type="color"]::-webkit-color-swatch-wrapper {
   }
 }
 
-.ag-theme-alpine .ca-row-selected {
-  background-color: #ccdeee !important;
-}
-
-.ag-theme-alpine-dark .ca-row-selected {
-  background-color: #334859 !important;
-}
-
 .ProseMirror p.is-editor-empty:first-child::before {
   color: #adb5bd;
   content: attr(data-placeholder);
@@ -940,29 +835,6 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 *:focus {
   outline: none;
 }
-
-.ag-filter-body {
-  display: flex !important;
-  align-items: center !important;
-  gap: 10px !important;
-}
-.ag-filter-to {
-  margin-top: 0 !important;
-}
-.ag-filter-from {
-  width: 100% !important;
-}
-
-/*
-  .ag-filter-to::before {
-    content: "To";
-    margin-bottom: 2px;
-  }
-
-  .ag-filter-from::before {
-    content: "From";
-    margin-bottom: 2px;
-  }*/
 
 input[type="date"]::-webkit-calendar-picker-indicator {
   background-position: right;
@@ -1281,65 +1153,16 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   }
 }
 
-.ag-icon.ag-icon-save.ag-chart-menu-icon {
-  display: none;
-}
-
-@media (min-width: 640px) {
-  .ag-body-viewport::-webkit-scrollbar,
-  .ag-center-cols-viewport::-webkit-scrollbar {
-    display: none !important;
-  }
-}
-
 @media (max-width: 639px) {
-  .ag-theme-alpine,
-  .ag-theme-alpine-dark {
-    --ag-font-size: 14px !important;
-    --ag-row-height: 44px !important;
-    --ag-header-height: 44px !important;
-  }
 
-  .ag-cell {
+  .workspace-grid .grid-cell {
     font-size: 14px !important;
   }
-}
-
-.ag-chart-tooltip .ag-chart-tooltip-title {
-  font-weight: 550 !important;
-  border-radius: 3px 3px 0 0 !important;
-}
-
-.ag-chart-tooltip .ag-chart-tooltip-content {
-  border-radius: 0 0 3px 3px !important;
-}
-
-.dark .ag-chart-tooltip .ag-chart-tooltip-title {
-  color: #000 !important;
-  border: 1px solid #1f1e23 !important;
-}
-
-.dark .ag-chart-tooltip .ag-chart-tooltip-content {
-  background-color: #1f1e23 !important;
-  color: #fff !important;
-  border: 1px solid #1f1e23 !important;
-}
-
-.ag-side-bar .ag-tool-panel-wrapper .ag-tool-panel-horizontal-resize {
-  width: 2px !important;
-}
-
-.ag-ltr .ag-side-bar-right .ag-tool-panel-horizontal-resize {
-  left: 0px !important;
 }
 
 .cm-editor {
   outline: none !important;
   border-radius: calc(var(--radius) - 2px) !important;
-}
-
-.ag-ltr .ag-row-group-indent-1 {
-  padding-left: 10px !important;
 }
 
 .drag-over {
@@ -1390,25 +1213,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 /* replace docked chart close icon with chevron right to prevent conflict with our widget close icon */
-.ag-chart-docked-container .ag-icon-cross {
-  /* set a new image */
-  background: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB2aWV3Qm94PSIwIDAgMTggMTgiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgeG1sbnM6c2VyaWY9Imh0dHA6Ly93d3cuc2VyaWYuY29tLyIgc3R5bGU9ImZpbGwtcnVsZTpldmVub2RkO2NsaXAtcnVsZTpldmVub2RkO3N0cm9rZS1saW5lam9pbjpyb3VuZDtzdHJva2UtbWl0ZXJsaW1pdDoyOyI+CiAgICA8ZyBpZD0ibmV4dCIgdHJhbnNmb3JtPSJtYXRyaXgoMC4wMTc1NzgxLDAsMCwwLjAxNzU3ODEsMCwwKSI+CiAgICAgICAgPHBhdGggZmlsbD0iIzAzYTlmNCIgZD0iTTQxNC4wOCwyNTZMMzUzLjkyLDMxNi4xNkw1NDkuMzMzLDUxMkwzNTMuOTIsNzA3Ljg0TDQxNC4wOCw3NjhMNjcwLjA4LDUxMkw0MTQuMDgsMjU2WiIgc3R5bGU9ImZpbGwtcnVsZTpub256ZXJvOyIvPgogICAgPC9nPgo8L3N2Zz4K");
-  /* hide the existing image-mask based icon from the provided theme */
-  color: transparent;
-  /* make the icon white */
-  filter: brightness(0);
-}
-
-.dark .ag-chart-docked-container .ag-icon-cross {
-  /* make the icon white */
-  filter: brightness(0) invert(1);
-}
 
 /* align chevron icon to the center*/
-.ag-chart-docked-container
-.ag-tabs-close-button-wrapper.ag-chart-tabbed-menu-close-button-wrapper {
-  display: flex;
-}
 
 /* Animated gradient for step-by-step reasoning */
 @keyframes shimmer {
@@ -1487,15 +1293,15 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   margin-bottom: 2px !important;
 }
 
-.ag-wrapper.ag-input-wrapper.ag-checkbox-input-wrapper.ag-disabled {
-  .ag-input-field-input.ag-checkbox-input {
+.table-checkbox-input-wrapper.table-disabled {
+  .table-checkbox-input {
     cursor: default !important;
   }
   cursor: default !important;
 }
 
-.ag-paging-description,
-.ag-paging-row-summary-panel {
+.table-page-description,
+.table-page-summary {
   white-space: nowrap; /* so we dont show the stats in multiple lines for src/components/General/Table/AgGridSSRMAdvanced.tsx https://openbb.atlassian.net/browse/AA-3871 */
 }
 

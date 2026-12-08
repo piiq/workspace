@@ -52,7 +52,7 @@ import {
   buildTableWidget,
   GENERATIVE_WIDGET_DEFAULT_GRID,
 } from "./buildWidget";
-import { toAgGridChartType } from "./createWidgetUtils";
+import { toWorkspaceChartType } from "./createWidgetUtils";
 import { useShallowAppWidgetsStore } from "./useGetAppWidgets";
 import { findTabMatch } from "./useManageNavigationBar";
 
@@ -533,7 +533,7 @@ export function useFunctionCall() {
               chartSettingsOpen: false,
               chartView: {
                 enabled: true,
-                chartType: toAgGridChartType(copilotArgs?.chart_params?.chartType),
+                chartType: toWorkspaceChartType(copilotArgs?.chart_params?.chartType),
               },
             };
           }

@@ -27,17 +27,10 @@ export const rendererMetadataSchema = z.object({
   title: z.string().min(1),
   description: z.string().optional(),
   kind: z.enum(["content", "table"]).default("content"),
-  wrapper: z.literal("ag-grid").optional(),
   inputSchema: jsonSchema.optional(),
   parameterSchema: jsonSchema.optional(),
   stateSchema: jsonSchema.optional(),
   capabilities: z.array(localName).default([]),
-});
-
-export const agGridCapabilityMetadataSchema = z.object({
-  name: localName,
-  title: z.string().min(1),
-  description: z.string().optional(),
 });
 
 export const pluginDescriptorSchema = z
@@ -46,17 +39,13 @@ export const pluginDescriptorSchema = z
     version: z.string().min(1),
     apiVersion: z.literal(PLUGIN_API_VERSION),
     renderers: z.array(rendererMetadataSchema),
-    agGridCapabilities: z.array(agGridCapabilityMetadataSchema).default([]),
     entry: z.string().min(1),
     assets: z.array(z.string().min(1)).default([]),
     styles: z.array(z.string().min(1)).default([]),
   })
   .superRefine((descriptor, context) => {
     const names = new Set<string>();
-    for (const declaration of [
-      ...descriptor.renderers,
-      ...descriptor.agGridCapabilities,
-    ]) {
+    for (const declaration of descriptor.renderers) {
       if (names.has(declaration.name)) {
         context.addIssue({
           code: "custom",

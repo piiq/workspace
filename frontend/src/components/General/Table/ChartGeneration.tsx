@@ -1,13 +1,13 @@
-import type {
-  CellSelectionChangedEvent,
-  GetContextMenuItemsParams,
-} from "ag-grid-community";
 import { type MouseEvent as ReactMouseEvent, useCallback, useRef } from "react";
 import { toast } from "sonner";
 import Icon from "~/components/Icon";
 import Tooltip from "~/components/Tooltip";
 import { useWidgetContext } from "~/components/Widget.context";
 import { useShallowThemeStore } from "~/lib/state/theme";
+import type {
+  CellSelectionChangedEvent,
+  GetContextMenuItemsParams,
+} from "~/lib/table/types";
 
 import { cn } from "~/lib/utils";
 import { checkCellRange, getContextMenuItems } from "./AgGridUtils";
@@ -36,9 +36,9 @@ export default function ChartGeneration({
       const specificRangeParams = cellRangeParams[cellRangeParams.length - 1];
       const { startColumn, endRow, columns } = specificRangeParams;
 
-      let rowNode = params.api.getRowNode(endRow.rowIndex.toString())?.data || null;
+      let rowNode =
+        params.api.getRowNode(endRow.rowIndex.toString())?.data || null;
 
-      // @ts-expect-error
       if (startColumn?.colId === columns[0]?.colId) {
         column = columns[columns.length - 1];
       } else {
@@ -72,13 +72,16 @@ export default function ChartGeneration({
         preventDefault: () => {},
       };
 
-      const contextParams = gridRef?.current as unknown as GetContextMenuItemsParams;
+      const contextParams =
+        gridRef?.current as unknown as GetContextMenuItemsParams;
 
       params.api.updateGridOptions({
         getContextMenuItems: () => {
           const menus = getContextMenuItems(contextParams);
 
-          const chartMenu = menus.find((menu: any) => menu?.name === "Chart") as any;
+          const chartMenu = menus.find(
+            (menu: any) => menu?.name === "Chart",
+          ) as any;
 
           return chartMenu.subMenu;
         },
@@ -99,7 +102,8 @@ export default function ChartGeneration({
     pulseAnimationButtonsAlreadyClicked,
     setPulseAnimationButtonsAlreadyClicked,
   } = useShallowThemeStore((state) => ({
-    pulseAnimationButtonsAlreadyClicked: state.pulseAnimationButtonsAlreadyClicked,
+    pulseAnimationButtonsAlreadyClicked:
+      state.pulseAnimationButtonsAlreadyClicked,
     setPulseAnimationButtonsAlreadyClicked:
       state.setPulseAnimationButtonsAlreadyClicked,
   }));

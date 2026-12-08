@@ -1156,7 +1156,7 @@ describe("useFunctionCall", () => {
           chartSettingsOpen: false,
           chartView: {
             enabled: true,
-            chartType: "column",
+            chartType: "groupedColumn",
           },
         }),
       );

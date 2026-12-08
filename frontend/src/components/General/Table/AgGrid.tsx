@@ -1,12 +1,4 @@
 import * as HoverCard from "@radix-ui/react-hover-card";
-import type {
-  GetMainMenuItemsParams,
-  IHeaderParams,
-  MenuItemDef,
-  WithoutGridCommon,
-} from "ag-grid-community";
-import { provideGlobalGridOptions } from "ag-grid-community";
-import type { AgGridReact } from "ag-grid-react";
 import clsx from "clsx";
 import dayjs from "dayjs";
 import {
@@ -26,7 +18,14 @@ import { useCellOnClickHandler } from "~/components/General/Table/hooks/useCellO
 import Icon from "~/components/Icon";
 import type { WidgetColumnDefT } from "~/components/types";
 import { useWidgetContext } from "~/components/Widget.context";
-import { hasAgEnterprise } from "~/lib/plugins/agGrid";
+import { setTableDefaults } from "~/lib/table/defaults";
+import type {
+  AgGridReact,
+  GetMainMenuItemsParams,
+  IHeaderParams,
+  MenuItemDef,
+  WithoutGridCommon,
+} from "~/lib/table/types";
 import {
   formatNumber,
   formatNumberMagnitude,
@@ -41,7 +40,9 @@ import {
   isDateTime,
   isLink,
 } from "./AgGridUtils";
-import CellOnHover, { type CellOnHoverProps } from "./CellRenderers/CellOnHover";
+import CellOnHover, {
+  type CellOnHoverProps,
+} from "./CellRenderers/CellOnHover";
 import type {
   CellHoverCardProps,
   CellOnClickedProps,
@@ -66,8 +67,9 @@ function checkCellCount(cellCount: number) {
     toast.error(`Selection range is limited to ${TOTAL_CELL_LIMIT} cells.`, {
       description: (
         <div className="mb-2">
-          Your selection contains {formatNumberThousands(cellCount)} cells. Please
-          refine your selection to a smaller range to avoid performance issues.
+          Your selection contains {formatNumberThousands(cellCount)} cells.
+          Please refine your selection to a smaller range to avoid performance
+          issues.
         </div>
       ),
     });
@@ -95,13 +97,18 @@ export const CustomHeader = memo(
 
     const onMenuClicked = useCallback(
       (e: ReactMouseEvent) => {
-        if (!(props?.showColumnMenuAfterMouseClick && refButton?.current)) return;
+        if (!(props?.showColumnMenuAfterMouseClick && refButton?.current))
+          return;
         e.stopPropagation();
         e.preventDefault();
 
         props.showColumnMenuAfterMouseClick(e as any);
       },
-      [props?.showColumnMenuAfterMouseClick, refButton?.current, isFilterActive],
+      [
+        props?.showColumnMenuAfterMouseClick,
+        refButton?.current,
+        isFilterActive,
+      ],
     );
 
     const onSortRequested = useDebouncedCallback(
@@ -183,7 +190,11 @@ export const CustomHeader = memo(
           })}
           onClick={onMenuClicked}
         >
-          <Icon id="hamburger-icon" className="h-4 w-4" key={`${colId}-menu-icon`} />
+          <Icon
+            id="hamburger-icon"
+            className="h-4 w-4"
+            key={`${colId}-menu-icon`}
+          />
         </div>
       );
     }, [isFilterActive, refButton, onMenuClicked]);
@@ -211,7 +222,8 @@ export const CustomHeader = memo(
             <Icon
               id="mdi-triangle-down"
               className={clsx("h-2 w-2 rotate-180", {
-                "text-light-400 dark:text-light-500": sortState.current !== "asc",
+                "text-light-400 dark:text-light-500":
+                  sortState.current !== "asc",
                 "text-brand-darker": sortState.current === "asc",
               })}
             />
@@ -227,7 +239,8 @@ export const CustomHeader = memo(
             <Icon
               id="mdi-triangle-down"
               className={clsx("h-2 w-2", {
-                "text-light-400 dark:text-light-500": sortState.current !== "desc",
+                "text-light-400 dark:text-light-500":
+                  sortState.current !== "desc",
                 "text-brand-darker": sortState.current === "desc",
               })}
             />
@@ -247,7 +260,7 @@ export const CustomHeader = memo(
           clickTimeout.current = null;
 
           // Handle double click: select the full column
-          if (!hasAgEnterprise()) return;
+
           const currentSelection = props.api.getCellRanges();
           const column =
             props.api.getAllGridColumns()[
@@ -257,8 +270,12 @@ export const CustomHeader = memo(
           if (e.shiftKey && currentSelection.length > 0) {
             const lastRange = currentSelection[currentSelection.length - 1];
             const lastColumn = lastRange.columns[lastRange.columns.length - 1];
-            const lastColumnIndex = props.api.getAllGridColumns().indexOf(lastColumn);
-            const currentColumnIndex = props.api.getAllGridColumns().indexOf(column);
+            const lastColumnIndex = props.api
+              .getAllGridColumns()
+              .indexOf(lastColumn);
+            const currentColumnIndex = props.api
+              .getAllGridColumns()
+              .indexOf(column);
             const start = Math.min(lastColumnIndex, currentColumnIndex);
             const end = Math.max(lastColumnIndex, currentColumnIndex);
             const columns = props.api.getAllGridColumns().slice(start, end + 1);
@@ -274,7 +291,9 @@ export const CustomHeader = memo(
               rowEndIndex: rowCount - 1,
               columns: columns,
             });
-          } else if (currentSelection.some((range) => range.columns.includes(column))) {
+          } else if (
+            currentSelection.some((range) => range.columns.includes(column))
+          ) {
             props.api.clearCellSelection();
           } else {
             if (currentSelection) {
@@ -409,7 +428,9 @@ export const colDefFormatter = (
     }
     if (
       !["normalizedPercent", "percent"].includes(colDef?.formatterFn) &&
-      ["income_statement", "balance_sheet", "cash_flow_statement"].includes(widgetId)
+      ["income_statement", "balance_sheet", "cash_flow_statement"].includes(
+        widgetId,
+      )
     ) {
       if (params.value > 1_000 || params.value < -1_000) {
         value = formatNumberMagnitude(params.value, 0, true, true);
@@ -470,7 +491,8 @@ function getCellRenderer(
   decimalPlaces: number,
 ) {
   const widgetColDefs = params?.widgetColDefs ?? {};
-  const colField = params?.data?.Index ?? params.colDef?.colId ?? params.colDef?.field;
+  const colField =
+    params?.data?.Index ?? params.colDef?.colId ?? params.colDef?.field;
 
   const colDef = widgetColDefs?.[colField] ?? {};
   const chartDataType = colDef?.chartDataType ?? params?.colDef?.chartDataType;
@@ -529,7 +551,10 @@ function getCellRenderer(
       return { value: formatObjectValue(value) };
     }
 
-    return colDefFormatter({ ...params, value }, { widgetId, decimalPlaces, colDef });
+    return colDefFormatter(
+      { ...params, value },
+      { widgetId, decimalPlaces, colDef },
+    );
   }
 
   if (typeof params.value === "string" && isLink(params.value)) {
@@ -592,7 +617,9 @@ export function HoverCardCellRenderer(params: CellHoverCardProps) {
     const isObject = typeof params.value === "object";
     const paramsKey = isObject ? "value" : "data";
 
-    const defaultMarkdown = Object.entries((isObject && params.value) ?? {}).reduce(
+    const defaultMarkdown = Object.entries(
+      (isObject && params.value) ?? {},
+    ).reduce(
       (acc, [key, value]) => {
         if (key === cellField) return acc;
         const label = convertToReadableLabel(key);
@@ -727,9 +754,13 @@ export function getMainMenuItems(params: GetMainMenuItemsParams<AgGridReact>) {
 }
 
 export function setGlobalGridOptions() {
-  return provideGlobalGridOptions({
+  return setTableDefaults({
     paginationPageSize: 100,
-    rowSelection: { enableClickSelection: true, mode: "singleRow", checkboxes: false },
+    rowSelection: {
+      enableClickSelection: true,
+      mode: "singleRow",
+      checkboxes: false,
+    },
     rowBuffer: 10,
     suppressAnimationFrame: true,
     rowHeight: 32,
@@ -760,10 +791,10 @@ export function setGlobalGridOptions() {
       clearCellSelection(params);
     },
     onCellDoubleClicked: (params) => {
-      if (hasAgEnterprise() && params?.node) {
+      if (params?.node) {
         const allColumns = params.api
           .getAllDisplayedColumns()
-          // @ts-expect-error - colId property exists but not in types
+
           .map((col) => col.colId);
         params.api.addCellRange({
           rowStartIndex: params.node.rowIndex,
@@ -772,60 +803,5 @@ export function setGlobalGridOptions() {
         });
       }
     },
-    postProcessPopup: (params) => {
-      // check callback is for menu
-      if (params.type !== "columnMenu") {
-        return;
-      }
-    },
   });
 }
-
-/*const CustomDate = forwardRef((props, ref) => {
-  const inputRef = useRef(null);
-  const [label, setLabel] = useState('');
-
-  useImperativeHandle(ref, () => ({
-    //*********************************************************************************
-    //          METHODS REQUIRED BY AG-GRID
-    //*********************************************************************************
-    getDate() {
-      //ag-grid will call us here when in need to check what the current date value is hold by this
-      //component.
-      return new Date(inputRef.current.value);
-    },
-
-    setDate(date: any) {
-      //ag-grid will call us here when it needs this component to update the date that it holds.
-      console.log('setDate', date);
-      inputRef.current = date;
-    }
-  }
-  ))
-
-
-  useEffect(() => {
-    if (inputRef.current) {
-      const isInRange = document.querySelector('.ag-picker-field-display') !== null;
-      if (isInRange) {
-        const isToHidden = document.querySelector('.ag-filter-to.ag-hidden') !== null;
-        if (!isToHidden)
-          setLabel(!inputRef.current.closest(".ag-filter-to") ? 'Start:' : 'End:');
-      } else {
-        setLabel('');
-      }
-    }
-  }, []);
-
-  return (
-    <div>
-      {label}
-      <input
-        type="date"
-        onFocus={() => inputRef.current.showPicker()}
-        className="ag-input-field-input ag-picker-field"
-        ref={inputRef}
-      />
-    </div>
-  );
-});*/

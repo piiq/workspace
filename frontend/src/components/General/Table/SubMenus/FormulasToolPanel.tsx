@@ -2,7 +2,7 @@ import type {
   IToolPanelParams,
   ModelUpdatedEvent,
   ToolPanelDef,
-} from "ag-grid-community";
+} from "~/lib/table/types";
 
 import {
   type ChangeEvent,

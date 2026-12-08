@@ -2,7 +2,7 @@ import type {
   GridReadyEvent,
   IServerSideGetRowsParams,
   IServerSideGetRowsRequest,
-} from "ag-grid-community";
+} from "~/lib/table/types";
 import isEqual from "lodash.isequal";
 
 import { type Dispatch, useCallback, useEffect, useMemo } from "react";

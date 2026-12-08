@@ -1,10 +1,11 @@
 import { renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useAgThemes } from "~/components/General/Table/Chart/themes";
+import { registerTableThemeStore } from "~/lib/table/theme";
 
 const settings = vi.hoisted(() => ({
-  dark: { chartTheme: undefined as any },
-  light: { chartTheme: undefined as any },
+  dark: { chartTheme: undefined as any, tableTheme: undefined },
+  light: { chartTheme: undefined as any, tableTheme: undefined },
 }));
 
 vi.mock("~/lib/state/tableChartThemes", () => ({
@@ -16,6 +17,7 @@ vi.mock("~/components/Widget.context", () => ({
 }));
 
 beforeEach(() => {
+  registerTableThemeStore({ getState: () => settings, subscribe: () => () => {} });
   settings.dark.chartTheme = undefined;
   settings.light.chartTheme = undefined;
 });
@@ -28,13 +30,13 @@ describe("integrated chart themes", () => {
     if (custom) {
       for (const mode of ["dark", "light"] as const) {
         settings[mode].chartTheme = {
-          baseTheme: mode === "dark" ? "ag-default-dark" : "ag-default",
+          baseTheme: mode,
           palette: { fills: ["#5470c6"], strokes: ["#5470c6"] },
           params: { fontFamily: "Arial" },
         };
       }
     }
-    const prefix = custom ? "custom" : "openbb";
+    const prefix = "openbb";
     const { result, rerender } = renderHook(
       ({ theme }: { theme: "light" | "dark" }) => useAgThemes(theme),
       { initialProps: { theme: "dark" } },
@@ -50,8 +52,9 @@ describe("integrated chart themes", () => {
     expect(Object.keys(result.current.customChartThemes).sort()).toEqual(
       [...result.current.chartThemes].sort(),
     );
-    expect(result.current.customChartThemes[`${prefix}-light`].baseTheme).toBe(
-      "ag-default",
+    expect(result.current.customChartThemes[`${prefix}-light`].baseTheme).toBe("light");
+    expect(result.current.customChartThemes["openbb-light"].params?.fontFamily).toBe(
+      custom ? "Arial" : "Verdana, sans-serif",
     );
   });
 });

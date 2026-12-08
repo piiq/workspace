@@ -1,10 +1,9 @@
 import type {
   BaseCellDataType,
-  ChartModel,
-  ChartType,
   Column,
   GridState,
-} from "ag-grid-community";
+} from "~/lib/table/types";
+import type { ChartModel, ChartType } from "~/lib/charts/types";
 import type { MutableRefObject } from "react";
 import type { Layout } from "react-grid-layout";
 import type { InnerTab } from "~/lib/state/app";

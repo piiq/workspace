@@ -224,12 +224,7 @@ export default defineConfig(({ mode }) => {
             if (pkg.startsWith("@azure/") || pkg.startsWith("@okta/"))
               return "vendor-auth";
             if (pkg.startsWith("@wooorm/")) return "vendor-starry-night";
-            if (
-              pkg.startsWith("ag-grid") ||
-              pkg.startsWith("ag-charts") ||
-              pkg.startsWith("@ag-grid")
-            )
-              return "vendor-ag";
+            if (pkg.startsWith("@perspective-dev/")) return "vendor-perspective";
           },
           entryFileNames: "[name].[hash].js",
           chunkFileNames: "[name].[hash].js",
@@ -245,7 +240,7 @@ export default defineConfig(({ mode }) => {
     },
     resolve: {
       preserveSymlinks: true,
-      dedupe: ["react", "react-dom", "ag-grid-community"],
+      dedupe: ["react", "react-dom"],
       alias: [
         { find: "~", replacement: path.resolve(import.meta.dirname, "src") },
       ],

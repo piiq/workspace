@@ -19,7 +19,9 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "NODE_OPTIONS='--max-old-space-size=8192' storybook build -o storybook-static",
-    "test-storybook": "test-storybook"
+    "test-storybook": "test-storybook",
+    "test:table": "playwright test --config tests/table/playwright.config.ts",
+    "test:charts": "playwright test --config tests/charts/playwright.config.ts"
   },
   "dependencies": {
     "@azure/msal-browser": "^4.3.0",
@@ -88,11 +90,6 @@
     "@uiw/codemirror-themes": "^4.22.0",
     "@uiw/react-codemirror": "^4.22.0",
     "@wooorm/starry-night": "^3.9.0",
-    "ag-charts-community": "12.1.1",
-    "ag-charts-core": "12.1.1",
-    "ag-charts-react": "12.1.1",
-    "ag-grid-community": "34.1.1",
-    "ag-grid-react": "34.1.1",
     "axios": "^1.21.0",
     "axios-retry": "^4.5.0",
     "class-variance-authority": "^0.7.0",
@@ -154,7 +151,9 @@
     "vega": "^6.2.0",
     "vega-lite": "^6.4.2",
     "zod": "^4.6.7",
-    "zustand": "^4.5.1"
+    "zustand": "^4.5.1",
+    "@perspective-dev/client": "5.11.0",
+    "@perspective-dev/server": "5.11.0"
   },
   "devDependencies": {
     "@babel/preset-react": "^7.29.7",

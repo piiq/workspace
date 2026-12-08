@@ -153,7 +153,8 @@ export default function CopilotTable() {
       <div
         className={cn("grid", {
           "h-[calc(100%-5px)] min-h-[100px]": !chartView,
-          "h-0 w-0 max-h-0": chartView,
+          "h-0 w-0 max-h-0 overflow-hidden invisible pointer-events-none":
+            chartView,
         })}
       >
         <AgGridProvider

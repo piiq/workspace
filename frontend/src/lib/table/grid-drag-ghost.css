@@ -1,0 +1,32 @@
+.native-grid-drag-image {
+  position: absolute;
+  z-index: 9999;
+  pointer-events: none;
+  top: 20px;
+  left: 20px;
+  font-family: var(--table-font-family);
+  font-size: var(--table-font-size);
+  line-height: normal;
+}
+/* AG Grid Community dragAndDropImageComponent.css, MIT. */
+.native-grid-drag-image .table-dnd-ghost {
+  align-items: center;
+  background-color: var(--table-drag-and-drop-image-background-color);
+  border: var(--table-drag-and-drop-image-border);
+  border-radius: var(--table-border-radius);
+  box-shadow: var(--table-drag-and-drop-image-shadow);
+  box-sizing: border-box;
+  color: var(--table-text-color);
+  cursor: move;
+  display: flex;
+  font-weight: 500;
+  gap: var(--table-cell-widget-spacing);
+  height: var(--table-header-height);
+  overflow: hidden;
+  padding-left: var(--table-cell-horizontal-padding);
+  padding-right: var(--table-cell-horizontal-padding);
+  text-overflow: ellipsis;
+  transform: translateY(calc(var(--table-spacing) * 2));
+  white-space: nowrap;
+  user-select: none;
+}

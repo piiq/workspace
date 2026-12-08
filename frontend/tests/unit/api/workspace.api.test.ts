@@ -309,7 +309,7 @@ describe("Workspace API", () => {
               enableCharts: true,
               chartView: expect.objectContaining({
                 enabled: true,
-                chartType: "column",
+                chartType: "groupedColumn",
               }),
             }),
           }),
@@ -317,7 +317,7 @@ describe("Workspace API", () => {
             chartSettingsOpen: false,
             chartView: {
               enabled: true,
-              chartType: "column",
+              chartType: "groupedColumn",
             },
           }),
         }),

@@ -7,7 +7,7 @@ import {
   isPieOrDonutChart,
   removeCitationsFromText,
   sanitizeTableContent,
-  toAgGridChartType,
+  toWorkspaceChartType,
 } from "~/components/AI/hooks/createWidgetUtils";
 import type { WidgetT } from "~/components/types";
 import type { ArtifactT, CopilotWidget, Message } from "~/lib/state/copilot";
@@ -230,7 +230,7 @@ describe("createWidgetUtils", () => {
           enableCharts: true,
           chartView: expect.objectContaining({
             enabled: true,
-            chartType: "column",
+            chartType: "groupedColumn",
           }),
         }),
       );
@@ -240,7 +240,7 @@ describe("createWidgetUtils", () => {
           chartSettingsOpen: false,
           chartView: {
             enabled: true,
-            chartType: "column",
+            chartType: "groupedColumn",
           },
         }),
       );
@@ -299,29 +299,29 @@ describe("createWidgetUtils", () => {
     });
   });
 
-  describe("toAgGridChartType", () => {
+  describe("toWorkspaceChartType", () => {
     it("converts bar to column", () => {
-      expect(toAgGridChartType("bar")).toBe("column");
+      expect(toWorkspaceChartType("bar")).toBe("groupedColumn");
     });
 
     it("passes through line type", () => {
-      expect(toAgGridChartType("line")).toBe("line");
+      expect(toWorkspaceChartType("line")).toBe("line");
     });
 
     it("passes through area type", () => {
-      expect(toAgGridChartType("area")).toBe("area");
+      expect(toWorkspaceChartType("area")).toBe("area");
     });
 
     it("passes through scatter type", () => {
-      expect(toAgGridChartType("scatter")).toBe("scatter");
+      expect(toWorkspaceChartType("scatter")).toBe("scatter");
     });
 
     it("defaults to line when undefined", () => {
-      expect(toAgGridChartType(undefined)).toBe("line");
+      expect(toWorkspaceChartType(undefined)).toBe("line");
     });
 
     it("defaults to line when empty string", () => {
-      expect(toAgGridChartType("")).toBe("line");
+      expect(toWorkspaceChartType("")).toBe("line");
     });
   });
 

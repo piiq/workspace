@@ -1,12 +1,12 @@
+import { useCallback, useEffect, useMemo } from "react";
+import { useWidgetContext } from "~/components/Widget.context";
+import { useShallowCopilotDataStore } from "~/lib/state/copilotData";
 import type {
   ColumnVisibleEvent,
   FilterChangedEvent,
   FirstDataRenderedEvent,
   RowDataUpdatedEvent,
-} from "ag-grid-community";
-import { useCallback, useEffect, useMemo } from "react";
-import { useWidgetContext } from "~/components/Widget.context";
-import { useShallowCopilotDataStore } from "~/lib/state/copilotData";
+} from "~/lib/table/types";
 import { extractColumns, useWidgetDataSource } from "~/lib/utils";
 import { handleWidgetMetadata } from "~/utils/dataConnectorsHelpers";
 import { ensureAgGrid } from "../utils";
@@ -20,7 +20,8 @@ type RowDataEvent =
 
 export function getGridData(params: RowDataEvent) {
   const filterModel = params.api.getFilterModel();
-  const hiddenColIds = params.api.getState()?.columnVisibility?.hiddenColIds || [];
+  const hiddenColIds =
+    params.api.getState()?.columnVisibility?.hiddenColIds || [];
   const rowNodes = [] as any[];
 
   params.api.forEachNodeAfterFilterAndSort((node) => {
@@ -140,12 +141,18 @@ export function useCopilotFilteredWidgetData(
     if (!ensureAgGrid(gridRef?.current)) return;
 
     onColumnVisible(gridRef.current as any);
-    gridRef.current.api.addEventListener("filterChanged", onColumnVisible);
-    gridRef.current.api.addEventListener("columnVisible", onColumnVisible);
+    const api = gridRef.current.api;
+    const events = [
+      "firstDataRendered",
+      "rowDataUpdated",
+      "filterChanged",
+      "sortChanged",
+      "columnVisible",
+    ];
+    for (const event of events) api.addEventListener(event, onColumnVisible);
     return () => {
-      if (!ensureAgGrid(gridRef?.current)) return;
-      gridRef.current.api.removeEventListener("filterChanged", onColumnVisible);
-      gridRef.current.api.removeEventListener("columnVisible", onColumnVisible);
+      for (const event of events)
+        api.removeEventListener(event, onColumnVisible);
     };
   }, [gridRef?.current, onColumnVisible]);
 
@@ -155,4 +162,5 @@ export function useCopilotFilteredWidgetData(
       return removeDataFromDashboardWidget(widget.id);
     }
   }, [aiData, widgetInfo]);
+  return onColumnVisible;
 }

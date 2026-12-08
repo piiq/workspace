@@ -1,12 +1,11 @@
 /**
- * AG Grid Mocks
+ * Table Mocks
  *
- * Mocks for AG Grid components and hooks used across widget tests.
- * AG Grid is a complex library that requires extensive mocking in JSDOM.
+ * Mocks for shared table controls used across widget tests.
  */
 import { vi } from "vitest";
 
-// AG Grid Table hooks - commonly used across widget tests
+// Table hooks - commonly used across widget tests
 vi.mock("~/components/General/Table/hooks", () => ({
   AgGridProvider: ({ children }: any) => children,
   ensureAgGrid: () => false,
@@ -25,7 +24,7 @@ vi.mock("~/components/General/Table/hooks", () => ({
   useQuickActionsSettings: () => ({}),
 }));
 
-// AG Grid Chart Options hooks
+// Chart options hooks
 vi.mock("~/components/General/Table/Chart/hooks/useChartOptions", () => ({
   default: () => ({
     chartViewProps: {},
@@ -46,22 +45,3 @@ vi.mock("~/components/General/Table/NavBar/QueryParams", () => ({
   }),
   PeriodParams: () => null,
 }));
-
-// ag-grid-community theming
-vi.mock("ag-grid-community", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("ag-grid-community")>();
-  return {
-    ...actual,
-    createPart: vi.fn(() => ({})),
-    themeAlpine: {
-      withPart: vi.fn().mockReturnThis(),
-      withParams: vi.fn().mockReturnThis(),
-    },
-    themeQuartz: {
-      withPart: vi.fn().mockReturnThis(),
-      withParams: vi.fn().mockReturnThis(),
-    },
-    colorSchemeDark: {},
-    colorSchemeLight: {},
-  };
-});

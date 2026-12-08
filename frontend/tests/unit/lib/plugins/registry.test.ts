@@ -1,6 +1,8 @@
-import { definePlugin, type PluginHost } from "@piiq/workspace-plugin-sdk";
-import type { AgGridPluginDefinition } from "@piiq/workspace-plugin-sdk/ag-grid";
-import { AllCommunityModule } from "ag-grid-community";
+import {
+  definePlugin,
+  type PluginHost,
+  type PluginDefinition,
+} from "@piiq/workspace-plugin-sdk";
 import { describe, expect, it, vi } from "vitest";
 import { createPluginApi } from "~/lib/plugins/api";
 import { PluginRegistry } from "~/lib/plugins/registry";
@@ -19,15 +21,12 @@ const plugin = (name = "@example/chart") =>
 
 function setup() {
   const registry = new PluginRegistry();
-  const registerModules = vi.fn();
-  const host = {
-    agGrid: { ModuleRegistry: { registerModules } },
-  } as unknown as PluginHost;
-  return { registry, host, registerModules, api: createPluginApi(host, registry) };
+  const host = {} as PluginHost;
+  return { registry, host, api: createPluginApi(host, registry) };
 }
 
 describe("plugin registry", () => {
-  it("resolves table through the registered Community renderer", () => {
+  it("resolves table through the registered Perspective renderer", () => {
     const { registry } = setup();
     registry.registerBuiltins([{ id: "ag_grid_table", title: "Table", Component }]);
     expect(registry.getRendererState("table")).toMatchObject({
@@ -37,7 +36,7 @@ describe("plugin registry", () => {
   });
 
   it.each(
-    Object.entries(RENDERER_BINDINGS).filter(([id]) => id !== "table"),
+    Object.entries(RENDERER_BINDINGS).filter(([, boundId]) => boundId.startsWith("@")),
   )("keeps the fixed binding for %s when its plugin is absent or installed", async (id, boundId) => {
     const { registry, api } = setup();
     const packageId = boundId.slice(0, boundId.lastIndexOf("/"));
@@ -103,13 +102,13 @@ describe("plugin registry", () => {
         title: "Table",
         Component,
         kind: "table",
-        wrapper: "ag-grid",
+        wrapper: "table",
       },
     ]);
     await api.registerPlugin(plugin());
     expect(registry.getRendererState("ag_grid_table")).toMatchObject({
       status: "ready",
-      renderer: { kind: "table", wrapper: "ag-grid", Component },
+      renderer: { kind: "table", wrapper: "table", Component },
     });
     expect(registry.getRendererState("@example/chart/chart")).toMatchObject({
       status: "ready",
@@ -153,45 +152,31 @@ describe("plugin registry", () => {
     expect(registry.getRendererState("new").status).toBe("unavailable");
   });
 
-  it("waits for setup and AG module registration before exposing a renderer", async () => {
-    const { registry, host, api, registerModules } = setup();
+  it("waits for asynchronous setup before exposing a renderer", async () => {
+    const { registry, host, api } = setup();
     let finishSetup: () => void;
     const setupDone = new Promise<void>((resolve) => {
       finishSetup = resolve;
     });
-    const definition: AgGridPluginDefinition = plugin();
+    const initialized = vi.fn();
+    const definition: PluginDefinition = plugin();
     definition.setup = vi.fn(async (bindings) => {
       expect(bindings).toBe(host);
       await setupDone;
-    });
-    definition.agGridCapabilities = [
-      {
-        name: "integrated-charts",
-        title: "Integrated charts",
-        modules: [AllCommunityModule],
-        configureGrid: (options) => ({ ...options, enableCharts: true }),
-      },
-    ];
-    const changed = vi.fn();
-    const unsubscribe = registry.subscribe(changed);
-    const pending = api.registerPlugin(definition);
-    const resolved = registry.resolveRenderer("@example/chart/chart");
-    expect(registry.getRendererState("@example/chart/chart").status).toBe("pending");
-    expect(registry.hasAgGridCapability("@example/chart/integrated-charts")).toBe(
-      false,
-    );
-    registerModules.mockImplementation(() => {
       expect(registry.getRendererState("@example/chart/chart").status).toBe("pending");
+      initialized();
     });
+    const changed = vi.fn(),
+      unsubscribe = registry.subscribe(changed);
+    const pending = api.registerPlugin(definition),
+      resolved = registry.resolveRenderer("@example/chart/chart");
+    expect(registry.getRendererState("@example/chart/chart").status).toBe("pending");
+    expect(registry.getRenderers()).toHaveLength(0);
+    expect(initialized).not.toHaveBeenCalled();
     finishSetup();
     await pending;
-    expect(registerModules).toHaveBeenCalledWith([AllCommunityModule]);
+    expect(initialized).toHaveBeenCalledOnce();
     expect((await resolved).status).toBe("ready");
-    expect(registry.hasAgGridCapability("@example/chart/integrated-charts")).toBe(true);
-    expect(registry.configureGrid({ rowModelType: "clientSide" })).toEqual({
-      rowModelType: "clientSide",
-      enableCharts: true,
-    });
     expect(changed).toHaveBeenCalledTimes(2);
     unsubscribe();
   });
@@ -221,6 +206,5 @@ describe("plugin registry", () => {
       message:
         "Renderer @example/chart/chart is unavailable. Install a compatible @example/chart plugin and reload Workspace.",
     });
-    expect(registry.configureGrid(undefined)).toBeUndefined();
   });
 });

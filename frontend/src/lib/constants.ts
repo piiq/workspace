@@ -1,4 +1,3 @@
-import type { ChartTypeExCombo } from "ag-grid-community";
 import tlds from "tlds";
 import { getConfig } from "./runtimeConfig";
 import type { Copilot } from "./state/copilot";
@@ -636,7 +635,7 @@ export const CHART_TYPE_TO_SERIES_TYPE = {
 
 export const AG_CHART_TYPES = Object.keys(
   CHART_TYPE_TO_SERIES_TYPE,
-) as ChartTypeExCombo[];
+) as (keyof typeof CHART_TYPE_TO_SERIES_TYPE)[];
 
 // For srcDoc= iframes (HtmlViewer, Artifact) — would inherit parent origin.
 // On-prem with allowHtmlJsExecution enabled intentionally treats uploaded and

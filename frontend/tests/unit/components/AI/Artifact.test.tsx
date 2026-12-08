@@ -1,13 +1,10 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { AllCommunityModule, ModuleRegistry } from "ag-grid-community";
 import { toast } from "sonner";
 import { beforeEach, describe, expect, it, type Mock, vi } from "vitest";
 import Artifact from "~/components/AI/Artifact";
 import { useCopilotContext } from "~/lib/contexts/CopilotChatContext";
 import type { ArtifactT } from "~/lib/state/copilot";
 import { useThemeStore } from "~/lib/state/theme";
-
-ModuleRegistry.registerModules([AllCommunityModule]);
 
 // Global mocks
 vi.mock("sonner", () => ({
@@ -23,6 +20,35 @@ vi.mock("~/lib/contexts/CopilotChatContext", () => ({
 }));
 
 const mockCreateWidget = vi.mocked(vi.fn());
+
+vi.mock("~/lib/table/ReactTable", () => ({
+  PerspectiveTable: ({ rowData = [], columnDefs = [] }: any) => (
+    <table>
+      <thead>
+        <tr>
+          {columnDefs.map((column: any) => (
+            <th key={column.field}>{column.headerName ?? column.field}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rowData.map((row: any, index: number) => (
+          <tr key={index}>
+            {columnDefs.map((column: any) => (
+              <td key={column.field}>
+                {column.valueFormatter?.({
+                  value: row[column.field],
+                  data: row,
+                  colDef: column,
+                }) ?? String(row[column.field] ?? "")}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  ),
+}));
 
 vi.mock("~/components/AI/hooks/utils", async (importActual) => {
   const actual = (await importActual()) as object;
@@ -81,8 +107,8 @@ describe("Artifact Component", () => {
 
     render(<Artifact artifact={artifact} />);
 
-    expect(screen.getByText("data1")).toBeInTheDocument();
-    expect(screen.getByText("data2")).toBeInTheDocument();
+    expect(await screen.findByText("data1")).toBeInTheDocument();
+    expect(await screen.findByText("data2")).toBeInTheDocument();
 
     const copyTableButton = screen.getByTestId("copy-table-button");
     fireEvent.click(copyTableButton);
@@ -106,7 +132,7 @@ describe("Artifact Component", () => {
     });
   });
 
-  it("inherits decimalDigits formatting and readable headers in table artifacts", () => {
+  it("inherits decimalDigits formatting and readable headers in table artifacts", async () => {
     // decimalDigits is an admin/user display setting on the theme store; the table
     // artifact must format numbers + humanize headers the same way widget tables do.
     useThemeStore.setState({ decimalDigits: 0 });
@@ -122,7 +148,7 @@ describe("Artifact Component", () => {
     render(<Artifact artifact={artifact} />);
 
     // decimalDigits=0 from the store -> "1,235", not the raw "1234.5678"
-    expect(screen.getByText("1,235")).toBeInTheDocument();
+    expect(await screen.findByText("1,235")).toBeInTheDocument();
     // snake_case key -> humanized header label
     expect(screen.getByText("Market Cap")).toBeInTheDocument();
   });

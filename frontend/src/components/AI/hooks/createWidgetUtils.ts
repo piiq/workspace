@@ -1,4 +1,5 @@
-import type { ChartType } from "ag-grid-community";
+import { normalizeChartType } from "~/lib/charts/model";
+import type { ChartType } from "~/lib/charts/types";
 import type { ArtifactT, CopilotWidget, Message } from "~/lib/state/copilot";
 import { convertToReadableLabel } from "../../General/Table/AgGridUtils";
 import type { WidgetColumnDefT, WidgetJsonT, WidgetT } from "../../types";
@@ -63,11 +64,9 @@ export function createConversationContextPayload(
   };
 }
 
-/**
- * Sanitizes table content by removing dots from object keys.
- * Ag-Grid has issues with dot notation in field names.
- */
-export function sanitizeTableContent(content: object[]): Record<string, unknown>[] {
+export function sanitizeTableContent(
+  content: object[],
+): Record<string, unknown>[] {
   return content.map((row) => {
     const sanitizedRow: Record<string, unknown> = {};
     for (const key in row) {
@@ -87,12 +86,11 @@ export function removeCitationsFromText(text: string): string {
 }
 
 /**
- * Converts chart type from artifact format to Ag-Grid format.
- * E.g., "bar" becomes "column" in Ag-Grid.
+ * Converts artifact chart names to Workspace chart types.
+ * E.g., a vertical bar chart uses the grouped column chart type.
  */
-export function toAgGridChartType(chartType: string | undefined): ChartType {
-  if (chartType === "bar") return "column";
-  return (chartType as ChartType) || "line";
+export function toWorkspaceChartType(chartType: string | undefined): ChartType {
+  return chartType ? normalizeChartType(chartType) : "line";
 }
 
 /**
@@ -104,7 +102,7 @@ export function applyChartViewToWidget<T extends WidgetT | WidgetJsonT>(
   chartView: ChartViewIntent = {},
 ): T {
   const enabled = chartView.enabled ?? true;
-  const chartType = toAgGridChartType(chartView.chartType);
+  const chartType = toWorkspaceChartType(chartView.chartType);
 
   return {
     ...widget,
@@ -142,7 +140,9 @@ export function isPieOrDonutChart(chartType: string | undefined): boolean {
 /**
  * Builds column definitions for chart widgets.
  */
-export function buildChartColumnDefs(chartMeta: ChartMetadata): WidgetColumnDefT[] {
+export function buildChartColumnDefs(
+  chartMeta: ChartMetadata,
+): WidgetColumnDefT[] {
   const { xKey, yKey, chartType, angleKey, calloutLabelKey } = chartMeta;
 
   if (isPieOrDonutChart(chartType)) {

@@ -1,6 +1,4 @@
-import { getAgGrid } from "@piiq/workspace-plugin-sdk/ag-grid";
 import { act, renderHook } from "@testing-library/react";
-import { ModuleRegistry } from "ag-grid-community";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { createRoot } from "react-dom/client";
@@ -12,12 +10,14 @@ const originalTheme = useThemeStore.getState().theme;
 afterEach(() => useThemeStore.setState({ theme: originalTheme }));
 
 describe("plugin host bindings", () => {
-  it("shares application React, ReactDOM, and the AG Community registry", () => {
+  it("shares application React, ReactDOM, and generic widget UI", () => {
     expect(pluginApi.host).toBe(pluginHost);
     expect(pluginHost.react.useState).toBe(useState);
     expect(pluginHost.reactDom.createPortal).toBe(createPortal);
     expect(pluginHost.reactDomClient.createRoot).toBe(createRoot);
-    expect(getAgGrid(pluginApi.host).ModuleRegistry).toBe(ModuleRegistry);
+    expect(pluginHost.ui.Button).toBeDefined();
+    expect(pluginHost.ui.RawDataTable).toBeDefined();
+    expect(pluginHost).not.toHaveProperty("agGrid");
   });
 
   it("updates plugin consumers when the application theme changes", () => {
@@ -28,9 +28,14 @@ describe("plugin host bindings", () => {
     expect(result.current).toBe("light");
   });
 
-  it("reports a missing AG Grid host binding", () => {
-    expect(() => getAgGrid({} as typeof pluginApi.host)).toThrow(
-      "The plugin host does not provide AG Grid.",
-    );
+  it("provides renderer-independent widget hooks", () => {
+    for (const hook of [
+      pluginHost.useWidgetContext,
+      pluginHost.useWidgetData,
+      pluginHost.useChartData,
+      pluginHost.useWidgetDataExport,
+      pluginHost.useWidgetLifecycle,
+    ])
+      expect(hook).toBeTypeOf("function");
   });
 });

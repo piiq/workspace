@@ -1,6 +1,8 @@
-import type { AgChartOptions, AgChartTheme } from "ag-charts-community";
-import { AgCharts } from "ag-charts-react";
-import { AgGridReact } from "ag-grid-react";
+import type { ChartRenderOptions, ChartTheme } from "~/lib/charts/types";
+import { ChartOptionsView } from "~/lib/charts/WorkspaceChart";
+import { PerspectiveTable } from "~/lib/table/ReactTable";
+import { savedTableTheme } from "~/lib/table/theme";
+import { useTableChartThemesStore } from "~/lib/state/tableChartThemes";
 import DOMPurify from "dompurify";
 import Markdown from "markdown-to-jsx";
 import {
@@ -392,7 +394,8 @@ const defaultColDef = {
 const TableArtifact = memo<ArtifactProps<"table">>(({ artifact, inAiMessage }) => {
   const theme = useShallowThemeStore((state) => state.theme);
   const decimalDigits = useShallowThemeStore((state) => state.decimalDigits);
-  const agTheme = useAgThemes(theme)?.agTheme;
+  const savedTheme = useTableChartThemesStore((state) => state[theme]?.tableTheme);
+  const tableTheme = useMemo(() => savedTableTheme(theme), [theme, savedTheme]);
 
   const isHighlighted = useShallowCopilotStore(
     (s) => s.hoveredCitationWidgetId === artifact.name,
@@ -428,9 +431,9 @@ const TableArtifact = memo<ArtifactProps<"table">>(({ artifact, inAiMessage }) =
           height: `${Math.min(totalHeight, heights.max) + 5}px`,
         }}
       >
-        <AgGridReact
-          className="_ag-grid-artifact"
-          theme={agTheme}
+        <PerspectiveTable
+          className="workspace-table-artifact"
+          theme={tableTheme}
           domLayout="normal"
           headerHeight={heights.header}
           rowHeight={heights.row}
@@ -570,10 +573,10 @@ export const ChartArtifact = memo<ArtifactProps<"chart">>(
               axes: createChartArtifactAxes(chartType),
             },
           },
-        } as unknown as AgChartTheme<any, unknown>,
+        } as unknown as ChartTheme,
         animation: { enabled: false },
         keyboard: { enabled: false },
-      } as unknown as AgChartOptions;
+      } as unknown as ChartRenderOptions;
     }, [artifact, chartThemes, customChartThemes]);
 
     const handleCopy = useCallback(() => {
@@ -612,7 +615,11 @@ export const ChartArtifact = memo<ArtifactProps<"chart">>(
       >
         <div className="relative mt-1">
           <div className="grid min-h-[300]">
-            <AgCharts className="h-full w-full" options={chartOptions} />
+            <ChartOptionsView
+              className="h-full w-full"
+              options={chartOptions}
+              presentation="artifact"
+            />
           </div>
           <ArtifactActions
             copyTooltip="Copy chart data"

@@ -1,5 +1,4 @@
-import type { ChartModel, ColDef, CreateRangeChartParams } from "ag-grid-community";
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import { SetLoadingOnResize } from "~/components/DraggableCard";
 import Icon from "~/components/Icon";
 import Tooltip from "~/components/Tooltip";
@@ -7,7 +6,11 @@ import { useWidgetContext } from "~/components/Widget.context";
 import useIsMobile from "~/hooks/useIsMobile";
 import { useComposeRefs } from "~/hooks/useRefHooks";
 import { useStateReducer } from "~/hooks/useStateReducer";
-import { useAgEnterprise } from "~/lib/plugins/agGrid";
+import type {
+  ChartModel,
+  ColDef,
+  CreateRangeChartParams,
+} from "~/lib/table/types";
 import { cn } from "~/lib/utils";
 import { useAgGridContext } from "../hooks";
 import type { ChartDataT } from "../hooks/types";
@@ -23,7 +26,9 @@ export type CreateRangeChart = {
   chartParams: CreateRangeChartParams;
 };
 
-export function createRangeChart(props: CreateRangeChartProps): CreateRangeChart {
+export function createRangeChart(
+  props: CreateRangeChartProps,
+): CreateRangeChart {
   const { chartModel = {}, chartData } = props;
 
   const { rowData, columnDefs, columns } = chartData;
@@ -32,8 +37,14 @@ export function createRangeChart(props: CreateRangeChartProps): CreateRangeChart
     chartType: chartData.chartType ?? "groupedColumn",
     suppressChartRanges: true,
     cellRange: { columns },
-    switchCategorySeries: !!chartData?.transpose || chartModel?.switchCategorySeries,
+    switchCategorySeries:
+      !!chartData?.transpose || chartModel?.switchCategorySeries,
     aggFunc: chartModel?.aggFunc,
+    category: chartModel?.category,
+    categories: chartModel?.categories,
+    categoryExplicit: chartModel?.categoryExplicit,
+    series: chartModel?.series,
+    seriesExplicit: chartModel?.seriesExplicit,
     seriesChartTypes: chartModel?.seriesChartTypes,
     seriesGroupType: chartModel?.seriesGroupType,
   } as CreateRangeChartParams;
@@ -43,9 +54,25 @@ export function createRangeChart(props: CreateRangeChartProps): CreateRangeChart
 
 export function ChartViewElement() {
   const chartPlaceholderRef = useRef<HTMLDivElement | null>(null);
-  const { chartRef, chartViewElementRef } = useAgGridContext();
+  const { chartRef, chartViewElementRef, createRangeChartParamsCbRef } =
+    useAgGridContext();
 
   const composeRef = useComposeRefs(chartPlaceholderRef, chartViewElementRef);
+
+  useLayoutEffect(() => {
+    const previous = createRangeChartParamsCbRef.current;
+    const createParams = (params: CreateRangeChartParams) => ({
+      ...previous(params),
+      chartContainer: chartPlaceholderRef.current,
+    });
+    createRangeChartParamsCbRef.current = createParams;
+    if (chartRef.current && chartPlaceholderRef.current)
+      chartPlaceholderRef.current.append(chartRef.current.chartElement);
+    return () => {
+      if (createRangeChartParamsCbRef.current === createParams)
+        createRangeChartParamsCbRef.current = previous;
+    };
+  }, [chartRef, createRangeChartParamsCbRef]);
 
   useEffect(() => {
     if (chartRef?.current && chartPlaceholderRef.current) {
@@ -63,14 +90,12 @@ export function ChartViewElement() {
   );
 }
 export function ChartViewButton() {
-  const enterprise = useAgEnterprise();
   const isMobile = useIsMobile();
   const { widget: { storage: { chartView } = {} } = {}, updateWidget } =
     useWidgetContext();
   const {
     gridState,
     handleChartViewToggleRef,
-    previousChartEnabledRef,
     flushColumnStateRef,
   } = useAgGridContext();
 
@@ -82,7 +107,6 @@ export function ChartViewButton() {
   const enabled = chartView?.enabled;
 
   const setView = useCallback(() => {
-    previousChartEnabledRef.current = enabled;
     // Persist any pending column-state save before chartView.enabled flips —
     // once it flips, the debounced save would be dropped
     flushColumnStateRef?.current?.();
@@ -99,17 +123,10 @@ export function ChartViewButton() {
       };
     });
     handleChartViewToggleRef.current?.(enabled);
-    if (enabled) {
-      // reset previousChartEnabledRef after a delay to avoid race conditions
-      setTimeout(() => {
-        previousChartEnabledRef.current = !enabled;
-      }, 1000);
-    }
   }, [
     enabled,
     updateWidget,
     handleChartViewToggleRef,
-    previousChartEnabledRef,
     flushColumnStateRef,
   ]);
 
@@ -118,10 +135,10 @@ export function ChartViewButton() {
     if (!columnDefs?.length) return;
 
     const hasSeriesData = columnDefs?.some((col) => {
-      // @ts-expect-error
       if (col?.children)
-        // @ts-expect-error
-        return col.children.some((child: ColDef) => child.chartDataType === "series");
+        return col.children.some(
+          (child: ColDef) => child.chartDataType === "series",
+        );
 
       return col?.chartDataType === "series";
     });
@@ -135,8 +152,6 @@ export function ChartViewButton() {
       });
     }
   }, [gridState?.dataRevision]);
-
-  if (!enterprise) return null;
 
   const defaultMessage = `Switch to ${enabled ? "table" : "chart"} view`;
 

@@ -6,10 +6,18 @@ import { widgetRegistry } from "~/lib/plugins/registry";
 const AgChartFC = lazy(() => import("./AgChart"));
 const AgWebSocketsFC = lazy(() => import("../General/Table/AgWebSockets"));
 const MarkdownFC = lazy(() => import("./custom/Markdown"));
-const AgChartFromTableFC = lazy(() => import("../General/Table/AgChartFromTable"));
+const AgChartFromTableFC = lazy(
+  () => import("../General/Table/AgChartFromTable"),
+);
 const AgGridFileFC = lazy(() => import("../General/Table/AgGridFile"));
 const AgGridSQLFC = lazy(() => import("../General/Table/AgGridSQL"));
 const AgGridTableFC = lazy(() => import("../General/Table/AgGridTable"));
+const ServerSideTableFC = lazy(() => import("./ServerSideTable"));
+const AdvancedServerSideTableFC = lazy(() =>
+  import("./ServerSideTable").then((module) => ({
+    default: module.AdvancedServerSideTable,
+  })),
+);
 const ChartFC = lazy(() => import("./Chart"));
 const ChartVegaLiteFC = lazy(() => import("./charting/ChartVegaLite"));
 
@@ -30,7 +38,9 @@ const ImageViewerFC = lazy(() => import("./ImageViewer"));
 const HtmlViewerFC = lazy(() => import("./custom/HtmlViewer"));
 const MultiFileViewerFC = lazy(() => import("./MultiFileViewer"));
 
-export const AgGridComponents = {
+export const TableComponents = {
+  ssrm_table: "ServerSideTable",
+  ssrm_advanced: "AdvancedServerSideTable",
   ag_grid_file: "AgGridFile",
   ag_grid_sql: "AgGridSQL",
   ag_grid_table: "AgGridTable",
@@ -40,7 +50,7 @@ export const AgGridComponents = {
   omni: "OmniWidget",
 } as const;
 
-export const NonAgGridComponents = {
+export const NonTableComponents = {
   chart: "Chart",
   "chart-vegalite": "ChartVegaLite",
   clock: "ClockWidget",
@@ -61,6 +71,8 @@ export const NonAgGridComponents = {
 } as const;
 
 export const Widgets = {
+  ServerSideTable: ServerSideTableFC,
+  AdvancedServerSideTable: AdvancedServerSideTableFC,
   AgChart: AgChartFC,
   AgWebSockets: AgWebSocketsFC,
   Markdown: MarkdownFC,
@@ -91,23 +103,25 @@ export const Widgets = {
 export default Widgets;
 
 export type WidgetComponentName = keyof typeof Widgets;
-export type WidgetComponent<T extends WidgetComponentName> = (typeof Widgets)[T];
+export type WidgetComponent<T extends WidgetComponentName> =
+  (typeof Widgets)[T];
 
 export const WidgetComponentMap = {
-  ...AgGridComponents,
-  ...NonAgGridComponents,
+  ...TableComponents,
+  ...NonTableComponents,
 };
 
 registerBuiltinRenderers(
   Object.entries(WidgetComponentMap).map(([id, componentName]) => ({
     id,
     title:
-      builtinWidgets[id]?.name ?? componentName.replace(/([a-z])([A-Z])/g, "$1 $2"),
+      builtinWidgets[id]?.name ??
+      componentName.replace(/([a-z])([A-Z])/g, "$1 $2"),
     description: builtinWidgets[id]?.description,
     widget: builtinWidgets[id],
     Component: Widgets[componentName],
-    kind: id in AgGridComponents ? "table" : "content",
-    wrapper: id in AgGridComponents ? "ag-grid" : undefined,
+    kind: id in TableComponents ? "table" : "content",
+    wrapper: id in TableComponents ? "table" : undefined,
   })),
 );
 
@@ -123,7 +137,7 @@ export const getWidgetComponent = (widgetId: string) => {
   return state.status === "ready" ? state.renderer.Component : undefined;
 };
 
-export const isAgGridWidget = (widgetId: string): boolean => {
+export const isTableWidget = (widgetId: string): boolean => {
   const state = widgetRegistry.getRendererState(widgetId);
-  return state.status === "ready" && state.renderer.wrapper === "ag-grid";
+  return state.status === "ready" && state.renderer.wrapper === "table";
 };

@@ -8,12 +8,6 @@ import {
   pluginIdSchema,
   type RendererMetadata,
 } from "@piiq/workspace-plugin-sdk";
-import {
-  type AgGridCapabilityDefinition,
-  type AgGridPluginDefinition,
-  getAgGrid,
-} from "@piiq/workspace-plugin-sdk/ag-grid";
-import type { GridOptions } from "ag-grid-community";
 import type { ComponentType } from "react";
 import type { WidgetT } from "~/components/types";
 import { getBoundRendererId } from "./rendererBindings";
@@ -21,6 +15,7 @@ import { getBoundRendererId } from "./rendererBindings";
 export interface RegisteredRenderer extends RendererMetadata {
   id: string;
   pluginId?: string;
+  wrapper?: "table";
   Component: ComponentType;
   Toolbar?: ComponentType;
   widget?: Partial<WidgetT>;
@@ -47,7 +42,6 @@ export type RendererState =
 export class PluginRegistry {
   private renderers = new Map<string, RegisteredRenderer>();
   private plugins = new Map<string, PluginState>();
-  private agGridCapabilities = new Map<string, AgGridCapabilityDefinition>();
   private listeners = new Set<() => void>();
   private revision = 0;
 
@@ -96,7 +90,7 @@ export class PluginRegistry {
   }
 
   registerPlugin(
-    plugin: PluginDefinition | AgGridPluginDefinition,
+    plugin: PluginDefinition,
     host: PluginHost,
   ): Promise<void> {
     if (this.plugins.has(plugin.name)) {
@@ -131,11 +125,6 @@ export class PluginRegistry {
     const ready = Promise.resolve().then(async () => {
       try {
         await plugin.setup?.(host);
-        const capabilities =
-          "agGridCapabilities" in plugin ? (plugin.agGridCapabilities ?? []) : [];
-        for (const capability of capabilities) {
-          getAgGrid(host).ModuleRegistry.registerModules(capability.modules);
-        }
         for (const metadata of descriptor.renderers) {
           const definition = plugin.renderers.find(
             (item) => item.name === metadata.name,
@@ -148,12 +137,6 @@ export class PluginRegistry {
             Component: definition.Component,
             Toolbar: definition.Toolbar,
           });
-        }
-        for (const capability of capabilities) {
-          this.agGridCapabilities.set(
-            getRendererId(plugin.name, capability.name),
-            capability,
-          );
         }
         this.plugins.set(plugin.name, { status: "ready" });
       } catch (error) {
@@ -199,16 +182,6 @@ export class PluginRegistry {
     return [...this.renderers.values()];
   }
 
-  hasAgGridCapability(id: string): boolean {
-    return this.agGridCapabilities.has(id);
-  }
-
-  configureGrid(options: GridOptions | undefined): GridOptions | undefined {
-    for (const capability of this.agGridCapabilities.values()) {
-      if (capability.configureGrid) options = capability.configureGrid(options ?? {});
-    }
-    return options;
-  }
 }
 
 export const widgetRegistry = new PluginRegistry();

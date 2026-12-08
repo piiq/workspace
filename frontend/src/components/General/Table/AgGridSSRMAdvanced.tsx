@@ -1,7 +1,3 @@
-import type {
-  ServerSideDataSourceConfig as SSRMGridConfig,
-  UseServerSideDataSource,
-} from "@piiq/workspace-plugin-sdk/ag-grid";
 import {
   lazy,
   memo,
@@ -38,6 +34,10 @@ import useIsMobile from "~/hooks/useIsMobile";
 import { type StateDispatch, useStateReducer } from "~/hooks/useStateReducer";
 import { useShallowCopilotDataStore } from "~/lib/state/copilotData";
 import { useShallowThemeStore } from "~/lib/state/theme";
+import type {
+  ServerSideDataSourceConfig as SSRMGridConfig,
+  UseServerSideDataSource,
+} from "~/lib/table/server-types";
 import {
   cn,
   dispatchRunParams,
@@ -65,7 +65,9 @@ import SQLParams from "./SubMenus/SQLParams";
 import TableSettings from "./SubMenus/TableSettings";
 
 const MonacoEditor = lazy(() =>
-  import("~/components/ui/MonacoEditor").then((m) => ({ default: m.MonacoEditor })),
+  import("~/components/ui/MonacoEditor").then((m) => ({
+    default: m.MonacoEditor,
+  })),
 );
 const MarkdownContent = lazy(() =>
   import("~/components/Widgets/custom/Markdown").then((module) => ({
@@ -86,7 +88,8 @@ export function formatSSRMError(raw: string) {
     : fullError;
 
   const colonIdx = fullError.indexOf(": ");
-  const title = colonIdx > 0 ? fullError.slice(0, colonIdx) : "An error occurred";
+  const title =
+    colonIdx > 0 ? fullError.slice(0, colonIdx) : "An error occurred";
   const details = colonIdx > 0 ? fullError.slice(colonIdx + 2) : fullError;
 
   return { fullError, shortError, title, details };
@@ -300,7 +303,9 @@ export default function AgGridSSRMAdvanced({
     return (
       <Tooltip
         message={
-          state.isEditorExpanded ? `Hide ${language} editor` : `Show ${language} editor`
+          state.isEditorExpanded
+            ? `Hide ${language} editor`
+            : `Show ${language} editor`
         }
         hide={isMobile}
       >
@@ -359,7 +364,11 @@ export default function AgGridSSRMAdvanced({
   useEffect(() => {
     if (!pendingRunCompletionRef.current || ssrmGridOptions?.isLoading) return;
 
-    const { tableData: { rowData } = {}, dataUpdatedAt, error } = ssrmGridOptions;
+    const {
+      tableData: { rowData } = {},
+      dataUpdatedAt,
+      error,
+    } = ssrmGridOptions;
     const validArray = Array.isArray(rowData);
     const hasResolvedRequest =
       Boolean(error) ||
@@ -373,7 +382,11 @@ export default function AgGridSSRMAdvanced({
       rowCount: validArray ? rowData.length : 0,
       rowData: validArray ? rowData : undefined,
     });
-  }, [onRunComplete, ssrmGridOptions?.error, ssrmGridOptions?.tableData?.rowData]);
+  }, [
+    onRunComplete,
+    ssrmGridOptions?.error,
+    ssrmGridOptions?.tableData?.rowData,
+  ]);
 
   const handleInputChange = useCallback(
     (value: string) => {
@@ -387,7 +400,13 @@ export default function AgGridSSRMAdvanced({
         dispatch({ staleParams: isStale });
       }
     },
-    [inputRef, currentPromptRef, staleParamRef, syncCopilotQueryParamState, widget.id],
+    [
+      inputRef,
+      currentPromptRef,
+      staleParamRef,
+      syncCopilotQueryParamState,
+      widget.id,
+    ],
   );
 
   const onKeyDown = useCallback(
@@ -416,7 +435,8 @@ export default function AgGridSSRMAdvanced({
   const error = state.serverError || ssrmGridOptions?.error?.message;
 
   const { errorMessage, secondaryMessage } = useMemo(() => {
-    if (!(ssrmDisabled || error)) return { errorMessage: null, secondaryMessage: null };
+    if (!(ssrmDisabled || error))
+      return { errorMessage: null, secondaryMessage: null };
     if (error) {
       const formatted = formatSSRMError(error);
       return {
@@ -455,9 +475,14 @@ export default function AgGridSSRMAdvanced({
   const updateMaxHeight = useCallback(() => {
     if (cardRef.current) {
       const elementMaxHeight = elementRef.current?.offsetHeight;
-      const inputMaxHeight = isPreview ? 100 : cardRef.current.offsetHeight - 130;
+      const inputMaxHeight = isPreview
+        ? 100
+        : cardRef.current.offsetHeight - 130;
 
-      dispatch({ inputMaxHeight, ...(elementMaxHeight && { elementMaxHeight }) });
+      dispatch({
+        inputMaxHeight,
+        ...(elementMaxHeight && { elementMaxHeight }),
+      });
     }
   }, [cardRef, elementRef]);
 
@@ -515,7 +540,8 @@ export default function AgGridSSRMAdvanced({
     triggerCustomEvent(`staleParams-${widget.id}`, staleParamRef.current);
   });
 
-  const { renderRow0Params, renderBelowNavbarRows } = useWidgetParamsPositions();
+  const { renderRow0Params, renderBelowNavbarRows } =
+    useWidgetParamsPositions();
   const handleSave = useColumnVisibility(decimalDigitsSettings);
 
   const resizableProps = useMemo(() => {
@@ -628,7 +654,10 @@ export default function AgGridSSRMAdvanced({
     if (newParams?.query) handleInputChange(newParams.query);
   });
 
-  const onRunClick = useCallback(() => dispatchRunParams(widget.id), [widget.id]);
+  const onRunClick = useCallback(
+    () => dispatchRunParams(widget.id),
+    [widget.id],
+  );
 
   const handleCodeGenerated = useCallback((code: string) => {
     dispatch({ generatedCode: code, showPromptOverlay: false });
@@ -699,7 +728,9 @@ export default function AgGridSSRMAdvanced({
             { hidden: !state.isEditorExpanded },
           )}
           style={{
-            maxHeight: state.inputMaxHeight ? `${state.inputMaxHeight}px` : "auto",
+            maxHeight: state.inputMaxHeight
+              ? `${state.inputMaxHeight}px`
+              : "auto",
           }}
         >
           <ResizableBox
@@ -720,7 +751,9 @@ export default function AgGridSSRMAdvanced({
                   language={effectiveInputType}
                   height="100%"
                   maxHeight={
-                    state.inputMaxHeight ? `${state.inputMaxHeight - 36}px` : undefined
+                    state.inputMaxHeight
+                      ? `${state.inputMaxHeight - 36}px`
+                      : undefined
                   }
                   className={cn("border-0", { hidden: state.isResizing })}
                   transparentBackground={true}
@@ -807,7 +840,8 @@ export default function AgGridSSRMAdvanced({
                 <div
                   className={cn("relative flex grow", {
                     "min-h-[100px]": !chartView,
-                    "h-0 w-0 max-h-0": chartView,
+                    "h-0 w-0 max-h-0 overflow-hidden invisible pointer-events-none":
+                      chartView,
                     "ssrm-advanced-grid-container":
                       !chartView &&
                       state.isEditorExpanded &&
@@ -860,7 +894,9 @@ export default function AgGridSSRMAdvanced({
       {state.editSqlParams && (
         <SQLParams
           open={state.editSqlParams}
-          onClose={() => dispatch({ editSqlParams: false, editSqlParamsSeed: [] })}
+          onClose={() =>
+            dispatch({ editSqlParams: false, editSqlParamsSeed: [] })
+          }
           seedNames={state.editSqlParamsSeed}
         />
       )}
@@ -914,13 +950,18 @@ const EditorFooter = memo((props: EditorFooterProps) => {
           </button>
         </Tooltip>
         <Tooltip message="Create widget from query" hide={isMobile}>
-          <button className="obb-small-navbar-btn" onClick={onCreatePromptWidget}>
+          <button
+            className="obb-small-navbar-btn"
+            onClick={onCreatePromptWidget}
+          >
             <Icon id="solar-widget-add-outline" className="size-3.5" />
           </button>
         </Tooltip>
       </div>
       <div className="flex items-center gap-2">
-        <span className="text-2xs text-ds-text-caption select-none">Shift + Enter</span>
+        <span className="text-2xs text-ds-text-caption select-none">
+          Shift + Enter
+        </span>
         <Button
           className={cn({ "pulse-box-shadow": staleParams && !forceRefetch })}
           onClick={onRunClick}
@@ -945,7 +986,12 @@ type EditSqlParamsButtonProps = {
 // Isolated so keystrokes only re-render this small button via a debounced
 // event listener — the parent widget stays off the hot path.
 const EditSqlParamsButton = memo(
-  ({ widgetId, initialQuery, sqlParamDefs, onOpen }: EditSqlParamsButtonProps) => {
+  ({
+    widgetId,
+    initialQuery,
+    sqlParamDefs,
+    onOpen,
+  }: EditSqlParamsButtonProps) => {
     const [query, setQuery] = useState(initialQuery);
     const setQueryDebounced = useDebouncedCallback(setQuery, 400);
     const isMobile = useIsMobile();
@@ -956,7 +1002,9 @@ const EditSqlParamsButton = memo(
 
     const undefinedParams = useMemo<string[]>(() => {
       const paramRegex = /\{\{\s*([a-zA-Z_]\w*)\s*\}\}/g;
-      const used = new Set<string>(Array.from(query.matchAll(paramRegex), (m) => m[1]));
+      const used = new Set<string>(
+        Array.from(query.matchAll(paramRegex), (m) => m[1]),
+      );
       if (used.size === 0) return [];
       const defined = new Set<string>(
         (sqlParamDefs ?? []).map((p: { paramName: string }) => p.paramName),

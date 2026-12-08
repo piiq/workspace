@@ -1,5 +1,5 @@
-import type { ColDef } from "ag-grid-community";
-import type { AgGridReact } from "ag-grid-react";
+import type { ColDef } from "~/lib/table/types";
+import type { AgGridReact } from "~/lib/table/types";
 import isEqual from "lodash.isequal";
 
 import { type Dispatch, useCallback, useEffect } from "react";

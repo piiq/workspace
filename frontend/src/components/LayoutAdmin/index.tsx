@@ -15,7 +15,6 @@ import { useShallowFeatureFlagsStore } from "~/lib/state/featureFlags";
 import { useShallowThemeStore } from "~/lib/state/theme";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "../ui/Resizable";
 import AdminSidebar from "./AdminSidebar";
-import "~/admin.css";
 import { useQuery } from "@tanstack/react-query";
 import type { AxiosError } from "axios";
 import { toast } from "sonner";

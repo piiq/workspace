@@ -1,0 +1,909 @@
+.workspace-chart {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  font-family: Verdana, sans-serif;
+  font-size: 12px;
+}
+.workspace-chart-presentation {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  flex-direction: column;
+}
+.workspace-chart-presentation.legend-left,
+.workspace-chart-presentation.legend-right {
+  flex-direction: row;
+}
+.workspace-chart-plot-area {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+.workspace-chart-plot {
+  position: absolute;
+  inset: 0;
+}
+.workspace-chart-empty,
+.workspace-chart-loading,
+.workspace-chart-error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: inherit;
+}
+.workspace-chart-error {
+  color: #ef6565;
+}
+.workspace-chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  z-index: 3;
+  user-select: none;
+  background: var(--table-background-color, #151518);
+  color: var(--table-text-color, var(--table-foreground-color, #fff));
+  font: 400 var(--table-font-size, 12px)
+    var(
+      --table-font-family,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      "Oxygen-Sans",
+      Ubuntu,
+      Cantarell,
+      "Helvetica Neue",
+      sans-serif
+    );
+  line-height: normal;
+  text-align: start;
+}
+.workspace-chart-presentation[data-empty="true"]
+  > .workspace-chart-native-legend,
+.workspace-chart-presentation[data-empty="true"]
+  > .workspace-chart-plot-area
+  > :not(.workspace-chart-toolbar):not(.workspace-chart-error) {
+  visibility: hidden;
+}
+.workspace-chart-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  overflow: auto;
+  line-height: 1.2;
+}
+.workspace-chart-legend.position-left,
+.workspace-chart-legend.position-right {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  max-width: 35%;
+  max-height: 100% !important;
+}
+.workspace-chart-legend button {
+  display: inline-flex;
+  align-items: center;
+  background: none;
+  border: 0;
+  color: inherit;
+  padding: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  font: inherit;
+}
+.workspace-chart-legend button:focus-visible {
+  outline: 2px solid #337dbb;
+  outline-offset: 3px;
+}
+.workspace-chart-legend-marker {
+  display: inline-block;
+  flex-shrink: 0;
+}
+.workspace-chart-toolbar {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  z-index: 4;
+}
+.workspace-chart-toolbar > button {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 20px;
+  cursor: pointer;
+}
+.workspace-chart-toolbar [role="menu"],
+.workspace-chart-context {
+  min-width: 180px;
+  padding: 4px 0;
+  background: #252528;
+  color: #fff;
+  border: 1px solid #48484a;
+  box-shadow: 0 2px 6px #0005;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  z-index: 30;
+}
+.workspace-chart-toolbar [role="menu"] {
+  position: absolute;
+  right: 0;
+}
+.workspace-chart-toolbar [role="menu"] button,
+.workspace-chart-context button {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  text-align: left;
+  padding: 7px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+.workspace-chart-toolbar [role="menu"] button:hover,
+.workspace-chart-context button:hover {
+  background: #ffffff18;
+}
+.workspace-chart-context {
+  position: fixed;
+}
+.workspace-chart-zoom {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 3;
+  gap: 0;
+}
+.workspace-chart-plot-area:hover .workspace-chart-zoom,
+.workspace-chart-zoom:focus-within {
+  opacity: 1;
+}
+.workspace-chart-zoom button {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  background: #252528;
+  color: #fff;
+  border: 1px solid #48484a;
+  cursor: pointer;
+  font-size: 16px;
+}
+.workspace-chart-zoom button:first-child {
+  border-radius: 4px 0 0 4px;
+}
+.workspace-chart-zoom button:last-child {
+  border-radius: 0 4px 4px 0;
+}
+.workspace-chart-nav-inputs {
+  display: flex;
+  position: relative;
+  flex-shrink: 0;
+  min-height: 18px;
+  margin: 0 20px 10px;
+}
+.workspace-chart-nav-inputs input {
+  width: 50%;
+  accent-color: #5090dc;
+}
+.workspace-chart-controls {
+  width: 300px;
+  min-width: 300px;
+  height: 100%;
+  border-left: 1px solid #48484a;
+  background: #202023;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  z-index: 6;
+}
+.workspace-chart-controls-header {
+  height: 32px;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  border-bottom: 1px solid #48484a;
+}
+.workspace-chart-controls-header button {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font-size: 20px;
+  cursor: pointer;
+}
+.workspace-chart-tabs {
+  display: flex;
+  flex-shrink: 0;
+  border-bottom: 1px solid #48484a;
+}
+.workspace-chart-tabs button {
+  flex: 1;
+  padding: 9px 5px;
+  background: none;
+  border: 0;
+  color: #b9b9ba;
+  cursor: pointer;
+}
+.workspace-chart-tabs button[aria-selected="true"] {
+  color: #fff;
+  border-bottom: 2px solid #5090dc;
+}
+.workspace-chart-controls .workspace-chart-tabs.with-actions {
+  display: grid;
+  grid-template-columns: 33px repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, 32px);
+  padding-top: var(--table-spacing, 8px);
+  height: calc(65px + var(--table-spacing, 8px));
+  min-height: calc(65px + var(--table-spacing, 8px));
+}
+.workspace-chart-controls .with-actions .workspace-chart-panel-close {
+  grid-row: 1 / span 2;
+  height: 64px;
+}
+.workspace-chart-controls .with-actions > [role="tab"] {
+  min-width: 0;
+  height: 32px;
+}
+.workspace-chart-actions {
+  display: grid;
+  gap: var(--table-spacing, 8px);
+  padding: calc(var(--table-spacing, 8px) * 2);
+}
+.workspace-chart-actions > button {
+  display: flex;
+  align-items: center;
+  gap: var(--table-spacing, 8px);
+  min-height: 36px;
+  padding: var(--table-spacing, 8px);
+  border: 0;
+  border-radius: var(--table-border-radius, 0);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.workspace-chart-actions > button:hover {
+  background: var(--table-row-hover-color, #337dba33);
+}
+.workspace-chart-actions > button:focus-visible {
+  outline: 2px solid var(--table-accent-color, #337dba);
+  outline-offset: -2px;
+}
+.workspace-chart-actions > button > span {
+  display: flex;
+  --table-icon-size: 20px;
+}
+.workspace-chart-controls-body {
+  overflow: auto;
+  flex: 1;
+  padding: 8px;
+}
+.workspace-chart-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 32px;
+  margin: 4px 0;
+}
+.workspace-chart-field > span {
+  min-width: 90px;
+  max-width: 120px;
+}
+.workspace-chart-field select,
+.workspace-chart-field input {
+  width: 134px;
+  min-width: 0;
+  background: #252528;
+  border: 1px solid #68686a;
+  border-radius: 4px;
+  color: #fff;
+  font: inherit;
+  padding: 4px 6px;
+  height: 26px;
+}
+.workspace-chart-field input[type="color"] {
+  padding: 2px;
+  width: 48px;
+  cursor: pointer;
+}
+.workspace-chart-field input[type="number"] {
+  width: 75px;
+}
+.workspace-chart-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  cursor: pointer;
+}
+.workspace-chart-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: #5090dc;
+  margin: 0;
+}
+.workspace-chart-group {
+  border-bottom: 1px solid #48484a;
+  margin: 0 -8px;
+}
+.workspace-chart-group > summary {
+  cursor: pointer;
+  min-height: 32px;
+  padding: 8px 12px;
+  font-weight: 600;
+  list-style-position: inside;
+}
+.workspace-chart-group > div {
+  padding: 0 12px 8px;
+}
+.workspace-chart-group .workspace-chart-group {
+  margin: 0;
+}
+.workspace-chart-group .workspace-chart-group > summary {
+  padding-left: 0;
+}
+.workspace-chart-group .workspace-chart-group > div {
+  padding: 0 4px 8px;
+}
+.workspace-chart-controls fieldset {
+  margin: 8px 0;
+  border: 1px solid #48484a;
+  padding: 8px;
+}
+.workspace-chart-controls legend {
+  padding: 0 4px;
+}
+.workspace-chart-series-list > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #68686a;
+  border-radius: 4px;
+  margin: 5px 0;
+  padding: 4px;
+}
+.workspace-chart-series-list > div > span:nth-child(2) {
+  flex: 1;
+}
+.workspace-chart-series-list button,
+.workspace-chart-font-buttons button {
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.workspace-chart-series-list button:disabled {
+  opacity: 0.3;
+}
+.workspace-chart-font-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
+.workspace-chart-font-buttons button {
+  height: 24px;
+  width: 24px;
+  border: 1px solid #68686a;
+  border-radius: 4px;
+}
+.workspace-chart-font-buttons button[aria-pressed="true"] {
+  background: #5090dc55;
+  border-color: #5090dc;
+}
+.workspace-chart-tooltip {
+  position: fixed;
+  right: unset;
+  bottom: unset;
+  pointer-events: none;
+  user-select: none;
+  cursor: default;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
+  -webkit-tap-highlight-color: transparent;
+  background: #252528;
+  color: white;
+  border: 1px solid #48484a;
+  padding: 0;
+  margin: 0;
+  width: max-content;
+  max-width: 100%;
+  overflow: visible;
+  font:
+    400 12px Verdana,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  border-radius: 4px;
+  box-shadow: 0 0 16px rgba(0, 0, 0, 0.33);
+  z-index: 10000;
+}
+@media (max-width: 767px) {
+  .workspace-chart-controls {
+    width: 260px;
+    min-width: 260px;
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+  }
+  .workspace-chart-zoom {
+    opacity: 1;
+  }
+}
+.workspace-chart-toolbar svg,
+.workspace-chart-zoom svg,
+.workspace-chart-controls-header svg,
+.workspace-chart-series-list svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  display: block;
+}
+.workspace-chart-zoom {
+  bottom: 25px;
+  gap: 0;
+  align-items: center;
+  padding: 0 2px;
+  background: var(--chart-chrome, #252528);
+  border: 1px solid var(--chart-border, #48484a);
+  border-radius: 4px;
+}
+.workspace-chart-zoom button {
+  border: 0;
+  background: transparent;
+}
+.workspace-chart-zoom button:nth-child(2),
+.workspace-chart-zoom button:nth-child(4) {
+  margin-right: 8px;
+}
+.workspace-chart-navigator {
+  position: absolute;
+  z-index: 2;
+  user-select: none;
+  touch-action: none;
+}
+.workspace-chart-mini {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.workspace-chart-navigator-paint {
+  position: absolute;
+  left: -6px;
+  top: -4px;
+  overflow: visible;
+  pointer-events: none;
+}
+.workspace-chart-navigator-proxies {
+  position: absolute;
+  inset: 0;
+}
+.workspace-chart-navigator-proxies input {
+  appearance: none;
+  -webkit-appearance: none;
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: transparent;
+  touch-action: none;
+}
+.workspace-chart-navigator-proxies input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 0;
+  height: 0;
+  border: 0;
+  background: transparent;
+}
+.workspace-chart-navigator-proxies input::-moz-range-thumb {
+  width: 0;
+  height: 0;
+  border: 0;
+  background: transparent;
+}
+.workspace-chart-navigator-proxies input:focus-visible {
+  outline: 1px solid #2196f3;
+  box-shadow: 0 0 2px 1.6px #337dbb66;
+}
+.workspace-chart-controls {
+  background: var(--chart-panel, #202023);
+  color: var(--chart-text, #fff);
+  border-color: var(--chart-border, #48484a);
+}
+.workspace-chart-field select,
+.workspace-chart-field input {
+  background: var(--chart-input, #252528);
+  color: var(--chart-text, #fff);
+  border-color: var(--chart-input-border, #68686a);
+}
+.workspace-chart-controls {
+  width: 260px;
+  min-width: 260px;
+  background: var(--chart-panel, #212124);
+}
+.workspace-chart-tabs {
+  height: 31px;
+  min-height: 31px;
+  box-shadow: 0 10px 12px #0002;
+}
+.workspace-chart-tabs > button {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  height: 31px;
+}
+.workspace-chart-tabs > button[aria-selected="true"] {
+  color: #337dba;
+  border-bottom: 2px solid #337dba;
+}
+.workspace-chart-tabs .workspace-chart-panel-close {
+  flex: none;
+  width: 33px;
+  border-right: 1px solid var(--chart-border, #48484a);
+  display: grid;
+  place-items: center;
+}
+.workspace-chart-controls-body {
+  padding: 0;
+}
+.workspace-chart-group {
+  margin: 0;
+}
+.workspace-chart-group > summary {
+  font-weight: 400;
+}
+.workspace-chart-gallery section h4 {
+  font: inherit;
+  margin: 0;
+  padding: 16px 16px 8px;
+}
+.workspace-chart-gallery section > div {
+  display: grid;
+  grid-template-columns: repeat(3, 60px);
+  gap: 8px;
+  padding: 0 16px 4px;
+}
+.workspace-chart-gallery button {
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border: 1px solid var(--chart-border, #48484a);
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  display: block;
+}
+.workspace-chart-gallery button[aria-pressed="true"] {
+  border-color: #337dba;
+  box-shadow: inset 0 0 0 1px #337dba;
+}
+.workspace-chart-gallery button:focus-visible {
+  outline: 2px solid #337dba;
+  outline-offset: 1px;
+}
+.workspace-chart-gallery canvas {
+  display: block;
+}
+.workspace-chart-setup {
+  font: inherit;
+}
+.workspace-chart-setup details {
+  border-bottom: 1px solid var(--chart-border, #48484a);
+  margin: 0;
+}
+.workspace-chart-setup details > summary {
+  list-style: none;
+  padding: 16px 13px;
+  cursor: pointer;
+  height: 44px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.workspace-chart-setup details > summary:before {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+}
+.workspace-chart-setup details[open] > summary:before {
+  transform: rotate(45deg);
+  margin-top: -3px;
+}
+.workspace-chart-setup-fields {
+  padding: 0 13px 10px;
+}
+.workspace-chart-setup select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 44px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  outline-offset: -2px;
+  font: inherit;
+  padding: 0 4px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4h8L6 9z' fill='%23bfbfc2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 6px center;
+}
+.workspace-chart-setup select option {
+  background: var(--chart-panel, #212124);
+  color: var(--chart-text, #fff);
+}
+.workspace-chart-toggle {
+  height: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  gap: 8px;
+  color: #bfbfc2;
+}
+.workspace-chart-toggle input {
+  appearance: none;
+  width: 28px;
+  height: 18px;
+  border: 0;
+  border-radius: 10px;
+  background: #757575;
+  position: relative;
+  margin: 0;
+  cursor: pointer;
+  flex: none;
+}
+.workspace-chart-toggle input:before {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 1px;
+  top: 1px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #151518;
+  transition: transform 0.1s;
+}
+.workspace-chart-toggle input:checked {
+  background: #337dba;
+}
+.workspace-chart-toggle input:checked:before {
+  transform: translateX(10px);
+  background: #fff;
+}
+.workspace-chart-toggle input:focus-visible {
+  outline: 2px solid #337dba;
+  outline-offset: 2px;
+}
+.workspace-chart-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 0 6px;
+}
+.workspace-chart-pills > [role="option"] {
+  border: 1px solid #48484f;
+  border-radius: 12px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #2a2a31;
+  padding: 0 3px 0 6px;
+  box-sizing: border-box;
+  cursor: grab;
+}
+.workspace-chart-pills > [role="option"] > svg {
+  width: 13px;
+  height: 13px;
+  fill: #bfbfc2;
+  flex: none;
+}
+.workspace-chart-pills > [role="option"] > span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.workspace-chart-pills > [role="option"] > button {
+  border: 0;
+  background: transparent;
+  color: #bfbfc2;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+.workspace-chart-pills > [role="option"]:focus-visible {
+  outline: 2px solid #337dba;
+  outline-offset: 1px;
+}
+.workspace-chart-setup fieldset {
+  margin: 0;
+  border: 0;
+  padding: 6px 0;
+}
+.workspace-chart-palette {
+  height: 30px;
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--chart-border, #48484a);
+  padding: 0 12px;
+}
+.workspace-chart-palette > button {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 4px;
+  cursor: pointer;
+}
+.workspace-chart-palette > div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.workspace-chart-palette > div button {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 1px solid #bfbfc2;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.workspace-chart-palette > div button[aria-pressed="true"] {
+  background: #bfbfc2;
+}
+.workspace-chart-palette svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+.workspace-chart-tooltip-row {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: baseline;
+  overflow: hidden;
+  grid-column: 1 / -1;
+}
+.workspace-chart-tooltip-heading {
+  grid-column: 1 / -1;
+}
+.workspace-chart-tooltip-content {
+  display: grid;
+  grid: auto-flow minmax(1em, auto) / 1fr;
+  padding: 8px 12px;
+  gap: 8px;
+}
+.workspace-chart-tooltip-content:has(.workspace-chart-tooltip-symbol) {
+  grid-template-columns: auto 1fr;
+}
+.workspace-chart-tooltip-symbol {
+  grid-column: 1 / 2;
+  place-self: center;
+}
+.workspace-chart-tooltip-symbol svg {
+  display: block;
+}
+.workspace-chart-tooltip-title,
+.workspace-chart-tooltip-row-inline {
+  grid-column: -2 / -1;
+}
+.workspace-chart-tooltip-title,
+.workspace-chart-tooltip-label,
+.workspace-chart-tooltip-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.workspace-chart-tooltip-label {
+  flex: 1;
+  min-width: 0;
+}
+.workspace-chart-tooltip-value {
+  min-width: 0;
+}
+.workspace-chart-tooltip-custom {
+  grid-column: 1 / -1;
+}
+.workspace-chart-tooltip::before {
+  content: "";
+  position: absolute;
+  display: block;
+  width: 8px;
+  height: 8px;
+  border: inherit;
+  border-bottom-color: transparent;
+  border-right-color: transparent;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 100% 1px, 1px 100%, 0 100%);
+  left: 50%;
+}
+.workspace-chart-tooltip[data-side="bottom"]::before {
+  top: 100%;
+  transform: translate(-50%, -50%) rotate(225deg);
+}
+.workspace-chart-tooltip[data-side="top"]::before {
+  bottom: 100%;
+  transform: translate(-50%, 50%) rotate(45deg);
+}
+.workspace-chart-tooltip[hidden] {
+  display: none;
+}
+.workspace-chart-scene-host,
+.workspace-chart-scene {
+  position: absolute;
+  inset: 0;
+}
+.workspace-chart-scene > canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+.workspace-chart-scene-highlight {
+  z-index: 1;
+}
+.workspace-chart-scene-hit {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  overflow: visible;
+}
+.workspace-chart-scene-hit path {
+  pointer-events: all;
+}
+
+.workspace-chart-tooltip[data-arrow="false"]::before {
+  display: none;
+}
+
+.workspace-chart-tooltip-compact .workspace-chart-tooltip-content {
+  padding: 3px 6px;
+  gap: 2px;
+}
+.workspace-chart-tooltip-compact .workspace-chart-tooltip-row {
+  gap: 8px;
+}

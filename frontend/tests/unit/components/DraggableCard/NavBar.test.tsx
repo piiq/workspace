@@ -146,6 +146,45 @@ describe("NavBar - Hidden parameter badges", () => {
     expect(screen.getAllByTestId("group-dropdown")).toHaveLength(1);
   });
 
+  it("does not expose a hidden provider after a visible linked symbol is rendered in the shared row", () => {
+    const context = mockUseWidgetContext();
+    context.widgetRef.current.paramGroups = { symbols: "symbol-group" };
+    context.widgetFromJSON.params = [
+      {
+        paramName: "symbol",
+        label: "Symbol",
+        type: "endpoint",
+        groupById: "symbols",
+        show: true,
+      },
+      {
+        paramName: "provider",
+        label: "provider",
+        type: "text",
+        value: "fmp",
+        show: false,
+      },
+    ];
+    context.widgetFromJSON.data = {};
+    render(
+      <NavBar
+        title="Quote"
+        elementRightNextToTitle={
+          <div data-widget-param-row="0">
+            <div data-testid="group-dropdown" data-param-name="symbol">
+              Symbol
+            </div>
+          </div>
+        }
+      />,
+    );
+    expect(screen.getAllByTestId("group-dropdown")).toHaveLength(1);
+    expect(screen.queryByTestId("group-dropdown")).toHaveAttribute(
+      "data-param-name",
+      "symbol",
+    );
+  });
+
   it("keeps the legacy hidden badge fallback when shared row params are absent", () => {
     render(<NavBar title="Volume by Category" />);
 
@@ -240,7 +279,9 @@ describe("NavBar - Overflow Detection", () => {
 
     await waitFor(() => {
       // Controls should be collapsed (w-0 overflow-hidden opacity-0)
-      const controls = container.querySelector(".w-0.overflow-hidden.opacity-0");
+      const controls = container.querySelector(
+        ".w-0.overflow-hidden.opacity-0",
+      );
       expect(controls).toBeInTheDocument();
     });
   });
@@ -269,7 +310,9 @@ describe("NavBar - Overflow Detection", () => {
 
     // Wait for collapse
     await waitFor(() => {
-      const controls = container.querySelector(".w-0.overflow-hidden.opacity-0");
+      const controls = container.querySelector(
+        ".w-0.overflow-hidden.opacity-0",
+      );
       expect(controls).toBeInTheDocument();
     });
 
@@ -318,7 +361,9 @@ describe("NavBar - Overflow Detection", () => {
     }
 
     await waitFor(() => {
-      const controls = container.querySelector(".w-0.overflow-hidden.opacity-0");
+      const controls = container.querySelector(
+        ".w-0.overflow-hidden.opacity-0",
+      );
       expect(controls).toBeInTheDocument();
     });
 
@@ -339,7 +384,9 @@ describe("NavBar - Overflow Detection", () => {
 
     // Should remain collapsed despite having space
     await waitFor(() => {
-      const controls = container.querySelector(".w-0.overflow-hidden.opacity-0");
+      const controls = container.querySelector(
+        ".w-0.overflow-hidden.opacity-0",
+      );
       expect(controls).toBeInTheDocument();
     });
   });
@@ -414,7 +461,9 @@ describe("NavBar - Overflow Detection", () => {
   });
 
   it("should cleanup ResizeObserver on unmount", () => {
-    const { unmount } = render(<NavBar title="Test Widget" showEllipsisMenu={true} />);
+    const { unmount } = render(
+      <NavBar title="Test Widget" showEllipsisMenu={true} />,
+    );
 
     // Manually create and set up a ResizeObserver to simulate the component behavior
     // (In test environment, refs may not be available when useLayoutEffect runs)
@@ -580,7 +629,9 @@ describe("RefreshButton", () => {
     vi.mocked(refreshWidgetData).mockResolvedValue(true);
     render(<RefreshButton runButton={false} />);
     fireEvent.click(screen.getByRole("button"));
-    await waitFor(() => expect(refreshWidgetData).toHaveBeenCalledWith("widget-1"));
+    await waitFor(() =>
+      expect(refreshWidgetData).toHaveBeenCalledWith("widget-1"),
+    );
     expect(updateWidget).not.toHaveBeenCalled();
   });
 

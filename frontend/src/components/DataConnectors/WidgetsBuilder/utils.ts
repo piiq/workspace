@@ -1,7 +1,7 @@
 // Import existing utilities from AgGridUtils
 import { getColumnDefs } from "~/components/General/Table/AgGridUtils";
 import type { ParamDef, WidgetColumnDefT } from "~/components/types";
-import { isAgGridWidget } from "~/components/Widgets";
+import { isTableWidget } from "~/components/Widgets";
 import type { WidgetVizType } from "~/lib/types/app";
 import type { FormState } from "./types";
 
@@ -233,7 +233,7 @@ export function generateColumnDefinitionsFromData(data: any): WidgetColumnDefT[]
 
 export function isTableWidgetType(type: WidgetVizType) {
   const widgetId = type === "table" ? "ag_grid_table" : type;
-  return isAgGridWidget(widgetId as any);
+  return isTableWidget(widgetId as any);
 }
 
 export async function testEndpoint(props: {

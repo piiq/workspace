@@ -1,3 +1,8 @@
+import dayjs from "dayjs";
+import { isCopilotAvailable } from "~/components/AI/hooks/useCopilotAvailable";
+import type { AgGridEvents } from "~/components/General/Table/hooks/types";
+import type { WidgetColumnDefT, WidgetContextType } from "~/components/types";
+import type { Widget } from "~/lib/state/app";
 import type {
   CellSelectionChangedEvent,
   ChartType,
@@ -5,20 +10,13 @@ import type {
   DefaultMenuItem,
   GetContextMenuItemsParams,
   MenuItemDef,
-} from "ag-grid-community";
-import dayjs from "dayjs";
-import { isCopilotAvailable } from "~/components/AI/hooks/useCopilotAvailable";
-import type { AgGridEvents } from "~/components/General/Table/hooks/types";
-import type { WidgetColumnDefT, WidgetContextType } from "~/components/types";
-import { hasAgEnterprise } from "~/lib/plugins/agGrid";
-import type { Widget } from "~/lib/state/app";
+} from "~/lib/table/types";
 import { formatNumber } from "~/lib/utils/utils";
 import {
   CellOnClickRenderer,
   CustomCellRenderer,
   HoverCardCellRenderer,
 } from "./AgGrid";
-import ShowChangeCell from "./CellRenderers/ShowChangeCell";
 import { getSelectedRangeData } from "./hooks/useCreateChart";
 
 const datePattern = /^\d{4}-\d{2}-\d{2}$|^\d{1,2}\/\d{1,2}\/\d{4}$/;
@@ -48,7 +46,10 @@ export function isLink(value: unknown): boolean {
   return typeof value === "string" && value.startsWith("http");
 }
 
-export function formatDate(date: dayjs.ConfigType, template = "YYYY-MM-DD"): string {
+export function formatDate(
+  date: dayjs.ConfigType,
+  template = "YYYY-MM-DD",
+): string {
   // Use UTC mode to avoid timezone shifts when formatting dates
   return dayjs.utc(date).format(template);
 }
@@ -195,414 +196,23 @@ export function inferChartDataType(
 const CellRendererTypes = {
   hoverCard: HoverCardCellRenderer,
   cellOnClick: CellOnClickRenderer,
-  showCellChange: ShowChangeCell,
 };
 
 const ChartTypeToCellType = { category: "text" } as const;
 
-const RendererPriority = ["hoverCard", "cellOnClick", "showCellChange"] as const;
+const RendererPriority = [
+  "hoverCard",
+  "cellOnClick",
+] as const;
 
 function CellRendererComponent(renderFn: WidgetColumnDefT["renderFn"]) {
   if (!renderFn?.length) return undefined;
 
   const type = RendererPriority.find((type) => renderFn?.includes(type));
 
-  return CellRendererTypes?.[type] ?? CustomCellRenderer;
-}
-
-// Helper function to process sparkline configuration
-function processSparklineConfig(
-  colDef: any,
-  sparklineConfig: any,
-  fullData: any[] = [],
-) {
-  if (!sparklineConfig) return {};
-
-  const { type, dataField, options = {} } = sparklineConfig;
-
-  // Handle legacy "column" type by converting to "bar" with vertical direction
-  let sparklineType = type || "line";
-  let sparklineDirection = options.direction;
-
-  if (type === "column") {
-    sparklineType = "bar";
-    sparklineDirection = "vertical";
-  }
-
-  // Base sparkline configuration with supported AG Grid options
-  const sparklineOptions: any = {
-    type: sparklineType,
-  };
-
-  // Add basic styling options
-  if (options.stroke) sparklineOptions.stroke = options.stroke;
-  if (options.strokeWidth) sparklineOptions.strokeWidth = options.strokeWidth;
-  if (options.fill) sparklineOptions.fill = options.fill;
-  if (options.fillOpacity) sparklineOptions.fillOpacity = options.fillOpacity;
-
-  // Add min/max values if specified
-  if (options.min !== undefined) sparklineOptions.min = options.min;
-  if (options.max !== undefined) sparklineOptions.max = options.max;
-
-  // Add direction for bar charts
-  if (sparklineDirection) sparklineOptions.direction = sparklineDirection;
-
-  // Add xKey and yKey for object-based data
-  if (options.xKey) sparklineOptions.xKey = options.xKey;
-  if (options.yKey) sparklineOptions.yKey = options.yKey;
-
-  // Configure tooltip if specified
-  if (options.tooltip) {
-    sparklineOptions.tooltip = {
-      enabled: options.tooltip.enabled !== false,
-    };
-    if (options.tooltip.renderer) {
-      sparklineOptions.tooltip.renderer = options.tooltip.renderer;
-    }
-  }
-
-  // Configure axis using correct AG Grid syntax
-  if (options.axis) {
-    sparklineOptions.axis = {};
-    if (options.axis.type) sparklineOptions.axis.type = options.axis.type;
-    if (options.axis.stroke) sparklineOptions.axis.stroke = options.axis.stroke;
-    if (options.axis.strokeWidth)
-      sparklineOptions.axis.strokeWidth = options.axis.strokeWidth;
-    if (options.axis.paddingInner !== undefined)
-      sparklineOptions.axis.paddingInner = options.axis.paddingInner;
-    if (options.axis.paddingOuter !== undefined)
-      sparklineOptions.axis.paddingOuter = options.axis.paddingOuter;
-  }
-
-  // Configure markers using correct AG Grid syntax
-  if (options.markers) {
-    sparklineOptions.marker = {};
-    if (options.markers.enabled !== undefined)
-      sparklineOptions.marker.enabled = options.markers.enabled;
-    if (options.markers.size !== undefined)
-      sparklineOptions.marker.size = options.markers.size;
-    if (options.markers.fill) sparklineOptions.marker.fill = options.markers.fill;
-    if (options.markers.stroke) sparklineOptions.marker.stroke = options.markers.stroke;
-    if (options.markers.strokeWidth)
-      sparklineOptions.marker.strokeWidth = options.markers.strokeWidth;
-
-    // Add itemStyler for points of interest OR custom formatter (line/area sparklines)
-    if (
-      options.markers.enabled &&
-      (options.pointsOfInterest || options.customFormatter)
-    ) {
-      // Pre-calculate the sparkline data values for manual detection (only if points of interest are used)
-      let sparklineData: any[] = [];
-      let minValue = 0;
-      let maxValue = 0;
-
-      if (options.pointsOfInterest) {
-        sparklineData = fullData
-          .flatMap((row: any) => {
-            const value = dataField ? row[dataField] : row[colDef.field];
-            return Array.isArray(value) ? value : [value];
-          })
-          .filter((val) => val !== null && val !== undefined);
-
-        minValue = Math.min(...sparklineData);
-        maxValue = Math.max(...sparklineData);
-      }
-
-      sparklineOptions.marker.itemStyler = (params: any) => {
-        const { first, last, min, max, yValue, highlighted, datum } = params;
-
-        // Create base style
-        let style: any = {};
-
-        // Handle custom formatter first (if provided)
-        if (options.customFormatter) {
-          console.log("🎨 Applying custom formatter to line/area sparkline");
-
-          // Convert string to function if needed
-          let formatterFunction = options.customFormatter;
-          if (typeof formatterFunction === "string") {
-            try {
-              // Safely evaluate the string as a function
-              formatterFunction = new Function(
-                "params",
-                `return (${formatterFunction})(params)`,
-              );
-            } catch (error) {
-              console.error("Error parsing customFormatter string:", error);
-              formatterFunction = null;
-            }
-          }
-
-          if (typeof formatterFunction === "function") {
-            const customStyle = formatterFunction({ yValue, ...params });
-            style = {
-              ...style,
-              ...customStyle,
-              size: customStyle.size || options.markers.size || 3,
-            };
-          }
-        }
-        // Handle points of interest (only if configured and not overridden by custom formatter)
-        else if (options.pointsOfInterest) {
-          const poi = options.pointsOfInterest;
-
-          // Handle highlighted state first
-          if (highlighted && poi.highlighted) {
-            return {
-              size: poi.highlighted.size || options.markers.highlightSize || 7,
-              fill: poi.highlighted.fill,
-              stroke: poi.highlighted.stroke,
-              strokeWidth: poi.highlighted.strokeWidth,
-            };
-          }
-
-          // Manual min/max detection using pre-calculated values
-          const isManualMin = yValue === minValue;
-          const isManualMax = yValue === maxValue;
-          const isManualFirst = datum && datum.x === 0;
-          const isManualLast = datum && datum.x === sparklineData.length - 1;
-
-          // Handle first/last points (check both AG Grid and manual detection)
-          if ((first || last || isManualFirst || isManualLast) && poi.firstLast) {
-            style = {
-              size: poi.firstLast.size || options.markers.size || 3,
-              fill: poi.firstLast.fill,
-              stroke: poi.firstLast.stroke,
-              strokeWidth: poi.firstLast.strokeWidth,
-            };
-          }
-          // Handle min/max points (check both AG Grid and manual detection)
-          else if ((min || isManualMin) && poi.minimum) {
-            style = {
-              size: poi.minimum.size || options.markers.size || 3,
-              fill: poi.minimum.fill,
-              stroke: poi.minimum.stroke,
-              strokeWidth: poi.minimum.strokeWidth,
-            };
-          } else if ((max || isManualMax) && poi.maximum) {
-            style = {
-              size: poi.maximum.size || options.markers.size || 3,
-              fill: poi.maximum.fill,
-              stroke: poi.maximum.stroke,
-              strokeWidth: poi.maximum.strokeWidth,
-            };
-          }
-          // Handle positive/negative values
-          else if (poi.positiveNegative) {
-            const isNegative = yValue < 0;
-            const config = isNegative
-              ? poi.positiveNegative.negative
-              : poi.positiveNegative.positive;
-            if (config) {
-              style = {
-                size: config.size || options.markers.size || 3,
-                fill: config.fill,
-                stroke: config.stroke,
-                strokeWidth: config.strokeWidth,
-              };
-            }
-          }
-        }
-
-        return style;
-      };
-    }
-    // Legacy support for highlight size
-    else if (options.markers.enabled && options.markers.highlightSize) {
-      sparklineOptions.marker.itemStyler = (params: any) => {
-        if (params.highlighted) {
-          return {
-            size: options.markers.highlightSize || 7,
-          };
-        }
-      };
-    }
-  }
-
-  // Add itemStyler for bar/column sparklines (points of interest OR custom formatter)
-  if (
-    (sparklineType === "bar" || sparklineType === "column") &&
-    (options.pointsOfInterest || options.customFormatter)
-  ) {
-    console.log("🎯 Setting up sparkline itemStyler:", {
-      pointsOfInterest: options.pointsOfInterest,
-      customFormatter: options.customFormatter,
-    });
-
-    // Pre-calculate the sparkline data values for manual detection (only if points of interest are used)
-    let sparklineData: any[] = [];
-    let minValue = 0;
-    let maxValue = 0;
-
-    if (options.pointsOfInterest) {
-      sparklineData = fullData
-        .flatMap((row: any) => {
-          const value = dataField ? row[dataField] : row[colDef.field];
-          return Array.isArray(value) ? value : [value];
-        })
-        .filter((val) => val !== null && val !== undefined);
-
-      console.log("📊 Sparkline data for detection:", sparklineData);
-
-      minValue = Math.min(...sparklineData);
-      maxValue = Math.max(...sparklineData);
-
-      console.log("📊 Calculated min/max:", { minValue, maxValue });
-    }
-
-    sparklineOptions.itemStyler = (params: any) => {
-      const { first, last, min, max, yValue, highlighted, datum } = params;
-
-      console.log("🔍 ItemStyler called with params:", {
-        first,
-        last,
-        min,
-        max,
-        yValue,
-        highlighted,
-        datum,
-      });
-
-      // Create base style
-      let style: any = {};
-
-      // Handle custom formatter first (if provided)
-      if (options.customFormatter) {
-        console.log("🎨 Applying custom formatter");
-
-        // Convert string to function if needed
-        let formatterFunction = options.customFormatter;
-        if (typeof formatterFunction === "string") {
-          try {
-            // Safely evaluate the string as a function
-            formatterFunction = new Function(
-              "params",
-              `return (${formatterFunction})(params)`,
-            );
-          } catch (error) {
-            console.error("Error parsing customFormatter string:", error);
-            formatterFunction = null;
-          }
-        }
-
-        if (typeof formatterFunction === "function") {
-          const customStyle = formatterFunction({ yValue, ...params });
-          style = { ...style, ...customStyle };
-        }
-      }
-
-      // Handle points of interest (only if configured and not overridden by custom formatter)
-      if (options.pointsOfInterest && !options.customFormatter) {
-        const poi = options.pointsOfInterest;
-
-        // Handle highlighted state first
-        if (highlighted && poi.highlighted) {
-          console.log("✨ Applying highlighted style");
-          return {
-            fill: poi.highlighted.fill,
-            stroke: poi.highlighted.stroke,
-            strokeWidth: poi.highlighted.strokeWidth,
-          };
-        }
-
-        // Manual min/max detection using pre-calculated values
-        const isManualMin = yValue === minValue;
-        const isManualMax = yValue === maxValue;
-        const isManualFirst = datum && datum.x === 0;
-        const isManualLast = datum && datum.x === sparklineData.length - 1;
-
-        // Handle first/last points (check both AG Grid and manual detection)
-        if ((first || last || isManualFirst || isManualLast) && poi.firstLast) {
-          console.log("🎯 Applying first/last style");
-          style = {
-            fill: poi.firstLast.fill,
-            stroke: poi.firstLast.stroke,
-            strokeWidth: poi.firstLast.strokeWidth,
-          };
-        }
-        // Handle min/max points (check both AG Grid and manual detection)
-        else if ((min || isManualMin) && poi.minimum) {
-          style = {
-            fill: poi.minimum.fill,
-            stroke: poi.minimum.stroke,
-            strokeWidth: poi.minimum.strokeWidth,
-          };
-        } else if ((max || isManualMax) && poi.maximum) {
-          style = {
-            fill: poi.maximum.fill,
-            stroke: poi.maximum.stroke,
-            strokeWidth: poi.maximum.strokeWidth,
-          };
-        }
-        // Handle positive/negative values
-        else if (poi.positiveNegative) {
-          const isNegative = yValue < 0;
-          const config = isNegative
-            ? poi.positiveNegative.negative
-            : poi.positiveNegative.positive;
-          if (config) {
-            style = {
-              fill: config.fill,
-              stroke: config.stroke,
-              strokeWidth: config.strokeWidth,
-            };
-          }
-        }
-      }
-
-      console.log("🎨 Returning style:", style);
-      return style;
-    };
-  }
-
-  // Legacy highlight configuration removed - use pointsOfInterest instead
-
-  // Configure label if specified
-  if (options.label) {
-    sparklineOptions.label = {};
-    if (options.label.enabled !== undefined)
-      sparklineOptions.label.enabled = options.label.enabled;
-    if (options.label.fontWeight)
-      sparklineOptions.label.fontWeight = options.label.fontWeight;
-    if (options.label.fontStyle)
-      sparklineOptions.label.fontStyle = options.label.fontStyle;
-    if (options.label.fontSize !== undefined)
-      sparklineOptions.label.fontSize = options.label.fontSize;
-    if (options.label.fontFamily)
-      sparklineOptions.label.fontFamily = options.label.fontFamily;
-    if (options.label.color) sparklineOptions.label.color = options.label.color;
-    if (options.label.placement)
-      sparklineOptions.label.placement = options.label.placement;
-  }
-
-  // Configure padding if specified
-  if (options.padding) {
-    sparklineOptions.padding = {};
-    if (options.padding.top !== undefined)
-      sparklineOptions.padding.top = options.padding.top;
-    if (options.padding.right !== undefined)
-      sparklineOptions.padding.right = options.padding.right;
-    if (options.padding.bottom !== undefined)
-      sparklineOptions.padding.bottom = options.padding.bottom;
-    if (options.padding.left !== undefined)
-      sparklineOptions.padding.left = options.padding.left;
-  }
-
-  const result = {
-    cellRenderer: "agSparklineCellRenderer",
-    // Must be a top-level ColDef property — AG Grid computes params.value from
-    // colDef.valueGetter, and agSparklineCellRenderer throws on a non-array
-    // value (null.length), which crashes the whole widget via the error boundary
-    valueGetter: (params: any) => {
-      const value = params.data?.[dataField ?? colDef.field];
-      return Array.isArray(value) ? value : [];
-    },
-    cellRendererParams: {
-      sparklineOptions,
-    },
-  };
-
-  return result;
+  if (type) return CellRendererTypes[type];
+  if (renderFn.includes("showCellChange")) return undefined;
+  return CustomCellRenderer;
 }
 
 const getCellClass = (align: "left" | "center" | "right") => {
@@ -696,9 +306,12 @@ export function getColumnDefs(
       columnDefs[key] = { formatterFn: globalFormatterFn };
     }
 
-    const nonNullValue = fullData?.find((item) => typeof item?.[key] === type)?.[key];
+    const nonNullValue = fullData?.find(
+      (item) => typeof item?.[key] === type,
+    )?.[key];
     const cellDataType =
-      colDef?.cellDataType?.toString() || ChartTypeToCellType?.[colDef?.chartDataType];
+      colDef?.cellDataType?.toString() ||
+      ChartTypeToCellType?.[colDef?.chartDataType];
 
     const dataType =
       cellDataType || inferDataType(nonNullValue, colDef?.headerName ?? key);
@@ -710,24 +323,21 @@ export function getColumnDefs(
       (colDef?.chartDataType !== "series" && isDateorYearField(key));
 
     const chartDataType =
-      colDef?.chartDataType || inferChartDataType(nonNullValue, { isDateCol, isIndex });
+      colDef?.chartDataType ||
+      inferChartDataType(nonNullValue, { isDateCol, isIndex });
 
-    const isNumericType = (transpose && !isIndex) || typeof nonNullValue === "number";
+    const isNumericType =
+      (transpose && !isIndex) || typeof nonNullValue === "number";
 
     if (columnDefs?.[key]) {
       columnDefs[key].chartDataType = chartDataType;
       columnDefs[key].cellDataType = dataType;
     }
 
-    // Process sparkline configuration if present
-    const sparklineConfig =
-      hasAgEnterprise() && colDef?.sparkline
-        ? processSparklineConfig(colDef, colDef.sparkline, fullData)
-        : {};
-
     const cellClass = getCellClass(colDef?.align);
 
     const columnConfig = {
+      workspaceColumn: colDef,
       colId: key,
       field: key,
       headerName: transpose
@@ -745,11 +355,19 @@ export function getColumnDefs(
       minWidth: isIndex ? 120 : 50,
       maxWidth: isIndex ? 500 : (colDef?.maxWidth ?? null),
       type: isNumericType ? "numericColumn" : "",
-      filter: determineFilterType(dataType, colDef?.headerName ?? key, nonNullValue),
+      filter: determineFilterType(
+        dataType,
+        colDef?.headerName ?? key,
+        nonNullValue,
+      ),
       filterParams: {
         ...(dataType === "date" ? getDateFilterParams() : {}),
       },
-      hide: considerHide ? (transpose ? false : (colDef?.hide ?? false)) : false,
+      hide: considerHide
+        ? transpose
+          ? false
+          : (colDef?.hide ?? false)
+        : false,
       headerTooltip: colDef?.headerTooltip,
       ...(cellClass && { cellClass }),
       // Add filterValueGetter for columns with hoverCard renderFn to ensure filtering works correctly
@@ -761,8 +379,12 @@ export function getColumnDefs(
           // Handle aggregated values that come as objects
           const value = cellData?.value || cellData;
 
-          if (colDef?.renderFn?.includes("hoverCard") && typeof cellData === "object") {
-            const { cellField = "value" } = colDef?.renderFnParams?.hoverCard ?? {};
+          if (
+            colDef?.renderFn?.includes("hoverCard") &&
+            typeof cellData === "object"
+          ) {
+            const { cellField = "value" } =
+              colDef?.renderFnParams?.hoverCard ?? {};
 
             return cellData?.[cellField] ?? null;
           }
@@ -778,7 +400,8 @@ export function getColumnDefs(
           colDef?.renderFn?.includes("hoverCard") &&
           typeof params.value === "object"
         ) {
-          const { cellField = "value" } = colDef?.renderFnParams?.hoverCard ?? {};
+          const { cellField = "value" } =
+            colDef?.renderFnParams?.hoverCard ?? {};
 
           return params?.value?.[cellField] ?? "";
         }
@@ -794,36 +417,42 @@ export function getColumnDefs(
         }
         return formatObjectValue(value) ?? "-";
       },
-      // Use sparkline renderer if configured, otherwise use regular cell renderer
-      cellRenderer:
-        (sparklineConfig as any).cellRenderer ||
-        CellRendererComponent(colDef?.renderFn),
-      ...((sparklineConfig as any).valueGetter && {
-        valueGetter: (sparklineConfig as any).valueGetter,
-      }),
-      cellRendererParams: (sparklineConfig as any).cellRendererParams || {
+      cellRenderer: colDef?.sparkline
+        ? "workspaceSparkline"
+        : CellRendererComponent(colDef?.renderFn),
+      cellRendererParams: {
         transpose,
         widgetColDefs: columnDefs,
         decimalPlacesToUse: decimalPlaces,
         ...colDef?.renderFnParams,
       },
-      ...(hasAgEnterprise() &&
-        widget?.storage?.enableAdvanced && {
-          enableRowGroup: chartDataType === "category",
-          enableValue: dataType === "number",
-          enablePivot: chartDataType === "category" || dataType === "number",
-          ...(dataType === "number" && {
-            allowedAggFuncs: ["sum", "min", "max", "avg", "count", "first", "last"],
-            defaultAggFunc: "sum",
-          }),
+      ...(widget?.storage?.enableAdvanced && {
+        enableRowGroup: chartDataType === "category",
+        enableValue: dataType === "number",
+        enablePivot: chartDataType === "category" || dataType === "number",
+        ...(dataType === "number" && {
+          allowedAggFuncs: [
+            "sum",
+            "min",
+            "max",
+            "avg",
+            "count",
+            "first",
+            "last",
+          ],
+          defaultAggFunc: "sum",
         }),
+      }),
     } as ColDef;
 
     newColumnDefs.push(columnConfig);
   }
 
   const colOrderMap = new Map(
-    (widget?.data?.table?.columnsDefs || []).map((col, index) => [col.field, index]),
+    (widget?.data?.table?.columnsDefs || []).map((col, index) => [
+      col.field,
+      index,
+    ]),
   );
 
   newColumnDefs.sort((a, b) => {
@@ -868,8 +497,11 @@ export function checkCellRange(
   const filterFn = (key: string, value: any) =>
     selectedColumns.includes(key) && typeof value === "number";
 
-  const isServerSide = params?.api?.getGridOption("rowModelType") === "serverSide";
-  const nodeFunc = isServerSide ? "forEachNode" : "forEachNodeAfterFilterAndSort";
+  const isServerSide =
+    params?.api?.getGridOption("rowModelType") === "serverSide";
+  const nodeFunc = isServerSide
+    ? "forEachNode"
+    : "forEachNodeAfterFilterAndSort";
 
   const selectedRowNodes = [] as Record<string, any>[];
 
@@ -880,6 +512,7 @@ export function checkCellRange(
       selectedRowNodes,
       filterFn,
       isServerSide,
+      isPivotMode: params.api.isPivotMode(),
     });
   });
 
@@ -899,7 +532,11 @@ export const getChartContextMenuItems = (
 ) => {
   const chartTypes = [
     { name: "Bar", subTypes: ["groupedColumn", "stackedColumn"], minSeries: 1 },
-    { name: "Horizontal Bar", subTypes: ["groupedBar", "stackedBar"], minSeries: 1 },
+    {
+      name: "Horizontal Bar",
+      subTypes: ["groupedBar", "stackedBar"],
+      minSeries: 1,
+    },
     { name: "Line", subTypes: ["line"], minSeries: 1 },
     { name: "Scatter", subTypes: ["scatter"], minSeries: 2 },
     { name: "Bubble", subTypes: ["bubble"], minSeries: 1 },
@@ -911,7 +548,12 @@ export const getChartContextMenuItems = (
   ] as { name: string; subTypes: ChartType[]; minSeries: number }[];
 
   const rename = (subType: string) => {
-    const listofname = ["groupedColumn", "stackedColumn", "groupedBar", "stackedBar"];
+    const listofname = [
+      "groupedColumn",
+      "stackedColumn",
+      "groupedBar",
+      "stackedBar",
+    ];
     if (listofname.includes(subType)) {
       //remove Column or Bar from word and capitalize first letter
       return subType
@@ -999,7 +641,6 @@ export const getContextMenuItems = (
   params: GetContextMenuItemsParams,
   props?: GetContextMenuItemsProps,
 ): (DefaultMenuItem | MenuItemDef)[] => {
-  if (!hasAgEnterprise()) return [];
   const {
     widgetId = null,
     enableChart = true,
@@ -1024,7 +665,9 @@ export const getContextMenuItems = (
   return menuItems;
 };
 
-const dispatchCopilotCommand = (command: string | ((prev: string) => string)) => {
+const dispatchCopilotCommand = (
+  command: string | ((prev: string) => string),
+) => {
   return window.dispatchEvent(
     new CustomEvent("copilotCommand", {
       detail: { command },
@@ -1043,7 +686,15 @@ export function getAddToCopilotMenuItem(
       const cellRange = getCellRange(params);
       const selectedData = [];
 
-      for (let i = cellRange.rowStartIndex; i <= cellRange.rowEndIndex; i++) {
+      for (const i of Array.from(
+        {
+          length: Math.max(
+            0,
+            cellRange.rowEndIndex - cellRange.rowStartIndex + 1,
+          ),
+        },
+        (_, index) => cellRange.rowStartIndex + index,
+      )) {
         const rowData = params.api.getDisplayedRowAtIndex(i).data;
         const row = {};
         cellRange.columns.forEach((col) => {
@@ -1074,7 +725,6 @@ export function onPivotModeChanged(
   event: AgGridEvents,
   updateWidget: WidgetContextType["updateWidget"],
 ) {
-  if (!hasAgEnterprise()) return;
   const isPivotMode = event.api.isPivotMode();
   const openedToolPanel = event.api.getOpenedToolPanel();
   queueMicrotask(() => {

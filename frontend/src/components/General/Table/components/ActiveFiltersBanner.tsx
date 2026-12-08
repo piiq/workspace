@@ -1,4 +1,4 @@
-import type { GridApi } from "ag-grid-community";
+import type { GridApi } from "~/lib/table/types";
 import { useCallback, useEffect, useState } from "react";
 import { Tag } from "~/components/ds/atoms/Tag";
 import Icon from "~/components/Icon";

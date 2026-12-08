@@ -1,4 +1,4 @@
-import type { ColumnState, GridState } from "ag-grid-community";
+import type { ColumnState, GridState } from "~/lib/table/types";
 import { useEffect, useRef } from "react";
 import type { SavedState } from "./types";
 

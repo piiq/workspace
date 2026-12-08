@@ -1,7 +1,7 @@
-import type { AgChartOptions } from "ag-charts-community";
-import { AgCharts } from "ag-charts-react";
 import dayjs from "dayjs";
-import { useMemo } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { ChartRef, ChartRenderOptions } from "~/lib/charts/types";
+import { ChartOptionsView } from "~/lib/charts/WorkspaceChart";
 import { useShallowThemeStore } from "~/lib/state/theme";
 import { formatNumberMagnitude } from "~/lib/utils";
 import DraggableCard, { SetLoadingOnResize } from "../DraggableCard";
@@ -9,6 +9,38 @@ import { useWidgetContext } from "../Widget.context";
 
 export default function AgChart() {
   const { widget } = useWidgetContext();
+  const [settingsOpen, setSettingsOpen] = useState(false),
+    chartRef = useRef<ChartRef>(),
+    listened = useRef<HTMLElement>(),
+    onSettings = useCallback(
+      (event: Event) =>
+        setSettingsOpen((event as CustomEvent<{ open: boolean }>).detail.open),
+      [],
+    ),
+    onReady = useCallback(
+      (chart: ChartRef) => {
+        chartRef.current = chart;
+        if (listened.current === chart.chartElement) return;
+        listened.current?.removeEventListener(
+          "workspace-chart-settings",
+          onSettings,
+        );
+        listened.current = chart.chartElement;
+        chart.chartElement.addEventListener(
+          "workspace-chart-settings",
+          onSettings,
+        );
+      },
+      [onSettings],
+    );
+  useEffect(
+    () => () =>
+      listened.current?.removeEventListener(
+        "workspace-chart-settings",
+        onSettings,
+      ),
+    [onSettings],
+  );
   const { theme } = useShallowThemeStore((state) => ({
     theme: state.theme,
   }));
@@ -19,7 +51,7 @@ export default function AgChart() {
         visible: false,
       },
       theme: {
-        baseTheme: theme === "dark" ? "ag-default-dark" : "ag-default",
+        baseTheme: theme === "dark" ? "dark" : "light",
         overrides: {
           common: {
             title: {
@@ -102,13 +134,28 @@ export default function AgChart() {
           },
         },
       },
-    } as AgChartOptions;
-  }, [widget.storage]);
+    } as ChartRenderOptions;
+  }, [widget.storage, theme]);
 
   return (
-    <DraggableCard>
+    <DraggableCard
+      extraSettings={[
+        {
+          id: "open-chart-settings-button",
+          label: "Chart settings",
+          icon: "chart-rounded",
+          onClick: () => {
+            chartRef.current?.openSettings(!settingsOpen);
+          },
+        },
+      ]}
+    >
       <SetLoadingOnResize>
-        <AgCharts options={options} />
+        <ChartOptionsView
+          options={options}
+          onReady={onReady}
+          settingsOpen={settingsOpen}
+        />
       </SetLoadingOnResize>
     </DraggableCard>
   );

@@ -1,18 +1,6 @@
-import type {
-  ServerSideContext,
-  ServerSideRequestOptions,
-  ServerSideTableData,
-  UseServerSideDataSource,
-} from "@piiq/workspace-plugin-sdk/ag-grid";
-import type {
-  IServerSideGetRowsParams,
-  IServerSideGetRowsRequest,
-} from "ag-grid-community";
 import { useCallback, useMemo } from "react";
 import { toast } from "sonner";
 import { TOTAL_CELL_LIMIT } from "~/components/General/Table/AgGrid";
-import { AgGridSSRTable } from "~/components/General/Table/AgGridSSRM";
-import AgGridSSRMAdvanced from "~/components/General/Table/AgGridSSRMAdvanced";
 import { getColumnDefs } from "~/components/General/Table/AgGridUtils";
 import { useAgGridContext } from "~/components/General/Table/hooks";
 import { getSelectedRangeData } from "~/components/General/Table/hooks/useCreateChart";
@@ -30,19 +18,17 @@ import {
   type WidgetMetadataItem,
 } from "~/lib/state/backendConnector";
 import { useShallowCopilotDataStore } from "~/lib/state/copilotData";
+import type {
+  ServerSideContext,
+  ServerSideRequestOptions,
+  ServerSideTableData,
+} from "~/lib/table/server-types";
+import type {
+  IServerSideGetRowsParams,
+  IServerSideGetRowsRequest,
+} from "~/lib/table/types";
 import { dispatchRunParams, isSSRMType } from "~/lib/utils";
 import { handleWidgetMetadata } from "~/utils/dataConnectorsHelpers";
-
-export function ServerSideTable({
-  advanced = false,
-  useDataSource,
-}: {
-  advanced?: boolean;
-  useDataSource: UseServerSideDataSource;
-}) {
-  const Component = advanced ? AgGridSSRMAdvanced : AgGridSSRTable;
-  return <Component useDataSource={useDataSource} />;
-}
 
 export function useServerSideContext(): ServerSideContext {
   const { widget, isPreview, getWidget, updateWidget } = useWidgetContext();
@@ -92,7 +78,8 @@ export function useServerSideContext(): ServerSideContext {
     },
     run: () => {
       if (advanced) dispatchRunParams(widget.id);
-      else updateWidget((previous) => ({ ...previous, refreshQuery: Date.now() }));
+      else
+        updateWidget((previous) => ({ ...previous, refreshQuery: Date.now() }));
     },
     publishData: (params, captureExecutedParams, rowData) =>
       publishData(params, { captureExecutedParams, rowData }),
@@ -146,7 +133,8 @@ function useAddCopilotWidgetData() {
 
   const backendSchemas = useShallowBackendConnectorStore(
     (state) =>
-      isSSRMType(widget.type) && state.getApiSourceById(widget.sourceId || "")?.schemas,
+      isSSRMType(widget.type) &&
+      state.getApiSourceById(widget.sourceId || "")?.schemas,
   );
 
   const sqlSchemas = useMemo(() => {
@@ -201,7 +189,8 @@ function useAddCopilotWidgetData() {
       options: CopilotSnapshotOptions = {},
     ) => {
       const columnCount = Object.keys(data?.[0] || {}).length;
-      if (columnCount * data?.length > TOTAL_CELL_LIMIT) return Promise.resolve();
+      if (columnCount * data?.length > TOTAL_CELL_LIMIT)
+        return Promise.resolve();
 
       const { name, description, source, metadata } = widgetInfo;
 
@@ -234,12 +223,19 @@ function useAddCopilotWidgetData() {
   );
 
   const addWidgetData = useCallbackRef(
-    (params: IServerSideGetRowsParams, options: CopilotSnapshotOptions = {}) => {
+    async (
+      params: IServerSideGetRowsParams,
+      options: CopilotSnapshotOptions = {},
+    ) => {
       const ssmRequest = params.request;
       if (options.rowData)
         return addWidgetFullData(options.rowData, ssmRequest, options);
-      if (!ensureAgGrid(params)) return addWidgetFullData([], ssmRequest, options);
-      const hiddenColIds = params.api.getState()?.columnVisibility?.hiddenColIds || [];
+      if (!ensureAgGrid(params))
+        return addWidgetFullData([], ssmRequest, options);
+      await params.api.whenReady();
+      if (params.api.isDestroyed()) return;
+      const hiddenColIds =
+        params.api.getState()?.columnVisibility?.hiddenColIds || [];
 
       const selectedRowNodes = [] as Record<string, any>[];
 
@@ -260,8 +256,9 @@ function useAddCopilotWidgetData() {
           selectedRowNodes,
           isServerSide: true,
           filterFn: (key, value) =>
-            !(hiddenColIds.includes(key) || key.startsWith("ag-Grid-AutoColumn")) &&
-            typeof value !== "object",
+            !(
+              hiddenColIds.includes(key) || key.startsWith("ag-Grid-AutoColumn")
+            ) && typeof value !== "object",
         });
       });
 

@@ -1,15 +1,19 @@
 import { definePlugin, type PluginHost } from "@piiq/workspace-plugin-sdk";
 import { describe, expect, it } from "vitest";
-import { getWidgetComponent, isAgGridWidget } from "~/components/Widgets";
+import { getWidgetComponent, isTableWidget } from "~/components/Widgets";
 import { createPluginApi } from "~/lib/plugins/api";
 
 describe("widget renderer wrapping", () => {
-  it("keeps the AG Grid wrapper for built-in grid renderers", () => {
-    expect(isAgGridWidget("ag_grid_table")).toBe(true);
-    expect(isAgGridWidget("metric")).toBe(false);
+  it("wraps built-in table renderers with shared table controls", () => {
+    expect(isTableWidget("ag_grid_table")).toBe(true);
+    expect(isTableWidget("ssrm_table")).toBe(true);
+    expect(isTableWidget("ssrm_advanced")).toBe(true);
+    expect(getWidgetComponent("@piiq/ag-enterprise/server-side-table")).toBe(getWidgetComponent("ssrm_table"));
+    expect(getWidgetComponent("@piiq/ag-enterprise/advanced-server-side-table")).toBe(getWidgetComponent("ssrm_advanced"));
+    expect(isTableWidget("metric")).toBe(false);
   });
 
-  it("registers tables without AG Grid and wraps explicit AG Grid renderers", async () => {
+  it("leaves plugin tables responsible for their own table controls", async () => {
     const Component = () => null;
     const api = createPluginApi({} as PluginHost);
     const plugin = definePlugin(
@@ -17,19 +21,11 @@ describe("widget renderer wrapping", () => {
       {
         renderers: [
           { name: "perspective", title: "Perspective", kind: "table", Component },
-          {
-            name: "grid",
-            title: "AG Grid",
-            kind: "table",
-            wrapper: "ag-grid",
-            Component,
-          },
         ],
       },
     );
     await api.registerPlugin(plugin);
     expect(getWidgetComponent("@example/table-renderers/perspective")).toBe(Component);
-    expect(isAgGridWidget("@example/table-renderers/perspective")).toBe(false);
-    expect(isAgGridWidget("@example/table-renderers/grid")).toBe(true);
+    expect(isTableWidget("@example/table-renderers/perspective")).toBe(false);
   });
 });

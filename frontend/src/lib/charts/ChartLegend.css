@@ -1,0 +1,29 @@
+.workspace-chart-native-legend {
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  flex-shrink: 0;
+  overflow: visible;
+}
+.workspace-chart-native-legend > canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.workspace-chart-native-legend > button {
+  position: absolute;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  color: transparent;
+  appearance: none;
+}
+.workspace-chart-native-legend > button:focus-visible {
+  outline: 2px solid #337dbb;
+  outline-offset: 2px;
+}
+.workspace-chart-native-legend > button:disabled {
+  cursor: default;
+}

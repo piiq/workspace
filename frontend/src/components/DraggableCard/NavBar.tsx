@@ -939,7 +939,7 @@ const NavBar = forwardRef<HTMLDivElement, NavBarProps>(
         (p) => (p.row ?? 0) === 0 && p.type === "endpoint" && !p.show,
       );
       const allHidden =
-        paramsForFallback.length > 0 && paramsForFallback.every((p) => !p.show);
+        params.length > 0 && params.every((p) => !p.show);
 
       if (endpointParam) {
         return <GroupDropdown className="" paramDef={endpointParam} />;

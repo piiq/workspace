@@ -1,0 +1,367 @@
+.perspective-table {
+  --bg: var(--table-background-color);
+  --header: var(--table-header-background-color);
+  --fg: var(--table-foreground-color);
+  --muted: var(--table-secondary-foreground-color);
+  --border: var(--table-border-color);
+  --accent: var(--table-accent-color);
+  --hover: var(--table-row-hover-color);
+  --row-odd: var(--table-odd-row-background-color);
+  --row-even: var(--table-even-row-background-color);
+  --panel: var(--table-menu-background-color);
+  --menu-bg: var(--table-menu-background-color);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  color: var(--table-text-color);
+  font-family: var(--table-font-family);
+  font-size: var(--table-font-size);
+  background: var(--bg);
+}
+.workspace-grid {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  grid-column: 1;
+  grid-row: 2;
+  color: var(--table-cell-text-color, var(--table-text-color));
+  background: var(--table-background-color);
+  font: inherit;
+  outline: none;
+  border-radius: var(--table-wrapper-border-radius, 0);
+}
+.grid-header {
+  flex: none;
+  position: relative;
+  overflow: hidden;
+  background: var(--table-header-background-color);
+  color: var(--table-header-text-color);
+  font-family: var(--table-header-font-family, var(--table-font-family));
+  font-weight: var(--table-header-font-weight);
+  font-size: var(--table-header-font-size, var(--table-font-size));
+}
+.grid-header-inner {
+  display: flex;
+  position: relative;
+  min-width: 100%;
+}
+.grid-header-cell {
+  display: flex;
+  align-items: center;
+  position: relative;
+  flex-shrink: 0;
+  padding: 0 var(--table-cell-horizontal-padding, 7px);
+  box-sizing: border-box;
+  overflow: hidden;
+  user-select: none;
+  gap: 4px;
+}
+.grid-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  flex: 1;
+}
+.grid-header-cell.right .grid-label {
+  text-align: right;
+}
+.grid-header-cell.center .grid-label {
+  text-align: center;
+}
+.column-menu {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+.column-menu svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+.column-resize {
+  position: absolute;
+  right: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 5px;
+  cursor: col-resize;
+  z-index: 5;
+}
+.column-resize:after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0;
+  bottom: 0;
+  width: var(--table-header-column-resize-handle-width, 1px);
+  background: var(--table-header-column-resize-handle-color);
+  opacity: 0.5;
+}
+.grid-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  position: relative;
+  scrollbar-color: var(--table-border-color) transparent;
+  scrollbar-width: thin;
+}
+.grid-canvas {
+  position: relative;
+  min-width: 100%;
+}
+.grid-row {
+  position: absolute;
+  display: flex;
+  left: 0;
+  box-sizing: border-box;
+  min-width: 100%;
+  background: var(
+    --table-even-row-background-color,
+    var(--table-background-color)
+  );
+  border-bottom: var(--table-row-border-width, 0.5px) solid
+    var(--table-row-border-color, var(--table-border-color));
+}
+.grid-row.odd {
+  background: var(
+    --table-odd-row-background-color,
+    var(--table-background-color)
+  );
+}
+.grid-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  padding: 0 var(--table-cell-horizontal-padding, 7px);
+  height: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.grid-cell.right {
+  justify-content: flex-end;
+  text-align: right;
+}
+.grid-cell.center {
+  justify-content: center;
+  text-align: center;
+}
+.cell-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.grid-row:hover {
+  background: var(--table-row-hover-color);
+}
+.grid-cell.selected {
+  background: var(--table-range-selection-background-color);
+}
+.grid-overlay {
+  position: absolute;
+  inset: 32px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--table-background-color);
+  z-index: 15;
+}
+.grid-overlay.hidden {
+  display: none;
+}
+.table-root .source-hover-cell {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  overflow: hidden;
+}
+.table-root svg {
+  max-width: 100%;
+}
+.table-root button {
+  font: inherit;
+  color: inherit;
+}
+.table-root .cell-action {
+  cursor: pointer;
+}
+.table-row-groups {
+  grid-column: 1 / 4;
+  grid-row: 1;
+}
+.table-sidebar-panel {
+  grid-column: 2;
+  grid-row: 2;
+  width: 225px;
+  overflow: auto;
+  background: var(--table-side-bar-background-color);
+  border-left: var(--table-side-panel-border-width, 1px) solid
+    var(--table-border-color);
+}
+.table-sidebar-buttons {
+  grid-column: 3;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  background: var(--table-side-button-bar-background-color);
+}
+.table-sidebar-buttons button {
+  writing-mode: vertical-rl;
+  min-height: 88px;
+  padding: 12px 8px;
+  font: inherit;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.table-sidebar-buttons button.active {
+  background: var(--table-side-button-selected-background-color);
+  border-left: 2px solid var(--table-accent-color);
+}
+.table-footer {
+  grid-column: 1 / 4;
+  grid-row: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--table-background-color);
+  min-height: 30px;
+  font: inherit;
+}
+.table-statistics {
+  white-space: pre;
+  padding: 2px 12px;
+}
+.table-checkbox-cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 100%;
+  width: 100%;
+}
+.table-checkbox-input {
+  appearance: none;
+  display: block;
+  width: var(--table-icon-size);
+  height: var(--table-icon-size);
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.table-checkbox-input-wrapper {
+  box-sizing: border-box;
+  background-color: var(--table-checkbox-unchecked-background-color);
+  border: solid var(--table-checkbox-border-width)
+    var(--table-checkbox-unchecked-border-color);
+  border-radius: var(--table-checkbox-border-radius);
+  flex: none;
+  width: var(--table-icon-size);
+  height: var(--table-icon-size);
+  position: relative;
+}
+.table-checkbox-input-wrapper::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  pointer-events: none;
+}
+.table-checkbox-input-wrapper.table-checked {
+  background-color: var(--table-checkbox-checked-background-color);
+  border-color: var(--table-checkbox-checked-border-color);
+}
+.table-checkbox-input-wrapper.table-checked::after {
+  background-color: var(--table-checkbox-checked-shape-color);
+  mask-image: var(--table-checkbox-checked-shape-image);
+}
+.table-checkbox-input-wrapper.table-indeterminate {
+  background-color: var(--table-checkbox-indeterminate-background-color);
+  border-color: var(--table-checkbox-indeterminate-border-color);
+}
+.table-checkbox-input-wrapper.table-indeterminate::after {
+  background-color: var(--table-checkbox-indeterminate-shape-color);
+  mask-image: var(--table-checkbox-indeterminate-shape-image);
+}
+.table-checkbox-input-wrapper:where(:focus-within, :active) {
+  box-shadow: var(--table-focus-shadow);
+}
+.table-checkbox-input-wrapper.table-disabled {
+  filter: grayscale();
+  opacity: 0.5;
+}
+.table-checkbox-input-wrapper.table-disabled,
+.table-checkbox-input:disabled {
+  cursor: default;
+}
+.table-icon {
+  display: inline-flex;
+  width: var(--table-icon-size, 16px);
+  height: var(--table-icon-size, 16px);
+  align-items: center;
+  justify-content: center;
+}
+.table-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+.native-grid-icon {
+  color: inherit;
+}
+.grid-frame [hidden] {
+  display: none !important;
+}
+.table-root .grid-cell a {
+  color: var(--table-accent-color);
+}
+
+.table-total-rows {
+  white-space: nowrap;
+  padding: 2px 12px;
+  font-weight: 500;
+}
+.table-statistics {
+  margin-left: auto;
+}
+.hide-grid-header .grid-header {
+  display: none;
+}
+
+.table-sidebar-panel {
+  width: max-content;
+}
+.table-custom-panel {
+  width: 225px;
+  height: 100%;
+}
+
+.table-react-overlay {
+  position: absolute;
+  inset: 32px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 16;
+  background: var(--table-background-color);
+}

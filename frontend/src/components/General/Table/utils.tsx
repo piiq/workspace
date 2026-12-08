@@ -1,11 +1,17 @@
-import type { ServerSideRunComplete } from "@piiq/workspace-plugin-sdk/ag-grid";
-import type { IHeaderParams, WithoutGridCommon } from "ag-grid-community";
-import type { AgGridReact } from "ag-grid-react";
 import dayjs from "dayjs";
-import type { AgGridSSRMOptions, WidgetColumnDefT, WidgetT } from "~/components/types";
+import type {
+  AgGridSSRMOptions,
+  WidgetColumnDefT,
+  WidgetT,
+} from "~/components/types";
 import { cleanSearchParams, convertHeadersToRecord } from "~/lib/api";
-import { hasAgEnterprise } from "~/lib/plugins/agGrid";
 import type { Widget } from "~/lib/state/app";
+import type { ServerSideRunComplete } from "~/lib/table/server-types";
+import type {
+  AgGridReact,
+  IHeaderParams,
+  WithoutGridCommon,
+} from "~/lib/table/types";
 import { parseValue } from "~/lib/utils";
 import { convertToReadableLabel } from "./AgGridUtils";
 import type { AgGridElement, AgGridEvents } from "./hooks/types";
@@ -64,7 +70,8 @@ export function getTableData<T extends Record<string, any>>(
 
   const dateField =
     table?.columnsDefs?.find(
-      (column) => column.headerName === "Date" || column.cellDataType === "date",
+      (column) =>
+        column.headerName === "Date" || column.cellDataType === "date",
     )?.field ??
     allKeys?.find((key) => key.toLowerCase().includes("date")) ??
     "date";
@@ -91,7 +98,10 @@ export function getTableData<T extends Record<string, any>>(
           continue;
         }
 
-        newRow[column.field] = parseValue(obj[column.field], column?.chartDataType);
+        newRow[column.field] = parseValue(
+          obj[column.field],
+          column?.chartDataType,
+        );
 
         if (noDataFields.has(column.field) && newData[0]) {
           newData[0][column.field] = newData[0][column.field] ?? null;
@@ -229,7 +239,9 @@ export function getTop5KeysByCount(countsByKeys) {
     .slice(0, 5);
 }
 
-export function ensureAgGrid<T extends AgGridElement | AgGridReact | AgGridEvents>(
+export function ensureAgGrid<
+  T extends AgGridElement | AgGridReact | AgGridEvents,
+>(
   agGrid: T | IHeaderParams<WithoutGridCommon<T> | T>,
   runIfValid?: () => void,
 ) {
@@ -241,8 +253,10 @@ export function ensureAgGrid<T extends AgGridElement | AgGridReact | AgGridEvent
   return true;
 }
 
-export function clearCellSelection(agGrid: AgGridElement | AgGridReact | AgGridEvents) {
-  if (!hasAgEnterprise() || !ensureAgGrid(agGrid)) return;
+export function clearCellSelection(
+  agGrid: AgGridElement | AgGridReact | AgGridEvents,
+) {
+  if (!ensureAgGrid(agGrid)) return;
   agGrid.api.clearCellSelection();
 }
 
@@ -364,15 +378,18 @@ export function getNewQuery(
   sqlParams?: { [key: string]: string },
 ): string {
   if (!sqlParams) return sqlValue;
-  return Object.entries(sqlParams || {}).reduce((acc, [paramName, paramValue]) => {
-    if (paramValue === null || paramValue === undefined) return acc;
-    acc = acc.replace(
-      new RegExp(`\\{\\{\\s*${paramName}\\s*\\}\\}`, "g"),
-      Array.isArray(paramValue)
-        ? paramValue.map((v) => `'${v.replaceAll("'", "''")}'`).join(", ")
-        : String(paramValue),
-    );
+  return Object.entries(sqlParams || {}).reduce(
+    (acc, [paramName, paramValue]) => {
+      if (paramValue === null || paramValue === undefined) return acc;
+      acc = acc.replace(
+        new RegExp(`\\{\\{\\s*${paramName}\\s*\\}\\}`, "g"),
+        Array.isArray(paramValue)
+          ? paramValue.map((v) => `'${v.replaceAll("'", "''")}'`).join(", ")
+          : String(paramValue),
+      );
 
-    return acc;
-  }, sqlValue);
+      return acc;
+    },
+    sqlValue,
+  );
 }

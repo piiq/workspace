@@ -1,7 +1,4 @@
-import type { AgGridPluginHost } from "@piiq/workspace-plugin-sdk/ag-grid";
-import * as agCharts from "ag-charts-community";
-import * as agChartsCore from "ag-charts-core";
-import * as agGrid from "ag-grid-community";
+import type { PluginHost } from "@piiq/workspace-plugin-sdk";
 import * as react from "react";
 import { lazy } from "react";
 import * as jsxRuntime from "react/jsx-runtime";
@@ -11,26 +8,17 @@ import { useWidgetDataExport } from "~/hooks/useWidgetDataExport";
 import { useShallowThemeStore } from "~/lib/state/theme";
 import { createPluginApi } from "./api";
 import {
-  ServerSideTable,
-  useServerSideContext,
-  useServerSideRequest,
-} from "./serverSideTable";
-import {
   usePluginChartData,
   usePluginWidgetContext,
   usePluginWidgetData,
   usePluginWidgetLifecycle,
 } from "./widgetHooks";
 
-export const pluginHost: AgGridPluginHost = {
+export const pluginHost: PluginHost = {
   react,
   reactDom,
   reactDomClient,
   jsxRuntime,
-  agGrid,
-  agCharts,
-  agChartsCore,
-  agGridUi: { ServerSideTable, useServerSideContext, useServerSideRequest },
   useTheme: () => useShallowThemeStore((state) => state.theme),
   useWidgetContext: usePluginWidgetContext,
   useWidgetData: usePluginWidgetData,
