@@ -16,6 +16,7 @@ import {
   useAgExportFuncs,
   useAgGridContext,
   useGridSync,
+  useSyncTableData,
   useUpdateChartView,
 } from "~/components/General/Table/hooks/useTableContext";
 import { WidgetContext } from "~/components/Widget.context";
@@ -750,4 +751,71 @@ it("cancels a chart request while its table model is still updating", async () =
   });
   expect(getWidget).toHaveBeenCalledTimes(1);
   expect(createChartData).not.toHaveBeenCalled();
+});
+
+describe("selection during delayed table updates", () => {
+  afterEach(() => vi.useRealTimers());
+
+  const mountSync = () => {
+    const api = {
+      isDestroyed: () => false,
+      clearCellSelection: vi.fn(),
+      updateGridOptions: vi.fn(),
+      paginationGetPageSize: () => 100,
+    };
+    const widget = createMockWidget({ type: "table", storage: {} });
+    const context = createTestContext({
+      gridRef: { current: { api } as any },
+      gridState: {
+        columnDefs: [{ field: "price" }],
+        rowData: [{ price: 42 }],
+        gridReady: true,
+        needsUpdate: false,
+        dataRevision: 1,
+      } as any,
+    });
+    const hook = renderHook(({ options }) => useSyncTableData(options), {
+      initialProps: { options: {} as Record<string, unknown> },
+      wrapper: ({ children }) => (
+        <WidgetContext.Provider
+          value={{ widget, widgetRef: { current: widget } } as any}
+        >
+          <AgGridContext.Provider value={context as any}>
+            {children}
+          </AgGridContext.Provider>
+        </WidgetContext.Provider>
+      ),
+    });
+    return { api, context, ...hook };
+  };
+
+  it("keeps a range when delayed sidebar or status options are applied", async () => {
+    vi.useFakeTimers();
+    const { api, rerender } = mountSync();
+    rerender({ options: { statusBar: { statusPanels: [] } } });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(350);
+    });
+    expect(api.updateGridOptions).toHaveBeenCalled();
+    expect(api.clearCellSelection).not.toHaveBeenCalled();
+  });
+
+  it("clears the old range when row data is replaced", async () => {
+    vi.useFakeTimers();
+    const { api, context, rerender } = mountSync();
+    context.gridState = {
+      ...context.gridState,
+      rowData: [{ price: 456 }],
+      dataRevision: 2,
+      needsUpdate: true,
+    };
+    rerender({ options: {} });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(350);
+    });
+    expect(api.updateGridOptions).toHaveBeenCalledWith(
+      expect.objectContaining({ rowData: [{ price: 456 }] }),
+    );
+    expect(api.clearCellSelection).toHaveBeenCalledOnce();
+  });
 });

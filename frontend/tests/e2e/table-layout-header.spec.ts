@@ -144,6 +144,8 @@ for (const sourceCells of [false, true])
   test(`dragging rendered cell text selects a range after row and column selections (${sourceCells ? "React renderer" : "plain text"})`, async ({
     page,
   }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
     const widget = await connectFred(page, sourceCells);
     const cell = (row: number, col: number) =>
       widget.locator(`.grid-cell[data-row="${row}"][data-col="${col}"]`);
@@ -187,4 +189,5 @@ for (const sourceCells of [false, true])
       await widget.locator('.grid-cell[data-col="0"]').count(),
     );
     await drag();
+    expect(errors).toEqual([]);
   });

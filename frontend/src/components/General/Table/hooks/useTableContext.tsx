@@ -442,7 +442,8 @@ export function useSyncTableData(gridOptions: GridOptions) {
     async (options: GridOptions, chartViewEnabled?: boolean) => {
       if (isFirstRender) return;
       if (!ensureAgGrid(gridRef.current)) return;
-      gridRef.current.api.clearCellSelection();
+      if (options.rowData || options.columnDefs)
+        gridRef.current.api.clearCellSelection();
       gridRef.current.api.updateGridOptions(options);
 
       if (options?.rowData || isServerSide)

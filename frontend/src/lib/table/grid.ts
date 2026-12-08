@@ -325,10 +325,9 @@ export class WorkspaceGrid {
     if (reset) {
       this.body.scrollTop = 0;
       this.page = 0;
-      this.ranges = [];
       this.selectedRowKey = undefined;
       this.focusedCell = undefined;
-      this.actions.stats("");
+      this.clearSelection();
     }
     if (!this.renderedRows.size) {
       this.busy.hidden = false;
@@ -2599,6 +2598,9 @@ export class WorkspaceGrid {
   }
 
   clearSelection() {
+    this.dragging = false;
+    this.subtractingRange = false;
+    this.selectionAnchor = undefined;
     this.ranges = [];
     this.statisticsKey = "";
     this.paintSelection();
@@ -3238,9 +3240,7 @@ export class WorkspaceGrid {
       event.preventDefault();
       void this.copy(event.shiftKey).catch((error) => toast(String(error), true));
     } else if (event.key === "Escape") {
-      this.ranges = [];
-      this.paintSelection();
-      this.actions.stats("");
+      this.clearSelection();
     } else if (event.key === " ") {
       if (this.actions.capabilities?.editable) {
         const focus = this.focusedCell ?? this.ranges.at(-1)?.end;
